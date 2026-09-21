@@ -1,3 +1,5 @@
+> **Shared chronological log:** Read [AGENTS.md](AGENTS.md) for the current coordination protocol before substantial work or adding entries. The original protocol and example below are preserved as historical material; append new dated entries at the end.
+
 # Shared Knowledge & Agent Coordination Protocol
 
 This file is the shared coordination log for all humans and AI agents working on this project.
@@ -157,3 +159,35 @@ The repository contents represent the current implementation.
 `Knowledge.md` represents the shared history, context, decisions, and coordination information surrounding that implementation.
 
 When they disagree, investigate the discrepancy rather than automatically assuming either source is correct.
+
+---
+
+### [2026-09-21 22:28 UTC+05:30] — Establish dedicated agent coordination instructions
+
+**User:** The-Jaaa  
+**Agent:** Codex  
+**Model:** GPT-6  
+**Type:** Decision  
+**Status:** Completed
+
+**Context:**  
+Separate the current coordination instructions from the shared log while preserving all existing repository documentation.
+
+**Entry:**  
+Created `AGENTS.md` with the shared protocol, full and short entry formats, handoff conventions, conflict resolution, secret handling, and the read-before/append-after workflow. Added a minimal AI Agent Coordination section to `README.md` and a brief pointer at the top of this log. Preserved the previous contents of both files unchanged. Checked the proposed content for preservation and required protocol sections; no application code changed.
+
+**Files / Components Affected:**  
+- `AGENTS.md`
+- `README.md`
+- `Knowledge.md`
+
+**Decisions:**  
+- Keep current coordination rules in `AGENTS.md`, project documentation in `README.md`, and future chronological entries in `Knowledge.md`.
+- Retain this log's earlier protocol and example as historical material; use `AGENTS.md` for current rules.
+
+**Action Items / Next Steps:**  
+- [x] Define the dedicated protocol and link the three documents.
+- No outstanding implementation tasks for this documentation update.
+
+**Notes for Other Agents:**  
+Read `AGENTS.md` and this log before substantial work, and append a new entry afterward. Do not rewrite the preserved material above.
