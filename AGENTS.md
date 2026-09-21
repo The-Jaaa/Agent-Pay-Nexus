@@ -8,7 +8,7 @@ This repository is shared by humans, multiple ChatGPT accounts, Gemini, Codex, a
 
 - [README.md](README.md) is the human-facing project overview and the place for setup, usage, and project documentation.
 - [AGENTS.md](AGENTS.md) contains the current shared coordination protocol.
-- [Knowledge.md](Knowledge.md) is the chronological shared log of decisions, discoveries, changes, and handoffs. Its pre-existing protocol and example are retained as historical material; use this file for current entry rules.
+- [Knowledge.md](Knowledge.md) is the chronological shared log of decisions, discoveries, changes, and handoffs. It contains entries only; the coordination protocol and templates live in this file.
 
 ## Working and logging rules
 
