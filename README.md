@@ -1,4 +1,4 @@
-# Agent-Ops-AP2
+# Agent-Pay-Nexus
 
 ## AI Agent Coordination
 
