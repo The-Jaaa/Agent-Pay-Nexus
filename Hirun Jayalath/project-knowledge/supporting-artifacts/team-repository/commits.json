@@ -1,0 +1,488 @@
+[
+  {
+    "sha": "265dd93554b5938ec14b9c48b796d2210672a6af",
+    "node_id": "C_kwDOUkK_y9oAKDI2NWRkOTM1NTRiNTkzOGVjMTRiOWM0OGI3OTZkMjIxMDY3MmE2YWY",
+    "commit": {
+      "author": {
+        "name": "Thejaka Seneviratne",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-22T01:22:53Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-22T01:22:53Z"
+      },
+      "message": "Rename repository from Agent-Ops-AP2 to Agent-Pay-Nexus",
+      "tree": {
+        "sha": "67fa5a5ee9530c4967dfb1b2506021926eea6aff",
+        "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/trees/67fa5a5ee9530c4967dfb1b2506021926eea6aff"
+      },
+      "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/commits/265dd93554b5938ec14b9c48b796d2210672a6af",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJqsdhtCRC1aQ7uu5UhlAAAgRIQACjidrpA8D8yVcGqPVVZSUbZ\nuZ1CJZAXoqoWX7VPmdKTkzDpS1Ik8srwPh9NQih8hhkSB3dofp7Bv3b2Efn7UgWU\nj0Skz64HHn8jd/FSewQMWRAZ/C+K2xqEDBvzn/fWNayFQ6IQAEc7d0OfgkUR3xIR\nz7S8FktBGe2ZqNqlb87PFqSqCQxrwF/3TZtmSIzmPb4jBLec9cQUjtz6i6C99gu8\nAdwaQNs5Xs99z95wLEMx4jMykCbbOK0f3rpfAG+bw+WMoojdrVnNwWyxWGjyhktI\nNLaILtU0iohlv3BUYuyUqYgQOPNwdC9BA68JeSf5fMZHvU/HSGW5kG4qfkWIzFhp\npTwCEJO6l85H8glpQQ7H3tJ5gVktQvM9hPrBjZyYlpprDNoYbhtEiwza6raJybll\nBrPfY59jFCL6zWUp4skHkWghdaNMZ0708ZDOCySlWQZPDrS59x6Gq30s2JTx+FD5\ntFOdw7mcMzBaLk92nWICEebkpWrI/d47cMGUH6V6PKKn2sIqDw/smwscfjvq83NL\ne8E9XacOUwhBeRMMvaaBLHjvnwnBX5RwwHeFQEaRorCDqjfXqzjyumpxdg0YsaFb\nwQd2vln1lLFgslgS50oinFl3SiLPG4hhoBhggxJaFfLFsHx5DwJoXwgM/BYyhvXI\nV9WJ12mooBKADaoLtWDl\n=czJM\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 67fa5a5ee9530c4967dfb1b2506021926eea6aff\nparent fa54c7eba43bccd84d2a5516696ac6b2c88b13c0\nauthor Thejaka Seneviratne <[REDACTED:email]> 1790040173 +0530\ncommitter GitHub <[REDACTED:email]> 1790040173 +0530\n\nRename repository from Agent-Ops-AP2 to Agent-Pay-Nexus",
+        "verified_at": "2026-09-22T01:22:54Z"
+      }
+    },
+    "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/265dd93554b5938ec14b9c48b796d2210672a6af",
+    "html_url": "https://github.com/The-Jaaa/Agent-Pay-Nexus/commit/265dd93554b5938ec14b9c48b796d2210672a6af",
+    "comments_url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/265dd93554b5938ec14b9c48b796d2210672a6af/comments",
+    "author": {
+      "login": "The-Jaaa",
+      "id": 173432533,
+      "node_id": "U_kgDOClZe1Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/173432533?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/The-Jaaa",
+      "html_url": "https://github.com/The-Jaaa",
+      "followers_url": "https://api.github.com/users/The-Jaaa/followers",
+      "following_url": "https://api.github.com/users/The-Jaaa/following{/other_user}",
+      "gists_url": "https://api.github.com/users/The-Jaaa/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/The-Jaaa/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/The-Jaaa/subscriptions",
+      "organizations_url": "https://api.github.com/users/The-Jaaa/orgs",
+      "repos_url": "https://api.github.com/users/The-Jaaa/repos",
+      "events_url": "https://api.github.com/users/The-Jaaa/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/The-Jaaa/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "fa54c7eba43bccd84d2a5516696ac6b2c88b13c0",
+        "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/fa54c7eba43bccd84d2a5516696ac6b2c88b13c0",
+        "html_url": "https://github.com/The-Jaaa/Agent-Pay-Nexus/commit/fa54c7eba43bccd84d2a5516696ac6b2c88b13c0"
+      }
+    ]
+  },
+  {
+    "sha": "fa54c7eba43bccd84d2a5516696ac6b2c88b13c0",
+    "node_id": "C_kwDOUkK_y9oAKGZhNTRjN2ViYTQzYmNjZDg0ZDJhNTUxNjY5NmFjNmIyYzg4YjEzYzA",
+    "commit": {
+      "author": {
+        "name": "Thejaka Seneviratne",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-21T17:03:47Z"
+      },
+      "committer": {
+        "name": "Thejaka Seneviratne",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-21T17:03:47Z"
+      },
+      "message": "docs: keep Knowledge.md as entries-only log\n\nReduce Knowledge.md to a sample entry and keep its coordination rules in AGENTS.md. Update the documentation role to match.",
+      "tree": {
+        "sha": "712272ff4f342a6100b9951531e5c72ded085234",
+        "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/trees/712272ff4f342a6100b9951531e5c72ded085234"
+      },
+      "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/commits/fa54c7eba43bccd84d2a5516696ac6b2c88b13c0",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/fa54c7eba43bccd84d2a5516696ac6b2c88b13c0",
+    "html_url": "https://github.com/The-Jaaa/Agent-Pay-Nexus/commit/fa54c7eba43bccd84d2a5516696ac6b2c88b13c0",
+    "comments_url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/fa54c7eba43bccd84d2a5516696ac6b2c88b13c0/comments",
+    "author": {
+      "login": "The-Jaaa",
+      "id": 173432533,
+      "node_id": "U_kgDOClZe1Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/173432533?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/The-Jaaa",
+      "html_url": "https://github.com/The-Jaaa",
+      "followers_url": "https://api.github.com/users/The-Jaaa/followers",
+      "following_url": "https://api.github.com/users/The-Jaaa/following{/other_user}",
+      "gists_url": "https://api.github.com/users/The-Jaaa/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/The-Jaaa/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/The-Jaaa/subscriptions",
+      "organizations_url": "https://api.github.com/users/The-Jaaa/orgs",
+      "repos_url": "https://api.github.com/users/The-Jaaa/repos",
+      "events_url": "https://api.github.com/users/The-Jaaa/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/The-Jaaa/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "The-Jaaa",
+      "id": 173432533,
+      "node_id": "U_kgDOClZe1Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/173432533?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/The-Jaaa",
+      "html_url": "https://github.com/The-Jaaa",
+      "followers_url": "https://api.github.com/users/The-Jaaa/followers",
+      "following_url": "https://api.github.com/users/The-Jaaa/following{/other_user}",
+      "gists_url": "https://api.github.com/users/The-Jaaa/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/The-Jaaa/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/The-Jaaa/subscriptions",
+      "organizations_url": "https://api.github.com/users/The-Jaaa/orgs",
+      "repos_url": "https://api.github.com/users/The-Jaaa/repos",
+      "events_url": "https://api.github.com/users/The-Jaaa/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/The-Jaaa/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "2607a06d4ab1c74348cf9e8fbcde9b8cd0c2615b",
+        "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/2607a06d4ab1c74348cf9e8fbcde9b8cd0c2615b",
+        "html_url": "https://github.com/The-Jaaa/Agent-Pay-Nexus/commit/2607a06d4ab1c74348cf9e8fbcde9b8cd0c2615b"
+      }
+    ]
+  },
+  {
+    "sha": "2607a06d4ab1c74348cf9e8fbcde9b8cd0c2615b",
+    "node_id": "C_kwDOUkK_y9oAKDI2MDdhMDZkNGFiMWM3NDM0OGNmOWU4ZmJjZGU5YjhjZDBjMjYxNWI",
+    "commit": {
+      "author": {
+        "name": "Thejaka Seneviratne",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-21T16:59:18Z"
+      },
+      "committer": {
+        "name": "Thejaka Seneviratne",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-21T16:59:18Z"
+      },
+      "message": "docs: add shared AI-agent coordination protocol\n\nCreate AGENTS.md with entry formats, timestamps, handoffs, conflict resolution,\nand secret-handling rules. Link coordination documents from README.md and\npreserve all existing Knowledge.md content while recording the setup.",
+      "tree": {
+        "sha": "95234c1196a4755b1e47e0aa1cdb375c13f96cd7",
+        "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/trees/95234c1196a4755b1e47e0aa1cdb375c13f96cd7"
+      },
+      "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/commits/2607a06d4ab1c74348cf9e8fbcde9b8cd0c2615b",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/2607a06d4ab1c74348cf9e8fbcde9b8cd0c2615b",
+    "html_url": "https://github.com/The-Jaaa/Agent-Pay-Nexus/commit/2607a06d4ab1c74348cf9e8fbcde9b8cd0c2615b",
+    "comments_url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/2607a06d4ab1c74348cf9e8fbcde9b8cd0c2615b/comments",
+    "author": {
+      "login": "The-Jaaa",
+      "id": 173432533,
+      "node_id": "U_kgDOClZe1Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/173432533?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/The-Jaaa",
+      "html_url": "https://github.com/The-Jaaa",
+      "followers_url": "https://api.github.com/users/The-Jaaa/followers",
+      "following_url": "https://api.github.com/users/The-Jaaa/following{/other_user}",
+      "gists_url": "https://api.github.com/users/The-Jaaa/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/The-Jaaa/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/The-Jaaa/subscriptions",
+      "organizations_url": "https://api.github.com/users/The-Jaaa/orgs",
+      "repos_url": "https://api.github.com/users/The-Jaaa/repos",
+      "events_url": "https://api.github.com/users/The-Jaaa/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/The-Jaaa/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "The-Jaaa",
+      "id": 173432533,
+      "node_id": "U_kgDOClZe1Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/173432533?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/The-Jaaa",
+      "html_url": "https://github.com/The-Jaaa",
+      "followers_url": "https://api.github.com/users/The-Jaaa/followers",
+      "following_url": "https://api.github.com/users/The-Jaaa/following{/other_user}",
+      "gists_url": "https://api.github.com/users/The-Jaaa/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/The-Jaaa/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/The-Jaaa/subscriptions",
+      "organizations_url": "https://api.github.com/users/The-Jaaa/orgs",
+      "repos_url": "https://api.github.com/users/The-Jaaa/repos",
+      "events_url": "https://api.github.com/users/The-Jaaa/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/The-Jaaa/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "f7abbf78543b114e79486b7d8dfad1533ce7e4b7",
+        "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/f7abbf78543b114e79486b7d8dfad1533ce7e4b7",
+        "html_url": "https://github.com/The-Jaaa/Agent-Pay-Nexus/commit/f7abbf78543b114e79486b7d8dfad1533ce7e4b7"
+      }
+    ]
+  },
+  {
+    "sha": "f7abbf78543b114e79486b7d8dfad1533ce7e4b7",
+    "node_id": "C_kwDOUkK_y9oAKGY3YWJiZjc4NTQzYjExNGU3OTQ4NmI3ZDhkZmFkMTUzM2NlN2U0Yjc",
+    "commit": {
+      "author": {
+        "name": "Thejaka Seneviratne",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-21T16:49:55Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-21T16:49:55Z"
+      },
+      "message": "Establish shared knowledge and coordination protocol\n\nAdded a detailed coordination protocol for AI agents and users to maintain shared knowledge.",
+      "tree": {
+        "sha": "963d0dd1143e41cb5f502d4d59b79c35dce09ce1",
+        "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/trees/963d0dd1143e41cb5f502d4d59b79c35dce09ce1"
+      },
+      "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/commits/f7abbf78543b114e79486b7d8dfad1533ce7e4b7",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJqsWAzCRC1aQ7uu5UhlAAAJMoQAJi77bPCX20Wz0Tw54Jqvlec\ntWxZ+seeE9B5SB2o7SKclllrfEpU1nW069b/lfJfeIRar42jNEjNQk/TfOnKQ4qa\nExWMcuezApSBULWo/OhiOZr6wliCWGubPNGrkrgjM4Wursu2oNnicTlPC/klqbMF\nCf0ndAMv2BUYvTfpTcUV4GAgtrhQiq018oX59O4XqqJTpgDzD1Zb/dRUWabIDuJv\nFIbvzFuz8hte+Xfsj8bqkop3M2mMLQZkNkiF4pYHGrBiBY9n8DiNcPC5zM8jD2tq\nZm6Q3oua74LIErqYX/T9h54VRPTMNCOkketNGN14iiunS+ES5l1RW0ZE+YA/QfHw\nZpqT7bFfFJI2rMskdJSd4/Od9JXU7zTEbU97fcc25o1/whIsXsVlUTjGJqdxuAl8\n7W5SpHN7mXF42/hr8hju7IZezhslTtJs3tRRX+YgQiOZ4Ft8tREYfIcRZWSAcktw\nlzdsFQqZFBxOLKH18ISMoVbVXzh7LlcAvC32sEvhBlmJZf73nIoxHFr0CnIVWC4s\nryQLfqYVcNINrDrDUu3nZZ4QqZ3GiDFNugGU6WEIUq0+dNJ5D3XBy1UOPHgGmx9l\n4USFhaKHITqeySBen5S4uCAFi77t8iL5VVx7dy0Q9OJq+2SAlXIcv12iRifgVuZ7\nzWUHHtnba6UMo8F6biei\n=8OHk\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 963d0dd1143e41cb5f502d4d59b79c35dce09ce1\nparent 74223896b820f8dc0dd983f95d36c9bf9036e7d3\nauthor Thejaka Seneviratne <[REDACTED:email]> 1790009395 +0530\ncommitter GitHub <[REDACTED:email]> 1790009395 +0530\n\nEstablish shared knowledge and coordination protocol\n\nAdded a detailed coordination protocol for AI agents and users to maintain shared knowledge.",
+        "verified_at": "2026-09-21T16:49:56Z"
+      }
+    },
+    "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/f7abbf78543b114e79486b7d8dfad1533ce7e4b7",
+    "html_url": "https://github.com/The-Jaaa/Agent-Pay-Nexus/commit/f7abbf78543b114e79486b7d8dfad1533ce7e4b7",
+    "comments_url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/f7abbf78543b114e79486b7d8dfad1533ce7e4b7/comments",
+    "author": {
+      "login": "The-Jaaa",
+      "id": 173432533,
+      "node_id": "U_kgDOClZe1Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/173432533?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/The-Jaaa",
+      "html_url": "https://github.com/The-Jaaa",
+      "followers_url": "https://api.github.com/users/The-Jaaa/followers",
+      "following_url": "https://api.github.com/users/The-Jaaa/following{/other_user}",
+      "gists_url": "https://api.github.com/users/The-Jaaa/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/The-Jaaa/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/The-Jaaa/subscriptions",
+      "organizations_url": "https://api.github.com/users/The-Jaaa/orgs",
+      "repos_url": "https://api.github.com/users/The-Jaaa/repos",
+      "events_url": "https://api.github.com/users/The-Jaaa/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/The-Jaaa/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "74223896b820f8dc0dd983f95d36c9bf9036e7d3",
+        "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/74223896b820f8dc0dd983f95d36c9bf9036e7d3",
+        "html_url": "https://github.com/The-Jaaa/Agent-Pay-Nexus/commit/74223896b820f8dc0dd983f95d36c9bf9036e7d3"
+      }
+    ]
+  },
+  {
+    "sha": "74223896b820f8dc0dd983f95d36c9bf9036e7d3",
+    "node_id": "C_kwDOUkK_y9oAKDc0MjIzODk2YjgyMGY4ZGMwZGQ5ODNmOTVkMzZjOWJmOTAzNmU3ZDM",
+    "commit": {
+      "author": {
+        "name": "Thejaka Seneviratne",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-21T16:26:53Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-21T16:26:53Z"
+      },
+      "message": "Create Knowledge.md\n\nshared knowledge file",
+      "tree": {
+        "sha": "47a4942739296e7388335e8474c4a4ccf95e7b37",
+        "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/trees/47a4942739296e7388335e8474c4a4ccf95e7b37"
+      },
+      "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/commits/74223896b820f8dc0dd983f95d36c9bf9036e7d3",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJqsVrNCRC1aQ7uu5UhlAAAaXwQAEYvHSpfb2fUV0Kvzcyh4Qp9\nJCE34SaNxxq/8OZQxMaJPWXbCrV/r09HvzgbnwNDSMmDWKVY0KM3puoLXQjZYha5\nLUgq8JZEcso4PoGh5E6RZ9h6yjmd3d/Bh3VkhUZjVJzSsqHfD5jysrVJc3yMAs8v\nDh8uUQBpisfgVuWRir5qmJSFSevgZ0Sv2CsE6se5EiRgInIstnsnqh/t2V5b5DmJ\nLWgF71IzVnnT57Z3SPB9dWYuYknWH6Sd6osmCHquqD0BvrdP3HWTkXwX9b/32tAg\nd4UmGM4urZj1KODdrM75UhCCl3sqpqQCK7CesSSeKZ3tCgPkVNc8P+TbeJWr6qq9\nHSvG3S/BNZh2V9pRmKyRLabFKR3QVx331vdd2RU2rNqsJIu+RDO/GEznJOF6l/tf\n+/lh/wHdQ7uwopT4jtlSZ5I0FcNxFDVpZkYaXxfFYVsFGpCXpSUBIjaH3gfGGNps\n+0OxHn3v/JC79riOvUSRgjiSbowutcZYFvmXNEjPobdW67m3nNo+oFOavXT3xweQ\n8wwD1BT2M8adDf8OVNPPkn7gcAmFfZeDurYMjeZg3opVOyvyuc586xdfttu9Dxrz\nmigMyrhQAqcOq1T0/aR2jovFV4KNMx/lYetmWGl4wutw0RmkT7s1wIvJlzUHNpYd\nt8PAjdnRxbWBoz/PWYgs\n=JSNJ\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 47a4942739296e7388335e8474c4a4ccf95e7b37\nparent 93e9d2b9b29026e048aa2110d877cd859dfd3c74\nauthor Thejaka Seneviratne <[REDACTED:email]> 1790008013 +0530\ncommitter GitHub <[REDACTED:email]> 1790008013 +0530\n\nCreate Knowledge.md\n\nshared knowledge file",
+        "verified_at": "2026-09-21T16:26:53Z"
+      }
+    },
+    "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/74223896b820f8dc0dd983f95d36c9bf9036e7d3",
+    "html_url": "https://github.com/The-Jaaa/Agent-Pay-Nexus/commit/74223896b820f8dc0dd983f95d36c9bf9036e7d3",
+    "comments_url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/74223896b820f8dc0dd983f95d36c9bf9036e7d3/comments",
+    "author": {
+      "login": "The-Jaaa",
+      "id": 173432533,
+      "node_id": "U_kgDOClZe1Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/173432533?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/The-Jaaa",
+      "html_url": "https://github.com/The-Jaaa",
+      "followers_url": "https://api.github.com/users/The-Jaaa/followers",
+      "following_url": "https://api.github.com/users/The-Jaaa/following{/other_user}",
+      "gists_url": "https://api.github.com/users/The-Jaaa/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/The-Jaaa/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/The-Jaaa/subscriptions",
+      "organizations_url": "https://api.github.com/users/The-Jaaa/orgs",
+      "repos_url": "https://api.github.com/users/The-Jaaa/repos",
+      "events_url": "https://api.github.com/users/The-Jaaa/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/The-Jaaa/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "93e9d2b9b29026e048aa2110d877cd859dfd3c74",
+        "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/93e9d2b9b29026e048aa2110d877cd859dfd3c74",
+        "html_url": "https://github.com/The-Jaaa/Agent-Pay-Nexus/commit/93e9d2b9b29026e048aa2110d877cd859dfd3c74"
+      }
+    ]
+  },
+  {
+    "sha": "93e9d2b9b29026e048aa2110d877cd859dfd3c74",
+    "node_id": "C_kwDOUkK_y9oAKDkzZTlkMmI5YjI5MDI2ZTA0OGFhMjExMGQ4NzdjZDg1OWRmZDNjNzQ",
+    "commit": {
+      "author": {
+        "name": "Thejaka Seneviratne",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-21T16:25:25Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "[REDACTED:email]",
+        "date": "2026-09-21T16:25:25Z"
+      },
+      "message": "Initial commit",
+      "tree": {
+        "sha": "d44425a40c547716fae3f14fe0171f8b980b685f",
+        "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/trees/d44425a40c547716fae3f14fe0171f8b980b685f"
+      },
+      "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/git/commits/93e9d2b9b29026e048aa2110d877cd859dfd3c74",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJqsVp1CRC1aQ7uu5UhlAAABhQQACAaSyQ0TsgO5nImv81v4+nN\nLi8ZIJI0Gskbhzu0oOZ2KqtXovC85yfPYbYMEnMqSUTpjB9+DcOGwt45Fha2sDqa\nGnudHuCSFaWjiYM+t3CqaUIiRu61WZKpz1AdYUXnDLm38IcJ/+NkvjABQdDYTSdc\nlzPxbhRRwvh/6GG/kTjvTdI+uuE3WK2ISDI/hE79Z+Jhhgzx5wtbOJGNQNpO0k/j\nAICAMXfGbRiXF2q4pB9r7T+NGv54bMM6A4e7tDGHa5qRRXg5+ADQNH0kOxn17axA\nOypTqOAshLkzMlIrGj3wV96EarwNNbKIFav0ZscaxAG+prAa+yhmPxADb09Zi+zS\ntHbYBsbzzgePDCwQgE5LojXB4KGHLpDQj6U80wwdsiT6t8sCH2Qq0LEwzTWJJ/ME\nCo3I/UCXy5Plx+FZ3MVvkfqitxAYhxy5YkZcPfVWVMYFTy4tRwJN4VMHb/40Hz5Y\njNZGGzLtsNR2baXPlrIC1GbbN98IMuXserUXYYuUiWunG1bjuTpBxAQZEpzf1/0q\n9odWLP0g1Q/J3ZGm5UqxVEAEOxqUTtYUAlMGBSOQyrjxYDzFpBpCrCFmoBksIvbP\n2uTnw/RutEgmHT4zi842L5dR7ZWoAVSWhdGJGN3p2phzTwCy89LhtI4dcpXXnghB\n+btFSUxFs/C2rC2C2h8G\n=MqoD\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree d44425a40c547716fae3f14fe0171f8b980b685f\nauthor Thejaka Seneviratne <[REDACTED:email]> 1790007925 +0530\ncommitter GitHub <[REDACTED:email]> 1790007925 +0530\n\nInitial commit",
+        "verified_at": "2026-09-21T16:25:25Z"
+      }
+    },
+    "url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/93e9d2b9b29026e048aa2110d877cd859dfd3c74",
+    "html_url": "https://github.com/The-Jaaa/Agent-Pay-Nexus/commit/93e9d2b9b29026e048aa2110d877cd859dfd3c74",
+    "comments_url": "https://api.github.com/repos/The-Jaaa/Agent-Pay-Nexus/commits/93e9d2b9b29026e048aa2110d877cd859dfd3c74/comments",
+    "author": {
+      "login": "The-Jaaa",
+      "id": 173432533,
+      "node_id": "U_kgDOClZe1Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/173432533?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/The-Jaaa",
+      "html_url": "https://github.com/The-Jaaa",
+      "followers_url": "https://api.github.com/users/The-Jaaa/followers",
+      "following_url": "https://api.github.com/users/The-Jaaa/following{/other_user}",
+      "gists_url": "https://api.github.com/users/The-Jaaa/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/The-Jaaa/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/The-Jaaa/subscriptions",
+      "organizations_url": "https://api.github.com/users/The-Jaaa/orgs",
+      "repos_url": "https://api.github.com/users/The-Jaaa/repos",
+      "events_url": "https://api.github.com/users/The-Jaaa/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/The-Jaaa/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": []
+  }
+]

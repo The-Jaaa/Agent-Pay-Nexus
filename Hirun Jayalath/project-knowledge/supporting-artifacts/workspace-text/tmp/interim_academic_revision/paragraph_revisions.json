@@ -1,0 +1,884 @@
+[
+  {
+    "stage": "01_Abstract",
+    "source_paragraph": 29,
+    "before": "Agent assisted shopping introduces a gap between a shopper describing a desired product and authorizing an exact payment. AgentPay Nexus addresses this problem through a proposed purchase journey that preserves explicit approval, links payment evidence to agreed checkout terms and makes the resulting transaction traceable across services. The project uses simulated identities, products, credentials and funds.",
+    "after": "A shopping request does not by itself authorize an exact payment. AgentPay Nexus addresses this gap through a proposed purchase journey in which the shopper reviews the checkout, gives explicit approval and receives a traceable payment outcome. The project uses simulated identities, products, credentials and funds to examine how purchase intent, consent and payment evidence can remain consistent across services."
+  },
+  {
+    "stage": "01_Abstract",
+    "source_paragraph": 30,
+    "before": "The system design comprises a Conversational Shopping Agent, Merchant and Cart service, Secure Wallet, Mock Bank, and Audit and Monitoring service. The shopper supplies a purchase request and constraints. The Merchant prepares checkout evidence, the Wallet presents the exact terms for approval, and the Bank verifies payment evidence before recording a decision. The Merchant completes an order only after a valid payment result. Repeated requests are designed to return a recorded outcome or a conflicting-request rejection without another debit or order completion.",
+    "after": "The design divides responsibility among a Conversational Shopping Agent, Merchant and Cart service, Secure Wallet, Mock Bank, and Audit and Monitoring service. It specifies how the shopper supplies a request and constraints, how the Merchant prepares checkout evidence, and how the Wallet presents the exact terms for approval. Bank verification and order completion are defined as separate responsibilities. The retry design distinguishes a matching request, which receives its recorded outcome, from conflicting reuse, which is rejected without another payment or order completion."
+  },
+  {
+    "stage": "01_Abstract",
+    "source_paragraph": 31,
+    "before": "At the interim stage, the work comprises requirements specification, component responsibility allocation, unified modeling diagrams and eleven interface prototypes with supporting browser-based markup. The prototypes illustrate shopping, approval, verification, payment decisions, trace inspection and administrative demonstration controls. They use sample data and local interface simulations. Backend services, persistent transaction processing, inter-service integration and measured system evaluation remain development activities. The design establishes the intended security and reliability controls, while the prototype provides a concrete basis for reviewing the user journey before implementation.",
+    "after": "The interim work consists of a requirements specification, allocated component responsibilities, Unified Modeling Language diagrams and eleven interface prototypes with supporting browser-based markup. The prototypes illustrate product discovery, approval, evidence inspection, payment decisions, audit traces and administrative demonstration controls. Their sample records and local interactions make the proposed journey available for design review. They demonstrate interface behavior rather than persistent payment processing or integrated backend services. The analysis and design identify the consent, verification and retry controls that the application is intended to preserve."
+  },
+  {
+    "stage": "02_Chapter_1",
+    "source_paragraph": 173,
+    "before": "AgentPay Nexus is a Level 2 software development project undertaken by AgentOps, Group 30, at the Faculty of Information Technology, University of Moratuwa, with WSO2 as the industry mentor organization. The project proposes a reference application in which a shopper describes a purchase, reviews exact checkout terms through a trusted Wallet interface and receives a simulated payment outcome. The final project proposal defines the scope, objectives and component ownership [3].",
+    "after": "AgentOps, Group 30, is developing AgentPay Nexus as a Level 2 software project at the Faculty of Information Technology, University of Moratuwa, with WSO2 as the industry mentor organization. The proposed reference application takes a shopper from a purchase request to a simulated payment outcome. Before payment, the shopper must review the exact checkout through a trusted Wallet interface. The final proposal defines the scope, objectives and component ownership [3]."
+  },
+  {
+    "stage": "02_Chapter_1",
+    "source_paragraph": 175,
+    "before": "Conversational product discovery can make shopping more convenient, but a broad request such as finding a headset within a budget does not authorize every later transaction. Price, quantity, merchant, expiry and payment amount must still be checked when the shopper decides to proceed. A secure design therefore needs an explicit point at which the shopper reviews and approves the exact purchase.",
+    "after": "A conversation can help a shopper find a product, but a request such as finding a headset within a budget leaves important transaction details undecided. The shopper still needs to check the merchant, item, quantity, price, expiry and final payment amount. The design therefore needs a clear approval step at which these exact terms are visible and the shopper can accept or reject them."
+  },
+  {
+    "stage": "02_Chapter_1",
+    "source_paragraph": 176,
+    "before": "The Agentic Payment Protocol provides linked evidence for checkout and payment authorization, while agent communication and tool protocols address different integration concerns [1, 6, 7]. These mechanisms motivate a design that separates conversational assistance from deterministic authorization. AgentPay Nexus applies that separation to a controlled academic setting with mock funds rather than a live financial system.",
+    "after": "The Agentic Payment Protocol (AP2) links checkout and payment authorization through verifiable evidence. Agent2Agent (A2A) and the Model Context Protocol (MCP) address communication and tool access [1, 6, 7]. These different responsibilities inform the project design: the conversation can assist with selection, while deterministic services retain control over authorization. AgentPay Nexus examines this arrangement with mock funds in a controlled academic setting."
+  },
+  {
+    "stage": "02_Chapter_1",
+    "source_paragraph": 178,
+    "before": "The problem is to preserve the relationship between the original shopping request, the approved checkout and a single payment execution across several independently owned components. Failures can arise when checkout terms change, evidence expires, signatures are altered, a payment exceeds available funds, or a request is submitted repeatedly. The system must also make these outcomes understandable to the shopper and traceable to the team.",
+    "after": "The main problem is to keep the original request, approved checkout and payment execution consistent across components owned by different team members. Checkout terms may change, evidence may expire or be altered, an account may have insufficient funds, and requests may arrive more than once. Each case needs a defined response. The shopper should understand why a purchase stopped, and the team should be able to follow the same outcome through related audit events."
+  },
+  {
+    "stage": "02_Chapter_1",
+    "source_paragraph": 188,
+    "before": "The shopper interacts with the Shopping Agent and Merchant catalogue, then moves to the Wallet for purchase review. The Bank performs account and payment checks, and the Merchant completes the order only after validating a successful result. All five components contribute audit events. The selected implementation approach uses a typed web frontend, Python services and transactional storage, with Choreo as the proposed deployment target and Docker Compose as the fallback.",
+    "after": "In the proposed journey, the shopper uses the Shopping Agent and Merchant catalogue to select a purchase, then moves to the Wallet to review it. The Bank checks the payment request and simulated account. The Merchant completes the order only after validating a successful result. All five components emit audit events. The proposed implementation combines a typed web frontend, Python services and transactional storage, with Choreo as the primary deployment target and Docker Compose as the fallback."
+  },
+  {
+    "stage": "02_Chapter_1",
+    "source_paragraph": 189,
+    "before": "The current deliverables establish the requirements, design models and user interface prototypes. The HTML prototypes provide sample states and limited local interaction; they are not an integrated implementation of the selected application stack. This report separates completed design work from planned backend, database, integration and testing activities.",
+    "after": "The work completed so far consists of the requirements, design models and interface prototypes. The HTML prototypes contain sample states and some local interactions. They do not yet form an integrated application built with the selected stack. The report therefore describes design and prototype work separately from the backend, database, integration and testing work that remains."
+  },
+  {
+    "stage": "02_Chapter_1",
+    "source_paragraph": 191,
+    "before": "Chapter 2 examines related approaches. Chapter 3 explains the technology and development choices. Chapter 4 describes the proposed purchase journey. Chapter 5 presents the requirements and component design, with reserved diagram locations. Chapter 6 describes the interface prototypes and early implementation boundary. Chapter 7 discusses progress, risks and further work. Appendices A to E provide contribution statements, requirements and user stories, diagram spaces, interface figures and the evaluation plan.",
+    "after": "Chapter 2 reviews related approaches, and Chapter 3 explains the selected technologies and development method. Chapter 4 follows the proposed purchase journey. Chapter 5 relates the requirements to component responsibilities and the individual design models. Chapter 6 examines the interface prototypes and their implementation limits. Chapter 7 discusses progress and the remaining work. Appendices A to E contain individual contribution statements, requirements and user stories, diagram spaces, interface figures and the evaluation plan."
+  },
+  {
+    "stage": "02_Chapter_1",
+    "source_paragraph": 193,
+    "before": "The project addresses authorization and traceability across a simulated agent assisted purchase. The interim work provides a design and prototype basis for implementation. The next chapter compares the external approaches that inform this design.",
+    "after": "AgentPay Nexus addresses approval and traceability in a simulated purchase involving several services. The interim requirements, models and prototypes describe the intended behavior, while integrated execution remains to be developed. Chapter 2 reviews the payment and communication approaches used to inform these decisions."
+  },
+  {
+    "stage": "03_Chapter_2",
+    "source_paragraph": 196,
+    "before": "The review focuses on the responsibilities that a purchase system must allocate: discovering products, communicating between participants, obtaining informed consent, processing payment and explaining outcomes. The approaches below inform the design without being treated as interchangeable solutions.",
+    "after": "A purchase involves several distinct tasks: finding products, exchanging information, obtaining consent, processing payment and explaining the result. This review considers how existing approaches address these tasks and where they are relevant to AgentPay Nexus. Their different purposes are important when deciding which responsibilities belong in each project component."
+  },
+  {
+    "stage": "03_Chapter_2",
+    "source_paragraph": 198,
+    "before": "The Agentic Payment Protocol version 0.2 describes roles, verification responsibilities, checkout and payment mandates, and receipts. It distinguishes a trusted consent surface from other participants and requires deterministic verification and processing [6]. Its relevance to this project is the explicit connection between agreed checkout terms and payment authority. The project must still implement its own catalogue, account simulation, persistence and monitoring.",
+    "after": "Version 0.2 of the Agentic Payment Protocol defines participant roles, checkout and payment mandates, receipts and verification responsibilities [6]. It distinguishes a trusted consent surface and requires deterministic verification and processing. This is relevant to the project because payment authority must remain tied to the checkout the shopper approved. Catalogue behavior, account simulation, persistence and monitoring still need to be designed and implemented within the application."
+  },
+  {
+    "stage": "03_Chapter_2",
+    "source_paragraph": 199,
+    "before": "OpenAI describes the Agentic Commerce Protocol as a way for agents and merchants to exchange purchase information while the merchant handles orders and payments [9]. This is relevant to the boundary between conversational assistance and merchant responsibility. AgentPay Nexus differs in its academic emphasis on separate mock services and visible verification and audit behavior rather than production merchant checkout.",
+    "after": "OpenAI describes the Agentic Commerce Protocol as a way for agents and merchants to exchange purchase information, with the merchant handling the order and payment [9]. This division helps explain why conversational assistance should not take over merchant responsibilities. AgentPay Nexus uses a separate Mock Bank and Audit service to expose payment verification and outcomes for academic review, within a simulated purchase environment."
+  },
+  {
+    "stage": "03_Chapter_2",
+    "source_paragraph": 200,
+    "before": "The x402 specification describes a payment protocol for access to resources [14]. It offers a useful comparison for payment verification, but its resource-payment focus differs from the retail checkout and explicit purchase-review journey selected here. The project does not introduce cryptocurrency settlement or a facilitator service as part of its baseline.",
+    "after": "The x402 specification concerns payment for access to resources [14]. It is useful when considering verification and replay controls, but its resource-payment setting differs from the retail checkout selected for this project. AgentPay Nexus focuses on reviewing an exact purchase before payment. Cryptocurrency settlement and a facilitator service are outside the baseline scope."
+  },
+  {
+    "stage": "03_Chapter_2",
+    "source_paragraph": 202,
+    "before": "Agent2Agent defines mechanisms for communicating messages and managing tasks between agents [1]. The Model Context Protocol standardizes contextual information and tool exposure for model-based applications [7]. In AgentPay Nexus, these protocols are candidate integration mechanisms for agent interactions and bounded tools. Neither substitutes for explicit purchase approval, bank balance checks or transaction constraints.",
+    "after": "Agent2Agent defines communication and task-management mechanisms between agents [1]. The Model Context Protocol defines how model-based applications access contextual information and tools [7]. These are proposed integration options for AgentPay Nexus, where the Shopping Agent needs bounded access to other services. They do not replace the Wallet approval step, Bank balance checks or constraints on transaction state."
+  },
+  {
+    "stage": "03_Chapter_2",
+    "source_paragraph": 204,
+    "before": "Table 2.1 compares the principal approaches and their relevance. The comparison is qualitative; the project has not benchmarked these external systems or established that their production implementations lack any particular capability.",
+    "after": "Table 2.1 compares the purposes of these approaches and explains their relevance to the project. This is a qualitative comparison of the cited specifications and documentation. No benchmark of their production systems has been conducted, and the comparison does not establish that those systems lack a capability."
+  },
+  {
+    "stage": "03_Chapter_2",
+    "source_paragraph": 207,
+    "before": "The project contribution is a demonstrable integration of purchase review, payment simulation and correlated audit information in a five-component reference application. The design should let an evaluator follow one request from the conversation through approval to a receipt, or identify the exact rejection that prevented completion. This is a project-specific integration goal rather than a claim of a new payment protocol.",
+    "after": "AgentPay Nexus aims to bring purchase review, mock payment and correlated audit information into one five-component reference application. An evaluator should be able to follow a request from the conversation to approval and receipt, or identify the rejection that stopped it. The current models and prototypes describe this integration goal; the integrated application has not yet demonstrated it. The project does not propose a new payment protocol."
+  },
+  {
+    "stage": "03_Chapter_2",
+    "source_paragraph": 208,
+    "before": "The literature review also makes the trust boundary explicit. The Shopping Agent may interpret a request and recommend a product, but it cannot treat that recommendation as payment approval. The proposed system preserves the Wallet as the review surface and keeps stock, evidence, balance and state changes within deterministic services.",
+    "after": "The reviewed approaches also help define the boundary between assistance and authority. The Shopping Agent can interpret a request and recommend a product, but a recommendation cannot serve as payment approval. In the proposed design, the Wallet remains the trusted review surface. Deterministic services check stock, evidence, balances and permitted state changes."
+  },
+  {
+    "stage": "03_Chapter_2",
+    "source_paragraph": 210,
+    "before": "The reviewed approaches inform evidence, communication and checkout integration. They support a design with explicit consent and service ownership. The next chapter explains how the selected technologies support that design.",
+    "after": "The review separates payment evidence, agent communication and merchant checkout responsibilities. These distinctions support the project decisions on explicit consent and component ownership. Chapter 3 explains the technologies selected to implement those responsibilities."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 213,
+    "before": "Technology choices are derived from the need to coordinate five components, validate evidence and preserve state consistently. The stack in this chapter is the implementation direction agreed in the proposal; the current screen exports are HTML prototypes rather than proof that this stack has already been integrated.",
+    "after": "The application needs to coordinate five components while checking evidence and updating shared state consistently. The technologies below are the implementation choices recorded in the proposal. The current HTML screens provide a prototype reference for this work; they do not show that the selected frontend, services and database have already been integrated."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 215,
+    "before": "React supports component-based interface construction, and TypeScript adds static types for application development [8, 12]. These choices suit repeated project elements such as checkout summaries, payment states and audit records. Shared components are intended to reduce differences between the five member interfaces. Tailwind CSS is selected for presentation, while the prototype screens provide the initial visual reference.",
+    "after": "React provides reusable interface components, while TypeScript adds static typing [8, 12]. Both fit recurring elements in AgentPay Nexus, including checkout summaries, payment states and audit records. Shared components should help the five interfaces present these states consistently. Tailwind CSS is the selected styling approach, and the existing prototype layouts provide the initial visual reference."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 216,
+    "before": "Streaming updates are needed because product discovery, approval and payment may finish at different times. The proposal selects WebSockets, with server-sent events where appropriate. These are planned delivery mechanisms. A displayed progress indicator must eventually correspond to an authoritative service state rather than an optimistic frontend transition.",
+    "after": "Discovery, approval and payment do not necessarily finish at the same time, so the interface needs to show progress as service states change. The proposal selects WebSockets and, where appropriate, server-sent events for these updates. These mechanisms remain planned. Once integrated, a progress indicator must reflect the responsible service rather than assume success after a local button click."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 218,
+    "before": "FastAPI provides an API-oriented Python framework with typed request handling and OpenAPI support [5]. Pydantic provides validation facilities for typed data [11]. These capabilities fit the project need for versioned request and response models, but structural validation alone will not establish that a signature is valid, a checkout remains unchanged or an account has sufficient funds. Those checks require explicit service logic.",
+    "after": "FastAPI supports typed requests and OpenAPI documentation for Python services [5], and Pydantic supplies typed data validation [11]. These facilities suit the planned versioned request and response models. They check data structure, but service logic must still verify signatures, unchanged checkout terms and sufficient funds. A request that fits the schema is not automatically authorized."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 219,
+    "before": "PostgreSQL is selected for transactional application data. Its transaction isolation facilities are relevant when several requests attempt to act on shared balances or inventory [10]. The project design requires atomic operations and appropriate uniqueness constraints; the exact database schema, key ownership and transaction boundaries must be finalized during implementation. The conceptual entity relationship diagrams do not constitute an implemented database.",
+    "after": "PostgreSQL is selected for transactional application data. Its transaction isolation facilities are relevant when requests compete to update a balance or inventory [10]. AgentPay Nexus needs atomic state changes and suitable uniqueness constraints, particularly for payment retries. The physical schema, ownership of keys and transaction boundaries still need to be agreed. The entity relationship models describe conceptual data rather than an existing database."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 221,
+    "before": "AP2 is the evidence reference, while A2A and MCP are proposed options for agent communication and controlled tools [1, 6, 7]. The implementation should pin the protocol and schema versions it actually uses. No current dependency version is implied by a diagram label. REST and JSON remain suitable for deterministic service exchanges where no agent protocol is necessary.",
+    "after": "AP2 provides the payment-evidence reference. A2A and MCP are proposed for agent communication and controlled tool access [1, 6, 7]. Protocol and schema versions must be pinned before implementation; a protocol name in a diagram does not identify an installed dependency. Deterministic exchanges can use REST and JSON where an agent protocol is unnecessary."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 222,
+    "before": "The proposal selects identity and authorization mechanisms based on OpenID Connect, OAuth 2.0, role restrictions and signed evidence. Mock identities must still be checked against permitted functions. The Wallet must show the exact merchant, item, amount, expiry and constraints before approval. Changed terms require renewed review. Secrets and complete credentials must not appear in source control or audit logs.",
+    "after": "The proposed security controls use OpenID Connect, OAuth 2.0, role restrictions and signed evidence. Mock participants still need permission checks for protected functions. Before requesting approval, the Wallet must display the merchant, item, amount, expiry and constraints. If those terms change, the shopper must review them again. Secrets and complete credentials must stay out of source control and audit logs."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 224,
+    "before": "WSO2 Choreo is the proposed primary delivery environment, subject to the access and tools made available by the industry mentor. Its product brief describes component deployment, delivery pipelines and observability capabilities [13]. These capabilities support the intended service-based application, but deployment has not been completed at this interim stage.",
+    "after": "WSO2 Choreo is the proposed primary deployment environment, subject to the access and tools available through the industry mentor. Its product brief describes deployment, delivery pipelines and observability [13]. These capabilities are relevant to operating the five services and inspecting their behavior. Deployment has not been completed at this stage."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 225,
+    "before": "Docker Compose supports defining and running a multi-container application [4]. It is the selected local integration and fallback mechanism. Each component owner will provide a container definition, health endpoint and audit integration. A shared trace identifier should connect the user journey to events emitted by the individual services.",
+    "after": "Docker Compose defines and runs multi-container applications [4]. It is the selected mechanism for local integration and fallback operation. Each component owner is expected to provide a container definition, health endpoint and audit integration. A shared trace identifier will connect service events to the same purchase journey."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 227,
+    "before": "An iterative development approach is selected because the interfaces and trust boundaries need to be reviewed before and during integration. The Agile principles emphasize frequent delivery and adaptation [2]. For this project, short iterations will allow a valid-purchase path to be built first, followed by rejection and retry scenarios. This is an intended process, not evidence of completed sprints or an established Scrum implementation.",
+    "after": "The proposal adopts iterative development so that interfaces and trust boundaries can be reviewed as the components are connected. The Agile principles support frequent delivery and adaptation [2]. For AgentPay Nexus, the intended sequence is to establish a valid purchase path, then add rejection and retry cases. This describes the planned method; it does not establish that sprints or a Scrum process have already been completed."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 228,
+    "before": "The team will use Git, issues and reviews to make ownership and changes visible. Each owner is responsible for their component interface, service logic, data design, tests and documentation, while integrations are shared work. Contract review is especially important for approval evidence, payment results, trace identifiers and retry behavior. A frontend simulation must not be merged as though it proves the corresponding backend control.",
+    "after": "Git, issue tracking and reviews will record component ownership and changes. Owners are responsible for service logic, interfaces, data design, tests and documentation, while integration remains shared work. Approval evidence, payment results, trace identifiers and retries require particular attention during contract review. A simulated frontend interaction must remain distinguishable from a backend control that has been implemented and tested."
+  },
+  {
+    "stage": "04_Chapter_3",
+    "source_paragraph": 232,
+    "before": "The proposed stack supports typed interfaces, deterministic validation and transactional processing. The development method prioritizes early interface agreement and incremental integration. Chapter 4 describes how these choices will be applied to the purchase journey.",
+    "after": "The selected technologies support typed interfaces, explicit validation and transactional state changes. The development plan starts with agreed contracts and adds behavior through successive integration steps. Chapter 4 follows the purchase journey to explain how these choices fit together."
+  },
+  {
+    "stage": "05_Chapter_4",
+    "source_paragraph": 235,
+    "before": "The proposed approach separates recommendation, approval and execution. It also defines how the shopper and the team should interpret failures. The following journey describes intended system behavior rather than a completed integrated demonstration.",
+    "after": "The proposed purchase journey gives recommendation, approval and payment execution to different components. It also defines the outcomes of rejection and repeated requests. This chapter follows the intended behavior from the shopper request to the result; an integrated service demonstration has not yet been completed."
+  },
+  {
+    "stage": "05_Chapter_4",
+    "source_paragraph": 237,
+    "before": "The primary user is a shopper who supplies a natural-language request, budget and other purchase constraints. The shopper selects a product and approves or rejects exact terms through the Wallet. Merchant users manage catalogue and inventory data. Bank users inspect simulated accounts and decisions. Audit users inspect traces and failures. Authorized team members manage demonstration scenarios and service status under role-appropriate access.",
+    "after": "The shopper supplies a natural-language request, budget and other constraints, selects a product, and accepts or rejects the exact terms in the Wallet. Merchant users manage the catalogue and inventory. Bank users inspect mock accounts and payment decisions, while Audit users inspect traces and failures. Authorized team members prepare demonstration scenarios and inspect service status within the permissions of their roles."
+  },
+  {
+    "stage": "05_Chapter_4",
+    "source_paragraph": 240,
+    "before": "The Shopping Agent records the request and constraints, searches through the Merchant service and presents candidates. The Merchant validates current price and stock before preparing an expiring checkout snapshot and merchant-signed checkout evidence. This evidence describes the offer; it is not itself evidence that the shopper has approved payment.",
+    "after": "The Shopping Agent records the request and constraints, queries the Merchant service and presents candidate products. Before checkout, the Merchant checks current price and stock and prepares an expiring snapshot with merchant-signed evidence. That evidence describes the offer. It does not establish that the shopper has approved the purchase."
+  },
+  {
+    "stage": "05_Chapter_4",
+    "source_paragraph": 241,
+    "before": "The Wallet independently displays exact checkout terms and asks for an explicit decision. If the shopper approves, the approved checkout must remain bound to those same terms. The finalized project models require approval-dependent CheckoutMandate creation or binding, with Merchant revalidation and signing as modeled, followed by Wallet verification before PaymentMandate generation. This is the project design allocation; its precise cryptographic roles and wire formats still require implementation review against the pinned protocol.",
+    "after": "The Wallet displays the exact terms and records an explicit decision. Approval must remain bound to those unchanged terms before payment evidence is generated. The local models allocate creation and Merchant signing of the approved CheckoutMandate after approval, followed by Wallet verification and PaymentMandate generation. AP2 version 0.2 distinguishes merchant-signed checkout data from user-signed mandates [6]. The local signing allocation therefore needs reconciliation with the pinned protocol; this report does not treat it as confirmed protocol conformance."
+  },
+  {
+    "stage": "05_Chapter_4",
+    "source_paragraph": 242,
+    "before": "The Mock Bank verifies the payment evidence, checks duplicate identifiers and evaluates account status, balance and limits for a new request. A successful authorization records the decision and approved debit once, with its ledger entry and receipt. The Merchant verifies the result and its checkout binding before completing the order and changing inventory. Each component emits a structured audit event describing its outcome.",
+    "after": "The Mock Bank verifies the payment evidence and classifies the idempotency key. A new request proceeds to account-status, balance and limit checks. Successful authorization records one decision, debit, ledger entry and receipt. The Merchant then validates the result and its checkout binding before completing the order and changing inventory. Each component emits an audit event that records its outcome."
+  },
+  {
+    "stage": "05_Chapter_4",
+    "source_paragraph": 244,
+    "before": "A rejected approval, expired evidence or changed terms must stop payment processing and return an understandable result. An altered checkout requires fresh Wallet review. A valid request may still be declined because of account restrictions, insufficient funds or limits. These outcomes must be returned and audited rather than disappearing at the end of an activity branch.",
+    "after": "Rejected approval, expired evidence or changed terms must stop payment processing and return a clear result. Changed checkout terms require another Wallet review. Even valid evidence can lead to a decline if the account is restricted, has insufficient funds or exceeds a limit. These unsuccessful outcomes must be returned and audited, just as success is."
+  },
+  {
+    "stage": "05_Chapter_4",
+    "source_paragraph": 245,
+    "before": "Idempotency compares the key and original request. A matching repeated request returns the stored result without another execution. Reuse of the key with conflicting request data returns rejection. A new key proceeds through normal account checks and authorization. These are alternative outcomes; the Bank Use Case diagram therefore uses conditional behavior rather than including a prior-result return for every repeated request.",
+    "after": "The Bank compares both the idempotency key and request data. A repeated key with matching data returns the stored outcome without executing payment again. The same key with conflicting data is rejected. A new key follows normal account checks and authorization. These outcomes are alternatives. The Bank Use Case model therefore represents them conditionally instead of requiring every repeated request to return a prior result."
+  },
+  {
+    "stage": "05_Chapter_4",
+    "source_paragraph": 246,
+    "before": "The Merchant independently prevents a second order completion or stock reduction when a successful result is delivered again. This protection is necessary even when the Bank already prevents a second debit. A stored outcome may be pending, declined or successful, so the interface must not equate replay with a new successful purchase.",
+    "after": "The Merchant also needs protection against repeated delivery of a successful payment result. Once the order is complete, another delivery must return the existing completion without reducing inventory again. Bank protection against a second debit cannot by itself enforce this Merchant rule. A replayed outcome may be pending, declined or successful and must be displayed with its recorded meaning."
+  },
+  {
+    "stage": "05_Chapter_4",
+    "source_paragraph": 248,
+    "before": "FR-17 assigns reset, service-status inspection and reproducible scenario preparation to authorized team members. The prototype places a shared administration screen within the Audit Console navigation, but this screen location does not transfer all reset or scenario responsibilities to the Audit service. State-changing operations will need authorization and coordination with the services that own the data.",
+    "after": "FR-17 permits authorized team members to reset mock data, inspect service status and prepare reproducible scenarios. The prototype places these controls within Audit Console navigation. This interface location does not make Audit responsible for every service reset. State-changing actions must be authorized and coordinated with the component that owns the affected data."
+  },
+  {
+    "stage": "05_Chapter_4",
+    "source_paragraph": 249,
+    "before": "The Audit service accepts events, validates them and conditionally persists valid records. Source components submit events rather than invoking the Audit database directly. Each event carries actor, action, time, trace and transaction identifiers where applicable, and an explicit outcome. The dashboard is intended to reconstruct both successful journeys and rejected attempts.",
+    "after": "Source components submit structured events to Audit. Audit checks the required fields and persists valid records; components do not invoke its database directly. Events contain actor, action, time, trace, an explicit outcome and a transaction identifier where one has been allocated. The dashboard is intended to explain rejected attempts as well as successful journeys."
+  },
+  {
+    "stage": "05_Chapter_4",
+    "source_paragraph": 251,
+    "before": "The approach preserves explicit consent, bound evidence, one-time processing and visible failure outcomes across component boundaries. The next chapter relates this behavior to the requirements and the prepared design models.",
+    "after": "The purchase design requires explicit approval, evidence bound to the checkout, one-time execution and visible rejection outcomes. Each component retains responsibility for its own state. Chapter 5 connects these rules to the requirements and the prepared models."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 254,
+    "before": "The design comprises five owned components and their shared integration boundaries. Functional and non-functional requirements retain their proposal identifiers to support traceability. Appendix B contains the requirement statements and user stories. Appendix C reserves labelled spaces for the 25 individual diagrams built in draw.io, grouped by member and component, without recreating the models.",
+    "after": "The design assigns responsibilities to five components and identifies the interfaces between them. Requirement identifiers are retained from the proposal so that the design can be traced to its source. Appendix B contains the requirements and user stories. Appendix C preserves spaces for the 25 individual draw.io diagrams, grouped by member and component."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 256,
+    "before": "The 17 functional requirements cover identity, shopping, checkout, approval, evidence, payment, orders, audit and administration. The 13 non-functional requirements define security, deterministic control, auditability, performance, idempotency, integrity, recovery, usability, maintainability, portability, interoperability, privacy and observability [3]. These are requirements and acceptance targets rather than achieved results.",
+    "after": "The 17 functional requirements cover identity, discovery, checkout, approval, evidence, payments, orders, audit and administration. The 13 non-functional requirements cover security, deterministic controls, auditability, performance, idempotency, integrity, recovery, usability, maintainability, portability, interoperability, privacy and observability [3]. They define what the completed application must satisfy. Their inclusion in the report does not mean that the targets have already been achieved."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 260,
+    "before": "The Shopping Agent coordinates the shopping request, the Merchant owns checkout and order state, the Wallet owns trusted approval and payment evidence, and the Bank owns simulated authorization. Audit receives events from all five components. Service boundaries preserve ownership while trace and transaction identifiers connect the journey.",
+    "after": "The Shopping Agent coordinates the purchase request and obtains Merchant product information. The Merchant owns checkout terms and order state. The Wallet provides trusted review and prepares payment evidence, while the Bank owns simulated authorization. Audit receives events from every component, including its own operational events. Trace and transaction identifiers link these exchanges without transferring ownership of the underlying service state."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 263,
+    "before": "The Agent accepts the shopper request, preserves intent and constraints, obtains product information from the Merchant and streams progress. It hands the selected checkout and merchant evidence to the Wallet. It must not impersonate user approval, sign on behalf of the shopper or override deterministic rejection. Its data design concerns sessions, messages, intent and orchestration state rather than authoritative account balances.",
+    "after": "The Shopping Agent captures the request, retains intent and constraints, obtains Merchant product information and streams progress. It hands the selected checkout and merchant evidence to the Wallet for review. It cannot approve on the shopper's behalf or override a deterministic rejection. Its data concerns sessions, messages, intent and orchestration state; authoritative account balances belong to the Bank."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 265,
+    "before": "The Merchant owns products, prices, availability, cart selection, checkout snapshots and order completion. It validates price and stock before creating or approving checkout, binds approved evidence to exact terms and validates received payment results. An order is completed once only after a valid success, so duplicate result delivery cannot reduce inventory again. Wallet and Mock Bank are separate participating systems in its Use Case model.",
+    "after": "The Merchant manages products, prices, availability, cart selection, checkout snapshots and completed orders. It checks price and stock before creating or approving checkout and binds the approved evidence to exact terms. A received payment result must be validated before the order is completed. Repeated success must not cause another stock reduction. The Use Case model represents Wallet and Mock Bank as separate participating systems."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 267,
+    "before": "The Wallet provides the trusted review surface and mock credential selection. It records an explicit approval or rejection, verifies merchant evidence and prepares payment evidence only after a valid approved checkout. Its conceptual entity model shows the shared MANDATE parent and checkout/payment subtypes, with signatures belonging to the parent. Physical tables and proposed approval foreign-key choices remain implementation decisions requiring team agreement.",
+    "after": "The Wallet provides trusted purchase review and mock credential selection. It records an explicit approval or rejection, verifies merchant evidence and prepares payment evidence only for a valid approved checkout. Its conceptual data model displays a shared MANDATE parent, checkout and payment subtypes, and signatures that refer to the parent. The physical tables and proposed approval foreign key still require team agreement. These relationships do not establish a deployed schema."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 269,
+    "before": "The Bank verifies payment evidence and owns mock account checks, payment decisions, idempotency, approved ledger mutation and receipts. Atomic key claiming and request comparison distinguish new processing, stored-result replay and conflicting reuse. The Activity and Sequence models return and audit unsuccessful outcomes as well as success. Ledger entries and completed orders must not be duplicated by repeated requests.",
+    "after": "The Mock Bank verifies evidence and checks mock accounts before recording payment decisions. It also owns idempotency, approved ledger changes and receipts. Atomic key claiming and request comparison distinguish new requests from matching replays and conflicting reuse. The Activity and Sequence models return and audit rejection and decline outcomes as well as success. Repeated requests must not create another ledger entry, and Merchant must separately prevent another order completion."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 271,
+    "before": "Audit receives structured events from the source services, checks required data and appends valid records for search and timeline reconstruction. AuditEvent explicitly includes an outcome attribute. Dashboard and health-monitoring responsibilities do not imply authority to modify Bank balances or Merchant inventory. Administrative reset must remain coordinated with the owning components and permitted roles.",
+    "after": "Audit accepts service events, checks required information and appends valid records for search and timeline reconstruction. The AuditEvent class includes an explicit outcome attribute. Health monitoring and dashboard functions do not give Audit authority to change Bank balances or Merchant inventory. Administrative resets must respect the permissions and state ownership of the affected components."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 273,
+    "before": "The Use Case diagrams define component responsibilities and participating actors. Included behavior is mandatory within its invoking use case, while guarded extensions represent conditional behavior and point toward the extended base. The Bank distinguishes the three key-classification outcomes, and the Merchant retains valid-success order completion. Repeated actor drawings labelled as the same role do not imply additional identities.",
+    "after": "Use Case diagrams show the responsibilities of each component and its participating actors. An include relationship points to mandatory included behavior. A guarded extend relationship points to the base use case that it conditionally extends. The Bank model separates new-key processing, matching replay and conflicting reuse. The Merchant model retains order completion after validated success. Repeating a drawing of the same named actor does not create a new identity."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 274,
+    "before": "Activity diagrams explain control flow, decisions and outcomes. Sequence diagrams explain component interactions and mutually exclusive alternatives. Class diagrams describe proposed domain concepts and relationships. Entity relationship diagrams describe conceptual data and cardinalities. Proposed helper operations and schema attributes are design candidates, not confirmed implementation APIs or database structures.",
+    "after": "Activity diagrams show decisions and outcomes within a process, while Sequence diagrams show messages and alternative interactions between participants. Class diagrams describe proposed domain concepts and relationships. Entity relationship diagrams describe conceptual data and cardinalities. Their helper operations and schema attributes are design candidates. They should not be read as confirmed API endpoints or implemented database structures."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 277,
+    "before": "Discovery, checkout, approval, payment and audit exchanges must use consistent identifiers and exact-term binding. Rejection and pending states remain explicit. Versioned payloads and error contracts will be agreed during implementation.",
+    "after": "Discovery, checkout, approval, payment and audit exchanges need consistent identifiers and binding to the same checkout terms. Pending and rejected outcomes must remain explicit in payloads and interfaces. The team still needs to agree versioned payloads and error contracts before integrating the services."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 278,
+    "before": "The data design must prevent changed approval terms, conflicting key reuse, repeated debits and duplicate order completion. Conceptual multiplicities guide this work, but database constraints, transactions and integration tests must establish runtime behavior.",
+    "after": "The data design must prevent approval from being reused for changed terms, reject conflicting key reuse, and prevent repeated debits or order completion. Conceptual multiplicities describe the intended relationships. Runtime enforcement will require database constraints, transactions and integration tests; the diagrams alone cannot establish it."
+  },
+  {
+    "stage": "06_Chapter_5",
+    "source_paragraph": 280,
+    "before": "The analysis assigns requirements and state ownership to the five components. The design models provide the behavioral and structural basis for implementation, with reserved locations for their final exports. Chapter 6 describes the interface prototypes that make this journey concrete for review.",
+    "after": "The requirements and component models define who owns each decision and state change. They provide a basis for implementation, with the 25 individual diagram locations retained in Appendix C. Chapter 6 describes how the interface prototypes present the same purchase journey."
+  },
+  {
+    "stage": "07_Chapter_6",
+    "source_paragraph": 283,
+    "before": "Eleven interface screens have been prepared with associated HTML. They cover the five component areas and shared demonstration controls. The screens establish navigation, displayed information and sample outcomes before service integration. Appendix D contains monochrome interface figures and enlarged details.",
+    "after": "Eleven interface screens with associated HTML have been prepared across the five component areas and shared demonstration controls. They show navigation, the information available to each role and sample outcomes. This provides a view of the intended user journey before service integration. Appendix D contains the monochrome screenshots and enlarged details."
+  },
+  {
+    "stage": "07_Chapter_6",
+    "source_paragraph": 285,
+    "before": "Table 6.1 maps the screens to component responsibilities. Two additional product images and a logo in the source archive are visual assets rather than extra application screens. The eleven screens use a common dark interface theme with role and component navigation.",
+    "after": "Table 6.1 relates the eleven screens to component responsibilities. The source archive also contains two product images and a logo; these are assets rather than additional application screens. The prototypes share a dark theme and navigation by role and component."
+  },
+  {
+    "stage": "07_Chapter_6",
+    "source_paragraph": 288,
+    "before": "The intended journey begins in the Shopper workspace, where a sample request is converted into candidate products and a checkout summary. The activity view explains recorded intent and progress. The Merchant storefront shows availability and active-cart terms, while the Merchant administration screen illustrates reserved stock, order state and a changed-price scenario.",
+    "after": "In the Shopper workspace, a sample request leads to candidate products and a checkout summary. The activity view shows intent constraints and progress. The Merchant storefront presents product availability and the active cart, while its administration view shows reserved stock and order states. A changed-price scenario illustrates why checkout terms need to be checked again before approval."
+  },
+  {
+    "stage": "07_Chapter_6",
+    "source_paragraph": 289,
+    "before": "The Wallet review shows item, merchant, amount, expiry and credential options before approval. The evidence view presents mandate and verification information. The Bank views illustrate account balance, limits, an authorization decision, a receipt and replay protection. Audit views then explain the transaction timeline and rejection causes. The administration view provides scenario presets for repeatable demonstrations.",
+    "after": "The Wallet review presents item, merchant, amount, expiry and credential choices before approval. Its evidence view shows mandate and verification information. Bank screens illustrate balance and limit checks, a payment decision, receipt and replay protection. Audit screens show the related timeline and rejection causes. The shared administration view provides presets intended for repeatable demonstrations."
+  },
+  {
+    "stage": "07_Chapter_6",
+    "source_paragraph": 290,
+    "before": "The prototype must be interpreted with the finalized model. A merchant-signed offer is not an approved CheckoutMandate before consent. Any early prototype label that uses mandate terminology for pre-approval evidence must be aligned during frontend implementation. Similarly, a screen label such as verified or healthy is an illustrative state until a service produces that result.",
+    "after": "Some early screen labels need to be read against the corrected design. Merchant-signed evidence before consent is not an approved CheckoutMandate. Labels that imply otherwise need correction when the frontend is implemented. Verification and healthy-service indicators are also illustrative until they are produced by the responsible service. The screens do not resolve the signing-role discrepancy discussed in Section 4.3."
+  },
+  {
+    "stage": "07_Chapter_6",
+    "source_paragraph": 292,
+    "before": "The exported HTML provides static markup, styling configuration, sample records and limited browser interactions. Inspected controls include expanding detail panels, showing an alert when changing a candidate, simulating approval or cancellation, simulating tampered evidence and resetting local screen state. Many navigation links are placeholders. These controls explain the proposed interaction but do not establish a complete cross-screen application.",
+    "after": "The exported HTML contains markup, styling configuration, sample records and limited browser interactions. Controls expand detail panels, show an alert when a candidate changes, simulate approval or cancellation, demonstrate tampered evidence and reset local screen state. Many navigation links remain placeholders. These interactions help explain the intended controls, but they do not form a complete application across the eleven screens."
+  },
+  {
+    "stage": "07_Chapter_6",
+    "source_paragraph": 293,
+    "before": "No backend request calls were identified in the inspected HTML. The prototype does not demonstrate persistent storage, cryptographic validation, account authorization, append-only event storage or real service-health measurements. In particular, displayed ledger entries and receipts are sample content, not evidence that an actual payment transaction was executed. Frontend interaction simulations must be replaced or connected to authoritative service results.",
+    "after": "The inspected HTML contains no backend request calls. It therefore provides no evidence of persistent storage, cryptographic verification, account authorization, append-only audit storage or measured service health. Ledger entries and receipts shown on screen are sample records. They cannot be used as proof that a payment was executed. The frontend simulations still need to be connected to authoritative service responses."
+  },
+  {
+    "stage": "07_Chapter_6",
+    "source_paragraph": 294,
+    "before": "The next implementation step is to turn the selected layouts into shared React and TypeScript components, define API contracts, and implement one integrated purchase path. Each component should first expose deterministic behavior against mock data, then participate in the complete flow. The approval and retry controls must be preserved when moving from prototype to working application.",
+    "after": "Implementation will begin by converting the selected layouts into shared React and TypeScript components and agreeing the API contracts. The services can then establish one complete purchase path against mock data. Each component needs deterministic behavior before the flow is integrated. The explicit approval step and retry controls must remain intact as local simulations are replaced with service calls."
+  },
+  {
+    "stage": "07_Chapter_6",
+    "source_paragraph": 296,
+    "before": "The screen set makes the user journey visible across all five areas and includes rejection and administrative states. The Wallet review surface makes approval explicit, while Bank and Audit screens expose the outcomes that a demonstration should explain. This coverage supports design review, but it is not a completed usability study or an accessibility test.",
+    "after": "The screens cover the five component areas and include rejection and administrative states. They make Wallet approval visible and show the Bank and Audit information needed to explain an outcome. This is useful coverage for design review. It does not amount to a completed usability study or accessibility test."
+  },
+  {
+    "stage": "07_Chapter_6",
+    "source_paragraph": 297,
+    "before": "Further frontend work includes completing navigation, keyboard operation, consistent pending and rejected states, clear role restrictions and accessible text contrast. UI wording must agree with the diagram semantics. Any inventory reservation shown before payment must remain distinct from a final stock reduction, and a duplicate request must be shown as a returned prior result or conflict rather than a new execution.",
+    "after": "Frontend work remains on navigation, keyboard operation, pending and rejected states, role restrictions and readable contrast. Interface terms also need to match the models. A reservation before payment must remain distinguishable from final stock reduction. A repeated payment request must display the stored result or a conflict, rather than appear to execute payment again."
+  },
+  {
+    "stage": "07_Chapter_6",
+    "source_paragraph": 299,
+    "before": "The current implementation evidence is an HTML UI prototype with sample data and local simulations. It supports review of the purchase journey and component boundaries. Backend and integration work remains, and Chapter 7 describes how it will be evaluated.",
+    "after": "The available implementation evidence is an HTML prototype using sample data and local simulations. It shows how the proposed journey and component boundaries may be presented to users. Backend processing and integration remain incomplete. Chapter 7 discusses progress and the evaluation needed once those services are runnable."
+  },
+  {
+    "stage": "08_Chapter_7",
+    "source_paragraph": 302,
+    "before": "The interim deliverables establish what the proposed system should do and how its interfaces should explain the journey. This chapter summarizes progress, limitations and the remaining work required to turn the design into a tested reference application.",
+    "after": "The interim artifacts describe the intended system and provide prototypes of its interfaces. They establish a basis for development, but the controls still need to be demonstrated in an integrated application. This chapter reviews progress against the objectives, identifies unresolved design issues and sets out the remaining development and evaluation work."
+  },
+  {
+    "stage": "08_Chapter_7",
+    "source_paragraph": 304,
+    "before": "O1 and O2 are supported by the proposal, protocol review, requirements, responsibility allocation and the prepared design models. The eleven interface screens provide a concrete basis for discussing the shopper journey. O3 remains at the design and UI prototype stage; persistent backend behavior and integrated services have not yet been demonstrated. O4 defines an evaluation direction rather than measured results. O5 is ongoing through report preparation and contribution documentation.",
+    "after": "The proposal, protocol review, requirements and component models provide evidence of work toward O1 and O2. The eleven interface screens help explain the shopper journey. O3 is currently represented by design and interface prototyping; persistent backend behavior and integrated services have not been demonstrated. O4 has an evaluation plan rather than measured results. Report preparation and contribution documentation continue under O5."
+  },
+  {
+    "stage": "08_Chapter_7",
+    "source_paragraph": 305,
+    "before": "Table 7.1 distinguishes the current artifacts from future implementation evidence. The distinction prevents a sample receipt, signature status or service-latency value from being mistaken for a test result.",
+    "after": "Table 7.1 separates the artifacts currently available from the evidence still needed. This distinction matters because a displayed receipt, verification status or latency value can look like an execution result even when it is only sample content."
+  },
+  {
+    "stage": "08_Chapter_7",
+    "source_paragraph": 308,
+    "before": "The reviewed design makes three especially important boundaries explicit. First, merchant-signed checkout evidence and user-approved authority have different meanings. Second, idempotency has matching, conflicting and new-request outcomes. Third, Audit owns event validation and persistence while source components own event submission. These distinctions must survive implementation and be reflected in the interface wording.",
+    "after": "The design review identified several boundaries that implementation must preserve. Merchant-signed checkout evidence must remain separate from approved payment authority. The Bank must distinguish new requests, matching replays and conflicting reuse. Audit must validate submitted events before persistence. The local CheckoutMandate signing allocation also remains to be reconciled with AP2 version 0.2, as discussed in Section 4.3. Interface wording must reflect these distinctions."
+  },
+  {
+    "stage": "08_Chapter_7",
+    "source_paragraph": 309,
+    "before": "The local UML is a design artifact rather than proof of runtime security. Conceptual database choices, signature roles and versioned payloads still require implementation review. Online diagram revisions that were not inspected are outside the validation claim. No performance, security, accessibility or usability result is reported as achieved at this stage.",
+    "after": "The UML describes intended behavior and does not prove runtime security. Physical schema choices, signing roles and versioned payloads need further agreement and implementation review. Local copies cannot establish consistency with online diagram revisions that were not inspected. Performance, security, accessibility and usability have not yet been measured, so no achieved result is claimed for these areas."
+  },
+  {
+    "stage": "08_Chapter_7",
+    "source_paragraph": 311,
+    "before": "Evaluation will begin with deterministic unit and contract tests, then exercise complete journeys across services. A normal purchase must show exact-term approval, a single payment decision and one completed order. Negative cases will include rejection of altered or expired evidence, invalid signatures, unauthorized access, insufficient funds, key conflicts and repeated result delivery. Appendix E defines the initial scenario matrix and expected evidence.",
+    "after": "Evaluation will start with deterministic unit and contract tests, followed by journeys across the services. An approved purchase must produce evidence of exact-term approval, one payment execution and one completed order. Negative cases will cover altered or expired evidence, invalid signatures, unauthorized access, insufficient funds, key conflicts and repeated result delivery. Appendix E records the initial scenarios and the evidence each execution should retain."
+  },
+  {
+    "stage": "08_Chapter_7",
+    "source_paragraph": 312,
+    "before": "The proposal targets at least 95% of non-language-model API requests completing within two seconds under 25 concurrent demo users, at least 75% statement coverage for critical backend logic, and restoration of the complete fallback environment within ten minutes. These thresholds remain acceptance targets. Usability checks will examine purchase comprehension, visible consent, keyboard access and clear errors. Measurements must state their test environment and distinguish model-response latency from deterministic API latency.",
+    "after": "The proposal sets three measurable targets: at least 95% of non-language-model API requests within two seconds at 25 concurrent demo users, at least 75% statement coverage for critical backend logic, and fallback restoration within ten minutes. These are acceptance targets, not results. Usability checks will cover understanding the purchase terms, visible consent, keyboard operation and clear errors. All measurements must identify the environment and distinguish model-response latency from deterministic API latency."
+  },
+  {
+    "stage": "08_Chapter_7",
+    "source_paragraph": 314,
+    "before": "The immediate priority is to confirm component contracts and implement a thin approved-purchase path using shared mock data. Subsequent iterations will add rejection, replay and conflict cases, correlated audit records and scenario reset. The team should then integrate frontend views with authoritative responses, automate regression checks and exercise the proposed deployment path.",
+    "after": "The immediate development task is to agree component contracts and implement a minimal approved-purchase path with shared mock data. Later iterations will add rejection, replay and key-conflict cases, correlated audit events and scenario reset. Frontend views then need authoritative service responses, automated regression checks and a reproducible deployment. These steps will make it possible to evaluate the controls rather than infer them from the prototype."
+  },
+  {
+    "stage": "08_Chapter_7",
+    "source_paragraph": 315,
+    "before": "The proposal schedules code review for December 2026 and final-report activities for February and March 2027. These remain the planning baseline, subject to confirmed Faculty dates. The remaining plan in Appendix E identifies intended activities without representing earlier milestones as completed simply because their scheduled dates have passed.",
+    "after": "The proposal places code review in December 2026 and final-report activities in February and March 2027. These dates remain a planning baseline until checked against current Faculty notices. Appendix E records the intended work. A milestone is not treated as completed simply because its proposed date has passed."
+  },
+  {
+    "stage": "08_Chapter_7",
+    "source_paragraph": 317,
+    "before": "AgentPay Nexus has a requirements and design foundation supported by eleven interface prototypes. The remaining work is to implement, integrate and evaluate the proposed controls with reproducible evidence. The design should be considered successful only when its consent, failure handling and one-time processing behavior are demonstrated by the working system.",
+    "after": "At the interim stage, AgentPay Nexus has a requirements and design baseline supported by eleven interface prototypes. The next stage must implement and integrate the services, then evaluate them with reproducible evidence. Explicit consent, safe rejection and one-time processing remain the main behaviors that the working application must demonstrate."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 333,
+    "before": "Appendix A\nIndividuals Contribution to the Project",
+    "after": "Appendix A\nIndividual's Contribution to the Project"
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 335,
+    "before": "My assigned component is the Conversational Shopping Agent. The proposal allocates the chat and progress interface, intent and session records, orchestration and streaming, and integration with Merchant, Wallet and Audit to this role. This places the component at the start of the purchase journey while keeping payment authority outside the conversation.",
+    "after": "My assigned component is the Conversational Shopping Agent. The proposal gives this role responsibility for the chat and progress interface, intent and session records, orchestration, streaming, and integration with Merchant, Wallet and Audit. It begins the purchase journey by recording what the shopper wants. Approval of exact payment terms remains a Wallet responsibility."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 337,
+    "before": "A central design issue is the difference between expressing a purchase preference and granting approval for exact payment terms. The component therefore requests a Wallet handoff rather than performing trusted approval itself. This boundary also clarifies how progress should be explained: an agent recommendation or a selected product is not a completed order. The design reinforces the need to keep conversational interpretation separate from deterministic validation.",
+    "after": "The component design distinguishes a purchase preference from approval of an exact payment. The Agent hands the checkout to the Wallet instead of carrying out trusted approval itself. This also affects progress reporting: selecting a product or recommending an offer must not be displayed as a completed order. The models keep conversational interpretation separate from the deterministic checks performed by the other services."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 338,
+    "before": "The next responsibilities are to implement the selected frontend components, persist intent and session information, connect Merchant discovery and Wallet handoff, and emit traceable events. Tests must cover request capture, retained constraints, rejected handoffs and consistent status updates. Backend integration and these tests remain planned work.",
+    "after": "My remaining responsibilities are to implement the selected frontend components, persist intent and session data, connect Merchant discovery and Wallet handoff, and emit traceable events. Planned tests cover request capture, retained constraints, rejected handoffs and consistent progress updates. These backend integrations and tests have not yet been demonstrated."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 342,
+    "before": "My assigned component is Merchant and Cart. The proposal allocates catalogue, cart and administration interfaces, search, pricing, inventory and checkout APIs, and order and payment-result validation to this role. The component owns the purchase terms and the order state rather than the Wallet approval decision or the Bank balance.",
+    "after": "My assigned component is Merchant and Cart. The proposal allocates catalogue, cart and administration interfaces; search, pricing, inventory and checkout APIs; and order and payment-result validation to this role. Merchant owns the purchase terms and order state. Wallet owns the approval decision, and Bank owns the simulated balance and payment execution."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 344,
+    "before": "An important design issue is preventing an offer from being treated as an approved purchase. Merchant-signed checkout evidence must remain distinguishable from approval-dependent authority, and changed terms require renewed review. A second issue is repeated result delivery: Merchant validates the successful result and returns the existing order when it has already completed the purchase. The resulting design separates temporary reservation from final inventory reduction.",
+    "after": "The design needs to keep a merchant offer distinguishable from an approved purchase. Merchant-signed checkout evidence cannot stand in for consent, and changed terms require another review. Repeated result delivery presents a separate risk. After a valid success has completed an order, Merchant must return that existing completion without another inventory reduction. Temporary reservation and final stock change therefore have different meanings in the models."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 345,
+    "before": "The next responsibilities are to implement catalogue and checkout persistence, exact-term revalidation and atomic order completion, then integrate Wallet and Bank results. Planned tests will cover price or stock changes, expiry, invalid payment binding and duplicate successful results. Database structures remain conceptual and require agreement before migration code is written.",
+    "after": "My remaining responsibilities are catalogue and checkout persistence, exact-term revalidation, atomic order completion and integration with Wallet and Bank results. Planned tests cover changed price or stock, expiry, invalid checkout binding and repeated successful results. The database design remains conceptual and needs agreement before migrations are written."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 349,
+    "before": "My assigned component is Secure Wallet and AP2 Mandates. The proposal allocates the approval interface and records, mandate creation, signing, verification and access controls, together with Merchant and Bank integration. The Wallet is the trusted point at which the shopper reviews the exact purchase and makes an explicit decision.",
+    "after": "My assigned component is Secure Wallet and AP2 Mandates. The proposal allocates the approval interface and records, mandate creation, signing, verification, access control, and integration with Merchant and Bank to this role. The Wallet is the trusted surface where the shopper sees the exact purchase terms and explicitly accepts or rejects them."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 351,
+    "before": "The main design issue is preserving the approval boundary. Merchant checkout evidence is verified before review, and the approved checkout must remain unchanged before payment evidence is created. The conceptual data model also needs a visible shared MANDATE parent so that signature references and checkout/payment subtypes are meaningful. This design work highlights how class structure, data cardinalities and approval timing must describe the same authority chain.",
+    "after": "The Wallet design needs to preserve the same terms from review to payment evidence. Merchant evidence is checked before review, and approval cannot be reused after those terms change. The conceptual schema also displays MANDATE as a shared parent so that signatures and checkout/payment subtypes have meaningful references. The relationships describe the intended authority chain; the precise signing-role allocation still requires agreement with the pinned protocol."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 352,
+    "before": "The next responsibilities are to implement role restrictions, approval records, pinned evidence formats, signing and verification, and the Bank integration. Planned checks will reject altered or expired evidence, mismatched checkout terms and unauthorized actions. Personal keys, credentials and complete tokens must remain outside audit output. Exact physical schema and protocol-role details still require implementation review.",
+    "after": "My remaining responsibilities are role checks, approval records, versioned evidence formats, signing, verification and Bank integration. Planned checks reject altered or expired evidence, mismatched checkout terms and unauthorized actions. Private keys, credentials and complete tokens must remain outside audit output. Physical schema choices and protocol-role details are not yet confirmed implementation decisions."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 356,
+    "before": "My assigned component is Audit, Transaction and Monitoring. The proposal allocates the dashboard, event collection, correlation, search, reporting, append-only records and integration with all components to this role. The purpose is to make successful and rejected journeys understandable through related events and service information.",
+    "after": "My assigned component is Audit, Transaction and Monitoring. The proposal allocates the dashboard, event collection, correlation, search, reporting, append-only records and integration with every component to this role. The service is intended to explain successful purchases and rejected attempts through related events and component status information."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 358,
+    "before": "The main design issue is keeping source event submission separate from Audit storage. Source components submit structured events; Audit validates required information and conditionally persists valid records. AuditEvent explicitly includes an outcome attribute so that success, rejection and other states are represented. Another concern is correlating events without exposing credentials, which requires consistent identifiers and deliberate redaction.",
+    "after": "The design separates event submission from storage. Source services submit events, and Audit checks the required information before appending valid records. AuditEvent includes an outcome attribute so that a timeline can explain success and rejection. Correlation also needs consistent identifiers and redacted details; collecting events must not expose credentials or complete tokens."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 359,
+    "before": "The next responsibilities are to implement event ingestion, validation, append-only persistence, trace search, timeline presentation and service-health integration. Planned tests will cover missing required fields, outcome visibility, correlation across components and rejected ingestion. Backend persistence, measured health and an operational dashboard remain implementation activities rather than completed prototype behavior.",
+    "after": "My remaining responsibilities are event ingestion and validation, append-only persistence, trace search, timeline display and health integration. Planned tests cover missing fields, visible outcomes, cross-component correlation and rejected ingestion. Persistent records, measured service health and an operational dashboard remain implementation work; sample screens do not establish that they already exist."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 363,
+    "before": "My assigned component is Mock Bank and Payment. The proposal allocates account and payment interfaces, balance and limit checks, authorization, idempotency, ledger records and receipts, and integration with Wallet and Merchant. The component owns simulated payment execution and must preserve a single authoritative outcome for each accepted request.",
+    "after": "My assigned component is Mock Bank and Payment. The proposal allocates account and payment interfaces, balance and limit checks, authorization, idempotency, ledger records, receipts, and Wallet and Merchant integration. Bank owns simulated payment execution and must retain an authoritative outcome without executing an accepted request twice."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 365,
+    "before": "A central modeling issue is that repeated requests do not always return a prior result. A matching key and request returns the recorded outcome; a conflicting request with the same key is rejected; a new key continues authorization. The corrected Use Case diagram distinguishes these conditions rather than making the replay outcome universally mandatory. The design also preserves one approved debit and ledger entry, with Merchant separately preventing duplicate order completion.",
+    "after": "Repeated requests need different outcomes depending on their content. A matching key and request returns its stored outcome. The same key with conflicting data is rejected, while a new key proceeds to authorization checks. The corrected Use Case model separates these conditions. Approved execution records one debit and ledger entry; Merchant independently prevents another order completion when a result is delivered again."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 366,
+    "before": "The next responsibilities are to implement atomic key claiming, evidence checks, account validation, decision persistence, receipts and result delivery. Planned tests must demonstrate that retrying a request cannot create another ledger entry, that conflicting reuse is rejected and that unsuccessful outcomes are returned and audited. Runtime concurrency behavior has not yet been demonstrated.",
+    "after": "My remaining responsibilities are atomic key claiming, evidence and account checks, decision persistence, receipts and result delivery. Planned tests must show that a retry cannot add another ledger entry, conflicting reuse is rejected, and unsuccessful outcomes are both returned and audited. The current models describe this behavior, but runtime handling of concurrent requests has not yet been demonstrated."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 370,
+    "before": "This specification organizes the approved proposal baseline [3]. The intended users, operating boundary and five-component approach are described in Chapters 1 and 4. All assets and payments are simulated. The requirement identifiers below retain their proposal meanings; the acceptance conditions are derived evaluation criteria rather than completed test results.",
+    "after": "This specification organizes the final proposal baseline [3]. Chapters 1 and 4 describe its users, scope and five-component approach. All assets and payments are simulated. The requirement identifiers keep their proposal meanings, while the acceptance conditions below translate them into criteria for later evaluation. They are not records of passed tests."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 375,
+    "before": "Table B.2 preserves the quality requirements and measurable thresholds. Their presence in this report does not indicate that the thresholds have been achieved.",
+    "after": "Table B.2 retains all quality requirements and measurable thresholds from the proposal. These define acceptance expectations for the completed system; no measurement is implied by listing them here."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 378,
+    "before": "The following stories express the functional baseline in user terms. Each acceptance condition is intended for later demonstration or automated testing. Tests must include relevant negative paths, not only the successful example.",
+    "after": "The following user stories express the functional requirements from the perspective of the participant who needs each behavior. Their acceptance conditions will guide demonstrations and automated tests, including relevant rejection paths as well as successful purchases."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 386,
+    "before": "As a shopper, I want to see progress during discovery checkout approval and payment, so that I know whether the journey is waiting completed or rejected.",
+    "after": "As a shopper, I want to see progress during discovery, checkout, approval and payment, so that I know whether the journey is waiting, completed or rejected."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 410,
+    "before": "As a bank operator, I want to validate account balance limits and duplicate identifiers, so that a request is processed safely.",
+    "after": "As a bank operator, I want to validate account status, balance, limits and duplicate identifiers, so that a request is processed safely."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 428,
+    "before": "As an authorized team member, I want to reset mock data inspect health and load a known scenario, so that I can reproduce the demonstration.",
+    "after": "As an authorized team member, I want to reset mock data, inspect health and load a known scenario, so that I can reproduce the demonstration."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 431,
+    "before": "Component inputs and outputs are defined at responsibility level in Chapters 4 and 5. Exact endpoint paths, database migrations, protocol versions, signing algorithms and persistent schema constraints must be confirmed before integration. Helper operations in UML are conceptual contracts rather than existing APIs. The baseline assumes a human-present purchase with explicit review and uses no real bank connection or live settlement.",
+    "after": "Chapters 4 and 5 define component inputs and outputs at responsibility level. Endpoint paths, migrations, protocol versions, signing algorithms and persistent constraints still need agreement before integration. Helper operations in the UML describe conceptual contracts rather than existing APIs. The baseline is a human-present purchase with explicit review; it includes neither a real bank connection nor live settlement."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 433,
+    "before": "This appendix provides insertion space for the 25 individual diagrams built in draw.io. Figures C.1 to C.25 cover five diagrams for each member: Use Case, Entity Relationship, Activity, Sequence and Class. Each individual diagram appears once, grouped by its member and component. The diagram captions and descriptions refer to intended content; the reserved frames must be replaced with the final figures before academic submission.",
+    "after": "Figures C.1 to C.25 reserve space for the individual draw.io diagrams. Each member has five locations: Use Case, Entity Relationship, Activity, Sequence and Class. Every individual diagram appears once under its component. Captions and descriptions identify the intended figures. The empty frames still need to be replaced with the final exports before submission."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 434,
+    "before": "Keep the editable draw.io originals alongside the report for live screen sharing. Use a readable export, retain arrowheads and cardinalities, and use a landscape page when a wide diagram needs it. Do not reduce a dense diagram to unreadable text simply to fit the reserved portrait frame.",
+    "after": "Retain the editable draw.io files for live screen sharing. Exports inserted here must keep labels, guards, arrowheads and cardinalities readable. A wide diagram may need a landscape page rather than reduction to fit a portrait frame. After insertion, update the contents and figure list and export the report again."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 579,
+    "before": "The final proposal assigns each member ownership of their component and an equal planned share of team effort [3]. Table E.1 records the remaining plan. The dates are the proposal baseline and should be checked against confirmed Faculty notices; they are not a completion record.",
+    "after": "The final proposal assigns each member a component and an equal planned share of team effort [3]. Table E.1 sets out the remaining activities and their expected evidence. Dates are retained from the proposal baseline pending confirmation against Faculty notices. They do not establish that work has been completed."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 582,
+    "before": "Table E.2 defines proposed scenarios, not passed tests. Each execution should retain input fixtures, component responses, identifiers, relevant before-and-after state and audit outcomes. Concurrent retries must also be tested when the persistent implementation exists.",
+    "after": "Table E.2 records proposed test scenarios and expected outcomes. No scenario is reported as passed. An execution should retain its input fixtures, service responses, identifiers, before-and-after state and audit outcomes. Concurrent retries also need testing once persistent processing has been implemented."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 585,
+    "before": "Performance evaluation will use the proposal target of 25 concurrent demo users and at least 95% of non-language-model requests within two seconds. Critical backend logic should reach at least 75% statement coverage. The fallback environment should be restored within ten minutes. These measurements require a runnable integrated system and must identify hardware, configuration, datasets, tool versions and observed failures.",
+    "after": "Performance tests will use the proposal target of 25 concurrent demo users, with at least 95% of non-language-model requests completing within two seconds. Critical backend logic has a target of at least 75% statement coverage, and fallback restoration has a ten-minute target. Measurements require a runnable integrated application and records of the hardware, configuration, datasets, tool versions and observed failures."
+  },
+  {
+    "stage": "09_Appendices",
+    "source_paragraph": 586,
+    "before": "A separate usability review should ask whether shoppers can identify the merchant, amount, constraints and approval decision, use keyboard controls and understand rejection states. Security and reliability results should include negative and concurrent scenarios. Screenshots may illustrate a result, but service responses, assertions and state evidence must establish what happened.",
+    "after": "A usability review should check whether shoppers can identify the merchant, amount and constraints, understand the approval decision, operate keyboard controls and interpret rejection messages. Security and reliability evaluation must include negative and concurrent cases. Screenshots can illustrate an outcome, but responses, assertions and state evidence are needed to establish what the services actually did."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 436,
+    "before": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.1 is reserved for this component's use case diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.1 is reserved for the diagram showing request capture, discovery and Wallet handoff; trusted approval remains with Wallet. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 439,
+    "before": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.2 is reserved for this component's entity relationship diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.2 is reserved for the diagram showing sessions, messages, intent and orchestration records as conceptual data. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 442,
+    "before": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.3 is reserved for this component's activity diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.3 is reserved for the diagram showing request capture, product selection and the handoff for explicit Wallet review. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 445,
+    "before": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.4 is reserved for this component's sequence diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.4 is reserved for the diagram showing Agent exchanges with Merchant, Wallet and Audit across the proposed purchase journey. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 448,
+    "before": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.5 is reserved for this component's class diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.5 is reserved for the diagram showing proposed Agent classes and their responsibilities for intent and orchestration. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 451,
+    "before": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.6 is reserved for this component's use case diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.6 is reserved for the diagram showing catalogue, cart and checkout responsibilities with Wallet and Mock Bank as separate actors. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 454,
+    "before": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.7 is reserved for this component's entity relationship diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.7 is reserved for the diagram showing products, checkout and order data, with conceptual relationships and ownership. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 457,
+    "before": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.8 is reserved for this component's activity diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.8 is reserved for the diagram showing price and stock checks, approval-dependent evidence and valid-result order completion. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 460,
+    "before": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.9 is reserved for this component's sequence diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.9 is reserved for the diagram showing checkout exchanges and validation of payment results before completing an order once. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 463,
+    "before": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.10 is reserved for this component's class diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.10 is reserved for the diagram showing proposed Merchant concepts for products, checkout, orders and payment-result checks. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 466,
+    "before": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.11 is reserved for this component's use case diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.11 is reserved for the diagram showing trusted purchase review, explicit approval and payment-evidence responsibilities. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 469,
+    "before": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.12 is reserved for this component's entity relationship diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.12 is reserved for the diagram showing the shared MANDATE parent, checkout/payment subtypes and signature references. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 472,
+    "before": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.13 is reserved for this component's activity diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.13 is reserved for the diagram showing evidence checks, explicit review and payment evidence only after approved checkout. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 475,
+    "before": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.14 is reserved for this component's sequence diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.14 is reserved for the diagram showing approval-dependent checkout verification and the subsequent payment-evidence exchange. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 478,
+    "before": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.15 is reserved for this component's class diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.15 is reserved for the diagram showing proposed Wallet, mandate and approval concepts without claiming implemented APIs. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 481,
+    "before": "Udeshika P S ([REDACTED:student-id]). Figure C.16 is reserved for this component's use case diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Udeshika P S ([REDACTED:student-id]). Figure C.16 is reserved for the diagram showing source event submission, Audit validation and conditional append of valid events. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 484,
+    "before": "Udeshika P S ([REDACTED:student-id]). Figure C.17 is reserved for this component's entity relationship diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Udeshika P S ([REDACTED:student-id]). Figure C.17 is reserved for the diagram showing audit events, optional context links and proposed read-only projections. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 487,
+    "before": "Udeshika P S ([REDACTED:student-id]). Figure C.18 is reserved for this component's activity diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Udeshika P S ([REDACTED:student-id]). Figure C.18 is reserved for the diagram showing event validation, rejection or append, and authorized timeline inspection. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 490,
+    "before": "Udeshika P S ([REDACTED:student-id]). Figure C.19 is reserved for this component's sequence diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Udeshika P S ([REDACTED:student-id]). Figure C.19 is reserved for the diagram showing event ingestion and authorized search across Audit, storage and health interfaces. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 493,
+    "before": "Udeshika P S ([REDACTED:student-id]). Figure C.20 is reserved for this component's class diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Udeshika P S ([REDACTED:student-id]). Figure C.20 is reserved for the diagram showing AuditEvent with an explicit outcome attribute and proposed service relationships. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 496,
+    "before": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.21 is reserved for this component's use case diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.21 is reserved for the diagram showing mandatory evidence and idempotency checks with guarded new, replay and conflict outcomes. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 499,
+    "before": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.22 is reserved for this component's entity relationship diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.22 is reserved for the diagram showing accounts, transactions, optional approved ledger entries and success receipts. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 502,
+    "before": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.23 is reserved for this component's activity diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.23 is reserved for the diagram showing payment checks and explicit audit and result handling for success, rejection, decline and replay. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 505,
+    "before": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.24 is reserved for this component's sequence diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.24 is reserved for the diagram showing atomic key classification, alternative decisions and result delivery without repeat execution. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "10_Diagram_descriptions",
+    "source_paragraph": 508,
+    "before": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.25 is reserved for this component's class diagram, supporting the responsibility allocation in Chapter 5.",
+    "after": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.25 is reserved for the diagram showing proposed Bank, account, PaymentTransaction, idempotency, ledger and receipt concepts. Its concepts support the component responsibilities discussed in Chapter 5."
+  },
+  {
+    "stage": "11_Interface_descriptions",
+    "source_paragraph": 512,
+    "before": "Figure D.1 shows the interface prototype. The workspace illustrates request capture, candidate selection and a checkout handoff. The selected offer is still awaiting trusted Wallet approval; the displayed summary is not a completed payment. Related requirements: FR-02, FR-03, FR-04, FR-07.",
+    "after": "Figure D.1 presents the Shopper workspace. The workspace illustrates request capture, candidate selection and a checkout handoff. The selected offer is still awaiting trusted Wallet approval; the displayed summary is not a completed payment. Related requirements: FR-02, FR-03, FR-04, FR-07."
+  },
+  {
+    "stage": "11_Interface_descriptions",
+    "source_paragraph": 518,
+    "before": "Figure D.2 shows the interface prototype. The activity view retains sample intent constraints and shows progress through the shopping journey. Its statuses and history are illustrative records rather than persisted application events. Related requirements: FR-02, FR-03.",
+    "after": "Figure D.2 presents the activity and intent view. The activity view retains sample intent constraints and shows progress through the shopping journey. Its statuses and history are illustrative records rather than persisted application events. Related requirements: FR-02, FR-03."
+  },
+  {
+    "stage": "11_Interface_descriptions",
+    "source_paragraph": 524,
+    "before": "Figure D.3 shows the interface prototype. The storefront presents catalogue candidates, stock states and an expiring cart. A reservation is distinct from a final order or stock reduction. Related requirements: FR-04, FR-05, FR-06.",
+    "after": "Figure D.3 presents the storefront and active cart. The storefront presents catalogue candidates, stock states and an expiring cart. A reservation is distinct from a final order or stock reduction. Related requirements: FR-04, FR-05, FR-06."
+  },
+  {
+    "stage": "11_Interface_descriptions",
+    "source_paragraph": 530,
+    "before": "Figure D.4 shows the interface prototype. The administration view illustrates inventory, reserved checkout and completed-order states. Changed-price controls are demonstration simulations, not evidence of an implemented inventory API. Related requirements: FR-05, FR-06, FR-13, FR-17.",
+    "after": "Figure D.4 presents Merchant administration. The administration view illustrates inventory, reserved checkout and completed-order states. Changed-price controls are demonstration simulations, not evidence of an implemented inventory API. Related requirements: FR-05, FR-06, FR-13, FR-17."
+  },
+  {
+    "stage": "11_Interface_descriptions",
+    "source_paragraph": 536,
+    "before": "Figure D.5 shows the interface prototype. The shopper reviews exact merchant and payment terms before approval. Approval simulations must ultimately connect to records and verification that preserve the finalized mandate timing. Related requirements: FR-07, FR-08, FR-09.",
+    "after": "Figure D.5 presents trusted Wallet review. The shopper reviews exact merchant and payment terms before approval. Approval simulations must ultimately connect to records and verification that preserve the finalized mandate timing. Related requirements: FR-07, FR-08, FR-09."
+  },
+  {
+    "stage": "11_Interface_descriptions",
+    "source_paragraph": 542,
+    "before": "Figure D.6 shows the interface prototype. The evidence view illustrates linked mandates and verification states. Pre-approval merchant evidence must remain distinct from an approved CheckoutMandate; cryptographic verification is not established by a displayed status. Related requirements: FR-08, FR-09, FR-10.",
+    "after": "Figure D.6 presents the mandate and verification view. The evidence view illustrates linked mandates and verification states. Pre-approval merchant evidence must remain distinct from an approved CheckoutMandate; cryptographic verification is not established by a displayed status. Related requirements: FR-08, FR-09, FR-10."
+  },
+  {
+    "stage": "11_Interface_descriptions",
+    "source_paragraph": 548,
+    "before": "Figure D.7 shows the interface prototype. The account view illustrates balances, limits, receipts and payment decisions using mock data. These displayed outcomes are not measured execution results. Related requirements: FR-11, FR-12.",
+    "after": "Figure D.7 presents mock account and receipt information. The account view illustrates balances, limits, receipts and payment decisions using mock data. These displayed outcomes are not measured execution results. Related requirements: FR-11, FR-12."
+  },
+  {
+    "stage": "11_Interface_descriptions",
+    "source_paragraph": 554,
+    "before": "Figure D.8 shows the interface prototype. The view illustrates account checks and replay defense. The implementation must distinguish a decision record from an approved ledger mutation and must never create a second debit for a matching replay. Related requirements: FR-11, FR-12, FR-16; NFR-05.",
+    "after": "Figure D.8 presents authorization and replay information. The view illustrates account checks and replay defense. The implementation must distinguish a decision record from an approved ledger mutation and must never create a second debit for a matching replay. Related requirements: FR-11, FR-12, FR-16; NFR-05."
+  },
+  {
+    "stage": "11_Interface_descriptions",
+    "source_paragraph": 560,
+    "before": "Figure D.9 shows the interface prototype. The timeline illustrates a trace spanning shopping, approval, payment and order states. Actual audit events must carry explicit outcomes and must be validated by the Audit service. Related requirements: FR-14, FR-15.",
+    "after": "Figure D.9 presents the audit timeline. The timeline illustrates a trace spanning shopping, approval, payment and order states. Actual audit events must carry explicit outcomes and must be validated by the Audit service. Related requirements: FR-14, FR-15."
+  },
+  {
+    "stage": "11_Interface_descriptions",
+    "source_paragraph": 566,
+    "before": "Figure D.10 shows the interface prototype. The view illustrates service status and rejected attempts. Displayed service timings and healthy indicators are sample telemetry, not performance or availability measurements. Related requirements: FR-14, FR-15, FR-16.",
+    "after": "Figure D.10 presents health and rejection information. The view illustrates service status and rejected attempts. Displayed service timings and healthy indicators are sample telemetry, not performance or availability measurements. Related requirements: FR-14, FR-15, FR-16."
+  },
+  {
+    "stage": "11_Interface_descriptions",
+    "source_paragraph": 572,
+    "before": "Figure D.11 shows the interface prototype. The scenario screen illustrates reset and failure presets for an authorized team role. Placement in Audit navigation does not give the Audit service ownership of all domain resets. Related requirements: FR-01, FR-17.",
+    "after": "Figure D.11 presents administrative demonstration controls. The scenario screen illustrates reset and failure presets for an authorized team role. Placement in Audit navigation does not give the Audit service ownership of all domain resets. Related requirements: FR-01, FR-17."
+  },
+  {
+    "stage": "12_References",
+    "source_paragraph": 320,
+    "before": "[2] Agile Manifesto Authors. Principles behind the Agile Manifesto. https://agilemanifesto.org/principles.html. Accessed 19 October 2026.",
+    "after": "[2] AgentOps Group 30. AgentPay Nexus Final Project Proposal. Level 2, Faculty of Information Technology, University of Moratuwa, 2026. Internal project document."
+  },
+  {
+    "stage": "12_References",
+    "source_paragraph": 321,
+    "before": "[3] AgentOps Group 30. AgentPay Nexus Final Project Proposal. Level 2, Faculty of Information Technology, University of Moratuwa, 2026. Internal project document.",
+    "after": "[3] Agile Manifesto Authors. Principles behind the Agile Manifesto. https://agilemanifesto.org/principles.html. Accessed 19 October 2026."
+  },
+  {
+    "stage": "12_References",
+    "source_paragraph": 324,
+    "before": "[6] Google Agentic Commerce. Agentic Payment Protocol Specification, version 0.2, and AP2 repository. https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/specification.md. Accessed 19 October 2026.",
+    "after": "[6] Google Agentic Commerce. Agentic Payment Protocol Specification, version 0.2, and AP2 repository. https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/specification.md. Repository: https://github.com/google-agentic-commerce/AP2. Accessed 19 October 2026."
+  },
+  {
+    "stage": "12_References",
+    "source_paragraph": 325,
+    "before": "[7] Model Context Protocol. Specification. https://modelcontextprotocol.io/specification/. Accessed 19 October 2026.",
+    "after": "[7] Microsoft. The TypeScript Handbook. https://www.typescriptlang.org/docs/handbook/intro.html. Accessed 19 October 2026."
+  },
+  {
+    "stage": "12_References",
+    "source_paragraph": 326,
+    "before": "[8] Microsoft. The TypeScript Handbook. https://www.typescriptlang.org/docs/handbook/intro.html. Accessed 19 October 2026.",
+    "after": "[8] Model Context Protocol. Specification. https://modelcontextprotocol.io/specification/. Accessed 19 October 2026."
+  }
+]

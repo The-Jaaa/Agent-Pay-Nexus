@@ -1,0 +1,261 @@
+# FINAL AGENTPAY NEXUS INTERIM REPORT — AUTOMATIC UML DIAGRAM INSERTION
+
+## ROLE
+
+Act as a professional academic document editor, PDF integration specialist, and UML documentation reviewer.
+
+Our AgentPay Nexus Interim Report is already complete in terms of writing and contains 89 PDF pages.
+
+I have a ZIP archive containing all 25 individual UML and ER diagrams exported from draw.io.
+
+Your task is to extract the ZIP archive, identify the diagrams, and insert them into their correct reserved locations in Appendix C of the existing report.
+
+**THIS IS STRICTLY A DIAGRAM INSERTION AND DOCUMENT FINALIZATION TASK.**
+
+Do not rewrite, humanize, regenerate, shorten, summarize, or unnecessarily modify the report.
+
+---
+
+## PHASE 1 — LOCATE AND INSPECT THE FILES
+
+Locate the following files in the existing workspace:
+
+1. AgentPay_Nexus_Interim_Report_Final.pdf
+2. The ZIP archive containing all 25 diagrams
+3. The original report source file, if available
+4. Guidelines to Prepare the Interim Report.pdf
+
+Before modifying anything:
+
+- Read Appendix C of the existing report.
+- Extract the ZIP file into a temporary working directory.
+- Inspect all extracted files, including nested folders.
+- Identify each diagram using its filename, folder name and diagram content.
+- Determine which diagram belongs to which component.
+- Check for duplicate exports or missing diagrams.
+- Verify the total number of unique diagrams.
+
+Do not rely solely on filename order.
+
+If a diagram cannot be identified confidently, flag it rather than assigning it arbitrarily.
+
+---
+
+## PHASE 2 — MATCH THE 25 DIAGRAMS
+
+Appendix C contains 25 reserved diagram locations.
+
+Match them according to the following mapping.
+
+| Figure | Component | Diagram |
+|---|---|---|
+| C.1 | Conversational Shopping Agent | Use Case |
+| C.2 | Conversational Shopping Agent | ER Diagram |
+| C.3 | Conversational Shopping Agent | Activity |
+| C.4 | Conversational Shopping Agent | Sequence |
+| C.5 | Conversational Shopping Agent | Class |
+| C.6 | Merchant and Cart | Use Case |
+| C.7 | Merchant and Cart | ER Diagram |
+| C.8 | Merchant and Cart | Activity |
+| C.9 | Merchant and Cart | Sequence |
+| C.10 | Merchant and Cart | Class |
+| C.11 | Secure Wallet and AP2 Mandates | Use Case |
+| C.12 | Secure Wallet and AP2 Mandates | ER Diagram |
+| C.13 | Secure Wallet and AP2 Mandates | Activity |
+| C.14 | Secure Wallet and AP2 Mandates | Sequence |
+| C.15 | Secure Wallet and AP2 Mandates | Class |
+| C.16 | Audit Transaction and Monitoring | Use Case |
+| C.17 | Audit Transaction and Monitoring | ER Diagram |
+| C.18 | Audit Transaction and Monitoring | Activity |
+| C.19 | Audit Transaction and Monitoring | Sequence |
+| C.20 | Audit Transaction and Monitoring | Class |
+| C.21 | Mock Bank and Payment | Use Case |
+| C.22 | Mock Bank and Payment | ER Diagram |
+| C.23 | Mock Bank and Payment | Activity |
+| C.24 | Mock Bank and Payment | Sequence |
+| C.25 | Mock Bank and Payment | Class |
+
+Each diagram must appear exactly once in its corresponding reserved location.
+
+---
+
+## PHASE 3 — INSERT INTO THE EXISTING PDF
+
+Replace the placeholder content in Appendix C with the corresponding actual diagrams.
+
+The current reserved pages contain placeholder text such as:
+
+"Space reserved for draw.io diagram"
+
+"Insert the final export here"
+
+Remove these placeholder messages from the finalized report.
+
+IMPORTANT:
+
+- Preserve each page's existing title.
+- Preserve the diagram description.
+- Preserve the figure number.
+- Preserve the figure caption.
+- Preserve the association with the correct team member.
+- Preserve the report's main content.
+- Preserve the original diagrams without changing UML relationships.
+
+Prefer editing the original report source file and re-exporting it to PDF when possible.
+
+If no editable source is available, use a reliable PDF manipulation method to replace the reserved diagram areas.
+
+Never simply append the diagrams to the end of the PDF.
+
+They must appear at their designated locations within Appendix C.
+
+---
+
+## PHASE 4 — DIAGRAM QUALITY AND READABILITY
+
+This is extremely important.
+
+All diagrams must be clearly readable.
+
+Ensure:
+
+1. Diagram text is not blurry.
+2. Actor names are visible.
+3. Class names and attributes are readable.
+4. Arrowheads remain clear.
+5. Relationships remain distinguishable.
+6. Multiplicity labels are readable.
+7. Activity decision guards remain visible.
+8. Sequence diagram messages remain readable.
+9. No important diagram content is cropped.
+10. No diagram is stretched or distorted.
+
+Preserve the original aspect ratio.
+
+Prefer vector-quality PDF or SVG exports over low-resolution raster images.
+
+If a diagram is too wide or complex:
+
+- Use a landscape-oriented page where appropriate.
+- Adjust the diagram's size within the available page area.
+- Preserve a clear caption.
+- Maintain the university's required margins wherever applicable.
+
+Do not shrink a complex diagram until its labels become unreadable.
+
+If a diagram cannot fit legibly on one page, report the problem and use an appropriate multi-page layout with clear continuation references rather than silently reducing its readability.
+
+---
+
+## PHASE 5 — PRESERVE THE UNIVERSITY FORMATTING
+
+Follow the supplied University of Moratuwa Interim Report Guidelines.
+
+Preserve:
+
+- A4 paper size
+- Times New Roman
+- 12 pt body text
+- 18 pt bold chapter headings
+- 12 pt bold section headings
+- 1.5 line spacing
+- Required margins
+- Black-and-white academic formatting
+- Figure captions
+- Chapter numbering
+- Page numbering
+
+Do not redesign the document.
+
+Do not introduce colours or decorative elements.
+
+Ensure the inserted diagram pages remain consistent with the rest of the report.
+
+---
+
+## PHASE 6 — DO NOT MODIFY UNRELATED CONTENT
+
+The report has already undergone academic writing refinement.
+
+Do not change:
+
+- Abstract
+- Chapter 1
+- Chapter 2
+- Chapter 3
+- Chapter 4
+- Chapter 5
+- Chapter 6
+- Chapter 7
+- References
+- Appendix A
+- Appendix B
+- Appendix D
+- Appendix E
+
+Only modify Appendix C and any document-generated page numbers, table of contents entries, lists of figures, or cross-references that must change because of diagram insertion.
+
+Do not change the CheckoutMandate design or signing relationships during this task.
+
+Report technical inconsistencies separately.
+
+Keep the existing report as the baseline.
+
+---
+
+## PHASE 7 — FINAL VALIDATION
+
+After inserting all diagrams:
+
+1. Verify that exactly 25 diagrams were inserted.
+2. Verify every figure from C.1 to C.25.
+3. Verify the correct diagram type.
+4. Verify the correct component.
+5. Verify the correct team member.
+6. Verify that no diagram was duplicated.
+7. Verify that no diagram is missing.
+8. Verify that no content was cropped.
+9. Verify that diagram text is readable.
+10. Verify that captions match the inserted diagrams.
+11. Verify that the existing report text remains unchanged.
+12. Verify the table of contents and list of figures.
+13. Verify page numbers.
+14. Render the final PDF and visually inspect all Appendix C pages.
+
+Do not claim successful insertion based only on the PDF generation process.
+
+Actually inspect the resulting pages.
+
+If any diagram is incorrect or unreadable, correct its placement or scaling before finalizing.
+
+---
+
+## PHASE 8 — SAVE FINAL FILES
+
+Save the completed report as:
+
+AgentPay_Nexus_Interim_Report_With_UML.pdf
+
+Do not overwrite the existing final writing-pass PDF.
+
+Also produce a short validation report containing:
+
+- Total diagrams found
+- Total diagrams inserted
+- Missing diagrams, if any
+- Incorrectly identified diagrams, if any
+- Readability issues
+- Final page count
+- University formatting status
+
+Provide the actual output file paths.
+
+## FINAL INSTRUCTION
+
+This is the final diagram integration stage of our academic interim report.
+
+Prioritize correct diagram matching, readability, preservation of report content, and compliance with university formatting.
+
+Do not perform unrelated edits.
+
+Begin by inspecting the ZIP archive and Appendix C, then complete the insertion and verify the resulting PDF.

@@ -1,0 +1,264 @@
+﻿1
+00:00:00,350 --> 00:00:18,398
+EN: Welcome. This bilingual guide explains all fifteen active AgentPay Nexus screens, their
+assigned students, visible controls, system operations, security boundaries, and important
+viva answers. The Figma file is an interactive prototype using simulated data.
+
+2
+00:00:18,948 --> 00:00:31,980
+SI: මෙම වීඩියෝවෙන් AgentPay Nexus හි ප්‍රධාන තිර පහළොව, ඒවා භාර සිසුන්, බොත්තම්වල
+ක්‍රියාකාරීත්වය සහ විවා සඳහා වැදගත් කරුණු සරලව පැහැදිලි කරයි. Figma එක සැබෑ ගෙවීම් පද්ධතියක්
+නොව අන්තර්ක්‍රියාකාරී මූලාකෘතියකි.
+
+3
+00:00:33,380 --> 00:00:52,580
+EN: Remember the responsibility boundary. The Shopping Agent captures intent and prepares a
+checkout. The Merchant validates price and stock and signs checkout evidence. The Secure
+Wallet shows exact terms and asks the human. The Mock Bank performs deterministic
+authorization. Audit records the journey.
+
+4
+00:00:53,130 --> 00:01:12,018
+SI: Shopping Agent එක userගේ අවශ්‍යතාව ලබාගෙන checkout එක සූදානම් කරයි. Merchant එක මිල සහ
+stock පරීක්ෂා කරයි. Secure Wallet එකෙන් userගේ අවසරය ලබාගනී. Mock Bank එක payment checks
+කරයි. Audit එක මුළු ගමනම වාර්තා කරයි.
+
+5
+00:01:13,418 --> 00:01:33,842
+EN: Screen one belongs to Jayalath and is used by the shopper. The shopper asks for an in-
+stock headset under one hundred and fifty dollars. The agent shows two products, marks the
+selected item, and prepares a one hundred and twenty-eight dollar checkout. Review and Pay
+transfers the checkout to the Secure Wallet; it does not charge the user.
+
+6
+00:01:34,392 --> 00:01:50,736
+SI: පළමු තිරය Jayalathට අයත් Shopping Agent තිරයයි. Userගේ request එක, budget එක, products
+සහ checkout summary එක පෙන්වයි. Review and Pay ඔබන විට payment එක සිදු නොවේ; checkout එක
+Secure Wallet වෙත යවයි.
+
+7
+00:01:52,136 --> 00:02:16,424
+EN: Screen two belongs to Seneviratne's Secure Wallet component. It is the trusted surface
+where the wallet owner reviews the exact product, merchant, quantity, amount, expiry, and
+payment method. Before approval the payment mandate is draft and unsigned. Approval records
+consent and submits simulated authorization. Two-factor authentication is not implemented.
+
+8
+00:02:16,974 --> 00:02:35,046
+SI: දෙවන තිරය Seneviratneට අයත් Secure Wallet review එකයි. Product, merchant, amount සහ
+expiry හරියට බලලා user approve හෝ cancel කරයි. Approve කිරීමට පෙර mandate එක draft සහ
+unsigned වේ. මෙහි සැබෑ 2FA ක්‍රියාත්මක කර නැත.
+
+9
+00:02:36,446 --> 00:03:01,886
+EN: Screen three is the shopper-facing result, primarily owned by Jayalath with evidence
+from the Bank and Merchant components. It confirms transaction TXN nine zero four one two,
+receipt RCP nine nine one zero four, one ledger debit, and merchant order ORD five five zero
+zero. The green design gives a clear final status, but the purchase is simulated.
+
+10
+00:03:02,436 --> 00:03:18,828
+SI: තුන්වන තිරය shopperට අවසාන result එක පෙන්වයි. Transaction ID, receipt, එකම ledger debit
+එක සහ merchant order එක මෙහි තිබේ. Green colour එක success feedback සඳහා යොදාගෙන ඇති අතර මෙය
+simulated purchase එකකි.
+
+11
+00:03:20,228 --> 00:03:39,956
+EN: Screen four belongs to Jayalath. It summarizes observable operations after the request:
+catalogue searched, stock and price confirmed, and checkout sent to the Wallet. It also
+preserves the budget and previous sessions. This is a safe progress timeline, not hidden AI
+reasoning or chain of thought.
+
+12
+00:03:40,506 --> 00:03:56,034
+SI: හතරවන තිරය system එක කරපු වැදගත් actions වල summary එකකි. Catalogue search, stock සහ
+price confirmation, Wallet handoff පෙන්වයි. මෙය AI එක ඇතුළතින් හිතන විදිහ නොව userට පෙන්වන
+progress timeline එකකි.
+
+13
+00:03:57,434 --> 00:04:21,506
+EN: Screen five is the Secure Wallet module's own starting screen. It repeats the review
+task so the Wallet can be demonstrated independently. The revised-terms button represents
+scenario B, such as a price changing from one hundred and fifty to one hundred and sixty.
+The expiry button represents scenario D. These are separate UI-only previews, not storage
+locations.
+
+14
+00:04:22,056 --> 00:04:39,672
+SI: පස්වන තිරය Wallet module එක වෙනම demonstrate කිරීමට භාවිතා කරයි. B කියන්නේ price හෝ
+terms වෙනස් වූ scenario එක. D කියන්නේ checkout time එක ඉවර වූ scenario එක. B සහ D database
+storage නොව වෙන වෙනම test cases දෙකකි.
+
+15
+00:04:41,072 --> 00:05:03,608
+EN: Screen six displays mock funding instruments and safety settings. The primary Visa has
+eight hundred and fifty dollars available and can fund the purchase. The backup Mastercard
+has only one hundred and twenty dollars and is ineligible for a one hundred and twenty-eight
+dollar purchase. This screen mainly displays settings; it does not edit real cards or reveal
+credentials.
+
+16
+00:05:04,158 --> 00:05:20,622
+SI: හයවන තිරය mock cards, available funds සහ daily limits පෙන්වයි. Primary Visa එකෙන්
+purchase එක කළ හැකි නමුත් backup card එකේ balance අඩුය. මෙය real banking settings screen
+එකක් නොව demonstration summary එකකි.
+
+17
+00:05:22,022 --> 00:05:45,662
+EN: Screen seven is the Mandate Vault. It lets an authorized user inspect the relationship
+between checkout evidence, user approval, and the payment mandate. It explains signature,
+expiry, amount and verification status. Sensitive keys must never be displayed, and a green
+label in a prototype is not proof that cryptographic verification really occurred.
+
+18
+00:05:46,212 --> 00:06:04,428
+SI: හත්වන තිරය checkout evidence සහ payment mandate අතර සම්බන්ධය පෙන්වයි. Signature status,
+expiry සහ verification result බලන්න පුළුවන්. Sensitive keys පෙන්විය යුතු නැති අතර Figma එකේ
+green status එකක් තිබීම සැබෑ cryptographic proof එකක් නොවේ.
+
+19
+00:06:05,828 --> 00:06:27,452
+EN: Screen eight belongs to Dahamsa and is used by the Merchant operator. It displays
+inventory, reserved quantity, available stock, and order states. A reservation protects an
+item temporarily but is not a completed order. The Merchant should finalize the order and
+permanently reduce stock only after a verified successful Bank result.
+
+20
+00:06:28,002 --> 00:06:45,138
+SI: අටවන තිරය Dahamsaට අයත් Merchant inventory සහ orders screen එකයි. Reserved stock එක
+temporary hold එකක් පමණි. Mock Bank success result එක verify කළ පසු පමණක් order එක complete
+කර stock එක permanently update කළ යුතුය.
+
+21
+00:06:46,538 --> 00:07:08,978
+EN: Screen nine is the Merchant storefront and checkout view, owned by Dahamsa. It exposes
+catalogue data, price, stock, cart quantity, totals and checkout expiry. Before creating
+checkout evidence, the Merchant must revalidate current price and stock. The evidence
+describes an offer; it does not mean the shopper has approved payment.
+
+22
+00:07:09,528 --> 00:07:24,840
+SI: නවවන තිරය Merchant storefront සහ checkout screen එකයි. Product, price, stock, cart සහ
+expiry පෙන්වයි. Merchant evidence එක offer එක විස්තර කරන නමුත් user payment approve කළ බව
+එයින් අදහස් නොවේ.
+
+23
+00:07:26,240 --> 00:07:49,832
+EN: Screen ten belongs to Dahamsa and summarizes the Merchant's demo identity and trust
+configuration. It helps other components know which merchant created the checkout evidence.
+Only public identifiers or safe key metadata should be visible. Private signing keys,
+secrets and production credentials must never appear in this interface or audit logs.
+
+24
+00:07:50,382 --> 00:08:06,606
+SI: දහවන තිරය merchant identity සහ trust settings පෙන්වයි. Wallet සහ Bank එකට checkout
+evidence කවුද නිර්මාණය කළේ කියලා verify කිරීමට මෙය උපකාරී වේ. Private keys සහ secrets screen
+එකේ හෝ audit log එකේ පෙන්විය යුතු නැත.
+
+25
+00:08:08,006 --> 00:08:30,254
+EN: Screen eleven belongs to Kamburawala. The Mock Bank performs deterministic checks
+instead of making a creative AI decision. It checks payment evidence, amount, balance,
+limit, expiry, signature and idempotency. If the same valid request is repeated, the
+original result is returned and no second debit is created.
+
+26
+00:08:30,804 --> 00:08:47,700
+SI: එකොළොස්වන තිරය Kamburawalaට අයත් Mock Bank authorization සහ ledger screen එකයි.
+Evidence, balance, limit, expiry සහ signature පරීක්ෂා කරයි. එකම request එක නැවත ආවත්
+idempotency නිසා දෙවන debit එකක් සිදු නොවේ.
+
+27
+00:08:49,100 --> 00:09:10,748
+EN: Screen twelve is the Mock Bank account and receipt view, also owned by Kamburawala. It
+shows demonstration balances, limits, transaction records and receipts. A receipt is created
+only after a recorded authorization decision. These values are fixtures for teaching and
+testing, not real accounts or settlement records.
+
+28
+00:09:11,298 --> 00:09:27,402
+SI: දොළොස්වන තිරය mock account balances, limits, transactions සහ receipts පෙන්වයි.
+Authorization decision එක record කළ පසු receipt එක නිර්මාණය වේ. මෙය real bank එකකට සම්බන්ධ
+නොවූ demonstration data වේ.
+
+29
+00:09:28,802 --> 00:09:50,546
+EN: Screen thirteen belongs to Udeshika. The Audit Console reconstructs the complete
+transaction using a common trace identifier. It places Shopping Agent, Merchant, Wallet,
+Mock Bank and order events in chronological order. Technical evidence should be restricted
+to authorized inspectors and sensitive values should be masked.
+
+30
+00:09:51,096 --> 00:10:07,296
+SI: දහතුන්වන තිරය Udeshikaට අයත් Audit trace screen එකයි. එකම trace ID එක භාවිතා කර shopping
+request සිට order completion දක්වා events අනුපිළිවෙළින් පෙන්වයි. Technical evidence බලන්න
+අවසර ඇති usersට පමණක් ඉඩ දිය යුතුය.
+
+31
+00:10:08,696 --> 00:10:33,536
+EN: Screen fourteen is the Audit health and rejection view, owned by Udeshika. It summarizes
+whether demo services appear available and why requests were rejected, such as expiry,
+signature failure or insufficient funds. This technical view is for operators or auditors.
+The displayed timings and healthy indicators are sample telemetry, not proof of production
+availability.
+
+32
+00:10:34,086 --> 00:10:51,366
+SI: දහහතරවන තිරය services වල health status සහ rejected requests පෙන්වයි. Expiry, invalid
+signature හෝ insufficient funds වැනි හේතු මෙහි පෙන්විය හැක. Displayed timings sample data වන
+අතර production uptime proof එකක් නොවේ.
+
+33
+00:10:52,766 --> 00:11:20,126
+EN: Screen fifteen is shared administration for the whole team, visually placed within the
+Audit workspace. It prepares reproducible scenarios A through F: success, changed terms,
+insufficient funds, expiry, invalid signature, and duplicate request. The current Figma
+controls preview expected outcomes only. They do not mutate a backend, and the workspace
+switcher is not a real authorization mechanism.
+
+34
+00:11:20,676 --> 00:11:36,948
+SI: පහළොස්වන තිරය කණ්ඩායමේ shared demo administration screen එකයි. A සිට F දක්වා success සහ
+failure scenarios පෙන්වයි. Figma buttons backend data වෙනස් නොකරන අතර workspace switcher එක
+සැබෑ access control එකක් නොවේ.
+
+35
+00:11:38,348 --> 00:11:59,972
+EN: Memorize the six scenarios. A is a successful purchase. B means checkout terms changed
+and fresh consent is required. C means insufficient balance or limit. D means the checkout
+expired. E means the signature is invalid or tampered. F means a duplicate payment request,
+where idempotency prevents a second debit.
+
+36
+00:12:00,522 --> 00:12:20,130
+SI: A success. B terms වෙනස් වූ නිසා නැවත consent අවශ්‍යයි. C balance හෝ limit අඩුයි. D
+checkout expired. E signature invalid හෝ tampered. F duplicate request එකක් වන අතර
+idempotency නිසා දෙවන debit එක වළක්වයි.
+
+37
+00:12:21,530 --> 00:12:48,554
+EN: Be precise in the viva. Figma demonstrates navigation and expected states. It does not
+prove real payments, real bank integration, production AP2 conformance, production identity,
+live AI reasoning, or two-factor authentication. The React and FastAPI MVP may implement
+selected operations, but every claim must be supported by running code, persistent records
+or tests.
+
+38
+00:12:49,104 --> 00:13:04,488
+SI: Viva එකේ Figma prototype එක සහ implemented system එක වෙන වෙනම කියන්න. Figma එකෙන්
+navigation සහ expected UI states පමණක් පෙන්වයි. Real payments, real bank, production AP2,
+live AI හෝ 2FA තිබෙන බව කියන්න එපා.
+
+39
+00:13:05,888 --> 00:13:32,336
+EN: For every screen, answer in this order: who owns and uses it, what its purpose is, what
+information is visible, what each control does, what backend operation should follow, what
+can fail, and why the design is safe and understandable. The strongest summary is: the agent
+prepares, the merchant checks and signs, the wallet asks the human, the bank authorizes, and
+audit records the evidence.
+
+40
+00:13:32,886 --> 00:13:50,022
+SI: සෑම screen එකක් ගැනම owner සහ user, purpose, visible information, buttons, backend
+operation, failures සහ UX reason කියන්න. මතක තබාගන්න: agent සූදානම් කරයි, merchant පරීක්ෂා
+කර sign කරයි, wallet userගෙන් අසයි, bank authorize කරයි, audit record කරයි.

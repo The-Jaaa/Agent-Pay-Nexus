@@ -1,0 +1,1264 @@
+=== SECTION 4.3 ===
+=== SECTION 7.3 ===
+335 Heading 2 7.3 Design findings and limitations
+336 Normal The design review identified several boundaries that implementation must preserve. Merchant-signed checkout evidence must remain separate from approved payment authority. The Bank must distinguish new requests, matching replays and conflicting reuse. Audit must validate submitted events before persistence. The local CheckoutMandate signing allocation also remains to be reconciled with AP2 version 0.2, as discussed in Section 4.3. Interface wording must reflect these distinctions.
+337 Normal The UML describes intended behavior and does not prove runtime security. Physical schema choices, signing roles and versioned payloads need further agreement and implementation review. Local copies cannot establish consistency with online diagram revisions that were not inspected. Performance, security, accessibility and usability have not yet been measured, so no achieved result is claimed for these areas.
+338 Heading 2 7.4 Planned evaluation
+=== REFERENCES ===
+346 Heading 1 References
+347 Normal [1] A2A Protocol Working Group. Agent2Agent Protocol Specification. https://a2a-protocol.org/latest/specification/. Accessed 19 October 2026.
+348 Normal [2] AgentOps Group 30. AgentPay Nexus Final Project Proposal. Level 2, Faculty of Information Technology, University of Moratuwa, 2026. Internal project document.
+349 Normal [3] Agile Manifesto Authors. Principles behind the Agile Manifesto. https://agilemanifesto.org/principles.html. Accessed 19 October 2026.
+350 Normal [4] Docker. Docker Compose Documentation. https://docs.docker.com/compose/. Accessed 19 October 2026.
+351 Normal [5] FastAPI. Features. https://fastapi.tiangolo.com/features/. Accessed 19 October 2026.
+352 Normal [6] Google Agentic Commerce. Agentic Payment Protocol Specification, version 0.2, and AP2 repository. https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/specification.md. Repository: https://github.com/google-agentic-commerce/AP2. Accessed 19 October 2026.
+353 Normal [7] Microsoft. The TypeScript Handbook. https://www.typescriptlang.org/docs/handbook/intro.html. Accessed 19 October 2026.
+354 Normal [8] Model Context Protocol. Specification. https://modelcontextprotocol.io/specification/. Accessed 19 October 2026.
+355 Normal [9] OpenAI. Buy it in ChatGPT Instant Checkout and the Agentic Commerce Protocol, 29 September 2025. https://openai.com/index/buy-it-in-chatgpt/. Accessed 19 October 2026.
+356 Normal [10] PostgreSQL Global Development Group. PostgreSQL Documentation Transaction Isolation. https://www.postgresql.org/docs/current/transaction-iso.html. Accessed 19 October 2026.
+357 Normal [11] Pydantic. Why use Pydantic Validation. https://pydantic.dev/docs/validation/latest/get-started/why/. Accessed 19 October 2026.
+358 Normal [12] React. Quick Start. https://react.dev/learn. Accessed 19 October 2026.
+359 Normal [13] WSO2. Choreo Product Brief. https://wso2.com/files/Choreo-Product-Brief.pdf. Accessed 19 October 2026.
+360 Normal [14] x402 Foundation. x402 Protocol Specification version 2. https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md. Accessed 19 October 2026.
+361 Heading 1 Appendix A
+Individual's Contribution to the Project
+=== APPENDIX A ===
+361 Heading 1 Appendix A
+Individual's Contribution to the Project
+362 Heading 2 Jayalath J.H.P.H.K. [REDACTED:student-id]
+363 Normal My assigned component is the Conversational Shopping Agent. The proposal gives this role responsibility for the chat and progress interface, intent and session records, orchestration, streaming, and integration with Merchant, Wallet and Audit. It begins the purchase journey by recording what the shopper wants. Approval of exact payment terms remains a Wallet responsibility.
+364 Normal The component design covers request capture, product discovery and the handoff of selected checkout evidence to the Wallet. Its five diagram types describe the user interactions, data concepts, process flow, messages and proposed classes. The interface material includes the Shopper workspace and the shopping activity and intent guardrails screen, which illustrate budget constraints, candidate selection and progress states.
+365 Normal The component design distinguishes a purchase preference from approval of an exact payment. The Agent hands the checkout to the Wallet instead of carrying out trusted approval itself. This also affects progress reporting: selecting a product or recommending an offer must not be displayed as a completed order. The models keep conversational interpretation separate from the deterministic checks performed by the other services.
+366 Normal My remaining responsibilities are to implement the selected frontend components, persist intent and session data, connect Merchant discovery and Wallet handoff, and emit traceable events. Planned tests cover request capture, retained constraints, rejected handoffs and consistent progress updates. These backend integrations and tests have not yet been demonstrated.
+367 Normal Shared responsibilities include requirements, reviews, integration, testing, deployment, documentation and presentations. The proposal allocates each member an equal share of team effort; this allocation is a plan rather than a measured contribution percentage [2].
+368 Continuation Heading Appendix A continued
+369 Heading 2 Dahamsa WKMS [REDACTED:student-id]
+370 Normal My assigned component is Merchant and Cart. The proposal allocates catalogue, cart and administration interfaces; search, pricing, inventory and checkout APIs; and order and payment-result validation to this role. Merchant owns the purchase terms and order state. Wallet owns the approval decision, and Bank owns the simulated balance and payment execution.
+371 Normal The Merchant design covers discovery, cart selection, price and stock validation, checkout creation, and order completion after a validated successful payment. Its interface prototypes include the storefront and active cart, alongside inventory and order administration. These screens illustrate current prices, reserved stock, checkout expiry, a completed order and a controlled changed-price scenario.
+372 Normal The design needs to keep a merchant offer distinguishable from an approved purchase. Merchant-signed checkout evidence cannot stand in for consent, and changed terms require another review. Repeated result delivery presents a separate risk. After a valid success has completed an order, Merchant must return that existing completion without another inventory reduction. Temporary reservation and final stock change therefore have different meanings in the models.
+373 Normal My remaining responsibilities are catalogue and checkout persistence, exact-term revalidation, atomic order completion and integration with Wallet and Bank results. Planned tests cover changed price or stock, expiry, invalid checkout binding and repeated successful results. The database design remains conceptual and needs agreement before migrations are written.
+374 Normal Shared responsibilities include requirements, reviews, integration, testing, deployment, documentation and presentations. The proposal allocates each member an equal share of team effort; this allocation is a plan rather than a measured contribution percentage [2].
+375 Continuation Heading Appendix A continued
+376 Heading 2 Seneviratne MVTP [REDACTED:student-id]
+377 Normal My assigned component is Secure Wallet and AP2 Mandates. The proposal allocates the approval interface and records, mandate creation, signing, verification, access control, and integration with Merchant and Bank to this role. The Wallet is the trusted surface where the shopper sees the exact purchase terms and explicitly accepts or rejects them.
+378 Normal The design includes five component diagrams and two interface views: trusted purchase review and the mandate vault and verifier. The review screen displays item, merchant, amount, expiry and mock credential options. The evidence screen illustrates linked checkout and payment information, verification indicators and a tampered-checkout simulation. These views are prototypes and do not demonstrate an implemented cryptographic service.
+379 Normal The Wallet design needs to preserve the same terms from review to payment evidence. Merchant evidence is checked before review, and approval cannot be reused after those terms change. The conceptual schema also displays MANDATE as a shared parent so that signatures and checkout/payment subtypes have meaningful references. The relationships describe the intended authority chain; the precise signing-role allocation still requires agreement with the pinned protocol.
+380 Normal My remaining responsibilities are role checks, approval records, versioned evidence formats, signing, verification and Bank integration. Planned checks reject altered or expired evidence, mismatched checkout terms and unauthorized actions. Private keys, credentials and complete tokens must remain outside audit output. Physical schema choices and protocol-role details are not yet confirmed implementation decisions.
+381 Normal Shared responsibilities include requirements, reviews, integration, testing, deployment, documentation and presentations. The proposal allocates each member an equal share of team effort; this allocation is a plan rather than a measured contribution percentage [2].
+382 Continuation Heading Appendix A continued
+383 Heading 2 Udeshika P S [REDACTED:student-id]
+384 Normal My assigned component is Audit, Transaction and Monitoring. The proposal allocates the dashboard, event collection, correlation, search, reporting, append-only records and integration with every component to this role. The service is intended to explain successful purchases and rejected attempts through related events and component status information.
+385 Normal The design includes five component diagrams, an end-to-end trace timeline interface and a health and failure-rejection interface. A shared demonstration-controls screen is also present in the UI set. Its position in Audit navigation does not make Audit the owner of all reset actions. Authorized administrative operations must still respect the state and access rules of the services they affect.
+386 Normal The design separates event submission from storage. Source services submit events, and Audit checks the required information before appending valid records. AuditEvent includes an outcome attribute so that a timeline can explain success and rejection. Correlation also needs consistent identifiers and redacted details; collecting events must not expose credentials or complete tokens.
+387 Normal My remaining responsibilities are event ingestion and validation, append-only persistence, trace search, timeline display and health integration. Planned tests cover missing fields, visible outcomes, cross-component correlation and rejected ingestion. Persistent records, measured service health and an operational dashboard remain implementation work; sample screens do not establish that they already exist.
+388 Normal Shared responsibilities include requirements, reviews, integration, testing, deployment, documentation and presentations. The proposal allocates each member an equal share of team effort; this allocation is a plan rather than a measured contribution percentage [2].
+389 Continuation Heading Appendix A continued
+390 Heading 2 Kamburawala K.K.D.S.V. [REDACTED:student-id]
+391 Normal My assigned component is Mock Bank and Payment. The proposal allocates account and payment interfaces, balance and limit checks, authorization, idempotency, ledger records, receipts, and Wallet and Merchant integration. Bank owns simulated payment execution and must retain an authoritative outcome without executing an accepted request twice.
+392 Normal The design includes five component diagrams and two interface views: account overview with digital receipts, and authorization with ledger and replay information. These screens illustrate account checks, payment decisions and duplicate-request handling using sample data. The existing Activity and Sequence designs also show rejection, decline, prior-result return and auditing.
+393 Normal Repeated requests need different outcomes depending on their content. A matching key and request returns its stored outcome. The same key with conflicting data is rejected, while a new key proceeds to authorization checks. The corrected Use Case model separates these conditions. Approved execution records one debit and ledger entry; Merchant independently prevents another order completion when a result is delivered again.
+394 Normal My remaining responsibilities are atomic key claiming, evidence and account checks, decision persistence, receipts and result delivery. Planned tests must show that a retry cannot add another ledger entry, conflicting reuse is rejected, and unsuccessful outcomes are both returned and audited. The current models describe this behavior, but runtime handling of concurrent requests has not yet been demonstrated.
+395 Normal Shared responsibilities include requirements, reviews, integration, testing, deployment, documentation and presentations. The proposal allocates each member an equal share of team effort; this allocation is a plan rather than a measured contribution percentage [2].
+396 Heading 1 Appendix B
+Software Requirements and User Stories
+397 Heading 2 B.1 Purpose and scope
+398 Normal This specification organizes the final proposal baseline [2]. Chapters 1 and 4 describe its users, scope and five-component approach. All assets and payments are simulated. The requirement identifiers keep their proposal meanings, while the acceptance conditions below translate them into criteria for later evaluation. They are not records of passed tests.
+399 Heading 2 B.2 Functional requirements
+400 Normal Table B.1 lists all functional requirements and their principal ownership. Cross-component requirements retain shared responsibility rather than assigning all behavior to one service.
+401 Caption Table : Functional requirement baseline
+402 Heading 2 B.3 Non functional requirements
+403 Normal Table B.2 retains all quality requirements and measurable thresholds from the proposal. These define acceptance expectations for the completed system; no measurement is implied by listing them here.
+404 Caption Table : Non functional requirement baseline
+405 Heading 2 B.4 User stories and acceptance conditions
+406 Normal The following user stories express the functional requirements from the perspective of the participant who needs each behavior. Their acceptance conditions will guide demonstrations and automated tests, including relevant rejection paths as well as successful purchases.
+407 Heading 3 US01 Mock identity and role access
+408 Normal As an authorized participant, I want to access only the functions allowed for my mock role, so that my actions remain within my responsibilities.
+409 Normal Requirement: FR-01. Acceptance condition: A permitted role can access its functions and a disallowed role is rejected without changing protected state.
+410 Heading 3 US02 Conversational request capture
+411 Normal As a shopper, I want to record my purchase request and constraints, so that the selected product can be checked against my intent.
+412 Normal Requirement: FR-02. Acceptance condition: The stored request retains the original text and relevant constraints rather than relying only on a model-generated summary.
+413 Heading 3 US03 Agent response streaming
+414 Normal As a shopper, I want to see progress during discovery, checkout, approval and payment, so that I know whether the journey is waiting, completed or rejected.
+415 Normal Requirement: FR-03. Acceptance condition: The displayed state follows authoritative component outcomes and does not show a completed purchase while payment is pending.
+416 Heading 3 US04 Product discovery
+417 Normal As a shopper, I want to view matching catalogue products, so that I can choose an available offer.
+418 Normal Requirement: FR-04. Acceptance condition: Results include the relevant merchant, price and availability and remain attributable to the Merchant.
+419 Heading 3 US05 Price and inventory validation
+420 Normal As a merchant, I want to recheck price and stock before checkout approval, so that I do not accept an invalid offer.
+421 Normal Requirement: FR-05. Acceptance condition: Changed or unavailable terms are rejected or returned for renewed review before payment authority is used.
+422 Heading 3 US06 Cart and checkout creation
+423 Normal As a shopper, I want to receive an expiring checkout summary, so that I can review the exact proposed purchase.
+424 Normal Requirement: FR-06. Acceptance condition: The checkout contains item, quantity, price, merchant, total, expiry and status.
+425 Heading 3 US07 Trusted purchase review
+426 Normal As a wallet user, I want to review exact purchase terms before deciding, so that payment follows my explicit approval.
+427 Normal Requirement: FR-07. Acceptance condition: Approval and rejection are distinguishable; no approval is inferred from conversation or navigation.
+428 Heading 3 US08 Checkout evidence
+429 Normal As a shopper, I want to bind my approved checkout to verifiable evidence, so that later processing cannot silently substitute terms.
+430 Normal Requirement: FR-08. Acceptance condition: An approved mandate is bound to the exact approved checkout and changed terms require new approval.
+431 Heading 3 US09 Payment mandate
+432 Normal As a wallet user, I want to create payment evidence only for an approved checkout, so that the selected mock credential is used within my consent.
+433 Normal Requirement: FR-09. Acceptance condition: No PaymentMandate is generated for rejected, invalid or changed approved-checkout evidence.
+434 Heading 3 US10 Mandate verification
+435 Normal As a receiving service, I want to verify evidence and participant constraints, so that invalid authority does not reach execution.
+436 Normal Requirement: FR-10. Acceptance condition: Schema, signature, expiry, binding, identity and applicable constraints are checked deterministically.
+437 Heading 3 US11 Payment execution
+438 Normal As a bank operator, I want to validate account status, balance, limits and duplicate identifiers, so that a request is processed safely.
+439 Normal Requirement: FR-11. Acceptance condition: A new key enters account checks; a matching replay returns its stored outcome; conflicting reuse is rejected without execution.
+440 Heading 3 US12 Ledger and receipts
+441 Normal As a shopper, I want to receive a receipt or a structured rejection, so that I can understand the bank decision.
+442 Normal Requirement: FR-12. Acceptance condition: An approved debit has one ledger entry and decision; a decline or invalid request returns a structured outcome without an approved debit.
+443 Heading 3 US13 Order completion
+444 Normal As a merchant, I want to complete an order only after validated success, so that inventory reflects confirmed payment.
+445 Normal Requirement: FR-13. Acceptance condition: Invalid, declined or pending results do not complete an order; repeated success returns the existing completion without another stock change.
+446 Heading 3 US14 Audit event collection
+447 Normal As an auditor, I want to collect complete events from every component, so that each transition has an explainable outcome.
+448 Normal Requirement: FR-14. Acceptance condition: Events carry trace, transaction where allocated, actor, action, time and outcome; invalid events are rejected rather than blindly stored.
+449 Heading 3 US15 Audit and monitoring dashboard
+450 Normal As an auditor, I want to search correlated traces and inspect health, so that I can diagnose a journey across services.
+451 Normal Requirement: FR-15. Acceptance condition: A known trace can be followed across component events and the interface distinguishes observed health from sample data.
+452 Heading 3 US16 Failure-safe rejection
+453 Normal As a shopper, I want to receive safe rejection when a control fails, so that an invalid attempt does not move funds or finalize an order.
+454 Normal Requirement: FR-16. Acceptance condition: Attempts involving expired or altered evidence, unauthorized access or duplicate execution are rejected, and their outcomes are returned and audited.
+455 Heading 3 US17 Administrative demo controls
+456 Normal As an authorized team member, I want to reset mock data, inspect health and load a known scenario, so that I can reproduce the demonstration.
+457 Normal Requirement: FR-17. Acceptance condition: The authorized role can prepare documented sample state; unauthorized users cannot trigger reset or scenario changes.
+458 Heading 2 B.5 Interfaces constraints and unresolved design details
+459 Normal Chapters 4 and 5 define component inputs and outputs at responsibility level. Endpoint paths, migrations, protocol versions, signing algorithms and persistent constraints still need agreement before integration. Helper operations in the UML describe conceptual contracts rather than existing APIs. The baseline is a human-present purchase with explicit review; it includes neither a real bank connection nor live settlement.
+460 Heading 1 Appendix C
+Individual UML and ER Diagrams
+461 Normal Figures C.1 to C.25 present the individual draw.io diagrams. Each member has five diagrams: Use Case, Entity Relationship, Activity, Sequence and Class. Every individual diagram appears once under its component. Captions and descriptions identify the figures.
+462 Normal The editable draw.io files are retained for live screen sharing. The inserted exports preserve labels, guards, arrowheads and cardinalities. Each diagram is scaled within its page without changing its UML content or aspect ratio.
+463 Heading 2 Conversational Shopping Agent
+464 Normal Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.1 illustrates request capture, discovery and Wallet handoff; trusted approval remains with Wallet.
+465 Caption Figure : Conversational Shopping Agent use case diagram
+466 Continuation Heading Conversational Shopping Agent
+467 Normal Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.2 illustrates sessions, messages, intent and orchestration records as conceptual data.
+468 Caption Figure : Conversational Shopping Agent entity relationship diagram
+469 Continuation Heading Conversational Shopping Agent
+470 Normal Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.3 illustrates request capture, product selection and the handoff for explicit Wallet review.
+471 Caption Figure : Conversational Shopping Agent activity diagram
+472 Continuation Heading Conversational Shopping Agent
+473 Normal Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.4 illustrates Agent exchanges with Merchant, Wallet and Audit across the proposed purchase journey.
+474 Caption Figure : Conversational Shopping Agent sequence diagram
+475 Continuation Heading Conversational Shopping Agent
+476 Normal Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.5 illustrates proposed Agent classes and their responsibilities for intent and orchestration.
+477 Caption Figure : Conversational Shopping Agent class diagram
+478 Heading 2 Merchant and Cart
+479 Normal Dahamsa WKMS ([REDACTED:student-id]). Figure C.6 illustrates catalogue, cart and checkout responsibilities with Wallet and Mock Bank as separate actors.
+480 Caption Figure : Merchant and Cart use case diagram
+481 Continuation Heading Merchant and Cart
+482 Normal Dahamsa WKMS ([REDACTED:student-id]). Figure C.7 illustrates products, checkout and order data, with conceptual relationships and ownership.
+483 Caption Figure : Merchant and Cart entity relationship diagram
+484 Continuation Heading Merchant and Cart
+485 Normal Dahamsa WKMS ([REDACTED:student-id]). Figure C.8 illustrates price and stock checks, approval-dependent evidence and valid-result order completion.
+486 Caption Figure : Merchant and Cart activity diagram
+487 Continuation Heading Merchant and Cart
+488 Normal Dahamsa WKMS ([REDACTED:student-id]). Figure C.9 illustrates checkout exchanges and validation of payment results before completing an order once.
+489 Caption Figure : Merchant and Cart sequence diagram
+490 Continuation Heading Merchant and Cart
+491 Normal Dahamsa WKMS ([REDACTED:student-id]). Figure C.10 illustrates proposed Merchant concepts for products, checkout, orders and payment-result checks.
+492 Caption Figure : Merchant and Cart class diagram
+493 Heading 2 Secure Wallet and AP2 Mandates
+494 Normal Seneviratne MVTP ([REDACTED:student-id]). Figure C.11 illustrates trusted purchase review, explicit approval and payment-evidence responsibilities.
+495 Caption Figure : Secure Wallet and AP2 Mandates use case diagram
+496 Continuation Heading Secure Wallet and AP2 Mandates
+497 Normal Seneviratne MVTP ([REDACTED:student-id]). Figure C.12 illustrates the shared MANDATE parent, checkout/payment subtypes and signature references.
+498 Caption Figure : Secure Wallet and AP2 Mandates entity relationship diagram
+499 Continuation Heading Secure Wallet and AP2 Mandates
+500 Normal Seneviratne MVTP ([REDACTED:student-id]). Figure C.13 illustrates evidence checks, explicit review and payment evidence only after approved checkout.
+501 Caption Figure : Secure Wallet and AP2 Mandates activity diagram
+502 Continuation Heading Secure Wallet and AP2 Mandates
+503 Normal Seneviratne MVTP ([REDACTED:student-id]). Figure C.14 illustrates approval-dependent checkout verification and the subsequent payment-evidence exchange.
+504 Caption Figure : Secure Wallet and AP2 Mandates sequence diagram
+505 Continuation Heading Secure Wallet and AP2 Mandates
+506 Normal Seneviratne MVTP ([REDACTED:student-id]). Figure C.15 illustrates proposed Wallet, mandate and approval concepts without claiming implemented APIs.
+507 Caption Figure : Secure Wallet and AP2 Mandates class diagram
+508 Heading 2 Audit Transaction and Monitoring
+509 Normal Udeshika P S ([REDACTED:student-id]). Figure C.16 illustrates source event submission, Audit validation and conditional append of valid events.
+510 Caption Figure : Audit Transaction and Monitoring use case diagram
+511 Continuation Heading Audit Transaction and Monitoring
+512 Normal Udeshika P S ([REDACTED:student-id]). Figure C.17 illustrates audit events, optional context links and proposed read-only projections.
+513 Caption Figure : Audit Transaction and Monitoring entity relationship diagram
+514 Continuation Heading Audit Transaction and Monitoring
+515 Normal Udeshika P S ([REDACTED:student-id]). Figure C.18 illustrates event validation, rejection or append, and authorized timeline inspection.
+516 Caption Figure : Audit Transaction and Monitoring activity diagram
+517 Continuation Heading Audit Transaction and Monitoring
+518 Normal Udeshika P S ([REDACTED:student-id]). Figure C.19 illustrates event ingestion and authorized search across Audit, storage and health interfaces.
+519 Caption Figure : Audit Transaction and Monitoring sequence diagram
+520 Continuation Heading Audit Transaction and Monitoring
+521 Normal Udeshika P S ([REDACTED:student-id]). Figure C.20 illustrates AuditEvent with an explicit outcome attribute and proposed service relationships.
+522 Caption Figure : Audit Transaction and Monitoring class diagram
+523 Heading 2 Mock Bank and Payment
+524 Normal Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.21 illustrates mandatory evidence and idempotency checks with guarded new, replay and conflict outcomes.
+525 Caption Figure : Mock Bank and Payment use case diagram
+526 Continuation Heading Mock Bank and Payment
+527 Normal Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.22 illustrates accounts, transactions, optional approved ledger entries and success receipts.
+528 Caption Figure : Mock Bank and Payment entity relationship diagram
+529 Continuation Heading Mock Bank and Payment
+530 Normal Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.23 illustrates payment checks and explicit audit and result handling for success, rejection, decline and replay.
+531 Caption Figure : Mock Bank and Payment activity diagram
+532 Continuation Heading Mock Bank and Payment
+533 Normal Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.24 illustrates atomic key classification, alternative decisions and result delivery without repeat execution.
+534 Caption Figure : Mock Bank and Payment sequence diagram
+535 Continuation Heading Mock Bank and Payment
+536 Normal Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.25 illustrates proposed Bank, account, PaymentTransaction, idempotency, ledger and receipt concepts.
+537 Caption Figure : Mock Bank and Payment class diagram
+538 Heading 1 Appendix D
+UI Prototype Screens
+539 Heading 2 D.1 Shopper workspace
+540 Normal Figure D.1 presents the Shopper workspace. The workspace illustrates request capture, candidate selection and a checkout handoff. The selected offer is still awaiting trusted Wallet approval; the displayed summary is not a completed payment. Related requirements: FR-02, FR-03, FR-04, FR-07.
+541 Normal 
+542 Normal Enlarged detail
+543 Normal 
+544 Caption Figure : Shopper workspace prototype and enlarged detail
+545 Heading 2 D.2 Shopping activity and intent guardrails
+546 Normal Figure D.2 presents the activity and intent view. The activity view retains sample intent constraints and shows progress through the shopping journey. Its statuses and history are illustrative records rather than persisted application events. Related requirements: FR-02, FR-03.
+547 Normal 
+548 Normal Enlarged detail
+549 Normal 
+550 Caption Figure : Shopping activity and intent guardrails prototype and enlarged detail
+551 Heading 2 D.3 Merchant storefront and active cart
+552 Normal Figure D.3 presents the storefront and active cart. The storefront presents catalogue candidates, stock states and an expiring cart. A reservation is distinct from a final order or stock reduction. Related requirements: FR-04, FR-05, FR-06.
+553 Normal 
+554 Normal Enlarged detail
+555 Normal 
+556 Caption Figure : Merchant storefront and active cart prototype and enlarged detail
+557 Heading 2 D.4 Merchant inventory and order administration
+558 Normal Figure D.4 presents Merchant administration. The administration view illustrates inventory, reserved checkout and completed-order states. Changed-price controls are demonstration simulations, not evidence of an implemented inventory API. Related requirements: FR-05, FR-06, FR-13, FR-17.
+559 Normal 
+560 Normal Enlarged detail
+561 Normal 
+562 Caption Figure : Merchant inventory and order administration prototype and enlarged detail
+563 Heading 2 D.5 Wallet trusted purchase review
+564 Normal Figure D.5 presents trusted Wallet review. The shopper reviews exact merchant and payment terms before approval. Approval simulations must ultimately connect to records and verification that preserve the finalized mandate timing. Related requirements: FR-07, FR-08, FR-09.
+565 Normal 
+566 Normal Enlarged detail
+567 Normal 
+568 Caption Figure : Wallet trusted purchase review prototype and enlarged detail
+569 Heading 2 D.6 Wallet mandate vault and verifier
+570 Normal Figure D.6 presents the mandate and verification view. The evidence view illustrates linked mandates and verification states. Pre-approval merchant evidence must remain distinct from an approved CheckoutMandate; cryptographic verification is not established by a displayed status. Related requirements: FR-08, FR-09, FR-10.
+571 Normal 
+572 Normal Enlarged detail
+573 Normal 
+574 Caption Figure : Wallet mandate vault and verifier prototype and enlarged detail
+575 Heading 2 D.7 Mock Bank account and digital receipts
+576 Normal Figure D.7 presents mock account and receipt information. The account view illustrates balances, limits, receipts and payment decisions using mock data. These displayed outcomes are not measured execution results. Related requirements: FR-11, FR-12.
+577 Normal 
+578 Normal Enlarged detail
+579 Normal 
+580 Caption Figure : Mock Bank account and digital receipts prototype and enlarged detail
+581 Heading 2 D.8 Mock Bank authorization and ledger
+582 Normal Figure D.8 presents authorization and replay information. The view illustrates account checks and replay defense. The implementation must distinguish a decision record from an approved ledger mutation and must never create a second debit for a matching replay. Related requirements: FR-11, FR-12, FR-16; NFR-05.
+583 Normal 
+584 Normal Enlarged detail
+585 Normal 
+586 Caption Figure : Mock Bank authorization and ledger prototype and enlarged detail
+587 Heading 2 D.9 Audit trace timeline
+588 Normal Figure D.9 presents the audit timeline. The timeline illustrates a trace spanning shopping, approval, payment and order states. Actual audit events must carry explicit outcomes and must be validated by the Audit service. Related requirements: FR-14, FR-15.
+589 Normal 
+590 Normal Enlarged detail
+591 Normal 
+592 Caption Figure : Audit trace timeline prototype and enlarged detail
+593 Heading 2 D.10 Audit health and failure rejections
+594 Normal Figure D.10 presents health and rejection information. The view illustrates service status and rejected attempts. Displayed service timings and healthy indicators are sample telemetry, not performance or availability measurements. Related requirements: FR-14, FR-15, FR-16.
+595 Normal 
+596 Normal Enlarged detail
+597 Normal 
+598 Caption Figure : Audit health and failure rejections prototype and enlarged detail
+599 Heading 2 D.11 Shared administrative demo controls
+600 Normal Figure D.11 presents administrative demonstration controls. The scenario screen illustrates reset and failure presets for an authorized team role. Placement in Audit navigation does not give the Audit service ownership of all domain resets. Related requirements: FR-01, FR-17.
+601 Normal 
+602 Normal Enlarged detail
+603 Normal 
+604 Caption Figure : Shared administrative demo controls prototype and enlarged detail
+605 Heading 1 Appendix E
+Remaining Work and Evaluation Plan
+606 Heading 2 E.1 Work allocation and remaining milestones
+607 Normal The final proposal assigns each member a component and an equal planned share of team effort [2]. Table E.1 sets out the remaining activities and their expected evidence. Dates are retained from the proposal baseline pending confirmation against Faculty notices. They do not establish that work has been completed.
+608 Caption Table : Remaining development and reporting plan
+609 Heading 2 E.2 Functional and failure scenarios
+610 Normal Table E.2 records proposed test scenarios and expected outcomes. No scenario is reported as passed. An execution should retain its input fixtures, service responses, identifiers, before-and-after state and audit outcomes. Concurrent retries also need testing once persistent processing has been implemented.
+611 Caption Table : Proposed evaluation scenarios and expected results
+612 Heading 2 E.3 Quality targets and recording results
+613 Normal Performance tests will use the proposal target of 25 concurrent demo users, with at least 95% of non-language-model requests completing within two seconds. Critical backend logic has a target of at least 75% statement coverage, and fallback restoration has a ten-minute target. Measurements require a runnable integrated application and records of the hardware, configuration, datasets, tool versions and observed failures.
+614 Normal A usability review should check whether shoppers can identify the merchant, amount and constraints, understand the approval decision, operate keyboard controls and interpret rejection messages. Security and reliability evaluation must include negative and concurrent cases. Screenshots can illustrate an outcome, but responses, assertions and state evidence are needed to establish what the services actually did.
+=== PROPOSAL TERM CONTEXT ===
+--- PROPOSAL PAGE 2 ---
+Project Proposal
+ Level 2
+ AgentPay - Nexus
+ AP2 End-to-End Agentic Payment Web Application
+ Reference Implementation
+ AgentOps
+Group 30
+ Index number
+ Name
+ [REDACTED:student-id]
+ Jayalath J.H.P.H.K.
+ [REDACTED:student-id]
+ Dahamsa WKMS
+ [REDACTED:student-id]
+ Seneviratne MVTP
+ [REDACTED:student-id]
+ Udeshika P S
+ [REDACTED:student-id]
+ Kamburawala K.K.D.S.V.
+ Academic Supervisor
+Ms. Nipuni Chandamali
+ Academic Supervisor Signature
+ Industry Mentor Organization
+ WSO2
+ Faculty of Information Technology
+ University of Moratuwa
+ 2026
+
+--- PROPOSAL PAGE 4 ---
+1
+1 Introduction
+AgentPay - Nexus is an agent-assisted payment reference system proposed by AgentOps, Group 30, for
+IN 2901 with WSO2 as industry mentor. A shopper will describe a purchase, review the checkout,
+approve payment through a secure wallet and receive a mock-bank decision and receipt. Using the
+Agentic Payment Protocol (AP2), the system will link the request to the transaction through verifiable
+evidence [3].
+2 Background and Motivation
+A request such as "find a headset within my budget" does not authorize an exact payment. Product, price,
+merchant, consent and payment authority must remain consistent across services. AP2 defines checkout
+and payment mandates, receipts and verification responsibilities [3]. Agent2Agent (A2A) supports agent
+communication [1], while the Model Context Protocol (MCP) provides access to tools and data [4].
+2.1 Background Research
+Research reviewed AP2, A2A and MCP. AP2 separates intent from checkout and payment authorization
+through linked mandates and receipts [3]; A2A covers agent task exchange [1]; and MCP provides
+controlled tool and data access [4]. Payment decisions therefore remain deterministic outside the language
+model.
+Table 1 Similar projects and protocols
+Related project
+Relevant capability
+Relationship to AgentPay - Nexus
+Google AP2 samples [6]
+AP2 SDK, scenarios and web client.
+Closest baseline; Nexus adds separate Merchant,
+Wallet, Mock Bank and Audit services with Choreo
+delivery.
+ACP / Instant Checkout [7]
+Confirmed chat checkout, scoped tokens and
+merchant control.
+Similar human-present flow; Nexus emphasizes AP2
+mandates, mock-bank verification and audit.
+x402 protocol [8]
+Paid-resource protocol with facilitator
+verification and settlement.
+Similar replay and verification controls; Nexus
+models retail checkout rather than resource payment.
+The comparison supports explicit approval, signed evidence, idempotency and an auditable transaction
+trail. Choreo is the managed target [5], with Docker Compose as the fallback [2].
+3 Problem in Brief and Scope
+The project will link conversational intent, approved checkout and payment execution across five
+components: Shopping Agent; Merchant and Cart; Secure Wallet and Mandates; Mock Bank and
+Payment; and Audit, Transaction and Monitoring. Scope includes catalogue search, price and inventory
+checks, explicit approval, signed evidence, mock authorization, receipts and searchable audit records.
+All identities, products and funds are simulated. Live banking, real payments and production certification
+are excluded. Purchasing without the user present is a stretch goal after baseline acceptance. Protocol
+versions will be pinned before implementation. WSO2 Choreo is the primary deployment target, subject
+to the tools and access provided by WSO2; Docker Compose remains the local development and fallback
+option.
+
+--- PROPOSAL PAGE 5 ---
+2
+4 Aim and Objectives
+Aim: To develop a secure agent-assisted payment reference system using AP2, web services and
+deterministic validation to preserve user control and traceable authorization from shopping intent to
+receipt.
+O1. Study agentic commerce, existing approaches, stakeholder needs and payment failure scenarios.
+O2. Evaluate AP2, A2A, MCP and supporting technologies; define versioned interfaces and the complete
+system design.
+O3. Implement and integrate the five components, evidence chain and automated build, test and
+deployment pipeline.
+O4. Evaluate functional correctness, security, reliability, performance and usability against defined
+acceptance criteria.
+O5. Complete the reports, individual contribution records, deployment guide and final demonstration.
+5 Proposed Solution
+5.1 System Operation
+The Shopping Agent records the request and constraints and queries the Merchant catalogue. The
+Merchant validates price and stock and signs checkout evidence. The agent sends mandates to the Wallet
+for approval. The Wallet is the trusted review surface and mock credential provider; the Mock Bank
+performs simulated payment processing.
+The Wallet displays the exact terms and obtains approval before producing signed evidence. The
+Merchant and Bank verify signatures, expiry, identities and checkout binding. The Bank checks balance,
+limits and idempotency and records one decision. The Merchant completes the order only after a valid
+result. Changed terms require renewed approval; failures return a structured rejection or pending state.
+Every component records actor, time, trace and transaction IDs, action and outcome. The audit dashboard
+supports search and service health. Deterministic code validates price, stock, signatures, balances and state
+changes; the language model cannot override these controls.
+5.2 Technologies and Development Method
+Table 2 summarizes the selected technologies and their roles. Development uses short sprints, Git, reviews
+and automated tests. Subject to WSO2 access, Choreo is the primary CI/CD and deployment environment
+[5]; Docker Compose supports local integration, demonstrations and fallback deployment [2].
+
+--- PROPOSAL PAGE 6 ---
+3
+Table 2 Technology stack and purpose
+Area
+Selected technology
+Purpose
+Web frontend
+React, TypeScript, Tailwind CSS
+Reusable, typed and responsive interfaces.
+Real-time updates
+WebSockets; SSE where appropriate
+Stream agent, checkout, approval, payment and audit status.
+Backend services
+Python 3.11+, FastAPI, Pydantic
+Typed asynchronous APIs, validation and OpenAPI
+documentation.
+Data
+PostgreSQL
+Transactional carts, inventory, balances, ledgers and evidence
+metadata.
+Agent and protocols
+Provider-neutral LLM adapter; AP2, A2A,
+MCP, REST/JSON
+Interpret shopping intent while using versioned evidence and
+interoperable interfaces.
+Identity and security
+OIDC/OAuth 2.0,
+JWT/SD-JWT-compatible evidence,
+signatures, TLS, RBAC
+Authenticate participants, restrict privileges and protect
+mandate integrity.
+Observability
+Structured logs, trace IDs, metrics and
+audit-event store
+Reconstruct transactions and diagnose component health and
+failures.
+Deployment
+WSO2 Choreo primary; Docker Compose
+fallback
+Managed CI/CD and deployment with reproducible local
+operation.
+5.3 Development and Testing Tools
+Table 3 Development and testing tools
+Area
+Tools
+Use in the project
+Source control and
+delivery
+Git, GitHub, GitHub Issues; WSO2
+Choreo; Docker Compose
+Manage branches, reviews and tasks; automate builds and
+deployment; reproduce the system locally.
+Backend code quality
+Ruff and mypy
+Check Python style, common defects and type consistency in
+FastAPI services.
+Frontend code quality
+TypeScript compiler, ESLint and Prettier
+Check types and maintain consistent React and TypeScript
+code.
+Backend and API
+testing
+pytest, FastAPI TestClient/httpx,
+Postman/Newman
+Run unit, integration, contract and repeatable negative API
+tests.
+Frontend and end-to-end
+testing
+Vitest, React Testing Library and
+Playwright
+Test React components and the complete shopping, approval
+and payment journey.
+Performance testing
+Locust
+Measure response time and reliability at the target of 25
+concurrent demo users.
+Security testing
+OWASP ZAP plus altered, expired and
+duplicate evidence fixtures
+Scan web/API surfaces and verify rejection of unauthorized
+or tampered transactions.
+Data and operational
+diagnostics
+psql/pgAdmin, structured logs and the
+Choreo console
+Inspect PostgreSQL state, trace transactions and diagnose
+deployment or service failures.
+5.4 Evaluation and Feasibility
+Acceptance requires an approved purchase with evidence for every critical transition. Tests reject invalid
+or altered evidence, unauthorized access, insufficient funds and duplicate execution. Targets are 95% of
+non-LLM API requests within 2 seconds at 25 concurrent users, 75% coverage of critical backend logic,
+and restoration within 10 minutes. Usability checks cover consent, keyboard access and clear errors.
+Mock assets, pinned versions and early interface tests limit complexity. Docker Compose reduces risk if
+Choreo access is delayed. Appendices B and C define the complete functional and non-functional
+requirements.
+
+--- PROPOSAL PAGE 7 ---
+4
+6 Resource Requirements
+Resources include computers with 8 GB RAM minimum (16 GB recommended), Windows or Linux,
+internet, Git, PostgreSQL, Docker and the selected frameworks. WSO2 will provide Choreo tools and
+platform access. The team will maintain code, mock data and container configurations for local Docker
+Compose operation. LLM access requires availability and cost confirmation.
+7 Work Distribution
+Table 4 assigns each member 20% of team effort. Every owner develops the component UI, APIs,
+database schema, tests, documentation and integrations.
+Table 4 Individual component ownership and responsibilities
+Member and index number
+Component and assigned work
+Jayalath J.H.P.H.K.
+[REDACTED:student-id]
+Conversational Shopping Agent
+Chat and progress UI; intent and session records; orchestration and streaming;
+Merchant, Wallet and Audit integration.
+Dahamsa WKMS
+[REDACTED:student-id]
+Merchant and Cart
+Catalogue, cart and admin UI; search, pricing, inventory and checkout APIs;
+orders and payment-result validation.
+Seneviratne MVTP
+[REDACTED:student-id]
+Secure Wallet and AP2 Mandates
+Approval UI and records; mandates, signing, verification and access controls;
+Merchant and Bank integration.
+Udeshika P S
+[REDACTED:student-id]
+Audit, Transaction and Monitoring
+Audit dashboard; event collection, correlation, search and reporting;
+append-only records; integration with all components.
+Kamburawala K.K.D.S.V.
+[REDACTED:student-id]
+Mock Bank and Payment
+Account and payment UI; balance, limits, authorization and idempotency; ledger
+and receipts; Wallet and Merchant integration.
+All members share requirements, reviews, CI/CD, deployment, end-to-end testing and presentations, and
+provide component Dockerfiles, health checks and audit events. Each member allocates 55% to
+development, 15% to integration, 15% to testing, 10% to documentation and deployment, and 5% to
+reviews and presentations. Issues, commits and meeting records track contributions.
+8 References
+[1] A2A Protocol Working Group. Agent2Agent Protocol Specification.
+ https://a2a-protocol.org/latest/specification/
+[2] Docker. Docker Compose Documentation.
+ https://docs.docker.com/compose/
+[3] Google Agentic Commerce. Agentic Payment Protocol Specification, v0.2.
+ https://github.com/google-agentic-commerce/AP2/
+blob/main/docs/ap2/specification.md
+[4] Model Context Protocol. Specification.
+ https://modelcontextprotocol.io/specification/
+[5] WSO2. Choreo Product Brief.
+ https://wso2.com/files/Choreo-Product-Brief.pdf
+[6] Google Agentic Commerce. AP2 Samples and Demos.
+ https://github.com/google-agentic-commerce/AP2
+[7] OpenAI. Instant Checkout and the Agentic Commerce Protocol.
+ https://openai.com/index/buy-it-in-chatgpt/
+[8] x402 Foundation. x402 Protocol Specification, v2.
+ https://github.com/x402-foundation/x402/blob/main/specs/
+x402-specification-v2.md
+
+--- PROPOSAL PAGE 9 ---
+6
+Functional Requirements (Appendix B)
+Table 7 Functional requirements
+ID
+Requirement
+Description
+FR-01
+Mock identity and role access
+The system shall provide mock user, merchant, wallet, bank and
+administrator identities with role-appropriate access.
+FR-02
+Conversational request capture
+The Shopping Agent shall accept a natural-language shopping request
+and store the original intent and constraints.
+FR-03
+Agent response streaming
+The Shopping Agent shall stream responses and display request,
+checkout and payment progress.
+FR-04
+Product discovery
+The Merchant service shall search the catalogue and return matching
+products with merchant, price and availability data.
+FR-05
+Price and inventory validation
+The Merchant service shall validate current price and available
+inventory before creating or approving checkout.
+FR-06
+Cart and checkout creation
+The Merchant service shall create a checkout containing item, quantity,
+price, merchant, total, expiry and status.
+FR-07
+Trusted purchase review
+The Wallet shall display the exact checkout, payment amount,
+merchant, expiry and constraints before requesting approval.
+FR-08
+Checkout evidence
+The system shall bind the approved merchant checkout to a verifiable
+Checkout Mandate or equivalent AP2 checkout evidence.
+FR-09
+Payment mandate
+The Wallet shall create and sign payment evidence bound to the
+approved checkout and selected mock credential.
+FR-10
+Mandate verification
+Receiving components shall verify schema version, signature, expiry,
+checkout binding, participant identity and applicable constraints.
+FR-11
+Payment execution
+The Mock Bank shall check mock account status, balance, limits and
+duplicate identifiers before authorizing or declining payment.
+FR-12
+Ledger and receipts
+The Mock Bank shall record the decision and ledger entry and return a
+receipt or structured rejection result.
+FR-13
+Order completion
+The Merchant shall update order and inventory state only after
+receiving a valid payment result.
+FR-14
+Audit event collection
+Every component shall emit structured events containing trace,
+transaction, actor, action, timestamp and outcome data.
+FR-15
+Audit and monitoring dashboard
+The Audit service shall provide searchable transaction timelines,
+verification results, errors and component health information.
+FR-16
+Failure-safe rejection
+The system shall reject expired evidence, altered checkout data, invalid
+signatures, insufficient funds, duplicate execution and unauthorized
+access.
+FR-17
+Administrative demo controls
+Authorized team members shall be able to reset mock data, inspect
+service status and prepare reproducible demonstration scenarios.
+
+--- PROPOSAL PAGE 10 ---
+7
+Non-Functional Requirements (Appendix C)
+Table 8 Non-functional requirements
+ID
+Quality
+Measurable requirement
+NFR-01
+Security
+All deployed communication shall use TLS; secrets shall not be stored in
+source control; authorization shall follow least privilege.
+NFR-02
+Deterministic controls
+Price, inventory, mandate, signature, expiry, balance and payment-state
+decisions shall be executed by deterministic application code, not solely
+by an LLM.
+NFR-03
+Auditability
+Every critical state transition shall produce an immutable or append-only
+audit event linked by trace and transaction identifiers.
+NFR-04
+Performance
+At 25 concurrent demo users, at least 95% of non-LLM API requests
+should complete within 2 seconds in the test environment.
+NFR-05
+Reliability and idempotency
+A repeated payment request with the same idempotency key shall not
+create a second ledger entry or duplicate order completion.
+NFR-06
+Data integrity
+Database transactions and constraints shall prevent negative balances,
+invalid state transitions and inventory reduction without confirmed
+payment.
+NFR-07
+Recoverability
+Choreo shall provide health-checked managed deployment; the
+documented Docker Compose fallback shall restore the complete demo
+environment within 10 minutes.
+NFR-08
+Usability and accessibility
+The human-present flow shall clearly show item, merchant, price, expiry,
+constraints and decision status, with keyboard-accessible controls and
+readable errors.
+NFR-09
+Maintainability
+Components shall use documented interfaces, modular code, code review
+and automated tests. Critical backend logic should target at least 75%
+statement coverage.
+NFR-10
+Portability
+The application shall deploy on WSO2 Choreo and run locally through
+Docker Compose on supported Windows or Linux development
+machines.
+NFR-11
+Interoperability
+Inter-component payloads shall follow versioned JSON schemas and
+documented REST, A2A or MCP interaction patterns.
+NFR-12
+Privacy
+Only mock data shall be used; components shall minimize disclosures
+and shall not place credentials, private keys or complete tokens in logs.
+NFR-13
+Observability
+Every request shall carry a trace ID, and the system shall expose
+structured logs, service health and transaction status sufficient to
+diagnose end-to-end failures.
+
+=== GUIDELINES ===
+--- GUIDELINE PAGE 1 ---
+ Guidelines for Preparation of Interim Reports  
+Prepared by  
+Prof. Asoka S. Karunananda  
+Faculty of Information Technology  
+University of Moratuwa  
+2020  
+--- GUIDELINE PAGE 2 ---
+Guidelines for preparation of Interim Report  
+Your Interim Report must report on the topics covering from problem identification (literature 
+survey) to early steps for implementation. The interim report is due in one month from the 
+commencement of your project or after completion of half of the project duration. Your interim 
+report must be prepared according to the following instructions. This instruction includes general 
+guidelines, assembling of pre pages, and structuring of body of the text.  
+1.General Guidelines  
+Submission: One copy of the Interim Report that is prepared as per the following instructions must 
+be submitted to your supervisor.  
+Paper: Printed on good quality A4 size paper  
+Lettering: Times New Roman. Size  
+Printing: A laser quality printing, do not use colours.  
+Spacing: 1.5 line spacing for the body of the text and the list of Reference entries.  
+Margins: Left, 1-1/2 inches; top, bottom, and right, 1 inch.  
+Chapters and Sections: All chapters must be numbered (Arabic). Chapter names and the headings 
+of the chapters must be 18pt and bold. Each chapter should have a section called Introduction at the 
+beginning and a Summary at the end. Sections through Introduction to Summary must be structured 
+with subsections, if necessary, and numbered accordingly. Headings of sections and subsections 
+must be 12pt and bold. See the sample for chapters and sections (Appendix A).  
+Tables and Figures: All Tables and Figures must be named with captions, and cited inside the text. 
+See the sample for using tables and figures (Appendix B).  
+Reference and citations: The list of Reference must be arranged in alphabetical order of the name 
+of the first author, and numbered in square brackets. The corresponding number of a reference must 
+be used to cite the particular work inside the text. All items in list of reference must be cited inside 
+the text. See the sample for reference and citations (Appendix C).  
+Appendixes: Appendixes must be named in alphabetical order (Appendix A, Appendix B, �.), and 
+also give a name for each appendix. All Appendixes (except Appendix A) must be cited inside the 
+text through its name. Appendix A must be named as �Individual�s Contribution to the Project�, and 
+include a full page description by each student about his contribution. Sample for Appendix A is 
+shown in below (Appendix D).  
+Cover Page: Print the following information, on the A4 size white hard cover, by leaving 
+appropriate line spacing  
+--- GUIDELINE PAGE 3 ---
+Interim Report (16pt, bold, centered)  
+Level # (14pt, bold, centered)  
+Title of the Project (14pt, bold, centered)  
+Group name (12pt, centered)  
+Index numbers and names of group members (in a centered table, no border)  
+Faculty of Information Technology (12pt, centered)  
+University of Moratuwa (12pt, centered)  
+2020 (12pt, centered)  
+Page numbering: All page numbers must be centered at the bottom of each page. Roman 
+numbering must be used for pre pages. No page numbering for the title page. Arabic numbering 
+must be used for the body of the report.  
+Title Page: Print the following information by leaving appropriate line spacing. This is same as the 
+cover page.  
+Interim Report (16pt, bold, centered)  
+Level # (14pt, bold, centered)  
+Title of the Project (14pt, bold, centered)  
+Group name (12pt, centered)  
+Index numbers and names of group members (in a centered table, no border)  
+Supervised by: Name of the Supervisor  
+Faculty of Information Technology (12pt, centered)  
+University of Moratuwa (12pt, centered)  
+2020 (12pt, centered)  
+2. Assembling of Pre pages  
+The pre pages of an interim report includes: Abstract, Table of Contents, List of Figures and List of 
+Tables. These headings must be centered. Use the Roman numbers to number the pre pages.  
+Abstract  
+This may be of maximum of one page description of problem that you address, your 
+approach (users, input, output, process), analysis & design, implementation details. Do not 
+use citations, abbreviations, further work (but only what you have done) in the abstract.  
+Table of Contents  
+Here you should list headings of chapters/sections/subsections with page numbers. See the 
+sample for table of contents (Appendix E).  
+List of Figures/Tables  
+Here you should list Figures/Tables captions followed by names, with page numbers. See the 
+sample for list of figures and tables (Appendix F)  
+--- GUIDELINE PAGE 4 ---
+3. Body of the Interim Report  
+The Interim report must be structured with reference to the following chapters. Note that the names 
+of the headings given below are too generic and you must rename them to reflect about your 
+project. All headings must be numbered (12pt, bold), and body of the text in must be in 12pt. Do not 
+use any decorations on headings. See the sample for chapters and sections.  
+Introduction  
+This may have two-three sections. In the first section you should write brief introduction 
+including background and motivation for the project. In this you must also show the 
+importance of the problem with the support from literature. This section should have 
+citations to refer to items in the list of reference. Then write Aim and Objectives of the 
+project under a separate heading. In the next section, briefly state about your solution in 
+terms of users, input, output, process, technology, features, and system requirements. As the 
+third paragraph, you should also add a section about the structure of the dissertation. For 
+example, Chapter 2 describes the problem domain. Chapter 3 is on ��.  
+Review of others� work  
+Give a suitable name for this heading. For example: Current issues in MIS. This section 
+should give a full description about background information of the project. Based on a 
+literature survey, you should state about others� approaches to solve similar problems and 
+highlight your problem. Try to provide a table for comparison of different approaches. This 
+section should necessarily have citations to refer to items in the list of reference. 
+  
+Technology adapted  
+Sometimes, you may have more than one chapter for this topic. Give a suitable name for this 
+heading too. An example title could be Expert Systems - beyond MIS. Here you should state 
+about the technology that you adapt to solve the problem. Clearly point out how/why these 
+techniques are appropriate to solve your problem. This should not be a description of some 
+technologies, without referring to the problem that you address. This section should also 
+have citations to refer to items in the list of reference. 
+  
+Your Approach  
+Again give a name to reflect what your project is about (e.g. Using expert systems for 
+expanding MIS). Here you write on how you adopt the technology to solve the said problem. 
+This description may be presented with reference to users, inputs, outputs, process, 
+technology that implements the solution. 
+  
+Analysis and Design  
+This contains details of design (or analysis and design) of your solution. Here you should 
+necessarily include a diagram to show at lest the top level deign of the proposed system. 
+Describe the modules in the diagram stating WHAT each module does and its interaction 
+with other modules/components. Whenever you introduce a Figure/Table remember to name 
+Figures/Tables with a caption, and cite Figure (using the caption) in the body of the text. 
+--- GUIDELINE PAGE 5 ---
+Implementation  
+In the interim report, this chapter may not be very descriptive. However, in this chapter you 
+provide implementation details of each module that is stated in the design diagram. 
+Remember to maintain the consistency between design and the implementation sections. In 
+describing the implementation, you should state about, software, hardware, flowcharts, 
+algorithms, pseudo codes, code segments as per each module in the design. All these 
+flowcharts, algorithms, etc. may be defined as figures or listing and cite them inside the text. 
+Extra details of implementations (e.g. source codes, screenshots) should go to an Appendix.  
+Discussion  
+In general, after the implementation chapter, you should report on the evaluation/testing of 
+the solution. At the interim report you may not have done a proper testing. If you have some 
+test results, you can report them here. Then gives good summary about what was discussed 
+in the report. More importantly, you should write how your solution differs from similar 
+works by others. In this section, you should also state further work of your project. As such 
+present your plan for evaluation of the system. 
+  
+Reference  
+Here you should give details of citations that you have used in the text. An entry in list of 
+reference generally includes information such as Author, Year, Title of the Article, Name of 
+Journal/conference, page numbers. There are various reference and citation styles, but you 
+should use the one shown in the sample below.  
+Appendixes  
+You may have several appendixes to refer to further details related to chapters like: 
+Technology adapted, Analysis and Design, and Implementation. 
+--- GUIDELINE PAGE 6 ---
+Appendix A- Sample for Chapter and sections/subsections  
+Use the following chapter format together with the prescribed font sizes.  
+Chapter 3  
+Artificial Intelligence � The State of the Art (18pt) 
+  
+3.1 Introduction (12pt)  
+Briefly report on what you said in the previous chapter. Then report on what this chapter is about.  
+3.2 Major Areas of AI  
+You must always write something under sections/subsections. Do not limit such a description to one 
+line, but write at least few lines.  
+3.2.1 Expert Systems  
+3.2.2  
+3.10 Summary  
+Summarize key points that you have presented in this chapter. Write also one-two lines on what the 
+next chapter is about.  
+--- GUIDELINE PAGE 7 ---
+Appendix B - Sample for Using Tables and Figures 
+  
+Whenever there is a figure/table you must cite it as follows. Note that the caption Figure 3.1 reads 
+as figure 1 of the chapter 3. As such, a caption must be defined with reference to the respective 
+chapter number.  
+���������The top level architecture of the proposed system comprises of three 
+modules, namely, user interface, student database, and expert system. Figure 3.1 shows the 
+interaction among these modules. Then write more about these modules.  
+ 
+Figure 3.1: Top Level Architecture of the Proposed System  
+The proposed system, data stored in a Database. Database has many tables. Table 1: shows the 
+details of Web Client.  
+Table 1: Web Client 
+
+--- GUIDELINE PAGE 8 ---
+Appendix C - Sample for Reference and Citations 
+  
+Inside the body of the text, you should refer to items in the list of reference in the following manner 
+(using square brackets). This is a process of citing of others work.  
+�������..Semantic web has been identified as a major application area of ontological 
+modeling [2]. At present, there are many sources to obtain information about the state of the art of 
+semantic web research [1, 3]. Silva [2] has identified five issues in ontological modeling.  
+In order to cite inside the text in the above manner, the list of reference must be arranged as follows. 
+Note that this list is prepared in accordance with the alphabetical order of names of authors. The 
+list of reference appears after the chapter on conclusion and further work.  
+References  
+[1] Perera, A. B. (2003), Applications of ontological modeling, Journal of Ontology, 3(2), pp 
+120-145  
+[2] Silva, A (2004), Using Semantic Web, In proceedings of the 8th International Conference on 
+Ontological Modelling, pp 150-170, Tokyo, Japan  
+[3] www.sematicweb.org/sources.html  
+--- GUIDELINE PAGE 9 ---
+Appendix D - Sample for Appendix A  
+Appendix A 
+  
+Individuals Contribution to the Project  
+Name of student: A.B. Karunathilake  
+Write your (individual) contribution as a one page description. This should include you 
+contribution (write more), what you learned by doing the project, problem encountered, and how 
+you address those problems. This will be used for the final assessments of individuals.  
+--- GUIDELINE PAGE 10 ---
+Appendix E - Sample for Table of Contents  
+Contents  
+Page  
+Chapter 1 � Introduction           01  
+1.1 Introduction           01  
+1.2 Background           02  
+Chapter 2 � Others� works           10  
+2.1 Introduction           10 
+  
+Chapter 3 � Technology Adapted          30  
+3.1 Introduction           30  
+--- GUIDELINE PAGE 11 ---
+Appendix F - Sample for List of Figures  
+Below is the format for List of Figures. Use the same format for List of Tables too.  
+List of Figures 
+  
+            Page  
+Figure 2.1 � Comparison of optimization techniques     30  
+Figure 3.1 � Benefits and limitations of AI techniques      40 
+=== MERCHANT DIAGRAMS ===
+DRAWIO FILE 02_Dahamsa_Merchant_Cart.drawio
+PAGE Use Case
+ CELL n2 VALUE= 'AgentPay - Nexus | Use Case' SOURCE= None TARGET= None EDGE= None
+ CELL n3 VALUE= 'Dahamsa WKMS ([REDACTED:student-id]) | Merchant and Cart' SOURCE= None TARGET= None EDGE= None
+ CELL n4 VALUE= 'Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only' SOURCE= None TARGET= None EDGE= None
+ CELL n5 VALUE= 'Merchant and Cart' SOURCE= None TARGET= None EDGE= None
+ CELL n6 VALUE= 'Shopping Agent' SOURCE= None TARGET= None EDGE= None
+ CELL n7 VALUE= 'Discover products' SOURCE= None TARGET= None EDGE= None
+ CELL n8 VALUE= 'Search catalogue' SOURCE= None TARGET= None EDGE= None
+ CELL e10 VALUE= '<<include>>' SOURCE= n7 TARGET= n8 EDGE= 1
+ CELL n11 VALUE= 'Shopper' SOURCE= None TARGET= None EDGE= None
+ CELL n12 VALUE= 'Manage cart selection' SOURCE= None TARGET= None EDGE= None
+ CELL n13 VALUE= 'Validate current price and stock' SOURCE= None TARGET= None EDGE= None
+ CELL e15 VALUE= '<<include>>' SOURCE= n12 TARGET= n13 EDGE= 1
+ CELL n16 VALUE= 'Shopping Agent' SOURCE= None TARGET= None EDGE= None
+ CELL n17 VALUE= 'Create checkout' SOURCE= None TARGET= None EDGE= None
+ CELL e20 VALUE= '<<include>>' SOURCE= n17 TARGET= n13 EDGE= 1
+ CELL n21 VALUE= 'Wallet' SOURCE= None TARGET= None EDGE= None
+ CELL n22 VALUE= 'Handle payment result' SOURCE= None TARGET= None EDGE= None
+ CELL n23 VALUE= 'Complete order and update inventory' SOURCE= None TARGET= None EDGE= None
+ CELL e25 VALUE= '<<extend>> [valid success]' SOURCE= n23 TARGET= n22 EDGE= 1
+ CELL n26 VALUE= 'One shared price/stock validation use case is included by cart selection and checkout creation. Include arrows point to the shared function; valid-success extension points to result handling. | Mock Bank provides the bound payment result; Wallet can relay that result (Bank Activity). These are independent systems, shown as separate actors, not a combined role. | Repeated Shopping Agent drawings represent the same actor. Merchant validates binding/status and completes each order once; replay returns the existing order with no second stock update. FR-04,05,06,13,16; NFR-05.' SOURCE= None TARGET= None EDGE= None
+ CELL merchant_bank_actor VALUE= 'Mock Bank' SOURCE= None TARGET= None EDGE= None
+PAGE ER
+ CELL n2 VALUE= 'AgentPay - Nexus | ER' SOURCE= None TARGET= None EDGE= None
+ CELL n3 VALUE= 'Dahamsa WKMS ([REDACTED:student-id]) | Merchant and Cart' SOURCE= None TARGET= None EDGE= None
+ CELL n4 VALUE= 'Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only' SOURCE= None TARGET= None EDGE= None
+ CELL n6 VALUE= 'PRODUCT' SOURCE= None TARGET= None EDGE= None
+ CELL n7 VALUE= 'PK product_id | FK merchant_id -> MERCHANT [external] | name; unit_price; currency; active' SOURCE= None TARGET= None EDGE= None
+ CELL n10 VALUE= 'INVENTORY_RECORD' SOURCE= None TARGET= None EDGE= None
+ CELL n11 VALUE= 'PK,FK product_id -> PRODUCT | quantity_on_hand; updated_at' SOURCE= None TARGET= None EDGE= None
+ CELL n14 VALUE= 'CART [proposed]' SOURCE= None TARGET= None EDGE= None
+ CELL n15 VALUE= 'PK cart_id | FK session_id -> SHOPPING_SESSION [external] | FK product_id -> PRODUCT (nullable) | quantity; status' SOURCE= None TARGET= None EDGE= None
+ CELL n18 VALUE= 'CHECKOUT' SOURCE= None TARGET= None EDGE= None
+ CELL n19 VALUE= 'PK checkout_id | FK product_id -> PRODUCT | FK cart_id -> CART (nullable) [proposed] | FK session_id -> SHOPPING_SESSION [external] | FK merchant_id -> MERCHANT [external] | quantity; unit_price_snapshot; total_amount | currency; expires_at; status' SOURCE= None TARGET= None EDGE= None
+ CELL n22 VALUE= 'ORDER' SOURCE= None TARGET= None EDGE= None
+ CELL n23 VALUE= 'PK order_id | FK,UQ checkout_id -> CHECKOUT | FK,UQ transaction_id -> PAYMENT_TRANSACTION | status; completed_at' SOURCE= None TARGET= None EDGE= None
+ CELL n26 VALUE= 'PAYMENT_TRANSACTION [external]' SOURCE= None TARGET= None EDGE= None
+ CELL n27 VALUE= 'PK transaction_id | merchant_id; amount; currency | status; decision_reason' SOURCE= None TARGET= None EDGE= None
+ CELL e29 VALUE= 'has stock' SOURCE= n8 TARGET= n12 EDGE= 1
+ CELL mult30 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult31 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL e32 VALUE= 'selected in' SOURCE= n8 TARGET= n16 EDGE= 1
+ CELL mult33 VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL mult34 VALUE= '0..*' SOURCE= None TARGET= None EDGE= None
+ CELL e35 VALUE= 'snapshotted as' SOURCE= n16 TARGET= n20 EDGE= 1
+ CELL mult36 VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL mult37 VALUE= '0..*' SOURCE= None TARGET= None EDGE= None
+ CELL e38 VALUE= 'fulfilled as' SOURCE= n20 TARGET= n24 EDGE= 1
+ CELL mult39 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult40 VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL e41 VALUE= 'valid success determines' SOURCE= n28 TARGET= n24 EDGE= 1
+ CELL mult42 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult43 VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL n44 VALUE= 'Proposed single-product cart; CHECKOUT.cart_id is nullable for a direct Agent checkout. Attributes are a focused subset, not a full DDL schema. | CHECKOUT.product_id references PRODUCT independently of CART; order/inventory commit only after valid success, once per transaction. | PK/FK/UQ and min..max cardinalities are conceptual. Team approval is required for cart persistence, optional FK and one-item baseline.' SOURCE= None TARGET= None EDGE= None
+PAGE Activity
+ CELL n2 VALUE= 'AgentPay - Nexus | Activity' SOURCE= None TARGET= None EDGE= None
+ CELL n3 VALUE= 'Dahamsa WKMS ([REDACTED:student-id]) | Merchant and Cart' SOURCE= None TARGET= None EDGE= None
+ CELL n4 VALUE= 'Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only' SOURCE= None TARGET= None EDGE= None
+ CELL n5 VALUE= 'Shopper / Shopping Agent' SOURCE= None TARGET= None EDGE= None
+ CELL n6 VALUE= 'Merchant and Cart' SOURCE= None TARGET= None EDGE= None
+ CELL e35 VALUE= '[no]' SOURCE= n33 TARGET= n34 EDGE= 1
+ CELL n7 VALUE= 'Wallet / Mock Bank' SOURCE= None TARGET= None EDGE= None
+ CELL fix_returned_cm_valid_fail VALUE= 'Reject returned evidence; no payment mandate' SOURCE= None TARGET= None EDGE= None
+ CELL n9 VALUE= 'Browse catalogue; choose product and quantity' SOURCE= None TARGET= None EDGE= None
+ CELL n11 VALUE= 'Update cart selection' SOURCE= None TARGET= None EDGE= None
+ CELL n13 VALUE= 'Price and stock valid?' SOURCE= None TARGET= None EDGE= None
+ CELL n14 VALUE= 'Reject checkout; return updated terms' SOURCE= None TARGET= None EDGE= None
+ CELL e15 VALUE= '[invalid]' SOURCE= n13 TARGET= None EDGE= 1
+ CELL n20 VALUE= 'Create expiring checkout snapshot; sign terms' SOURCE= None TARGET= None EDGE= None
+ CELL e21 VALUE= '[valid]' SOURCE= n13 TARGET= n20 EDGE= 1
+ CELL n22 VALUE= 'Wallet: display exact terms; obtain explicit decision' SOURCE= None TARGET= None EDGE= None
+ CELL n24 VALUE= 'Approved and evidence valid?' SOURCE= None TARGET= None EDGE= None
+ CELL n25 VALUE= 'Return rejection; no payment execution' SOURCE= None TARGET= None EDGE= None
+ CELL e26 VALUE= '[no]' SOURCE= n24 TARGET= None EDGE= 1
+ CELL n31 VALUE= 'Wallet signs PaymentMandate; Bank verifies and decides' SOURCE= None TARGET= None EDGE= None
+ CELL e32 VALUE= '[yes]' SOURCE= n24 TARGET= fix_terms_valid EDGE= 1
+ CELL n33 VALUE= 'Bound success result valid?' SOURCE= None TARGET= None EDGE= None
+ CELL n34 VALUE= 'Keep order incomplete; show rejection/pending' SOURCE= None TARGET= None EDGE= None
+ CELL n40 VALUE= 'Already completed?' SOURCE= None TARGET= None EDGE= None
+ CELL n41 VALUE= 'Return existing order; no second stock change' SOURCE= None TARGET= None EDGE= None
+ CELL e42 VALUE= '[yes]' SOURCE= n40 TARGET= n41 EDGE= 1
+ CELL e46 VALUE= '[yes]' SOURCE= n33 TARGET= n40 EDGE= 1
+ CELL n47 VALUE= 'Atomically complete order and reduce inventory' SOURCE= None TARGET= None EDGE= None
+ CELL e48 VALUE= '[no]' SOURCE= n40 TARGET= n47 EDGE= 1
+ CELL n49 VALUE= 'Emit audit event and return order confirmation' SOURCE= None TARGET= None EDGE= None
+ CELL n54 VALUE= 'Invalid or changed terms require renewed Wallet approval. A valid approved CheckoutMandate gates PaymentMandate generation. | Declined/pending/invalid results leave the order incomplete; duplicate success returns the existing order without a stock change. | Merchant revalidates terms before signing; downstream Wallet verification rejects changed evidence. Critical transitions emit redacted audit events.' SOURCE= None TARGET= None EDGE= None
+ CELL fix_approved_checkout VALUE= 'Revalidate exact terms; bind/sign approved CheckoutMandate' SOURCE= None TARGET= None EDGE= None
+ CELL fix_terms_valid VALUE= 'Terms unchanged and valid?' SOURCE= None TARGET= None EDGE= None
+ CELL fix_terms_valid_fail VALUE= 'Renewed approval required; no approved mandate' SOURCE= None TARGET= None EDGE= None
+ CELL fix_terms_valid_bad VALUE= '[invalid]' SOURCE= fix_terms_valid TARGET= None EDGE= 1
+ CELL fix_terms_valid_good VALUE= '[valid and approved]' SOURCE= fix_terms_valid TARGET= fix_approved_checkout EDGE= 1
+ CELL fix_returned_cm_valid VALUE= 'Approved mandate valid?' SOURCE= None TARGET= None EDGE= None
+ CELL fix_returned_cm_valid_good VALUE= '[valid and approved]' SOURCE= fix_returned_cm_valid TARGET= n31 EDGE= 1
+ CELL 6WL998fjSV4mav-GPq_U-7 VALUE= 'Label' SOURCE= None TARGET= None EDGE= None
+ CELL 6WL998fjSV4mav-GPq_U-8 VALUE= '[Invalid}' SOURCE= None TARGET= None EDGE= None
+PAGE Sequence
+ CELL n2 VALUE= 'AgentPay - Nexus | Sequence' SOURCE= None TARGET= None EDGE= None
+ CELL n3 VALUE= 'Dahamsa WKMS ([REDACTED:student-id]) | Merchant and Cart' SOURCE= None TARGET= None EDGE= None
+ CELL n4 VALUE= 'Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only' SOURCE= None TARGET= None EDGE= None
+ CELL n6 VALUE= 'alt' SOURCE= None TARGET= None EDGE= None
+ CELL n8 VALUE= 'alt' SOURCE= None TARGET= None EDGE= None
+ CELL n10 VALUE= 'alt' SOURCE= None TARGET= None EDGE= None
+ CELL n11 VALUE= 'agent: ShoppingAgent' SOURCE= None TARGET= None EDGE= None
+ CELL n13 VALUE= 'merchant: MerchantService' SOURCE= None TARGET= None EDGE= None
+ CELL n15 VALUE= 'wallet: WalletService' SOURCE= None TARGET= None EDGE= None
+ CELL n17 VALUE= 'bank: MockBankService' SOURCE= None TARGET= None EDGE= None
+ CELL n19 VALUE= 'audit: AuditService' SOURCE= None TARGET= None EDGE= None
+ CELL n23 VALUE= 'createCheckout(productId, quantity)' SOURCE= None TARGET= None EDGE= None
+ CELL n26 VALUE= 'validatePriceAndStock(checkout)' SOURCE= None TARGET= None EDGE= None
+ CELL n27 VALUE= '[price and stock valid]' SOURCE= None TARGET= None EDGE= None
+ CELL n29 VALUE= 'checkout + signedMerchantTerms' SOURCE= None TARGET= None EDGE= None
+ CELL n32 VALUE= 'reviewCheckout(checkout, signedMerchantTerms)' SOURCE= None TARGET= None EDGE= None
+ CELL n33 VALUE= '[explicit approval and unchanged valid terms]' SOURCE= None TARGET= None EDGE= None
+ CELL n36 VALUE= 'bindApprovedCheckout(approval, exactCheckoutHash)' SOURCE= None TARGET= None EDGE= None
+ CELL n38 VALUE= 'approved CheckoutMandate OR freshReviewRequired' SOURCE= None TARGET= None EDGE= None
+ CELL n41 VALUE= 'verify success; createPaymentMandate(); signByWallet()' SOURCE= None TARGET= None EDGE= None
+ CELL n44 VALUE= 'authorizePayment(paymentMandate, idempotencyKey)' SOURCE= None TARGET= None EDGE= None
+ CELL n46 VALUE= 'paymentResult(transactionId, checkoutHash, amount, status)' SOURCE= None TARGET= None EDGE= None
+ CELL n49 VALUE= 'validatePaymentResult(binding, authenticity, status)' SOURCE= None TARGET= None EDGE= None
+ CELL n50 VALUE= '[valid success and not previously completed]' SOURCE= None TARGET= None EDGE= None
+ CELL n53 VALUE= 'atomic completeOrder() + inventory update' SOURCE= None TARGET= None EDGE= None
+ CELL n56 VALUE= 'collectEvent(ORDER_COMPLETED, traceId, transactionId)' SOURCE= None TARGET= None EDGE= None
+ CELL n58 VALUE= 'orderConfirmation(orderId, receipt)' SOURCE= None TARGET= None EDGE= None
+ CELL n60 VALUE= '[replay / invalid result / decline / pending]' SOURCE= None TARGET= None EDGE= None
+ CELL n62 VALUE= 'existingOrder OR structured rejection/pending; no stock change' SOURCE= None TARGET= None EDGE= None
+ CELL n64 VALUE= '[approval rejected or terms expired/changed]' SOURCE= None TARGET= None EDGE= None
+ CELL n66 VALUE= 'rejection or freshReviewRequired; no payment' SOURCE= None TARGET= None EDGE= None
+ CELL n68 VALUE= '[price or stock invalid]' SOURCE= None TARGET= None EDGE= None
+ CELL n70 VALUE= 'checkoutRejected(currentTerms)' SOURCE= None TARGET= None EDGE= None
+ CELL n71 VALUE= 'Merchant bindApprovedCheckout revalidates price/stock, expiry and exact approved terms before creating/signing CheckoutMandate. | Wallet verifies the returned approved mandate before PaymentMandate generation; changed terms require renewed approval. | Other result/replay branches are preserved. Message names remain conceptual contracts, not confirmed internal APIs.' SOURCE= None TARGET= None EDGE= None
+ CELL fix_wallet_verify_label VALUE= 'verify approved CheckoutMandate; reject changed terms' SOURCE= None TARGET= None EDGE= None
+ CELL fix_cm_frame_alt VALUE= 'alt' SOURCE= None TARGET= None EDGE= None
+ CELL fix_cm_frame_guard VALUE= '[approved CheckoutMandate verified; terms unchanged]' SOURCE= None TARGET= None EDGE= None
+ CELL fix_cm_else_guard VALUE= '[changed / invalid approved checkout evidence]' SOURCE= None TARGET= None EDGE= None
+ CELL fix_no_payment_label VALUE= 'freshReviewRequired; no PaymentMandate or payment' SOURCE= None TARGET= None EDGE= None
+PAGE Class
+ CELL n2 VALUE= 'AgentPay - Nexus | Class' SOURCE= None TARGET= None EDGE= None
+ CELL n3 VALUE= 'Dahamsa WKMS ([REDACTED:student-id]) | Merchant and Cart' SOURCE= None TARGET= None EDGE= None
+ CELL n4 VALUE= 'Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only' SOURCE= None TARGET= None EDGE= None
+ CELL n6 VALUE= 'MerchantService' SOURCE= None TARGET= None EDGE= None
+ CELL n7 VALUE= '- merchantId: String | - principalId: String | - catalogueVersion: String' SOURCE= None TARGET= None EDGE= None
+ CELL n9 VALUE= '+ searchCatalogue(criteria): Product[] | + createCheckout(item, qty): Checkout | + bindApprovedCheckout(approval): CheckoutMandate | + completeOrder(result): Order' SOURCE= None TARGET= None EDGE= None
+ CELL n12 VALUE= 'Product' SOURCE= None TARGET= None EDGE= None
+ CELL n13 VALUE= '- productId: String; name: String | - unitPrice: Decimal | - stockQuantity: Integer' SOURCE= None TARGET= None EDGE= None
+ CELL n15 VALUE= '+ isAvailable(qty): Boolean' SOURCE= None TARGET= None EDGE= None
+ CELL n18 VALUE= 'Cart [proposed]' SOURCE= None TARGET= None EDGE= None
+ CELL n19 VALUE= '- cartId: String; sessionId: String | - selectedProduct: Product? | - quantity: Integer' SOURCE= None TARGET= None EDGE= None
+ CELL n21 VALUE= '+ select(product, qty): void | + clear(): void' SOURCE= None TARGET= None EDGE= None
+ CELL n24 VALUE= 'Checkout' SOURCE= None TARGET= None EDGE= None
+ CELL n25 VALUE= '- checkoutId: String; status: Status | - total: Decimal; quantity: Integer | - expiresAt: DateTime' SOURCE= None TARGET= None EDGE= None
+ CELL n27 VALUE= '+ calculateTotal(): Decimal | + validateCurrentTerms(): Boolean | + expire(): void' SOURCE= None TARGET= None EDGE= None
+ CELL n30 VALUE= 'Order' SOURCE= None TARGET= None EDGE= None
+ CELL n31 VALUE= '- orderId: String; status: Status | - transactionId: String | - completedAt: DateTime?' SOURCE= None TARGET= None EDGE= None
+ CELL n33 VALUE= '+ complete(validSuccess): void | + reject(reason): void' SOURCE= None TARGET= None EDGE= None
+ CELL n36 VALUE= 'PaymentResultValidator [proposed]' SOURCE= None TARGET= None EDGE= None
+ CELL n37 VALUE= '- acceptedSchemaVersion: String | <<external result is untrusted>>' SOURCE= None TARGET= None EDGE= None
+ CELL n39 VALUE= '+ verifyBinding(result, checkout): Boolean | + isSuccessful(result): Boolean | + isAlreadyCompleted(txId): Boolean' SOURCE= None TARGET= None EDGE= None
+ CELL e41 VALUE= 'catalogues' SOURCE= n10 TARGET= n16 EDGE= 1
+ CELL mult42 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult43 VALUE= '0..*' SOURCE= None TARGET= None EDGE= None
+ CELL e44 VALUE= 'manages' SOURCE= n10 TARGET= n22 EDGE= 1
+ CELL mult45 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult46 VALUE= '0..*' SOURCE= None TARGET= None EDGE= None
+ CELL e47 VALUE= 'creates snapshots' SOURCE= n22 TARGET= n28 EDGE= 1
+ CELL mult48 VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL mult49 VALUE= '0..*' SOURCE= None TARGET= None EDGE= None
+ CELL e50 VALUE= 'produces after valid success' SOURCE= n28 TARGET= n34 EDGE= 1
+ CELL mult51 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult52 VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL e53 VALUE= 'guards completion' SOURCE= n40 TARGET= n34 EDGE= 1
+ CELL n56 VALUE= 'Proposed signatures. createCheckout returns merchant-signed checkout terms; bindApprovedCheckout requires explicit approval and unchanged valid terms. | CheckoutMandate.signByMerchant is a Merchant responsibility; Wallet signs PaymentMandate. Result validation gates a single order/inventory commit. | Solid line: association with multiplicities; dashed open arrow: dependency. Cart persistence and one-item selection require team approval.' SOURCE= None TARGET= None EDGE= None
+=== WALLET DIAGRAMS ===
+DRAWIO FILE 03_Seneviratne_Wallet_AP2.drawio
+PAGE Use Case
+ CELL n2 VALUE= 'AgentPay - Nexus | Use Case' SOURCE= None TARGET= None EDGE= None
+ CELL n3 VALUE= 'Seneviratne MVTP ([REDACTED:student-id]) | Secure Wallet and AP2 Mandates' SOURCE= None TARGET= None EDGE= None
+ CELL n4 VALUE= 'Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only' SOURCE= None TARGET= None EDGE= None
+ CELL n5 VALUE= 'Secure Wallet and AP2 Mandates' SOURCE= None TARGET= None EDGE= None
+ CELL n6 VALUE= 'Shopping Agent' SOURCE= None TARGET= None EDGE= None
+ CELL n7 VALUE= 'Review checkout' SOURCE= None TARGET= None EDGE= None
+ CELL n8 VALUE= 'Verify merchant terms' SOURCE= None TARGET= None EDGE= None
+ CELL e10 VALUE= '<<include>>' SOURCE= n7 TARGET= n8 EDGE= 1
+ CELL n11 VALUE= 'Shopper' SOURCE= None TARGET= None EDGE= None
+ CELL n12 VALUE= 'Decide purchase' SOURCE= None TARGET= None EDGE= None
+ CELL n13 VALUE= 'Display exact terms and constraints' SOURCE= None TARGET= None EDGE= None
+ CELL e15 VALUE= '<<include>>' SOURCE= n12 TARGET= n13 EDGE= 1
+ CELL n18 VALUE= 'Obtain approved CheckoutMandate; | create/sign PaymentMandate' SOURCE= None TARGET= None EDGE= None
+ CELL e20 VALUE= '<<extend>> [approved & valid]' SOURCE= n18 TARGET= n12 EDGE= 1
+ CELL n21 VALUE= 'Merchant' SOURCE= None TARGET= None EDGE= None
+ CELL n23 VALUE= 'Merchant / Shopping Agent' SOURCE= None TARGET= None EDGE= None
+ CELL n24 VALUE= 'Verify incoming checkout evidence' SOURCE= None TARGET= None EDGE= None
+ CELL n25 VALUE= 'Verify schema, signature, expiry, | identity, binding and constraints' SOURCE= None TARGET= None EDGE= None
+ CELL e27 VALUE= '<<include>>' SOURCE= n24 TARGET= n25 EDGE= 1
+ CELL n28 VALUE= 'One Decide purchase use case displays exact terms (include) and obtains explicit approval/rejection. | Obtain approved CheckoutMandate/create-sign PaymentMandate extends that same decision only [approved & valid]. Merchant signs approved checkout evidence. | Wallet verifies the approved mandate before payment evidence; rejection/expiry/changed terms cannot authorize payment. FR-07,08,09,10,16.' SOURCE= None TARGET= None EDGE= None
+PAGE ER
+ CELL n2 VALUE= 'AgentPay - Nexus | ER' SOURCE= None TARGET= None EDGE= None
+ CELL n3 VALUE= 'Seneviratne MVTP ([REDACTED:student-id]) | Secure Wallet and AP2 Mandates' SOURCE= None TARGET= None EDGE= None
+ CELL n4 VALUE= 'Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only' SOURCE= None TARGET= None EDGE= None
+ CELL n6 VALUE= 'CHECKOUT [external]' SOURCE= None TARGET= None EDGE= None
+ CELL n7 VALUE= 'PK checkout_id | merchant_id; total_amount; currency | checkout_hash [proposed]; expires_at' SOURCE= None TARGET= None EDGE= None
+ CELL n10 VALUE= 'APPROVAL_REQUEST' SOURCE= None TARGET= None EDGE= None
+ CELL n11 VALUE= 'PK approval_id | FK checkout_id -> CHECKOUT [proposed] | FK wallet_id -> WALLET [external] | presented_summary; status | requested_at; decided_at' SOURCE= None TARGET= None EDGE= None
+ CELL n14 VALUE= 'CheckoutMandate' SOURCE= None TARGET= None EDGE= None
+ CELL n15 VALUE= 'PK,FK mandate_id -> MANDATE | FK,UQ checkout_id -> CHECKOUT | FK,UQ approval_id -> APPROVAL_REQUEST [proposed]' SOURCE= None TARGET= None EDGE= None
+ CELL n18 VALUE= 'PAYMENT_MANDATE' SOURCE= None TARGET= None EDGE= None
+ CELL n19 VALUE= 'PK,FK mandate_id -> MANDATE | FK,UQ checkout_mandate_id -> CheckoutMandate | FK credential_id -> MOCK_CREDENTIAL | FK wallet_id -> WALLET [external] | amount; currency; approved_at' SOURCE= None TARGET= None EDGE= None
+ CELL n22 VALUE= 'MOCK_CREDENTIAL' SOURCE= None TARGET= None EDGE= None
+ CELL n23 VALUE= 'PK credential_id | FK wallet_id -> WALLET [external] | account_id [external ref]; credential_ref | credential_type; status' SOURCE= None TARGET= None EDGE= None
+ CELL n26 VALUE= 'SIGNATURE' SOURCE= None TARGET= None EDGE= None
+ CELL n27 VALUE= 'PK signature_id | FK mandate_id -> MANDATE | key_ref; algorithm; signature_value | signed_at' SOURCE= None TARGET= None EDGE= None
+ CELL e29 VALUE= 'review attempts' SOURCE= n8 TARGET= n12 EDGE= 1
+ CELL mult30 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult31 VALUE= '0..*' SOURCE= None TARGET= None EDGE= None
+ CELL e32 VALUE= 'approved decision binds' SOURCE= n12 TARGET= n16 EDGE= 1
+ CELL mult33 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult34 VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL e35 VALUE= 'authorizes' SOURCE= n16 TARGET= n20 EDGE= 1
+ CELL mult36 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult37 VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL e38 VALUE= 'selected credential' SOURCE= n24 TARGET= n20 EDGE= 1
+ CELL mult39 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult40 VALUE= '0..*' SOURCE= None TARGET= None EDGE= None
+ CELL n47 VALUE= 'MANDATE specialization is disjoint and total in this Wallet projection: each parent has exactly one CHECKOUT or PAYMENT subtype; subtype PK = FK. | Each signed MANDATE has 1..* SIGNATURE records; each SIGNATURE belongs to exactly one MANDATE. No direct subtype-to-signature FK is implied. | Approval must match the same checkout/hash. Physical tables and proposed approval FK direction still require team ratification.' SOURCE= None TARGET= None EDGE= None
+ CELL shared_mandate_header VALUE= 'MANDATE' SOURCE= None TARGET= None EDGE= None
+ CELL shared_mandate_fields VALUE= 'PK mandate_id | mandate_type: CHECKOUT | PAYMENT | FK issuer_id -> PARTICIPANT [external] | schema_version; issued_at; expires_at | checkout_hash; payload_hash' SOURCE= None TARGET= None EDGE= None
+ CELL subtype_checkout VALUE= 'checkout subtype' SOURCE= None TARGET= None EDGE= 1
+ CELL subtype_checkout_a VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL subtype_checkout_b VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL subtype_payment VALUE= 'payment subtype' SOURCE= shared_mandate_port TARGET= n20 EDGE= 1
+ CELL subtype_payment_a VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL subtype_payment_b VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL mandate_signature VALUE= 'has signatures' SOURCE= shared_mandate_port TARGET= n28 EDGE= 1
+ CELL mandate_signature_a VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mandate_signature_b VALUE= '1..*' SOURCE= None TARGET= None EDGE= None
+PAGE Activity
+ CELL n2 VALUE= 'AgentPay - Nexus | Activity' SOURCE= None TARGET= None EDGE= None
+ CELL n3 VALUE= 'Seneviratne MVTP ([REDACTED:student-id]) | Secure Wallet and AP2 Mandates' SOURCE= None TARGET= None EDGE= None
+ CELL n4 VALUE= 'Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only' SOURCE= None TARGET= None EDGE= None
+ CELL n5 VALUE= 'Shopper' SOURCE= None TARGET= None EDGE= None
+ CELL n6 VALUE= 'Secure Wallet' SOURCE= None TARGET= None EDGE= None
+ CELL n24 VALUE= 'Approve unchanged terms?' SOURCE= None TARGET= None EDGE= None
+ CELL e32 VALUE= '[approved]' SOURCE= None TARGET= n31 EDGE= 1
+ CELL n7 VALUE= 'Merchant / Mock Bank' SOURCE= None TARGET= None EDGE= None
+ CELL n9 VALUE= 'Merchant: supply signed checkout terms' SOURCE= None TARGET= None EDGE= None
+ CELL n11 VALUE= 'Verify schema, signature, expiry, identity and binding' SOURCE= None TARGET= None EDGE= None
+ CELL n13 VALUE= 'Checkout evidence valid?' SOURCE= None TARGET= None EDGE= None
+ CELL n14 VALUE= 'Reject invalid/expired evidence; emit audit' SOURCE= None TARGET= None EDGE= None
+ CELL e15 VALUE= '[invalid]' SOURCE= n13 TARGET= None EDGE= 1
+ CELL n20 VALUE= 'Display item, amount, merchant, expiry, constraints' SOURCE= None TARGET= None EDGE= None
+ CELL e21 VALUE= '[valid]' SOURCE= n13 TARGET= n20 EDGE= 1
+ CELL n22 VALUE= 'Make explicit approval or rejection decision' SOURCE= None TARGET= None EDGE= None
+ CELL n25 VALUE= 'Record rejected/expired review; no mandates' SOURCE= None TARGET= None EDGE= None
+ CELL e26 VALUE= '[rejected / expired]' SOURCE= n24 TARGET= n25 EDGE= 1
+ CELL n31 VALUE= 'Record approval bound to exact checkout hash' SOURCE= None TARGET= None EDGE= None
+ CELL n33 VALUE= 'Merchant: revalidate; sign only unchanged approved terms' SOURCE= None TARGET= None EDGE= None
+ CELL n35 VALUE= 'Create/sign bound PaymentMandate with mock credential' SOURCE= None TARGET= None EDGE= None
+ CELL n37 VALUE= 'Receiving service: independently verify mandate' SOURCE= None TARGET= None EDGE= None
+ CELL n39 VALUE= 'Mandate valid?' SOURCE= None TARGET= None EDGE= None
+ CELL n40 VALUE= 'Return structured rejection; emit audit' SOURCE= None TARGET= None EDGE= None
+ CELL e41 VALUE= '[invalid]' SOURCE= n39 TARGET= n40 EDGE= 1
+ CELL n46 VALUE= 'Accept for deterministic processing; emit audit' SOURCE= None TARGET= None EDGE= None
+ CELL e47 VALUE= '[valid]' SOURCE= n39 TARGET= n46 EDGE= 1
+ CELL n51 VALUE= 'Review rejection/expiry ends without an approved mandate. Merchant signs only after approval and exact-term revalidation. | Wallet verifies the returned CheckoutMandate; changed terms require fresh review. Only then may Wallet sign PaymentMandate. | Receiving-service verification can still reject payment evidence. Every critical outcome is audited with trace/transaction IDs when available.' SOURCE= None TARGET= None EDGE= None
+ CELL fix_verify_approved VALUE= 'Approved mandate valid?' SOURCE= None TARGET= None EDGE= None
+ CELL fix_verify_approved_fail VALUE= 'Reject / request renewed review; no payment mandate' SOURCE= None TARGET= None EDGE= None
+ CELL fix_verify_approved_bad VALUE= '[invalid]' SOURCE= fix_verify_approved TARGET= None EDGE= 1
+ CELL fix_verify_approved_good VALUE= '[valid and approved]' SOURCE= fix_verify_approved TARGET= n35 EDGE= 1
+PAGE Sequence
+ CELL n2 VALUE= 'AgentPay - Nexus | Sequence' SOURCE= None TARGET= None EDGE= None
+ CELL n3 VALUE= 'Seneviratne MVTP ([REDACTED:student-id]) | Secure Wallet and AP2 Mandates' SOURCE= None TARGET= None EDGE= None
+ CELL n4 VALUE= 'Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only' SOURCE= None TARGET= None EDGE= None
+ CELL n6 VALUE= 'alt' SOURCE= None TARGET= None EDGE= None
+ CELL n8 VALUE= 'alt' SOURCE= None TARGET= None EDGE= None
+ CELL n10 VALUE= 'alt' SOURCE= None TARGET= None EDGE= None
+ CELL n11 VALUE= 'shopper: User' SOURCE= None TARGET= None EDGE= None
+ CELL n13 VALUE= 'wallet: WalletService' SOURCE= None TARGET= None EDGE= None
+ CELL n15 VALUE= 'merchant: MerchantService' SOURCE= None TARGET= None EDGE= None
+ CELL n17 VALUE= 'bank: MockBankService' SOURCE= None TARGET= None EDGE= None
+ CELL n19 VALUE= 'audit: AuditService' SOURCE= None TARGET= None EDGE= None
+ CELL n23 VALUE= 'reviewCheckout(checkout, signedMerchantTerms)' SOURCE= None TARGET= None EDGE= None
+ CELL n26 VALUE= 'verifyMandate(schema, signature, expiry, identity, binding)' SOURCE= None TARGET= None EDGE= None
+ CELL n27 VALUE= '[checkout evidence valid]' SOURCE= None TARGET= None EDGE= None
+ CELL n30 VALUE= 'displayExactTerms(item, merchant, amount, expiry, constraints)' SOURCE= None TARGET= None EDGE= None
+ CELL n32 VALUE= 'approve OR reject' SOURCE= None TARGET= None EDGE= None
+ CELL n33 VALUE= '[explicit approval; unchanged valid terms]' SOURCE= None TARGET= None EDGE= None
+ CELL n36 VALUE= 'recordApproval(exactCheckoutHash)' SOURCE= None TARGET= None EDGE= None
+ CELL n39 VALUE= 'bindApprovedCheckout(approval, checkoutHash)' SOURCE= None TARGET= None EDGE= None
+ CELL n42 VALUE= 'revalidateTerms(); sign approved CheckoutMandate only if unchanged' SOURCE= None TARGET= None EDGE= None
+ CELL n44 VALUE= 'approved CheckoutMandate OR renewedReviewRequired' SOURCE= None TARGET= None EDGE= None
+ CELL n45 VALUE= '[approved CheckoutMandate verified]' SOURCE= None TARGET= None EDGE= None
+ CELL n48 VALUE= 'createPaymentMandate(approval, credentialRef); signByWallet()' SOURCE= None TARGET= None EDGE= None
+ CELL n51 VALUE= 'authorizePayment(paymentMandate, idempotencyKey)' SOURCE= None TARGET= None EDGE= None
+ CELL n54 VALUE= 'verifyMandate(schema, signature, expiry, identity, binding, constraints)' SOURCE= None TARGET= None EDGE= None
+ CELL n56 VALUE= 'verified payment decision OR structured rejection' SOURCE= None TARGET= None EDGE= None
+ CELL n59 VALUE= 'collectEvent(APPROVAL_AND_PAYMENT_OUTCOME, traceId, txId?)' SOURCE= None TARGET= None EDGE= None
+ CELL n61 VALUE= 'display payment status / receipt' SOURCE= None TARGET= None EDGE= None
+ CELL n63 VALUE= '[merchant terms changed or invalid]' SOURCE= None TARGET= None EDGE= None
+ CELL n65 VALUE= 'freshReviewRequired; no PaymentMandate' SOURCE= None TARGET= None EDGE= None
+ CELL n67 VALUE= '[rejected / expired]' SOURCE= None TARGET= None EDGE= None
+ CELL n70 VALUE= 'recordRejectedReview(); no approved mandates' SOURCE= None TARGET= None EDGE= None
+ CELL n73 VALUE= 'collectEvent(USER_REJECTED, traceId)' SOURCE= None TARGET= None EDGE= None
+ CELL n75 VALUE= 'purchase not authorized' SOURCE= None TARGET= None EDGE= None
+ CELL n77 VALUE= '[checkout evidence invalid]' SOURCE= None TARGET= None EDGE= None
+ CELL n80 VALUE= 'collectEvent(MANDATE_REJECTED, traceId)' SOURCE= None TARGET= None EDGE= None
+ CELL n82 VALUE= 'structured validation failure; no mandate creation' SOURCE= None TARGET= None EDGE= None
+ CELL n83 VALUE= 'Pre-approval signedMerchantTerms are checkout evidence, not an approved CheckoutMandate. Merchant signing is approval-dependent. | Wallet verifies returned CheckoutMandate before PaymentMandate creation. Rejection/expiry/changed terms cannot authorize payment. | Proposed operation contracts; Merchant revalidation must return freshReviewRequired rather than signing changed terms.' SOURCE= None TARGET= None EDGE= None
+ CELL fix_verify_approved_cm_label VALUE= 'verify approved CheckoutMandate: signature, expiry, identity, binding' SOURCE= None TARGET= None EDGE= None
+PAGE Class
+ CELL n2 VALUE= 'AgentPay - Nexus | Class' SOURCE= None TARGET= None EDGE= None
+ CELL n3 VALUE= 'Seneviratne MVTP ([REDACTED:student-id]) | Secure Wallet and AP2 Mandates' SOURCE= None TARGET= None EDGE= None
+ CELL n4 VALUE= 'Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only' SOURCE= None TARGET= None EDGE= None
+ CELL n6 VALUE= 'WalletService' SOURCE= None TARGET= None EDGE= None
+ CELL n7 VALUE= '- walletId: String | - principalId: String | - signingKeyRef: String' SOURCE= None TARGET= None EDGE= None
+ CELL n9 VALUE= '+ reviewCheckout(checkout): void | + obtainApproval(): Boolean | + createPaymentMandate(): PaymentMandate' SOURCE= None TARGET= None EDGE= None
+ CELL n12 VALUE= 'ApprovalRequest [proposed class]' SOURCE= None TARGET= None EDGE= None
+ CELL n13 VALUE= '- approvalId: String; status: Status | - checkoutHash: String | - decidedAt: DateTime?' SOURCE= None TARGET= None EDGE= None
+ CELL n15 VALUE= '+ approve(exactTerms): void | + reject(reason): void' SOURCE= None TARGET= None EDGE= None
+ CELL n18 VALUE= 'CheckoutMandate' SOURCE= None TARGET= None EDGE= None
+ CELL n19 VALUE= '- mandateId: String; checkoutHash: String | - approvedPrice: Decimal | - expiresAt: DateTime' SOURCE= None TARGET= None EDGE= None
+ CELL n21 VALUE= '+ signByMerchant(): void | + matchesCheckout(checkout): Boolean' SOURCE= None TARGET= None EDGE= None
+ CELL n24 VALUE= 'PaymentMandate' SOURCE= None TARGET= None EDGE= None
+ CELL n25 VALUE= '- mandateId: String; walletId: String | - credentialRef: String | - approvedAt: DateTime' SOURCE= None TARGET= None EDGE= None
+ CELL n27 VALUE= '+ bindToCheckout(checkout): void | + signByWallet(): void' SOURCE= None TARGET= None EDGE= None
+ CELL n30 VALUE= 'MandateVerifier [proposed]' SOURCE= None TARGET= None EDGE= None
+ CELL n31 VALUE= '- schemaVersion: String | <<deterministic verification>>' SOURCE= None TARGET= None EDGE= None
+ CELL n33 VALUE= '+ verifySchemaAndSignature(m): Boolean | + verifyExpiryIdentityBinding(m): Boolean | + verifyConstraints(m): Boolean' SOURCE= None TARGET= None EDGE= None
+ CELL n36 VALUE= 'MockCredential [proposed class]' SOURCE= None TARGET= None EDGE= None
+ CELL n37 VALUE= '- credentialRef: String | - accountId: String; status: Status | <<mock values only>>' SOURCE= None TARGET= None EDGE= None
+ CELL n39 VALUE= '+ isUsable(): Boolean' SOURCE= None TARGET= None EDGE= None
+ CELL e41 VALUE= 'obtains decision' SOURCE= n10 TARGET= n16 EDGE= 1
+ CELL mult42 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult43 VALUE= '0..*' SOURCE= None TARGET= None EDGE= None
+ CELL e44 VALUE= 'approved decision binds' SOURCE= n16 TARGET= n22 EDGE= 1
+ CELL mult45 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult46 VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL e47 VALUE= 'bound evidence' SOURCE= n22 TARGET= n28 EDGE= 1
+ CELL mult48 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult49 VALUE= '0..1' SOURCE= None TARGET= None EDGE= None
+ CELL e50 VALUE= 'uses verifier' SOURCE= n10 TARGET= n34 EDGE= 1
+ CELL e53 VALUE= 'selected credential' SOURCE= n40 TARGET= n28 EDGE= 1
+ CELL mult54 VALUE= '1' SOURCE= None TARGET= None EDGE= None
+ CELL mult55 VALUE= '0..*' SOURCE= None TARGET= None EDGE= None
+ CELL n56 VALUE= 'All signatures/helpers are proposed. CheckoutMandate.signByMerchant requires explicit approval and unchanged, valid checkout terms. | Wallet obtains approval, verifies the approved CheckoutMandate, then creates/signs PaymentMandate. Rejected reviews create neither. | Solid line: association with multiplicities; dashed open arrow: dependency. Approval persistence and FK direction require team review.' SOURCE= None TARGET= None EDGE= None

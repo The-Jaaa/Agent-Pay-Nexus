@@ -1,0 +1,805 @@
+PAGES
+- Page-1 [fJuJman5oCtdK5cVzrd6]
+
+COUNTS user_objects=75 cells=841 vertices=795 edges=44
+
+USER OBJECTS
+-  :: kagMV3HWVPUTDfC1UCpw-1679 :: x=None y=None w=None h=None
+- PARTICIPANT :: kagMV3HWVPUTDfC1UCpw-1680 :: x=3884 y=3760 w=289 h=301
+- HUMAN_USER :: kagMV3HWVPUTDfC1UCpw-1705 :: x=939 y=4245 w=356 h=258
+- AGENT :: kagMV3HWVPUTDfC1UCpw-1726 :: x=2710 y=4320 w=265 h=215
+- MERCHANT :: kagMV3HWVPUTDfC1UCpw-1743 :: x=3160 y=5920 w=293 h=258
+- SIGNING_KEY :: kagMV3HWVPUTDfC1UCpw-1764 :: x=4190 y=5214 w=270 h=344
+- VERIFIABLE_CREDENTIAL :: kagMV3HWVPUTDfC1UCpw-1793 :: x=4550 y=4266 w=283 h=387
+- WALLET :: kagMV3HWVPUTDfC1UCpw-1826 :: x=830 y=5827 w=247 h=215
+- PAYMENT_METHOD :: kagMV3HWVPUTDfC1UCpw-1843 :: x=503 y=7590 w=272 h=473
+- BANK_ACCOUNT :: kagMV3HWVPUTDfC1UCpw-1884 :: x=1157 y=5741 w=247 h=387
+- PRODUCT :: kagMV3HWVPUTDfC1UCpw-1917 :: x=3960 y=6960 w=346 h=430
+- INVENTORY_RECORD :: kagMV3HWVPUTDfC1UCpw-1954 :: x=4040 y=8643 w=323 h=258
+- SHOPPING_SESSION :: kagMV3HWVPUTDfC1UCpw-1975 :: x=1840 y=4460 w=244 h=344
+- MESSAGE :: kagMV3HWVPUTDfC1UCpw-2004 :: x=1331 y=5257 w=286 h=258
+- CART :: kagMV3HWVPUTDfC1UCpw-2025 :: x=2190 y=7150 w=312 h=430
+- CART_ITEM :: kagMV3HWVPUTDfC1UCpw-2062 :: x=3140 y=8600 w=318 h=301
+- MANDATE :: kagMV3HWVPUTDfC1UCpw-2087 :: x=2831 y=5149 w=309 h=473
+- INTENT_MANDATE :: kagMV3HWVPUTDfC1UCpw-2128 :: x=1650 y=7100 w=415 h=387
+- CART_MANDATE :: kagMV3HWVPUTDfC1UCpw-2161 :: x=1832 y=5770 w=358 h=265
+- PAYMENT_MANDATE :: kagMV3HWVPUTDfC1UCpw-2182 :: x=2540 y=5900 w=326 h=387
+- SIGNATURE :: kagMV3HWVPUTDfC1UCpw-2215 :: x=4100 y=5930 w=282 h=301
+- PAYMENT_TRANSACTION :: kagMV3HWVPUTDfC1UCpw-2240 :: x=3310 y=6917 w=324 h=473
+- LEDGER_ENTRY :: kagMV3HWVPUTDfC1UCpw-2281 :: x=1336 y=8300 w=269 h=344
+- DEBIT_ENTRY :: kagMV3HWVPUTDfC1UCpw-2310 :: x=1331 y=8930 w=274 h=215
+- CREDIT_ENTRY :: kagMV3HWVPUTDfC1UCpw-2327 :: x=510 y=8350 w=265 h=172
+- ORDER :: kagMV3HWVPUTDfC1UCpw-2340 :: x=2330 y=8240 w=240 h=258
+- RECEIPT :: kagMV3HWVPUTDfC1UCpw-2361 :: x=2280 y=8940 w=300 h=301
+- AUDIT_EVENT :: kagMV3HWVPUTDfC1UCpw-2386 :: x=3826 y=5171 w=255 h=430
+- MANDATE_VERIFICATION_EVENT :: kagMV3HWVPUTDfC1UCpw-2423 :: x=4350 y=6560 w=289 h=215
+- PAYMENT_STATUS_EVENT :: kagMV3HWVPUTDfC1UCpw-2440 :: x=5020 y=5849 w=242 h=215
+- SECURITY_REJECTION_EVENT :: kagMV3HWVPUTDfC1UCpw-2457 :: x=5010 y=5591 w=302 h=215
+- "d, Total (IS-A)" :: kagMV3HWVPUTDfC1UCpw-2474 :: x=0.1245 y=-104 w=None h=None
+- "d, Total (IS-A)" :: kagMV3HWVPUTDfC1UCpw-2475 :: x=0.3743 y=-62 w=None h=None
+- "d, Total (IS-A)" :: kagMV3HWVPUTDfC1UCpw-2476 :: x=-0.101 y=-21 w=None h=None
+- "d, Total (IS-A)" :: kagMV3HWVPUTDfC1UCpw-2477 :: x=0.4562 y=None w=None h=None
+- "d, Total (IS-A)" :: kagMV3HWVPUTDfC1UCpw-2478 :: x=0.8079 y=None w=None h=None
+- "d, Total (IS-A)" :: kagMV3HWVPUTDfC1UCpw-2479 :: x=None y=None w=None h=None
+- "d, Total (IS-A)" :: kagMV3HWVPUTDfC1UCpw-2480 :: x=None y=None w=None h=None
+- "d, Total (IS-A)" :: kagMV3HWVPUTDfC1UCpw-2481 :: x=None y=None w=None h=None
+- "d, Partial (IS-A)" :: kagMV3HWVPUTDfC1UCpw-2482 :: x=None y=None w=None h=None
+- "d, Partial (IS-A)" :: kagMV3HWVPUTDfC1UCpw-2483 :: x=0.2624 y=35 w=None h=None
+- "d, Partial (IS-A)" :: kagMV3HWVPUTDfC1UCpw-2484 :: x=0.2733 y=66 w=None h=None
+- "owns" :: kagMV3HWVPUTDfC1UCpw-2485 :: x=None y=None w=None h=None
+- "stores (Identifying - Double Diamond)" :: kagMV3HWVPUTDfC1UCpw-2486 :: x=None y=None w=None h=None
+- "holds" :: kagMV3HWVPUTDfC1UCpw-2487 :: x=None y=None w=None h=None
+- "linked_to" :: kagMV3HWVPUTDfC1UCpw-2488 :: x=None y=None w=None h=None
+- "sells" :: kagMV3HWVPUTDfC1UCpw-2489 :: x=None y=None w=None h=None
+- "stocked_as (Identifying - Double Diamond)" :: kagMV3HWVPUTDfC1UCpw-2490 :: x=None y=None w=None h=None
+- "starts" :: kagMV3HWVPUTDfC1UCpw-2491 :: x=None y=None w=None h=None
+- "handles" :: kagMV3HWVPUTDfC1UCpw-2492 :: x=None y=None w=None h=None
+- "has (Identifying - Double Diamond)" :: kagMV3HWVPUTDfC1UCpw-2493 :: x=0.2887 y=4 w=None h=None
+- "produces" :: kagMV3HWVPUTDfC1UCpw-2494 :: x=None y=None w=None h=None
+- "issues" :: kagMV3HWVPUTDfC1UCpw-2495 :: x=-0.2935 y=39 w=None h=None
+- "contains (Identifying - Double Diamond)" :: kagMV3HWVPUTDfC1UCpw-2496 :: x=0.5998 y=-6 w=None h=None
+- "appears_in" :: kagMV3HWVPUTDfC1UCpw-2497 :: x=None y=None w=None h=None
+- "captures" :: kagMV3HWVPUTDfC1UCpw-2498 :: x=None y=None w=None h=None
+- "issues_signs" :: kagMV3HWVPUTDfC1UCpw-2499 :: x=-0.1036 y=75 w=None h=None
+- "chains_to" :: kagMV3HWVPUTDfC1UCpw-2500 :: x=0.0316 y=10 w=None h=None
+- "binds" :: kagMV3HWVPUTDfC1UCpw-2501 :: x=None y=None w=None h=None
+- "uses" :: kagMV3HWVPUTDfC1UCpw-2502 :: x=0.0779 y=52 w=None h=None
+- "has" :: kagMV3HWVPUTDfC1UCpw-2503 :: x=0.0175 y=47 w=None h=None
+- "produces" :: kagMV3HWVPUTDfC1UCpw-2504 :: x=-0.3929 y=None w=None h=None
+- "has" :: kagMV3HWVPUTDfC1UCpw-2505 :: x=None y=None w=None h=None
+- "presents" :: kagMV3HWVPUTDfC1UCpw-2506 :: x=None y=None w=None h=None
+- "authorizes" :: kagMV3HWVPUTDfC1UCpw-2507 :: x=-0.0949 y=2 w=None h=None
+- "debited_by" :: kagMV3HWVPUTDfC1UCpw-2508 :: x=-0.4357 y=-44 w=None h=None
+- "receives" :: kagMV3HWVPUTDfC1UCpw-2509 :: x=None y=None w=None h=None
+- "records" :: kagMV3HWVPUTDfC1UCpw-2510 :: x=None y=None w=None h=None
+- "generates" :: kagMV3HWVPUTDfC1UCpw-2511 :: x=0.281 y=19 w=None h=None
+- "fulfilled_as" :: kagMV3HWVPUTDfC1UCpw-2512 :: x=-0.0016 y=-12 w=None h=None
+- "settles" :: kagMV3HWVPUTDfC1UCpw-2513 :: x=0.359 y=2 w=None h=None
+- "evidenced_by" :: kagMV3HWVPUTDfC1UCpw-2514 :: x=None y=None w=None h=None
+- "traced_by" :: kagMV3HWVPUTDfC1UCpw-2515 :: x=-0.0726 y=54 w=None h=None
+- "acts_in" :: kagMV3HWVPUTDfC1UCpw-2516 :: x=None y=None w=None h=None
+- "verified_by" :: kagMV3HWVPUTDfC1UCpw-2517 :: x=None y=None w=None h=None
+
+EDGES
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=kagMV3HWVPUTDfC1UCpw-1705 label='"d, Total (IS-A)"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERmandOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.84;entryX=1;entryY=0.5;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=kagMV3HWVPUTDfC1UCpw-1726 label='"d, Total (IS-A)"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERmandOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.84;entryX=1;entryY=0.5;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=kagMV3HWVPUTDfC1UCpw-1743 label='"d, Total (IS-A)"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERmandOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.16;exitY=1;entryX=0.5;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2087 target=None label='"d, Total (IS-A)"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERmandOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.84;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2087 target=None label='"d, Total (IS-A)"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERmandOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.84;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2087 target=kagMV3HWVPUTDfC1UCpw-2182 label='"d, Total (IS-A)"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERmandOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.16;exitY=1;entryX=0.5;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2281 target=kagMV3HWVPUTDfC1UCpw-2310 label='"d, Total (IS-A)"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERmandOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2294 target=kagMV3HWVPUTDfC1UCpw-2336 label='"d, Total (IS-A)"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERmandOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.5;rounded=0;exitDx=0;exitDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2386 target=kagMV3HWVPUTDfC1UCpw-2424 label='"d, Partial (IS-A)"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.16;exitY=1;entryX=0;entryY=0.5;rounded=0;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2419 target=kagMV3HWVPUTDfC1UCpw-2440 label='"d, Partial (IS-A)"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.979;exitY=1.047;entryX=0;entryY=0.5;rounded=0;exitDx=0;exitDy=0;exitPerimeter=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2386 target=kagMV3HWVPUTDfC1UCpw-2457 label='"d, Partial (IS-A)"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.84;entryX=0;entryY=0.5;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1705 target=kagMV3HWVPUTDfC1UCpw-1826 label='"owns"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.16;exitY=1;entryX=0.5;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1826 target=kagMV3HWVPUTDfC1UCpw-1843 label='"stores (Identifying - Double Diamond)"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERoneToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.16;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1705 target=kagMV3HWVPUTDfC1UCpw-1884 label='"holds"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.84;exitY=1;entryX=0.5;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1884 target=kagMV3HWVPUTDfC1UCpw-1843 label='"linked_to"' value='' style='curved=0;startArrow=ERzeroToOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.16;exitY=1;entryX=0.84;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1760 target=kagMV3HWVPUTDfC1UCpw-1917 label='"sells"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERoneToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.995;exitY=1.085;entryX=0.5;entryY=0;rounded=0;exitDx=0;exitDy=0;exitPerimeter=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1917 target=kagMV3HWVPUTDfC1UCpw-1954 label='"stocked_as (Identifying - Double Diamond)"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERoneToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.84;exitY=1;entryX=0.5;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1705 target=kagMV3HWVPUTDfC1UCpw-1975 label='"starts"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.84;entryX=0;entryY=0.16;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1726 target=kagMV3HWVPUTDfC1UCpw-1975 label='"handles"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.16;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1975 target=None label='"has (Identifying - Double Diamond)"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERoneToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.84;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1975 target=kagMV3HWVPUTDfC1UCpw-2025 label='"produces"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.16;exitY=1;entryX=0.84;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1743 target=kagMV3HWVPUTDfC1UCpw-2025 label='"issues"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.84;entryX=1;entryY=0.16;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2058 target=None label='"contains (Identifying - Double Diamond)"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERoneToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.922;exitY=1.083;rounded=0;exitDx=0;exitDy=0;exitPerimeter=0;'
+- id=None source=None target=kagMV3HWVPUTDfC1UCpw-2062 label='"appears_in"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;entryX=0.75;entryY=0;rounded=0;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1975 target=kagMV3HWVPUTDfC1UCpw-2087 label='"captures"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.84;exitY=1;entryX=0.16;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=kagMV3HWVPUTDfC1UCpw-2087 label='"issues_signs"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.16;exitY=1;entryX=0.84;entryY=0;rounded=0;'
+- id=None source=None target=None label='"chains_to"' value='' style='curved=0;startArrow=ERzeroToOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;rounded=0;edgeStyle=orthogonalEdgeStyle;innerLoopWaypoints=1;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2161 target=kagMV3HWVPUTDfC1UCpw-2025 label='"binds"' value='' style='curved=0;startArrow=ERzeroToMany;startSize=14;endArrow=ERmandOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.16;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2182 target=kagMV3HWVPUTDfC1UCpw-1843 label='"uses"' value='' style='curved=1;startArrow=ERzeroToMany;startSize=14;endArrow=ERmandOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.84;entryX=1;entryY=0.16;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2087 target=kagMV3HWVPUTDfC1UCpw-2215 label='"has"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERoneToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.84;entryX=0;entryY=0.16;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1764 target=kagMV3HWVPUTDfC1UCpw-2215 label='"produces"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.84;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=kagMV3HWVPUTDfC1UCpw-1764 label='"has"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERoneToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.84;exitY=1;entryX=0.5;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1697 target=kagMV3HWVPUTDfC1UCpw-1793 label='"presents"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.5;entryX=0.5;entryY=0;rounded=0;exitDx=0;exitDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2211 target=kagMV3HWVPUTDfC1UCpw-2240 label='"authorizes"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;rounded=0;entryX=0.19;entryY=-0.003;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1.02;exitY=0.14;exitDx=0;exitDy=0;exitPerimeter=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1884 target=kagMV3HWVPUTDfC1UCpw-2240 label='"debited_by"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.84;entryX=0;entryY=0.16;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1743 target=kagMV3HWVPUTDfC1UCpw-2240 label='"receives"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.84;exitY=1;entryX=0.25;entryY=0;rounded=0;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1884 target=kagMV3HWVPUTDfC1UCpw-2281 label='"records"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.84;exitY=1;entryX=0.16;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2240 target=kagMV3HWVPUTDfC1UCpw-2281 label='"generates"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERoneToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.84;entryX=1;entryY=0.16;rounded=0;'
+- id=None source=None target=kagMV3HWVPUTDfC1UCpw-2340 label='"fulfilled_as"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;entryX=0.16;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2277 target=kagMV3HWVPUTDfC1UCpw-2340 label='"settles"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.5;entryX=0.75;entryY=0;rounded=0;entryDx=0;entryDy=0;exitDx=0;exitDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2340 target=kagMV3HWVPUTDfC1UCpw-2361 label='"evidenced_by"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToOne;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1975 target=kagMV3HWVPUTDfC1UCpw-2386 label='"traced_by"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.84;entryX=0;entryY=0.16;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=kagMV3HWVPUTDfC1UCpw-2386 label='"acts_in"' value='' style='curved=1;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.16;exitY=1;entryX=0.84;entryY=0;rounded=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2087 target=kagMV3HWVPUTDfC1UCpw-2423 label='"verified_by"' value='' style='curved=0;startArrow=ERmandOne;startSize=14;endArrow=ERzeroToMany;endSize=14;strokeColor=light-dark(#333333,#cccccc);strokeWidth=1;html=1;fontSize=14;labelBackgroundColor=light-dark(#F8FFEC4D,#2a2a2a4D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.84;entryX=0;entryY=0.16;rounded=0;'
+
+ENTITY ATTRIBUTE ROWS
+- 
+- PARTICIPANT
+  * uuid | participant_id | PK
+  * string | display_name
+  * string | participant_type
+  * string | oidc_subject
+  * string | status
+  * timestamp | created_at
+- HUMAN_USER
+  * uuid | participant_id | PK,FK
+  * string | email
+  * string | full_name_composite
+  * string_array | phone_multivalued
+  * string | kyc_status
+- AGENT
+  * uuid | participant_id | PK,FK
+  * string | agent_type
+  * string | agent_card_url
+  * string | version
+- MERCHANT
+  * uuid | participant_id | PK,FK
+  * string | merchant_name
+  * string | api_endpoint
+  * string | tax_ref
+  * string | address_composite
+- SIGNING_KEY
+  * uuid | key_id | PK
+  * uuid | participant_id | FK
+  * string | public_key
+  * string | algorithm
+  * string | status
+  * timestamp | created_at
+  * timestamp | revoked_at
+- VERIFIABLE_CREDENTIAL
+  * uuid | vc_id | PK
+  * uuid | participant_id | FK
+  * string | credential_type
+  * string | issuer
+  * jsonb | vc_document
+  * timestamp | issued_at
+  * timestamp | expires_at
+  * string | status
+- WALLET
+  * uuid | wallet_id | PK
+  * uuid | user_id | FK
+  * string | status
+  * timestamp | created_at
+- PAYMENT_METHOD
+  * uuid | wallet_id | PK,FK
+  * int | method_no | PK
+  * string | method_type
+  * string | network
+  * string | token_ref
+  * string | last4
+  * int | expiry_month
+  * int | expiry_year
+  * boolean | is_default
+  * uuid | account_id | FK
+- BANK_ACCOUNT
+  * uuid | account_id | PK
+  * uuid | user_id | FK
+  * string | account_no
+  * decimal | balance
+  * decimal | daily_limit
+  * decimal | per_txn_limit
+  * string | currency
+  * string | status
+- PRODUCT
+  * uuid | product_id | PK
+  * uuid | merchant_id | FK
+  * string | sku
+  * string | name
+  * string | description
+  * decimal | unit_price
+  * string | currency
+  * string_array | categories_multivalued
+  * boolean | active
+- INVENTORY_RECORD
+  * uuid | product_id | PK,FK
+  * string | warehouse_code | PK
+  * int | quantity_on_hand
+  * int | quantity_reserved
+  * timestamp | updated_at
+- SHOPPING_SESSION
+  * uuid | session_id | PK
+  * uuid | user_id | FK
+  * uuid | agent_id | FK
+  * string | trace_id
+  * timestamp | started_at
+  * timestamp | ended_at
+  * string | status
+- MESSAGE
+  * uuid | session_id | PK,FK
+  * int | message_seq | PK
+  * string | role
+  * string | content
+  * timestamp | sent_at
+- CART
+  * uuid | cart_id | PK
+  * uuid | session_id | FK
+  * uuid | merchant_id | FK
+  * decimal | total_amount
+  * string | currency
+  * string | status
+  * timestamp | created_at
+  * timestamp | expires_at
+  * string | merchant_signature
+- CART_ITEM
+  * uuid | cart_id | PK,FK
+  * int | line_no | PK
+  * uuid | product_id | FK
+  * int | quantity
+  * decimal | unit_price_snapshot
+  * decimal | line_total
+- MANDATE
+  * uuid | mandate_id | PK
+  * uuid | session_id | FK
+  * uuid | issuer_id | FK
+  * uuid | parent_mandate_id | FK
+  * string | mandate_type
+  * jsonb | payload
+  * string | payload_hash
+  * timestamp | issued_at
+  * timestamp | expires_at
+  * string | status
+- INTENT_MANDATE
+  * uuid | mandate_id | PK,FK
+  * string | natural_language_description
+  * decimal | max_amount
+  * string | currency
+  * string_array | allowed_merchants
+  * string_array | allowed_skus
+  * boolean | requires_refundability
+  * string | mode
+- CART_MANDATE
+  * uuid | mandate_id | PK,FK
+  * uuid | cart_id | FK
+  * string | cart_hash
+  * uuid | merchant_signature_id | FK
+  * timestamp | user_approved_at
+- PAYMENT_MANDATE
+  * uuid | mandate_id | PK,FK
+  * decimal | amount
+  * string | currency
+  * uuid | wallet_id | FK
+  * int | method_no | FK
+  * boolean | agent_presence_flag
+  * string | transaction_modality
+  * uuid | cart_mandate_id | FK
+- SIGNATURE
+  * uuid | signature_id | PK
+  * uuid | mandate_id | FK
+  * uuid | key_id | FK
+  * string | algorithm
+  * string | signature_value
+  * timestamp | signed_at
+- PAYMENT_TRANSACTION
+  * uuid | txn_id | PK
+  * uuid | payment_mandate_id | FK
+  * uuid | account_id | FK
+  * uuid | merchant_id | FK
+  * decimal | amount
+  * string | currency
+  * string | status
+  * string | auth_code
+  * string | decline_reason
+  * timestamp | authorized_at
+- LEDGER_ENTRY
+  * uuid | entry_id | PK
+  * uuid | account_id | FK
+  * uuid | txn_id | FK
+  * decimal | amount
+  * decimal | balance_after
+  * string | entry_type
+  * timestamp | created_at
+- DEBIT_ENTRY
+  * uuid | entry_id | PK,FK
+  * string | auth_code
+  * boolean | hold_released
+  * uuid | merchant_id | FK
+- CREDIT_ENTRY
+  * uuid | entry_id | PK,FK
+  * string | credit_reason
+  * string | settlement_ref
+- ORDER
+  * uuid | order_id | PK
+  * uuid | cart_id | FK
+  * uuid | txn_id | FK
+  * string | status
+  * timestamp | placed_at
+- RECEIPT
+  * uuid | receipt_id | PK
+  * uuid | order_id | FK
+  * string | receipt_no
+  * decimal | total_amount
+  * timestamp | issued_at
+  * jsonb | receipt_document
+- AUDIT_EVENT
+  * uuid | event_id | PK
+  * string | trace_id
+  * string | span_id
+  * uuid | session_id | FK
+  * uuid | actor_id | FK
+  * string | event_type
+  * string | severity
+  * timestamp | occurred_at
+  * jsonb | details
+- MANDATE_VERIFICATION_EVENT
+  * uuid | event_id | PK,FK
+  * uuid | mandate_id | FK
+  * string | verification_result
+  * string | failure_code
+- PAYMENT_STATUS_EVENT
+  * uuid | event_id | PK,FK
+  * uuid | txn_id | FK
+  * string | from_status
+  * string | to_status
+- SECURITY_REJECTION_EVENT
+  * uuid | event_id | PK,FK
+  * string | rejection_type
+  * uuid | related_mandate_id | FK
+  * uuid | related_txn_id | FK
+
+ALL NONEMPTY VALUES
+- kagMV3HWVPUTDfC1UCpw-1682 parent=kagMV3HWVPUTDfC1UCpw-1681 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1683 parent=kagMV3HWVPUTDfC1UCpw-1681 :: participant_id
+- kagMV3HWVPUTDfC1UCpw-1684 parent=kagMV3HWVPUTDfC1UCpw-1681 :: PK
+- kagMV3HWVPUTDfC1UCpw-1686 parent=kagMV3HWVPUTDfC1UCpw-1685 :: string
+- kagMV3HWVPUTDfC1UCpw-1687 parent=kagMV3HWVPUTDfC1UCpw-1685 :: display_name
+- kagMV3HWVPUTDfC1UCpw-1690 parent=kagMV3HWVPUTDfC1UCpw-1689 :: string
+- kagMV3HWVPUTDfC1UCpw-1691 parent=kagMV3HWVPUTDfC1UCpw-1689 :: participant_type
+- kagMV3HWVPUTDfC1UCpw-1694 parent=kagMV3HWVPUTDfC1UCpw-1693 :: string
+- kagMV3HWVPUTDfC1UCpw-1695 parent=kagMV3HWVPUTDfC1UCpw-1693 :: oidc_subject
+- kagMV3HWVPUTDfC1UCpw-1698 parent=kagMV3HWVPUTDfC1UCpw-1697 :: string
+- kagMV3HWVPUTDfC1UCpw-1699 parent=kagMV3HWVPUTDfC1UCpw-1697 :: status
+- kagMV3HWVPUTDfC1UCpw-1702 parent=kagMV3HWVPUTDfC1UCpw-1701 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-1703 parent=kagMV3HWVPUTDfC1UCpw-1701 :: created_at
+- kagMV3HWVPUTDfC1UCpw-1707 parent=kagMV3HWVPUTDfC1UCpw-1706 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1708 parent=kagMV3HWVPUTDfC1UCpw-1706 :: participant_id
+- kagMV3HWVPUTDfC1UCpw-1709 parent=kagMV3HWVPUTDfC1UCpw-1706 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-1711 parent=kagMV3HWVPUTDfC1UCpw-1710 :: string
+- kagMV3HWVPUTDfC1UCpw-1712 parent=kagMV3HWVPUTDfC1UCpw-1710 :: email
+- kagMV3HWVPUTDfC1UCpw-1715 parent=kagMV3HWVPUTDfC1UCpw-1714 :: string
+- kagMV3HWVPUTDfC1UCpw-1716 parent=kagMV3HWVPUTDfC1UCpw-1714 :: full_name_composite
+- kagMV3HWVPUTDfC1UCpw-1719 parent=kagMV3HWVPUTDfC1UCpw-1718 :: string_array
+- kagMV3HWVPUTDfC1UCpw-1720 parent=kagMV3HWVPUTDfC1UCpw-1718 :: phone_multivalued
+- kagMV3HWVPUTDfC1UCpw-1723 parent=kagMV3HWVPUTDfC1UCpw-1722 :: string
+- kagMV3HWVPUTDfC1UCpw-1724 parent=kagMV3HWVPUTDfC1UCpw-1722 :: kyc_status
+- kagMV3HWVPUTDfC1UCpw-1728 parent=kagMV3HWVPUTDfC1UCpw-1727 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1729 parent=kagMV3HWVPUTDfC1UCpw-1727 :: participant_id
+- kagMV3HWVPUTDfC1UCpw-1730 parent=kagMV3HWVPUTDfC1UCpw-1727 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-1732 parent=kagMV3HWVPUTDfC1UCpw-1731 :: string
+- kagMV3HWVPUTDfC1UCpw-1733 parent=kagMV3HWVPUTDfC1UCpw-1731 :: agent_type
+- kagMV3HWVPUTDfC1UCpw-1736 parent=kagMV3HWVPUTDfC1UCpw-1735 :: string
+- kagMV3HWVPUTDfC1UCpw-1737 parent=kagMV3HWVPUTDfC1UCpw-1735 :: agent_card_url
+- kagMV3HWVPUTDfC1UCpw-1740 parent=kagMV3HWVPUTDfC1UCpw-1739 :: string
+- kagMV3HWVPUTDfC1UCpw-1741 parent=kagMV3HWVPUTDfC1UCpw-1739 :: version
+- kagMV3HWVPUTDfC1UCpw-1745 parent=kagMV3HWVPUTDfC1UCpw-1744 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1746 parent=kagMV3HWVPUTDfC1UCpw-1744 :: participant_id
+- kagMV3HWVPUTDfC1UCpw-1747 parent=kagMV3HWVPUTDfC1UCpw-1744 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-1749 parent=kagMV3HWVPUTDfC1UCpw-1748 :: string
+- kagMV3HWVPUTDfC1UCpw-1750 parent=kagMV3HWVPUTDfC1UCpw-1748 :: merchant_name
+- kagMV3HWVPUTDfC1UCpw-1753 parent=kagMV3HWVPUTDfC1UCpw-1752 :: string
+- kagMV3HWVPUTDfC1UCpw-1754 parent=kagMV3HWVPUTDfC1UCpw-1752 :: api_endpoint
+- kagMV3HWVPUTDfC1UCpw-1757 parent=kagMV3HWVPUTDfC1UCpw-1756 :: string
+- kagMV3HWVPUTDfC1UCpw-1758 parent=kagMV3HWVPUTDfC1UCpw-1756 :: tax_ref
+- kagMV3HWVPUTDfC1UCpw-1761 parent=kagMV3HWVPUTDfC1UCpw-1760 :: string
+- kagMV3HWVPUTDfC1UCpw-1762 parent=kagMV3HWVPUTDfC1UCpw-1760 :: address_composite
+- kagMV3HWVPUTDfC1UCpw-1766 parent=kagMV3HWVPUTDfC1UCpw-1765 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1767 parent=kagMV3HWVPUTDfC1UCpw-1765 :: key_id
+- kagMV3HWVPUTDfC1UCpw-1768 parent=kagMV3HWVPUTDfC1UCpw-1765 :: PK
+- kagMV3HWVPUTDfC1UCpw-1770 parent=kagMV3HWVPUTDfC1UCpw-1769 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1771 parent=kagMV3HWVPUTDfC1UCpw-1769 :: participant_id
+- kagMV3HWVPUTDfC1UCpw-1772 parent=kagMV3HWVPUTDfC1UCpw-1769 :: FK
+- kagMV3HWVPUTDfC1UCpw-1774 parent=kagMV3HWVPUTDfC1UCpw-1773 :: string
+- kagMV3HWVPUTDfC1UCpw-1775 parent=kagMV3HWVPUTDfC1UCpw-1773 :: public_key
+- kagMV3HWVPUTDfC1UCpw-1778 parent=kagMV3HWVPUTDfC1UCpw-1777 :: string
+- kagMV3HWVPUTDfC1UCpw-1779 parent=kagMV3HWVPUTDfC1UCpw-1777 :: algorithm
+- kagMV3HWVPUTDfC1UCpw-1782 parent=kagMV3HWVPUTDfC1UCpw-1781 :: string
+- kagMV3HWVPUTDfC1UCpw-1783 parent=kagMV3HWVPUTDfC1UCpw-1781 :: status
+- kagMV3HWVPUTDfC1UCpw-1786 parent=kagMV3HWVPUTDfC1UCpw-1785 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-1787 parent=kagMV3HWVPUTDfC1UCpw-1785 :: created_at
+- kagMV3HWVPUTDfC1UCpw-1790 parent=kagMV3HWVPUTDfC1UCpw-1789 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-1791 parent=kagMV3HWVPUTDfC1UCpw-1789 :: revoked_at
+- kagMV3HWVPUTDfC1UCpw-1795 parent=kagMV3HWVPUTDfC1UCpw-1794 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1796 parent=kagMV3HWVPUTDfC1UCpw-1794 :: vc_id
+- kagMV3HWVPUTDfC1UCpw-1797 parent=kagMV3HWVPUTDfC1UCpw-1794 :: PK
+- kagMV3HWVPUTDfC1UCpw-1799 parent=kagMV3HWVPUTDfC1UCpw-1798 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1800 parent=kagMV3HWVPUTDfC1UCpw-1798 :: participant_id
+- kagMV3HWVPUTDfC1UCpw-1801 parent=kagMV3HWVPUTDfC1UCpw-1798 :: FK
+- kagMV3HWVPUTDfC1UCpw-1803 parent=kagMV3HWVPUTDfC1UCpw-1802 :: string
+- kagMV3HWVPUTDfC1UCpw-1804 parent=kagMV3HWVPUTDfC1UCpw-1802 :: credential_type
+- kagMV3HWVPUTDfC1UCpw-1807 parent=kagMV3HWVPUTDfC1UCpw-1806 :: string
+- kagMV3HWVPUTDfC1UCpw-1808 parent=kagMV3HWVPUTDfC1UCpw-1806 :: issuer
+- kagMV3HWVPUTDfC1UCpw-1811 parent=kagMV3HWVPUTDfC1UCpw-1810 :: jsonb
+- kagMV3HWVPUTDfC1UCpw-1812 parent=kagMV3HWVPUTDfC1UCpw-1810 :: vc_document
+- kagMV3HWVPUTDfC1UCpw-1815 parent=kagMV3HWVPUTDfC1UCpw-1814 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-1816 parent=kagMV3HWVPUTDfC1UCpw-1814 :: issued_at
+- kagMV3HWVPUTDfC1UCpw-1819 parent=kagMV3HWVPUTDfC1UCpw-1818 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-1820 parent=kagMV3HWVPUTDfC1UCpw-1818 :: expires_at
+- kagMV3HWVPUTDfC1UCpw-1823 parent=kagMV3HWVPUTDfC1UCpw-1822 :: string
+- kagMV3HWVPUTDfC1UCpw-1824 parent=kagMV3HWVPUTDfC1UCpw-1822 :: status
+- kagMV3HWVPUTDfC1UCpw-1828 parent=kagMV3HWVPUTDfC1UCpw-1827 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1829 parent=kagMV3HWVPUTDfC1UCpw-1827 :: wallet_id
+- kagMV3HWVPUTDfC1UCpw-1830 parent=kagMV3HWVPUTDfC1UCpw-1827 :: PK
+- kagMV3HWVPUTDfC1UCpw-1832 parent=kagMV3HWVPUTDfC1UCpw-1831 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1833 parent=kagMV3HWVPUTDfC1UCpw-1831 :: user_id
+- kagMV3HWVPUTDfC1UCpw-1834 parent=kagMV3HWVPUTDfC1UCpw-1831 :: FK
+- kagMV3HWVPUTDfC1UCpw-1836 parent=kagMV3HWVPUTDfC1UCpw-1835 :: string
+- kagMV3HWVPUTDfC1UCpw-1837 parent=kagMV3HWVPUTDfC1UCpw-1835 :: status
+- kagMV3HWVPUTDfC1UCpw-1840 parent=kagMV3HWVPUTDfC1UCpw-1839 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-1841 parent=kagMV3HWVPUTDfC1UCpw-1839 :: created_at
+- kagMV3HWVPUTDfC1UCpw-1845 parent=kagMV3HWVPUTDfC1UCpw-1844 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1846 parent=kagMV3HWVPUTDfC1UCpw-1844 :: wallet_id
+- kagMV3HWVPUTDfC1UCpw-1847 parent=kagMV3HWVPUTDfC1UCpw-1844 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-1849 parent=kagMV3HWVPUTDfC1UCpw-1848 :: int
+- kagMV3HWVPUTDfC1UCpw-1850 parent=kagMV3HWVPUTDfC1UCpw-1848 :: method_no
+- kagMV3HWVPUTDfC1UCpw-1851 parent=kagMV3HWVPUTDfC1UCpw-1848 :: PK
+- kagMV3HWVPUTDfC1UCpw-1853 parent=kagMV3HWVPUTDfC1UCpw-1852 :: string
+- kagMV3HWVPUTDfC1UCpw-1854 parent=kagMV3HWVPUTDfC1UCpw-1852 :: method_type
+- kagMV3HWVPUTDfC1UCpw-1857 parent=kagMV3HWVPUTDfC1UCpw-1856 :: string
+- kagMV3HWVPUTDfC1UCpw-1858 parent=kagMV3HWVPUTDfC1UCpw-1856 :: network
+- kagMV3HWVPUTDfC1UCpw-1861 parent=kagMV3HWVPUTDfC1UCpw-1860 :: string
+- kagMV3HWVPUTDfC1UCpw-1862 parent=kagMV3HWVPUTDfC1UCpw-1860 :: token_ref
+- kagMV3HWVPUTDfC1UCpw-1865 parent=kagMV3HWVPUTDfC1UCpw-1864 :: string
+- kagMV3HWVPUTDfC1UCpw-1866 parent=kagMV3HWVPUTDfC1UCpw-1864 :: last4
+- kagMV3HWVPUTDfC1UCpw-1869 parent=kagMV3HWVPUTDfC1UCpw-1868 :: int
+- kagMV3HWVPUTDfC1UCpw-1870 parent=kagMV3HWVPUTDfC1UCpw-1868 :: expiry_month
+- kagMV3HWVPUTDfC1UCpw-1873 parent=kagMV3HWVPUTDfC1UCpw-1872 :: int
+- kagMV3HWVPUTDfC1UCpw-1874 parent=kagMV3HWVPUTDfC1UCpw-1872 :: expiry_year
+- kagMV3HWVPUTDfC1UCpw-1877 parent=kagMV3HWVPUTDfC1UCpw-1876 :: boolean
+- kagMV3HWVPUTDfC1UCpw-1878 parent=kagMV3HWVPUTDfC1UCpw-1876 :: is_default
+- kagMV3HWVPUTDfC1UCpw-1881 parent=kagMV3HWVPUTDfC1UCpw-1880 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1882 parent=kagMV3HWVPUTDfC1UCpw-1880 :: account_id
+- kagMV3HWVPUTDfC1UCpw-1883 parent=kagMV3HWVPUTDfC1UCpw-1880 :: FK
+- kagMV3HWVPUTDfC1UCpw-1886 parent=kagMV3HWVPUTDfC1UCpw-1885 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1887 parent=kagMV3HWVPUTDfC1UCpw-1885 :: account_id
+- kagMV3HWVPUTDfC1UCpw-1888 parent=kagMV3HWVPUTDfC1UCpw-1885 :: PK
+- kagMV3HWVPUTDfC1UCpw-1890 parent=kagMV3HWVPUTDfC1UCpw-1889 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1891 parent=kagMV3HWVPUTDfC1UCpw-1889 :: user_id
+- kagMV3HWVPUTDfC1UCpw-1892 parent=kagMV3HWVPUTDfC1UCpw-1889 :: FK
+- kagMV3HWVPUTDfC1UCpw-1894 parent=kagMV3HWVPUTDfC1UCpw-1893 :: string
+- kagMV3HWVPUTDfC1UCpw-1895 parent=kagMV3HWVPUTDfC1UCpw-1893 :: account_no
+- kagMV3HWVPUTDfC1UCpw-1898 parent=kagMV3HWVPUTDfC1UCpw-1897 :: decimal
+- kagMV3HWVPUTDfC1UCpw-1899 parent=kagMV3HWVPUTDfC1UCpw-1897 :: balance
+- kagMV3HWVPUTDfC1UCpw-1902 parent=kagMV3HWVPUTDfC1UCpw-1901 :: decimal
+- kagMV3HWVPUTDfC1UCpw-1903 parent=kagMV3HWVPUTDfC1UCpw-1901 :: daily_limit
+- kagMV3HWVPUTDfC1UCpw-1906 parent=kagMV3HWVPUTDfC1UCpw-1905 :: decimal
+- kagMV3HWVPUTDfC1UCpw-1907 parent=kagMV3HWVPUTDfC1UCpw-1905 :: per_txn_limit
+- kagMV3HWVPUTDfC1UCpw-1910 parent=kagMV3HWVPUTDfC1UCpw-1909 :: string
+- kagMV3HWVPUTDfC1UCpw-1911 parent=kagMV3HWVPUTDfC1UCpw-1909 :: currency
+- kagMV3HWVPUTDfC1UCpw-1914 parent=kagMV3HWVPUTDfC1UCpw-1913 :: string
+- kagMV3HWVPUTDfC1UCpw-1915 parent=kagMV3HWVPUTDfC1UCpw-1913 :: status
+- kagMV3HWVPUTDfC1UCpw-1919 parent=kagMV3HWVPUTDfC1UCpw-1918 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1920 parent=kagMV3HWVPUTDfC1UCpw-1918 :: product_id
+- kagMV3HWVPUTDfC1UCpw-1921 parent=kagMV3HWVPUTDfC1UCpw-1918 :: PK
+- kagMV3HWVPUTDfC1UCpw-1923 parent=kagMV3HWVPUTDfC1UCpw-1922 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1924 parent=kagMV3HWVPUTDfC1UCpw-1922 :: merchant_id
+- kagMV3HWVPUTDfC1UCpw-1925 parent=kagMV3HWVPUTDfC1UCpw-1922 :: FK
+- kagMV3HWVPUTDfC1UCpw-1927 parent=kagMV3HWVPUTDfC1UCpw-1926 :: string
+- kagMV3HWVPUTDfC1UCpw-1928 parent=kagMV3HWVPUTDfC1UCpw-1926 :: sku
+- kagMV3HWVPUTDfC1UCpw-1931 parent=kagMV3HWVPUTDfC1UCpw-1930 :: string
+- kagMV3HWVPUTDfC1UCpw-1932 parent=kagMV3HWVPUTDfC1UCpw-1930 :: name
+- kagMV3HWVPUTDfC1UCpw-1935 parent=kagMV3HWVPUTDfC1UCpw-1934 :: string
+- kagMV3HWVPUTDfC1UCpw-1936 parent=kagMV3HWVPUTDfC1UCpw-1934 :: description
+- kagMV3HWVPUTDfC1UCpw-1939 parent=kagMV3HWVPUTDfC1UCpw-1938 :: decimal
+- kagMV3HWVPUTDfC1UCpw-1940 parent=kagMV3HWVPUTDfC1UCpw-1938 :: unit_price
+- kagMV3HWVPUTDfC1UCpw-1943 parent=kagMV3HWVPUTDfC1UCpw-1942 :: string
+- kagMV3HWVPUTDfC1UCpw-1944 parent=kagMV3HWVPUTDfC1UCpw-1942 :: currency
+- kagMV3HWVPUTDfC1UCpw-1947 parent=kagMV3HWVPUTDfC1UCpw-1946 :: string_array
+- kagMV3HWVPUTDfC1UCpw-1948 parent=kagMV3HWVPUTDfC1UCpw-1946 :: categories_multivalued
+- kagMV3HWVPUTDfC1UCpw-1951 parent=kagMV3HWVPUTDfC1UCpw-1950 :: boolean
+- kagMV3HWVPUTDfC1UCpw-1952 parent=kagMV3HWVPUTDfC1UCpw-1950 :: active
+- kagMV3HWVPUTDfC1UCpw-1956 parent=kagMV3HWVPUTDfC1UCpw-1955 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1957 parent=kagMV3HWVPUTDfC1UCpw-1955 :: product_id
+- kagMV3HWVPUTDfC1UCpw-1958 parent=kagMV3HWVPUTDfC1UCpw-1955 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-1960 parent=kagMV3HWVPUTDfC1UCpw-1959 :: string
+- kagMV3HWVPUTDfC1UCpw-1961 parent=kagMV3HWVPUTDfC1UCpw-1959 :: warehouse_code
+- kagMV3HWVPUTDfC1UCpw-1962 parent=kagMV3HWVPUTDfC1UCpw-1959 :: PK
+- kagMV3HWVPUTDfC1UCpw-1964 parent=kagMV3HWVPUTDfC1UCpw-1963 :: int
+- kagMV3HWVPUTDfC1UCpw-1965 parent=kagMV3HWVPUTDfC1UCpw-1963 :: quantity_on_hand
+- kagMV3HWVPUTDfC1UCpw-1968 parent=kagMV3HWVPUTDfC1UCpw-1967 :: int
+- kagMV3HWVPUTDfC1UCpw-1969 parent=kagMV3HWVPUTDfC1UCpw-1967 :: quantity_reserved
+- kagMV3HWVPUTDfC1UCpw-1972 parent=kagMV3HWVPUTDfC1UCpw-1971 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-1973 parent=kagMV3HWVPUTDfC1UCpw-1971 :: updated_at
+- kagMV3HWVPUTDfC1UCpw-1977 parent=kagMV3HWVPUTDfC1UCpw-1976 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1978 parent=kagMV3HWVPUTDfC1UCpw-1976 :: session_id
+- kagMV3HWVPUTDfC1UCpw-1979 parent=kagMV3HWVPUTDfC1UCpw-1976 :: PK
+- kagMV3HWVPUTDfC1UCpw-1981 parent=kagMV3HWVPUTDfC1UCpw-1980 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1982 parent=kagMV3HWVPUTDfC1UCpw-1980 :: user_id
+- kagMV3HWVPUTDfC1UCpw-1983 parent=kagMV3HWVPUTDfC1UCpw-1980 :: FK
+- kagMV3HWVPUTDfC1UCpw-1985 parent=kagMV3HWVPUTDfC1UCpw-1984 :: uuid
+- kagMV3HWVPUTDfC1UCpw-1986 parent=kagMV3HWVPUTDfC1UCpw-1984 :: agent_id
+- kagMV3HWVPUTDfC1UCpw-1987 parent=kagMV3HWVPUTDfC1UCpw-1984 :: FK
+- kagMV3HWVPUTDfC1UCpw-1989 parent=kagMV3HWVPUTDfC1UCpw-1988 :: string
+- kagMV3HWVPUTDfC1UCpw-1990 parent=kagMV3HWVPUTDfC1UCpw-1988 :: trace_id
+- kagMV3HWVPUTDfC1UCpw-1993 parent=kagMV3HWVPUTDfC1UCpw-1992 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-1994 parent=kagMV3HWVPUTDfC1UCpw-1992 :: started_at
+- kagMV3HWVPUTDfC1UCpw-1997 parent=kagMV3HWVPUTDfC1UCpw-1996 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-1998 parent=kagMV3HWVPUTDfC1UCpw-1996 :: ended_at
+- kagMV3HWVPUTDfC1UCpw-2001 parent=kagMV3HWVPUTDfC1UCpw-2000 :: string
+- kagMV3HWVPUTDfC1UCpw-2002 parent=kagMV3HWVPUTDfC1UCpw-2000 :: status
+- kagMV3HWVPUTDfC1UCpw-2006 parent=kagMV3HWVPUTDfC1UCpw-2005 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2007 parent=kagMV3HWVPUTDfC1UCpw-2005 :: session_id
+- kagMV3HWVPUTDfC1UCpw-2008 parent=kagMV3HWVPUTDfC1UCpw-2005 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-2010 parent=kagMV3HWVPUTDfC1UCpw-2009 :: int
+- kagMV3HWVPUTDfC1UCpw-2011 parent=kagMV3HWVPUTDfC1UCpw-2009 :: message_seq
+- kagMV3HWVPUTDfC1UCpw-2012 parent=kagMV3HWVPUTDfC1UCpw-2009 :: PK
+- kagMV3HWVPUTDfC1UCpw-2014 parent=kagMV3HWVPUTDfC1UCpw-2013 :: string
+- kagMV3HWVPUTDfC1UCpw-2015 parent=kagMV3HWVPUTDfC1UCpw-2013 :: role
+- kagMV3HWVPUTDfC1UCpw-2018 parent=kagMV3HWVPUTDfC1UCpw-2017 :: string
+- kagMV3HWVPUTDfC1UCpw-2019 parent=kagMV3HWVPUTDfC1UCpw-2017 :: content
+- kagMV3HWVPUTDfC1UCpw-2022 parent=kagMV3HWVPUTDfC1UCpw-2021 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2023 parent=kagMV3HWVPUTDfC1UCpw-2021 :: sent_at
+- kagMV3HWVPUTDfC1UCpw-2027 parent=kagMV3HWVPUTDfC1UCpw-2026 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2028 parent=kagMV3HWVPUTDfC1UCpw-2026 :: cart_id
+- kagMV3HWVPUTDfC1UCpw-2029 parent=kagMV3HWVPUTDfC1UCpw-2026 :: PK
+- kagMV3HWVPUTDfC1UCpw-2031 parent=kagMV3HWVPUTDfC1UCpw-2030 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2032 parent=kagMV3HWVPUTDfC1UCpw-2030 :: session_id
+- kagMV3HWVPUTDfC1UCpw-2033 parent=kagMV3HWVPUTDfC1UCpw-2030 :: FK
+- kagMV3HWVPUTDfC1UCpw-2035 parent=kagMV3HWVPUTDfC1UCpw-2034 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2036 parent=kagMV3HWVPUTDfC1UCpw-2034 :: merchant_id
+- kagMV3HWVPUTDfC1UCpw-2037 parent=kagMV3HWVPUTDfC1UCpw-2034 :: FK
+- kagMV3HWVPUTDfC1UCpw-2039 parent=kagMV3HWVPUTDfC1UCpw-2038 :: decimal
+- kagMV3HWVPUTDfC1UCpw-2040 parent=kagMV3HWVPUTDfC1UCpw-2038 :: total_amount
+- kagMV3HWVPUTDfC1UCpw-2043 parent=kagMV3HWVPUTDfC1UCpw-2042 :: string
+- kagMV3HWVPUTDfC1UCpw-2044 parent=kagMV3HWVPUTDfC1UCpw-2042 :: currency
+- kagMV3HWVPUTDfC1UCpw-2047 parent=kagMV3HWVPUTDfC1UCpw-2046 :: string
+- kagMV3HWVPUTDfC1UCpw-2048 parent=kagMV3HWVPUTDfC1UCpw-2046 :: status
+- kagMV3HWVPUTDfC1UCpw-2051 parent=kagMV3HWVPUTDfC1UCpw-2050 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2052 parent=kagMV3HWVPUTDfC1UCpw-2050 :: created_at
+- kagMV3HWVPUTDfC1UCpw-2055 parent=kagMV3HWVPUTDfC1UCpw-2054 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2056 parent=kagMV3HWVPUTDfC1UCpw-2054 :: expires_at
+- kagMV3HWVPUTDfC1UCpw-2059 parent=kagMV3HWVPUTDfC1UCpw-2058 :: string
+- kagMV3HWVPUTDfC1UCpw-2060 parent=kagMV3HWVPUTDfC1UCpw-2058 :: merchant_signature
+- kagMV3HWVPUTDfC1UCpw-2064 parent=kagMV3HWVPUTDfC1UCpw-2063 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2065 parent=kagMV3HWVPUTDfC1UCpw-2063 :: cart_id
+- kagMV3HWVPUTDfC1UCpw-2066 parent=kagMV3HWVPUTDfC1UCpw-2063 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-2068 parent=kagMV3HWVPUTDfC1UCpw-2067 :: int
+- kagMV3HWVPUTDfC1UCpw-2069 parent=kagMV3HWVPUTDfC1UCpw-2067 :: line_no
+- kagMV3HWVPUTDfC1UCpw-2070 parent=kagMV3HWVPUTDfC1UCpw-2067 :: PK
+- kagMV3HWVPUTDfC1UCpw-2072 parent=kagMV3HWVPUTDfC1UCpw-2071 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2073 parent=kagMV3HWVPUTDfC1UCpw-2071 :: product_id
+- kagMV3HWVPUTDfC1UCpw-2074 parent=kagMV3HWVPUTDfC1UCpw-2071 :: FK
+- kagMV3HWVPUTDfC1UCpw-2076 parent=kagMV3HWVPUTDfC1UCpw-2075 :: int
+- kagMV3HWVPUTDfC1UCpw-2077 parent=kagMV3HWVPUTDfC1UCpw-2075 :: quantity
+- kagMV3HWVPUTDfC1UCpw-2080 parent=kagMV3HWVPUTDfC1UCpw-2079 :: decimal
+- kagMV3HWVPUTDfC1UCpw-2081 parent=kagMV3HWVPUTDfC1UCpw-2079 :: unit_price_snapshot
+- kagMV3HWVPUTDfC1UCpw-2084 parent=kagMV3HWVPUTDfC1UCpw-2083 :: decimal
+- kagMV3HWVPUTDfC1UCpw-2085 parent=kagMV3HWVPUTDfC1UCpw-2083 :: line_total
+- kagMV3HWVPUTDfC1UCpw-2089 parent=kagMV3HWVPUTDfC1UCpw-2088 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2090 parent=kagMV3HWVPUTDfC1UCpw-2088 :: mandate_id
+- kagMV3HWVPUTDfC1UCpw-2091 parent=kagMV3HWVPUTDfC1UCpw-2088 :: PK
+- kagMV3HWVPUTDfC1UCpw-2093 parent=kagMV3HWVPUTDfC1UCpw-2092 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2094 parent=kagMV3HWVPUTDfC1UCpw-2092 :: session_id
+- kagMV3HWVPUTDfC1UCpw-2095 parent=kagMV3HWVPUTDfC1UCpw-2092 :: FK
+- kagMV3HWVPUTDfC1UCpw-2097 parent=kagMV3HWVPUTDfC1UCpw-2096 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2098 parent=kagMV3HWVPUTDfC1UCpw-2096 :: issuer_id
+- kagMV3HWVPUTDfC1UCpw-2099 parent=kagMV3HWVPUTDfC1UCpw-2096 :: FK
+- kagMV3HWVPUTDfC1UCpw-2101 parent=kagMV3HWVPUTDfC1UCpw-2100 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2102 parent=kagMV3HWVPUTDfC1UCpw-2100 :: parent_mandate_id
+- kagMV3HWVPUTDfC1UCpw-2103 parent=kagMV3HWVPUTDfC1UCpw-2100 :: FK
+- kagMV3HWVPUTDfC1UCpw-2105 parent=kagMV3HWVPUTDfC1UCpw-2104 :: string
+- kagMV3HWVPUTDfC1UCpw-2106 parent=kagMV3HWVPUTDfC1UCpw-2104 :: mandate_type
+- kagMV3HWVPUTDfC1UCpw-2109 parent=kagMV3HWVPUTDfC1UCpw-2108 :: jsonb
+- kagMV3HWVPUTDfC1UCpw-2110 parent=kagMV3HWVPUTDfC1UCpw-2108 :: payload
+- kagMV3HWVPUTDfC1UCpw-2113 parent=kagMV3HWVPUTDfC1UCpw-2112 :: string
+- kagMV3HWVPUTDfC1UCpw-2114 parent=kagMV3HWVPUTDfC1UCpw-2112 :: payload_hash
+- kagMV3HWVPUTDfC1UCpw-2117 parent=kagMV3HWVPUTDfC1UCpw-2116 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2118 parent=kagMV3HWVPUTDfC1UCpw-2116 :: issued_at
+- kagMV3HWVPUTDfC1UCpw-2121 parent=kagMV3HWVPUTDfC1UCpw-2120 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2122 parent=kagMV3HWVPUTDfC1UCpw-2120 :: expires_at
+- kagMV3HWVPUTDfC1UCpw-2125 parent=kagMV3HWVPUTDfC1UCpw-2124 :: string
+- kagMV3HWVPUTDfC1UCpw-2126 parent=kagMV3HWVPUTDfC1UCpw-2124 :: status
+- kagMV3HWVPUTDfC1UCpw-2130 parent=kagMV3HWVPUTDfC1UCpw-2129 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2131 parent=kagMV3HWVPUTDfC1UCpw-2129 :: mandate_id
+- kagMV3HWVPUTDfC1UCpw-2132 parent=kagMV3HWVPUTDfC1UCpw-2129 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-2134 parent=kagMV3HWVPUTDfC1UCpw-2133 :: string
+- kagMV3HWVPUTDfC1UCpw-2135 parent=kagMV3HWVPUTDfC1UCpw-2133 :: natural_language_description
+- kagMV3HWVPUTDfC1UCpw-2138 parent=kagMV3HWVPUTDfC1UCpw-2137 :: decimal
+- kagMV3HWVPUTDfC1UCpw-2139 parent=kagMV3HWVPUTDfC1UCpw-2137 :: max_amount
+- kagMV3HWVPUTDfC1UCpw-2142 parent=kagMV3HWVPUTDfC1UCpw-2141 :: string
+- kagMV3HWVPUTDfC1UCpw-2143 parent=kagMV3HWVPUTDfC1UCpw-2141 :: currency
+- kagMV3HWVPUTDfC1UCpw-2146 parent=kagMV3HWVPUTDfC1UCpw-2145 :: string_array
+- kagMV3HWVPUTDfC1UCpw-2147 parent=kagMV3HWVPUTDfC1UCpw-2145 :: allowed_merchants
+- kagMV3HWVPUTDfC1UCpw-2150 parent=kagMV3HWVPUTDfC1UCpw-2149 :: string_array
+- kagMV3HWVPUTDfC1UCpw-2151 parent=kagMV3HWVPUTDfC1UCpw-2149 :: allowed_skus
+- kagMV3HWVPUTDfC1UCpw-2154 parent=kagMV3HWVPUTDfC1UCpw-2153 :: boolean
+- kagMV3HWVPUTDfC1UCpw-2155 parent=kagMV3HWVPUTDfC1UCpw-2153 :: requires_refundability
+- kagMV3HWVPUTDfC1UCpw-2158 parent=kagMV3HWVPUTDfC1UCpw-2157 :: string
+- kagMV3HWVPUTDfC1UCpw-2159 parent=kagMV3HWVPUTDfC1UCpw-2157 :: mode
+- kagMV3HWVPUTDfC1UCpw-2163 parent=kagMV3HWVPUTDfC1UCpw-2162 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2164 parent=kagMV3HWVPUTDfC1UCpw-2162 :: mandate_id
+- kagMV3HWVPUTDfC1UCpw-2165 parent=kagMV3HWVPUTDfC1UCpw-2162 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-2167 parent=kagMV3HWVPUTDfC1UCpw-2166 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2168 parent=kagMV3HWVPUTDfC1UCpw-2166 :: cart_id
+- kagMV3HWVPUTDfC1UCpw-2169 parent=kagMV3HWVPUTDfC1UCpw-2166 :: FK
+- kagMV3HWVPUTDfC1UCpw-2171 parent=kagMV3HWVPUTDfC1UCpw-2170 :: string
+- kagMV3HWVPUTDfC1UCpw-2172 parent=kagMV3HWVPUTDfC1UCpw-2170 :: cart_hash
+- kagMV3HWVPUTDfC1UCpw-2175 parent=kagMV3HWVPUTDfC1UCpw-2174 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2176 parent=kagMV3HWVPUTDfC1UCpw-2174 :: merchant_signature_id
+- kagMV3HWVPUTDfC1UCpw-2177 parent=kagMV3HWVPUTDfC1UCpw-2174 :: FK
+- kagMV3HWVPUTDfC1UCpw-2179 parent=kagMV3HWVPUTDfC1UCpw-2178 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2180 parent=kagMV3HWVPUTDfC1UCpw-2178 :: user_approved_at
+- kagMV3HWVPUTDfC1UCpw-2184 parent=kagMV3HWVPUTDfC1UCpw-2183 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2185 parent=kagMV3HWVPUTDfC1UCpw-2183 :: mandate_id
+- kagMV3HWVPUTDfC1UCpw-2186 parent=kagMV3HWVPUTDfC1UCpw-2183 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-2188 parent=kagMV3HWVPUTDfC1UCpw-2187 :: decimal
+- kagMV3HWVPUTDfC1UCpw-2189 parent=kagMV3HWVPUTDfC1UCpw-2187 :: amount
+- kagMV3HWVPUTDfC1UCpw-2192 parent=kagMV3HWVPUTDfC1UCpw-2191 :: string
+- kagMV3HWVPUTDfC1UCpw-2193 parent=kagMV3HWVPUTDfC1UCpw-2191 :: currency
+- kagMV3HWVPUTDfC1UCpw-2196 parent=kagMV3HWVPUTDfC1UCpw-2195 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2197 parent=kagMV3HWVPUTDfC1UCpw-2195 :: wallet_id
+- kagMV3HWVPUTDfC1UCpw-2198 parent=kagMV3HWVPUTDfC1UCpw-2195 :: FK
+- kagMV3HWVPUTDfC1UCpw-2200 parent=kagMV3HWVPUTDfC1UCpw-2199 :: int
+- kagMV3HWVPUTDfC1UCpw-2201 parent=kagMV3HWVPUTDfC1UCpw-2199 :: method_no
+- kagMV3HWVPUTDfC1UCpw-2202 parent=kagMV3HWVPUTDfC1UCpw-2199 :: FK
+- kagMV3HWVPUTDfC1UCpw-2204 parent=kagMV3HWVPUTDfC1UCpw-2203 :: boolean
+- kagMV3HWVPUTDfC1UCpw-2205 parent=kagMV3HWVPUTDfC1UCpw-2203 :: agent_presence_flag
+- kagMV3HWVPUTDfC1UCpw-2208 parent=kagMV3HWVPUTDfC1UCpw-2207 :: string
+- kagMV3HWVPUTDfC1UCpw-2209 parent=kagMV3HWVPUTDfC1UCpw-2207 :: transaction_modality
+- kagMV3HWVPUTDfC1UCpw-2212 parent=kagMV3HWVPUTDfC1UCpw-2211 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2213 parent=kagMV3HWVPUTDfC1UCpw-2211 :: cart_mandate_id
+- kagMV3HWVPUTDfC1UCpw-2214 parent=kagMV3HWVPUTDfC1UCpw-2211 :: FK
+- kagMV3HWVPUTDfC1UCpw-2217 parent=kagMV3HWVPUTDfC1UCpw-2216 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2218 parent=kagMV3HWVPUTDfC1UCpw-2216 :: signature_id
+- kagMV3HWVPUTDfC1UCpw-2219 parent=kagMV3HWVPUTDfC1UCpw-2216 :: PK
+- kagMV3HWVPUTDfC1UCpw-2221 parent=kagMV3HWVPUTDfC1UCpw-2220 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2222 parent=kagMV3HWVPUTDfC1UCpw-2220 :: mandate_id
+- kagMV3HWVPUTDfC1UCpw-2223 parent=kagMV3HWVPUTDfC1UCpw-2220 :: FK
+- kagMV3HWVPUTDfC1UCpw-2225 parent=kagMV3HWVPUTDfC1UCpw-2224 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2226 parent=kagMV3HWVPUTDfC1UCpw-2224 :: key_id
+- kagMV3HWVPUTDfC1UCpw-2227 parent=kagMV3HWVPUTDfC1UCpw-2224 :: FK
+- kagMV3HWVPUTDfC1UCpw-2229 parent=kagMV3HWVPUTDfC1UCpw-2228 :: string
+- kagMV3HWVPUTDfC1UCpw-2230 parent=kagMV3HWVPUTDfC1UCpw-2228 :: algorithm
+- kagMV3HWVPUTDfC1UCpw-2233 parent=kagMV3HWVPUTDfC1UCpw-2232 :: string
+- kagMV3HWVPUTDfC1UCpw-2234 parent=kagMV3HWVPUTDfC1UCpw-2232 :: signature_value
+- kagMV3HWVPUTDfC1UCpw-2237 parent=kagMV3HWVPUTDfC1UCpw-2236 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2238 parent=kagMV3HWVPUTDfC1UCpw-2236 :: signed_at
+- kagMV3HWVPUTDfC1UCpw-2242 parent=kagMV3HWVPUTDfC1UCpw-2241 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2243 parent=kagMV3HWVPUTDfC1UCpw-2241 :: txn_id
+- kagMV3HWVPUTDfC1UCpw-2244 parent=kagMV3HWVPUTDfC1UCpw-2241 :: PK
+- kagMV3HWVPUTDfC1UCpw-2246 parent=kagMV3HWVPUTDfC1UCpw-2245 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2247 parent=kagMV3HWVPUTDfC1UCpw-2245 :: payment_mandate_id
+- kagMV3HWVPUTDfC1UCpw-2248 parent=kagMV3HWVPUTDfC1UCpw-2245 :: FK
+- kagMV3HWVPUTDfC1UCpw-2250 parent=kagMV3HWVPUTDfC1UCpw-2249 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2251 parent=kagMV3HWVPUTDfC1UCpw-2249 :: account_id
+- kagMV3HWVPUTDfC1UCpw-2252 parent=kagMV3HWVPUTDfC1UCpw-2249 :: FK
+- kagMV3HWVPUTDfC1UCpw-2254 parent=kagMV3HWVPUTDfC1UCpw-2253 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2255 parent=kagMV3HWVPUTDfC1UCpw-2253 :: merchant_id
+- kagMV3HWVPUTDfC1UCpw-2256 parent=kagMV3HWVPUTDfC1UCpw-2253 :: FK
+- kagMV3HWVPUTDfC1UCpw-2258 parent=kagMV3HWVPUTDfC1UCpw-2257 :: decimal
+- kagMV3HWVPUTDfC1UCpw-2259 parent=kagMV3HWVPUTDfC1UCpw-2257 :: amount
+- kagMV3HWVPUTDfC1UCpw-2262 parent=kagMV3HWVPUTDfC1UCpw-2261 :: string
+- kagMV3HWVPUTDfC1UCpw-2263 parent=kagMV3HWVPUTDfC1UCpw-2261 :: currency
+- kagMV3HWVPUTDfC1UCpw-2266 parent=kagMV3HWVPUTDfC1UCpw-2265 :: string
+- kagMV3HWVPUTDfC1UCpw-2267 parent=kagMV3HWVPUTDfC1UCpw-2265 :: status
+- kagMV3HWVPUTDfC1UCpw-2270 parent=kagMV3HWVPUTDfC1UCpw-2269 :: string
+- kagMV3HWVPUTDfC1UCpw-2271 parent=kagMV3HWVPUTDfC1UCpw-2269 :: auth_code
+- kagMV3HWVPUTDfC1UCpw-2274 parent=kagMV3HWVPUTDfC1UCpw-2273 :: string
+- kagMV3HWVPUTDfC1UCpw-2275 parent=kagMV3HWVPUTDfC1UCpw-2273 :: decline_reason
+- kagMV3HWVPUTDfC1UCpw-2278 parent=kagMV3HWVPUTDfC1UCpw-2277 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2279 parent=kagMV3HWVPUTDfC1UCpw-2277 :: authorized_at
+- kagMV3HWVPUTDfC1UCpw-2283 parent=kagMV3HWVPUTDfC1UCpw-2282 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2284 parent=kagMV3HWVPUTDfC1UCpw-2282 :: entry_id
+- kagMV3HWVPUTDfC1UCpw-2285 parent=kagMV3HWVPUTDfC1UCpw-2282 :: PK
+- kagMV3HWVPUTDfC1UCpw-2287 parent=kagMV3HWVPUTDfC1UCpw-2286 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2288 parent=kagMV3HWVPUTDfC1UCpw-2286 :: account_id
+- kagMV3HWVPUTDfC1UCpw-2289 parent=kagMV3HWVPUTDfC1UCpw-2286 :: FK
+- kagMV3HWVPUTDfC1UCpw-2291 parent=kagMV3HWVPUTDfC1UCpw-2290 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2292 parent=kagMV3HWVPUTDfC1UCpw-2290 :: txn_id
+- kagMV3HWVPUTDfC1UCpw-2293 parent=kagMV3HWVPUTDfC1UCpw-2290 :: FK
+- kagMV3HWVPUTDfC1UCpw-2295 parent=kagMV3HWVPUTDfC1UCpw-2294 :: decimal
+- kagMV3HWVPUTDfC1UCpw-2296 parent=kagMV3HWVPUTDfC1UCpw-2294 :: amount
+- kagMV3HWVPUTDfC1UCpw-2299 parent=kagMV3HWVPUTDfC1UCpw-2298 :: decimal
+- kagMV3HWVPUTDfC1UCpw-2300 parent=kagMV3HWVPUTDfC1UCpw-2298 :: balance_after
+- kagMV3HWVPUTDfC1UCpw-2303 parent=kagMV3HWVPUTDfC1UCpw-2302 :: string
+- kagMV3HWVPUTDfC1UCpw-2304 parent=kagMV3HWVPUTDfC1UCpw-2302 :: entry_type
+- kagMV3HWVPUTDfC1UCpw-2307 parent=kagMV3HWVPUTDfC1UCpw-2306 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2308 parent=kagMV3HWVPUTDfC1UCpw-2306 :: created_at
+- kagMV3HWVPUTDfC1UCpw-2312 parent=kagMV3HWVPUTDfC1UCpw-2311 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2313 parent=kagMV3HWVPUTDfC1UCpw-2311 :: entry_id
+- kagMV3HWVPUTDfC1UCpw-2314 parent=kagMV3HWVPUTDfC1UCpw-2311 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-2316 parent=kagMV3HWVPUTDfC1UCpw-2315 :: string
+- kagMV3HWVPUTDfC1UCpw-2317 parent=kagMV3HWVPUTDfC1UCpw-2315 :: auth_code
+- kagMV3HWVPUTDfC1UCpw-2320 parent=kagMV3HWVPUTDfC1UCpw-2319 :: boolean
+- kagMV3HWVPUTDfC1UCpw-2321 parent=kagMV3HWVPUTDfC1UCpw-2319 :: hold_released
+- kagMV3HWVPUTDfC1UCpw-2324 parent=kagMV3HWVPUTDfC1UCpw-2323 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2325 parent=kagMV3HWVPUTDfC1UCpw-2323 :: merchant_id
+- kagMV3HWVPUTDfC1UCpw-2326 parent=kagMV3HWVPUTDfC1UCpw-2323 :: FK
+- kagMV3HWVPUTDfC1UCpw-2329 parent=kagMV3HWVPUTDfC1UCpw-2328 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2330 parent=kagMV3HWVPUTDfC1UCpw-2328 :: entry_id
+- kagMV3HWVPUTDfC1UCpw-2331 parent=kagMV3HWVPUTDfC1UCpw-2328 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-2333 parent=kagMV3HWVPUTDfC1UCpw-2332 :: string
+- kagMV3HWVPUTDfC1UCpw-2334 parent=kagMV3HWVPUTDfC1UCpw-2332 :: credit_reason
+- kagMV3HWVPUTDfC1UCpw-2337 parent=kagMV3HWVPUTDfC1UCpw-2336 :: string
+- kagMV3HWVPUTDfC1UCpw-2338 parent=kagMV3HWVPUTDfC1UCpw-2336 :: settlement_ref
+- kagMV3HWVPUTDfC1UCpw-2342 parent=kagMV3HWVPUTDfC1UCpw-2341 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2343 parent=kagMV3HWVPUTDfC1UCpw-2341 :: order_id
+- kagMV3HWVPUTDfC1UCpw-2344 parent=kagMV3HWVPUTDfC1UCpw-2341 :: PK
+- kagMV3HWVPUTDfC1UCpw-2346 parent=kagMV3HWVPUTDfC1UCpw-2345 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2347 parent=kagMV3HWVPUTDfC1UCpw-2345 :: cart_id
+- kagMV3HWVPUTDfC1UCpw-2348 parent=kagMV3HWVPUTDfC1UCpw-2345 :: FK
+- kagMV3HWVPUTDfC1UCpw-2350 parent=kagMV3HWVPUTDfC1UCpw-2349 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2351 parent=kagMV3HWVPUTDfC1UCpw-2349 :: txn_id
+- kagMV3HWVPUTDfC1UCpw-2352 parent=kagMV3HWVPUTDfC1UCpw-2349 :: FK
+- kagMV3HWVPUTDfC1UCpw-2354 parent=kagMV3HWVPUTDfC1UCpw-2353 :: string
+- kagMV3HWVPUTDfC1UCpw-2355 parent=kagMV3HWVPUTDfC1UCpw-2353 :: status
+- kagMV3HWVPUTDfC1UCpw-2358 parent=kagMV3HWVPUTDfC1UCpw-2357 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2359 parent=kagMV3HWVPUTDfC1UCpw-2357 :: placed_at
+- kagMV3HWVPUTDfC1UCpw-2363 parent=kagMV3HWVPUTDfC1UCpw-2362 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2364 parent=kagMV3HWVPUTDfC1UCpw-2362 :: receipt_id
+- kagMV3HWVPUTDfC1UCpw-2365 parent=kagMV3HWVPUTDfC1UCpw-2362 :: PK
+- kagMV3HWVPUTDfC1UCpw-2367 parent=kagMV3HWVPUTDfC1UCpw-2366 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2368 parent=kagMV3HWVPUTDfC1UCpw-2366 :: order_id
+- kagMV3HWVPUTDfC1UCpw-2369 parent=kagMV3HWVPUTDfC1UCpw-2366 :: FK
+- kagMV3HWVPUTDfC1UCpw-2371 parent=kagMV3HWVPUTDfC1UCpw-2370 :: string
+- kagMV3HWVPUTDfC1UCpw-2372 parent=kagMV3HWVPUTDfC1UCpw-2370 :: receipt_no
+- kagMV3HWVPUTDfC1UCpw-2375 parent=kagMV3HWVPUTDfC1UCpw-2374 :: decimal
+- kagMV3HWVPUTDfC1UCpw-2376 parent=kagMV3HWVPUTDfC1UCpw-2374 :: total_amount
+- kagMV3HWVPUTDfC1UCpw-2379 parent=kagMV3HWVPUTDfC1UCpw-2378 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2380 parent=kagMV3HWVPUTDfC1UCpw-2378 :: issued_at
+- kagMV3HWVPUTDfC1UCpw-2383 parent=kagMV3HWVPUTDfC1UCpw-2382 :: jsonb
+- kagMV3HWVPUTDfC1UCpw-2384 parent=kagMV3HWVPUTDfC1UCpw-2382 :: receipt_document
+- kagMV3HWVPUTDfC1UCpw-2388 parent=kagMV3HWVPUTDfC1UCpw-2387 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2389 parent=kagMV3HWVPUTDfC1UCpw-2387 :: event_id
+- kagMV3HWVPUTDfC1UCpw-2390 parent=kagMV3HWVPUTDfC1UCpw-2387 :: PK
+- kagMV3HWVPUTDfC1UCpw-2392 parent=kagMV3HWVPUTDfC1UCpw-2391 :: string
+- kagMV3HWVPUTDfC1UCpw-2393 parent=kagMV3HWVPUTDfC1UCpw-2391 :: trace_id
+- kagMV3HWVPUTDfC1UCpw-2396 parent=kagMV3HWVPUTDfC1UCpw-2395 :: string
+- kagMV3HWVPUTDfC1UCpw-2397 parent=kagMV3HWVPUTDfC1UCpw-2395 :: span_id
+- kagMV3HWVPUTDfC1UCpw-2400 parent=kagMV3HWVPUTDfC1UCpw-2399 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2401 parent=kagMV3HWVPUTDfC1UCpw-2399 :: session_id
+- kagMV3HWVPUTDfC1UCpw-2402 parent=kagMV3HWVPUTDfC1UCpw-2399 :: FK
+- kagMV3HWVPUTDfC1UCpw-2404 parent=kagMV3HWVPUTDfC1UCpw-2403 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2405 parent=kagMV3HWVPUTDfC1UCpw-2403 :: actor_id
+- kagMV3HWVPUTDfC1UCpw-2406 parent=kagMV3HWVPUTDfC1UCpw-2403 :: FK
+- kagMV3HWVPUTDfC1UCpw-2408 parent=kagMV3HWVPUTDfC1UCpw-2407 :: string
+- kagMV3HWVPUTDfC1UCpw-2409 parent=kagMV3HWVPUTDfC1UCpw-2407 :: event_type
+- kagMV3HWVPUTDfC1UCpw-2412 parent=kagMV3HWVPUTDfC1UCpw-2411 :: string
+- kagMV3HWVPUTDfC1UCpw-2413 parent=kagMV3HWVPUTDfC1UCpw-2411 :: severity
+- kagMV3HWVPUTDfC1UCpw-2416 parent=kagMV3HWVPUTDfC1UCpw-2415 :: timestamp
+- kagMV3HWVPUTDfC1UCpw-2417 parent=kagMV3HWVPUTDfC1UCpw-2415 :: occurred_at
+- kagMV3HWVPUTDfC1UCpw-2420 parent=kagMV3HWVPUTDfC1UCpw-2419 :: jsonb
+- kagMV3HWVPUTDfC1UCpw-2421 parent=kagMV3HWVPUTDfC1UCpw-2419 :: details
+- kagMV3HWVPUTDfC1UCpw-2425 parent=kagMV3HWVPUTDfC1UCpw-2424 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2426 parent=kagMV3HWVPUTDfC1UCpw-2424 :: event_id
+- kagMV3HWVPUTDfC1UCpw-2427 parent=kagMV3HWVPUTDfC1UCpw-2424 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-2429 parent=kagMV3HWVPUTDfC1UCpw-2428 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2430 parent=kagMV3HWVPUTDfC1UCpw-2428 :: mandate_id
+- kagMV3HWVPUTDfC1UCpw-2431 parent=kagMV3HWVPUTDfC1UCpw-2428 :: FK
+- kagMV3HWVPUTDfC1UCpw-2433 parent=kagMV3HWVPUTDfC1UCpw-2432 :: string
+- kagMV3HWVPUTDfC1UCpw-2434 parent=kagMV3HWVPUTDfC1UCpw-2432 :: verification_result
+- kagMV3HWVPUTDfC1UCpw-2437 parent=kagMV3HWVPUTDfC1UCpw-2436 :: string
+- kagMV3HWVPUTDfC1UCpw-2438 parent=kagMV3HWVPUTDfC1UCpw-2436 :: failure_code
+- kagMV3HWVPUTDfC1UCpw-2442 parent=kagMV3HWVPUTDfC1UCpw-2441 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2443 parent=kagMV3HWVPUTDfC1UCpw-2441 :: event_id
+- kagMV3HWVPUTDfC1UCpw-2444 parent=kagMV3HWVPUTDfC1UCpw-2441 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-2446 parent=kagMV3HWVPUTDfC1UCpw-2445 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2447 parent=kagMV3HWVPUTDfC1UCpw-2445 :: txn_id
+- kagMV3HWVPUTDfC1UCpw-2448 parent=kagMV3HWVPUTDfC1UCpw-2445 :: FK
+- kagMV3HWVPUTDfC1UCpw-2450 parent=kagMV3HWVPUTDfC1UCpw-2449 :: string
+- kagMV3HWVPUTDfC1UCpw-2451 parent=kagMV3HWVPUTDfC1UCpw-2449 :: from_status
+- kagMV3HWVPUTDfC1UCpw-2454 parent=kagMV3HWVPUTDfC1UCpw-2453 :: string
+- kagMV3HWVPUTDfC1UCpw-2455 parent=kagMV3HWVPUTDfC1UCpw-2453 :: to_status
+- kagMV3HWVPUTDfC1UCpw-2459 parent=kagMV3HWVPUTDfC1UCpw-2458 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2460 parent=kagMV3HWVPUTDfC1UCpw-2458 :: event_id
+- kagMV3HWVPUTDfC1UCpw-2461 parent=kagMV3HWVPUTDfC1UCpw-2458 :: PK,FK
+- kagMV3HWVPUTDfC1UCpw-2463 parent=kagMV3HWVPUTDfC1UCpw-2462 :: string
+- kagMV3HWVPUTDfC1UCpw-2464 parent=kagMV3HWVPUTDfC1UCpw-2462 :: rejection_type
+- kagMV3HWVPUTDfC1UCpw-2467 parent=kagMV3HWVPUTDfC1UCpw-2466 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2468 parent=kagMV3HWVPUTDfC1UCpw-2466 :: related_mandate_id
+- kagMV3HWVPUTDfC1UCpw-2469 parent=kagMV3HWVPUTDfC1UCpw-2466 :: FK
+- kagMV3HWVPUTDfC1UCpw-2471 parent=kagMV3HWVPUTDfC1UCpw-2470 :: uuid
+- kagMV3HWVPUTDfC1UCpw-2472 parent=kagMV3HWVPUTDfC1UCpw-2470 :: related_txn_id
+- kagMV3HWVPUTDfC1UCpw-2473 parent=kagMV3HWVPUTDfC1UCpw-2470 :: FK

@@ -1,0 +1,2602 @@
+[
+  {
+    "source_path": "C:\\Users\\USER\\Desktop\\30_AgentOps_Final Proposal.pdf",
+    "sha256": "d7c612ad4de1d1994d87cbc534431690ac01f3c9ddd2248479e402b3577fad89",
+    "format": ".pdf",
+    "pages": 10,
+    "signature_fields": 1,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d7c612ad4de1-30_AgentOps_Final Proposal.md",
+    "extracted_characters": 18248
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Desktop\\AgentOps - Requirement Analysis.pdf",
+    "sha256": "f45d3aaa0e148a2a77ad2f66958b8da53ce37ff1c550060480cc7a8dc71f0aeb",
+    "format": ".pdf",
+    "pages": 51,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/f45d3aaa0e14-AgentOps - Requirement Analysis.md",
+    "extracted_characters": 122972
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Desktop\\AgentOps_Group30_Interim_Report (1).pdf",
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda",
+    "format": ".pdf",
+    "pages": 94,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b67918f8e27b-AgentOps_Group30_Interim_Report (1).md",
+    "extracted_characters": 108864
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Desktop\\AgentOps_Team_30_AP2_Draft_Proposal.pdf",
+    "sha256": "281d8bf8e44ff7142ef8af0fc61e99b528efab455b713f89ff143f93ce8106a6",
+    "format": ".pdf",
+    "pages": 3,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/281d8bf8e44f-AgentOps_Team_30_AP2_Draft_Proposal.md",
+    "extracted_characters": 1225
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Desktop\\AgentPay_Nexus_Final_Proposal_30.pdf",
+    "sha256": "d0fa4690b459a45985248824d6c4ec1630557294dee63bf2e56748d0e589c0be",
+    "format": ".pdf",
+    "pages": 10,
+    "signature_fields": 1,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d0fa4690b459-AgentPay_Nexus_Final_Proposal_30.md",
+    "extracted_characters": 17080
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Desktop\\AgentPay_Nexus_Final_Proposal_30_Updated.pdf",
+    "sha256": "d7c612ad4de1d1994d87cbc534431690ac01f3c9ddd2248479e402b3577fad89",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d7c612ad4de1-30_AgentOps_Final Proposal.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Desktop\\AgentPay_Nexus_Interim_Report.pdf",
+    "sha256": "05344a156fb32701a3093b14c21d6d1f593b0679395136120498dab52b698151",
+    "format": ".pdf",
+    "pages": 91,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/05344a156fb3-AgentPay_Nexus_Interim_Report.md",
+    "extracted_characters": 101492
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Desktop\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (2) (3).pdf",
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b67918f8e27b-AgentOps_Group30_Interim_Report (1).md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Desktop\\Guidelines to Prepare the Interim Report.pdf",
+    "sha256": "7adb474853424fa09530e3f03b9528d3dbb107376ff0f1c8dccacd290fcf53d4",
+    "format": ".pdf",
+    "pages": 11,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7adb47485342-Guidelines to Prepare the Interim Report.md",
+    "extracted_characters": 12800
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\01_Conversational_Shopping_Agent\\01_Use_Case.pdf",
+    "sha256": "9381c49e069e343f10d469f44295fba21251e3946ca686079698a7b7a8faaaf3",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9381c49e069e-01_Use_Case.md",
+    "extracted_characters": 904
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\01_Conversational_Shopping_Agent\\02_ER.pdf",
+    "sha256": "2a4dbb783fcfbaaed7ea233dc90ad73b8ce29cdc28d1001689b42571ad97a43e",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/2a4dbb783fcf-02_ER.md",
+    "extracted_characters": 1249
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\01_Conversational_Shopping_Agent\\03_Activity.pdf",
+    "sha256": "0f907017e375f657789d783943f8fc8fafe0ff76caae9fd451e51736d18d4fee",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0f907017e375-03_Activity.md",
+    "extracted_characters": 1144
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\01_Conversational_Shopping_Agent\\04_Sequence.pdf",
+    "sha256": "566891107c2affd0920cd700e849cc930f806f653278d0c3cb507204037ee447",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/566891107c2a-04_Sequence.md",
+    "extracted_characters": 1203
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\01_Conversational_Shopping_Agent\\05_Class.pdf",
+    "sha256": "a9ea9111f29c36bb3768db62258bdd5024380275e19dc0616d1dabc72a88e002",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a9ea9111f29c-05_Class.md",
+    "extracted_characters": 1584
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\02_Merchant_and_Cart\\01_Use_Case.pdf",
+    "sha256": "a427374075f9108a481748690e16a752df7594b1f5ab84c2c47e3625833307e8",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a427374075f9-01_Use_Case.md",
+    "extracted_characters": 864
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\02_Merchant_and_Cart\\02_ER.pdf",
+    "sha256": "e8fa33c2494d8a07bbd40b80dd1d351025eed776e6145422ca1961f9cb5d3841",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e8fa33c2494d-02_ER.md",
+    "extracted_characters": 1445
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\02_Merchant_and_Cart\\03_Activity.pdf",
+    "sha256": "cb9603dbbcb7b1d05eeb0e0cbd76d66d654decf6c52d294dafdcd346f05b3550",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/cb9603dbbcb7-03_Activity.md",
+    "extracted_characters": 1532
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\02_Merchant_and_Cart\\04_Sequence.pdf",
+    "sha256": "6698abacadb7d59f63e895ad52efffb24075de00f7db5a3d0ce3f90527f5b035",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6698abacadb7-04_Sequence.md",
+    "extracted_characters": 1829
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\02_Merchant_and_Cart\\05_Class.pdf",
+    "sha256": "d6dac779295ce3ab6be871919105e416398e07cdded6eae6db548ccce6471e30",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d6dac779295c-05_Class.md",
+    "extracted_characters": 1761
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\03_Secure_Wallet_and_AP2_Mandates\\01_Use_Case.pdf",
+    "sha256": "6606d272efe5d5bfbb82e20b7f37bdbcfe1b5015e08ea65f7cfaa48a478f6154",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6606d272efe5-01_Use_Case.md",
+    "extracted_characters": 987
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\03_Secure_Wallet_and_AP2_Mandates\\02_ER.pdf",
+    "sha256": "01403c96267413706644f68bc25aaa1e2b2e92660979b194548ef961e48a84e4",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/01403c962674-02_ER.md",
+    "extracted_characters": 1730
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\03_Secure_Wallet_and_AP2_Mandates\\03_Activity.pdf",
+    "sha256": "fcba81abcdd22567d473f5eec462c1800e15e42f12aa6ce7d0956809902a0c63",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/fcba81abcdd2-03_Activity.md",
+    "extracted_characters": 1429
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\03_Secure_Wallet_and_AP2_Mandates\\04_Sequence.pdf",
+    "sha256": "d3a68b6a867cd34cf059689559df2203ab98bbd922cb300a230c38c791332a58",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d3a68b6a867c-04_Sequence.md",
+    "extracted_characters": 1889
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\03_Secure_Wallet_and_AP2_Mandates\\05_Class.pdf",
+    "sha256": "121a8b19fd32ab144894f578c16a9e9fa02fe7ffe3565455384ab3894af37ffe",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/121a8b19fd32-05_Class.md",
+    "extracted_characters": 1702
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\04_Audit_Transaction_and_Monitoring\\01_Use_Case.pdf",
+    "sha256": "c8a920d05bacef094ee862068b2ebc84173706dbf2994cbe153972b79f333e46",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c8a920d05bac-01_Use_Case.md",
+    "extracted_characters": 1006
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\04_Audit_Transaction_and_Monitoring\\02_ER.pdf",
+    "sha256": "0c227b53f9b3fe3f99c1f999961484df5d12f44993efb19c95823488fc9941fc",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0c227b53f9b3-02_ER.md",
+    "extracted_characters": 1393
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\04_Audit_Transaction_and_Monitoring\\03_Activity.pdf",
+    "sha256": "13ccafe6493d4964a1b8d752dec4b1a2eed7a3833ea89f1e4495cdb5d7509a37",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/13ccafe6493d-03_Activity.md",
+    "extracted_characters": 1123
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\04_Audit_Transaction_and_Monitoring\\04_Sequence.pdf",
+    "sha256": "bcb798a5d869ced0f5db40caabc5bd0916e0124b4408c7787adecbc9a1ad11f1",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/bcb798a5d869-04_Sequence.md",
+    "extracted_characters": 1078
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\04_Audit_Transaction_and_Monitoring\\05_Class.pdf",
+    "sha256": "6da3c0db8b38062abef2a97d20fee96135b887463177aaf3f974844829cd95e1",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6da3c0db8b38-05_Class.md",
+    "extracted_characters": 1625
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\05_Mock_Bank_and_Payment\\01_Use_Case.pdf",
+    "sha256": "ce8c80f329f922390befd8507b791ea32c5c18bb06f1c3ccdfbc04099d18e2b0",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ce8c80f329f9-01_Use_Case.md",
+    "extracted_characters": 829
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\05_Mock_Bank_and_Payment\\02_ER.pdf",
+    "sha256": "ba1018b8098ac01c99c87c2e4edfdb389d53972838570cf051b3b06a98392819",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ba1018b8098a-02_ER.md",
+    "extracted_characters": 1530
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\05_Mock_Bank_and_Payment\\03_Activity.pdf",
+    "sha256": "eb4867b16e785d0ee2d2ac6058b098261a50e00c334a6b7be121e4a0cc62f4f1",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/eb4867b16e78-03_Activity.md",
+    "extracted_characters": 1565
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\05_Mock_Bank_and_Payment\\04_Sequence.pdf",
+    "sha256": "becf5a7428f94090367f0e3a0213f33ea303b1067f5e685fc69d7726c6eb299d",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/becf5a7428f9-04_Sequence.md",
+    "extracted_characters": 1484
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\05_Mock_Bank_and_Payment\\05_Class.pdf",
+    "sha256": "a60347e8959c75760fbff34bc4a483148b5b2ac11f105b730c170e19b97ede8b",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a60347e8959c-05_Class.md",
+    "extracted_characters": 1604
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\All_25_Individual_Diagrams.pdf",
+    "sha256": "37a681cac940e3c652e94f2dbefc94f8ba3c297a8d0b25d2fd472824fd00dfd4",
+    "format": ".pdf",
+    "pages": 25,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/37a681cac940-All_25_Individual_Diagrams.md",
+    "extracted_characters": 34553
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\overall_review\\Overall_Class_Approval_Corrected.pdf",
+    "sha256": "a269a5c9111fc3796c7f57bf5b2e04e9d37f5e2eb879877fd9ba537318795885",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a269a5c9111f-Overall_Class_Approval_Corrected.md",
+    "extracted_characters": 4383
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\overall_review\\Overall_ER_Approval_Reference_Candidate.pdf",
+    "sha256": "1408ffc88813b2f71d83b34ea9890739b16f8e25fe4f07fdd2b61f37e0a5fe41",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/1408ffc88813-Overall_ER_Approval_Reference_Candidate.md",
+    "extracted_characters": 3357
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Academic_Submission\\overall_review\\Overall_Sequence_Approval_Corrected.pdf",
+    "sha256": "7e90cf42630a8bafabc725f9f005409212c7009b6bea4f18444203f091d5e241",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7e90cf42630a-Overall_Sequence_Approval_Corrected.md",
+    "extracted_characters": 2874
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\diagram_exports\\pdf\\Figure_C.10_Merchant_Class.pdf",
+    "sha256": "264e037ac36e65576933f26c78b97b544ac14eb07d7d1cf227465ff49bfccb1e",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/264e037ac36e-Figure_C.10_Merchant_Class.md",
+    "extracted_characters": 1797
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\diagram_exports\\pdf\\Figure_C.11_Wallet_Use_Case.pdf",
+    "sha256": "3b24a058ac6f7b84a9dc06bf9e19f5101dbc0e0b5ca1ed51ebf1732e63fa6b58",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/3b24a058ac6f-Figure_C.11_Wallet_Use_Case.md",
+    "extracted_characters": 1076
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\diagram_exports\\pdf\\Figure_C.13_Wallet_Activity.pdf",
+    "sha256": "476b0507a267d510551cbf1bf02fc2c4f263b9cc3faed441f70df7416c73e273",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/476b0507a267-Figure_C.13_Wallet_Activity.md",
+    "extracted_characters": 1646
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\diagram_exports\\pdf\\Figure_C.14_Wallet_Sequence.pdf",
+    "sha256": "e25cf38d26e58f5dc6a88b485a178bffba2f560bdbb528acb82cdceaf6bb01e8",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e25cf38d26e5-Figure_C.14_Wallet_Sequence.md",
+    "extracted_characters": 2138
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\diagram_exports\\pdf\\Figure_C.15_Wallet_Class.pdf",
+    "sha256": "de5df11179a1fc2f428b097a78277f6d361bc5f46e86e9b06a43e469fedeab0e",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/de5df11179a1-Figure_C.15_Wallet_Class.md",
+    "extracted_characters": 1793
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\diagram_exports\\pdf\\Figure_C.1_Shopping_Agent_Use_Case.pdf",
+    "sha256": "9c9ef23099bfec8e5793dc9a713c1e535ac229780ec20c273d0b4235c05f5ec9",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9c9ef23099bf-Figure_C.1_Shopping_Agent_Use_Case.md",
+    "extracted_characters": 1011
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\diagram_exports\\pdf\\Figure_C.3_Shopping_Agent_Activity.pdf",
+    "sha256": "9341611d219a5a0243e1a1abf3117338fb410878cfd7190bb8f3254f23b28b72",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9341611d219a-Figure_C.3_Shopping_Agent_Activity.md",
+    "extracted_characters": 1304
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\diagram_exports\\pdf\\Figure_C.4_Shopping_Agent_Sequence.pdf",
+    "sha256": "e9300e4a974bd55928c35008e7bc8aea7f39b571ad7701dff8c8fcea18426848",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e9300e4a974b-Figure_C.4_Shopping_Agent_Sequence.md",
+    "extracted_characters": 1405
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\diagram_exports\\pdf\\Figure_C.5_Shopping_Agent_Class.pdf",
+    "sha256": "d0a3d7d88e148667f3861cc0fe63fe3c8c499d7811b167aaf4e8dfab4153ca1b",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d0a3d7d88e14-Figure_C.5_Shopping_Agent_Class.md",
+    "extracted_characters": 1732
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\diagram_exports\\pdf\\Figure_C.8_Merchant_Activity.pdf",
+    "sha256": "edcd86da471fb5477f8c3a8ceebe8fcf95e5514f327509325d9571b08300e7bc",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/edcd86da471f-Figure_C.8_Merchant_Activity.md",
+    "extracted_characters": 1600
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\diagram_exports\\pdf\\Figure_C.9_Merchant_Sequence.pdf",
+    "sha256": "52a717520c681a5ac7a603554367177fb4ba10e6a40cd8310cb543480cd4128d",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/52a717520c68-Figure_C.9_Merchant_Sequence.md",
+    "extracted_characters": 1917
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\report\\AgentPay_Nexus_Interim_Report_AP2_Corrected.docx",
+    "sha256": "6821028f618d5042c1eb1e8e2f436067fcbd38ab7432040c4d1c9df7608da5d7",
+    "format": ".docx",
+    "embedded_media_files": 73,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6821028f618d-AgentPay_Nexus_Interim_Report_AP2_Corrected.md",
+    "extracted_characters": 92961
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_AP2_Corrected_Final\\report\\AgentPay_Nexus_Interim_Report_AP2_Corrected.pdf",
+    "sha256": "55c5e5aed79a7816dceaffb17796ad7fa2160172a7ede79bc6d80fecbcb11059",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/55c5e5aed79a-AgentPay_Nexus_Interim_Report_AP2_Corrected.md",
+    "extracted_characters": 102961
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Chapter_1_Targeted_Review\\AgentPay_Nexus_Interim_Report_Chapter_1_Review.docx",
+    "sha256": "9e2befb36a8ab1cc4fce9e59b04082fae0c31ba2a24375ec43e5d1ec6dba6f95",
+    "format": ".docx",
+    "embedded_media_files": 23,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9e2befb36a8a-AgentPay_Nexus_Interim_Report_Chapter_1_Review.md",
+    "extracted_characters": 97157
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Chapter_1_Targeted_Review\\Chapter_1_Review.pdf",
+    "sha256": "7c6816bddd0cdd53fe2d268ec91beab6bd4cdde69c3932ed4bb509a930a027ee",
+    "format": ".pdf",
+    "pages": 3,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7c6816bddd0c-Chapter_1_Review.md",
+    "extracted_characters": 5695
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Diagram_Descriptions\\AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.docx",
+    "sha256": "7d49621ada40ded30b2ec1e1fd6c84b97f03c3bcb9e1e8a6f8eda8fde8882bca",
+    "format": ".docx",
+    "embedded_media_files": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7d49621ada40-AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.md",
+    "extracted_characters": 32642
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Diagram_Descriptions\\AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.pdf",
+    "sha256": "301f327c3ab7fdcb135a23dfdd78e388be06bfdc7b27d0db356007519a886c44",
+    "format": ".pdf",
+    "pages": 19,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/301f327c3ab7-AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.md",
+    "extracted_characters": 34195
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\01_Conversational_Shopping_Agent\\01_Use_Case.pdf",
+    "sha256": "9381c49e069e343f10d469f44295fba21251e3946ca686079698a7b7a8faaaf3",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9381c49e069e-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\01_Conversational_Shopping_Agent\\02_ER.pdf",
+    "sha256": "2a4dbb783fcfbaaed7ea233dc90ad73b8ce29cdc28d1001689b42571ad97a43e",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/2a4dbb783fcf-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\01_Conversational_Shopping_Agent\\03_Activity.pdf",
+    "sha256": "0f907017e375f657789d783943f8fc8fafe0ff76caae9fd451e51736d18d4fee",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0f907017e375-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\01_Conversational_Shopping_Agent\\04_Sequence.pdf",
+    "sha256": "566891107c2affd0920cd700e849cc930f806f653278d0c3cb507204037ee447",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/566891107c2a-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\01_Conversational_Shopping_Agent\\05_Class.pdf",
+    "sha256": "a9ea9111f29c36bb3768db62258bdd5024380275e19dc0616d1dabc72a88e002",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a9ea9111f29c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\02_Merchant_and_Cart\\01_Use_Case.pdf",
+    "sha256": "fc5c477ea6a53f171bd316b02095ab2827d2786e067d0449517328035052bc99",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/fc5c477ea6a5-01_Use_Case.md",
+    "extracted_characters": 1046
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\02_Merchant_and_Cart\\02_ER.pdf",
+    "sha256": "e8fa33c2494d8a07bbd40b80dd1d351025eed776e6145422ca1961f9cb5d3841",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e8fa33c2494d-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\02_Merchant_and_Cart\\03_Activity.pdf",
+    "sha256": "cb9603dbbcb7b1d05eeb0e0cbd76d66d654decf6c52d294dafdcd346f05b3550",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/cb9603dbbcb7-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\02_Merchant_and_Cart\\04_Sequence.pdf",
+    "sha256": "6698abacadb7d59f63e895ad52efffb24075de00f7db5a3d0ce3f90527f5b035",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6698abacadb7-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\02_Merchant_and_Cart\\05_Class.pdf",
+    "sha256": "d6dac779295ce3ab6be871919105e416398e07cdded6eae6db548ccce6471e30",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d6dac779295c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\03_Secure_Wallet_and_AP2_Mandates\\01_Use_Case.pdf",
+    "sha256": "6606d272efe5d5bfbb82e20b7f37bdbcfe1b5015e08ea65f7cfaa48a478f6154",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6606d272efe5-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\03_Secure_Wallet_and_AP2_Mandates\\02_ER.pdf",
+    "sha256": "01403c96267413706644f68bc25aaa1e2b2e92660979b194548ef961e48a84e4",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/01403c962674-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\03_Secure_Wallet_and_AP2_Mandates\\03_Activity.pdf",
+    "sha256": "fcba81abcdd22567d473f5eec462c1800e15e42f12aa6ce7d0956809902a0c63",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/fcba81abcdd2-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\03_Secure_Wallet_and_AP2_Mandates\\04_Sequence.pdf",
+    "sha256": "d3a68b6a867cd34cf059689559df2203ab98bbd922cb300a230c38c791332a58",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d3a68b6a867c-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\03_Secure_Wallet_and_AP2_Mandates\\05_Class.pdf",
+    "sha256": "121a8b19fd32ab144894f578c16a9e9fa02fe7ffe3565455384ab3894af37ffe",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/121a8b19fd32-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\04_Audit_Transaction_and_Monitoring\\01_Use_Case.pdf",
+    "sha256": "c8a920d05bacef094ee862068b2ebc84173706dbf2994cbe153972b79f333e46",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c8a920d05bac-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\04_Audit_Transaction_and_Monitoring\\02_ER.pdf",
+    "sha256": "0c227b53f9b3fe3f99c1f999961484df5d12f44993efb19c95823488fc9941fc",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0c227b53f9b3-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\04_Audit_Transaction_and_Monitoring\\03_Activity.pdf",
+    "sha256": "13ccafe6493d4964a1b8d752dec4b1a2eed7a3833ea89f1e4495cdb5d7509a37",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/13ccafe6493d-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\04_Audit_Transaction_and_Monitoring\\04_Sequence.pdf",
+    "sha256": "bcb798a5d869ced0f5db40caabc5bd0916e0124b4408c7787adecbc9a1ad11f1",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/bcb798a5d869-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\04_Audit_Transaction_and_Monitoring\\05_Class.pdf",
+    "sha256": "6da3c0db8b38062abef2a97d20fee96135b887463177aaf3f974844829cd95e1",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6da3c0db8b38-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\05_Mock_Bank_and_Payment\\01_Use_Case.pdf",
+    "sha256": "c9a82444b1345f2d70880e83fb3405d27898c9beb80cdc52b31fae555277ef18",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c9a82444b134-01_Use_Case.md",
+    "extracted_characters": 1626
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\05_Mock_Bank_and_Payment\\02_ER.pdf",
+    "sha256": "ba1018b8098ac01c99c87c2e4edfdb389d53972838570cf051b3b06a98392819",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ba1018b8098a-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\05_Mock_Bank_and_Payment\\03_Activity.pdf",
+    "sha256": "eb4867b16e785d0ee2d2ac6058b098261a50e00c334a6b7be121e4a0cc62f4f1",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/eb4867b16e78-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\05_Mock_Bank_and_Payment\\04_Sequence.pdf",
+    "sha256": "becf5a7428f94090367f0e3a0213f33ea303b1067f5e685fc69d7726c6eb299d",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/becf5a7428f9-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\05_Mock_Bank_and_Payment\\05_Class.pdf",
+    "sha256": "a60347e8959c75760fbff34bc4a483148b5b2ac11f105b730c170e19b97ede8b",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a60347e8959c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\All_25_Individual_Diagrams.pdf",
+    "sha256": "9efbbb94597b3d03841f0145f6d6ec5a1ec18970a2de2bf285c10fecb066ff50",
+    "format": ".pdf",
+    "pages": 25,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9efbbb94597b-All_25_Individual_Diagrams.md",
+    "extracted_characters": 35532
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\overall_review\\Overall_Class_Approval_Corrected.pdf",
+    "sha256": "a269a5c9111fc3796c7f57bf5b2e04e9d37f5e2eb879877fd9ba537318795885",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a269a5c9111f-Overall_Class_Approval_Corrected.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\overall_review\\Overall_ER_Approval_Reference_Candidate.pdf",
+    "sha256": "1408ffc88813b2f71d83b34ea9890739b16f8e25fe4f07fdd2b61f37e0a5fe41",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/1408ffc88813-Overall_ER_Approval_Reference_Candidate.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Final_UML_Corrected\\overall_review\\Overall_Sequence_Approval_Corrected.pdf",
+    "sha256": "7e90cf42630a8bafabc725f9f005409212c7009b6bea4f18444203f091d5e241",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7e90cf42630a-Overall_Sequence_Approval_Corrected.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report\\AgentPay_Nexus_Interim_Report.docx",
+    "sha256": "b2b8a67f0c4ab9df5834149f26a39428bdc335d0318c13c5c06821dda895a23b",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b2b8a67f0c4a-AgentPay_Nexus_Interim_Report.md",
+    "extracted_characters": 94034
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report\\AgentPay_Nexus_Interim_Report.pdf",
+    "sha256": "05344a156fb32701a3093b14c21d6d1f593b0679395136120498dab52b698151",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/05344a156fb3-AgentPay_Nexus_Interim_Report.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\AgentPay_Nexus_Interim_Report_Revised.docx",
+    "sha256": "623f04c5d2d94789785ced87c60f76173f1867dbf32d8f10930a150761529c3d",
+    "format": ".docx",
+    "embedded_media_files": 23,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/623f04c5d2d9-AgentPay_Nexus_Interim_Report_Revised.md",
+    "extracted_characters": 96623
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\AgentPay_Nexus_Interim_Report_Revised.pdf",
+    "sha256": "c5241211500ca4ecc61206cdf4c3a2aea7e33fdbab01613a051e15e66638504e",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c5241211500c-AgentPay_Nexus_Interim_Report_Revised.md",
+    "extracted_characters": 106000
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\01_Conversational_Shopping_Agent\\01_Use_Case.pdf",
+    "sha256": "9381c49e069e343f10d469f44295fba21251e3946ca686079698a7b7a8faaaf3",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9381c49e069e-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\01_Conversational_Shopping_Agent\\02_ER.pdf",
+    "sha256": "2a4dbb783fcfbaaed7ea233dc90ad73b8ce29cdc28d1001689b42571ad97a43e",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/2a4dbb783fcf-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\01_Conversational_Shopping_Agent\\03_Activity.pdf",
+    "sha256": "0f907017e375f657789d783943f8fc8fafe0ff76caae9fd451e51736d18d4fee",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0f907017e375-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\01_Conversational_Shopping_Agent\\04_Sequence.pdf",
+    "sha256": "566891107c2affd0920cd700e849cc930f806f653278d0c3cb507204037ee447",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/566891107c2a-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\01_Conversational_Shopping_Agent\\05_Class.pdf",
+    "sha256": "a9ea9111f29c36bb3768db62258bdd5024380275e19dc0616d1dabc72a88e002",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a9ea9111f29c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\02_Merchant_and_Cart\\01_Use_Case.pdf",
+    "sha256": "fc5c477ea6a53f171bd316b02095ab2827d2786e067d0449517328035052bc99",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/fc5c477ea6a5-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\02_Merchant_and_Cart\\02_ER.pdf",
+    "sha256": "e8fa33c2494d8a07bbd40b80dd1d351025eed776e6145422ca1961f9cb5d3841",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e8fa33c2494d-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\02_Merchant_and_Cart\\03_Activity.pdf",
+    "sha256": "cb9603dbbcb7b1d05eeb0e0cbd76d66d654decf6c52d294dafdcd346f05b3550",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/cb9603dbbcb7-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\02_Merchant_and_Cart\\04_Sequence.pdf",
+    "sha256": "6698abacadb7d59f63e895ad52efffb24075de00f7db5a3d0ce3f90527f5b035",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6698abacadb7-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\02_Merchant_and_Cart\\05_Class.pdf",
+    "sha256": "d6dac779295ce3ab6be871919105e416398e07cdded6eae6db548ccce6471e30",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d6dac779295c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\03_Secure_Wallet_and_AP2_Mandates\\01_Use_Case.pdf",
+    "sha256": "6606d272efe5d5bfbb82e20b7f37bdbcfe1b5015e08ea65f7cfaa48a478f6154",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6606d272efe5-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\03_Secure_Wallet_and_AP2_Mandates\\02_ER.pdf",
+    "sha256": "01403c96267413706644f68bc25aaa1e2b2e92660979b194548ef961e48a84e4",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/01403c962674-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\03_Secure_Wallet_and_AP2_Mandates\\03_Activity.pdf",
+    "sha256": "fcba81abcdd22567d473f5eec462c1800e15e42f12aa6ce7d0956809902a0c63",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/fcba81abcdd2-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\03_Secure_Wallet_and_AP2_Mandates\\04_Sequence.pdf",
+    "sha256": "d3a68b6a867cd34cf059689559df2203ab98bbd922cb300a230c38c791332a58",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d3a68b6a867c-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\03_Secure_Wallet_and_AP2_Mandates\\05_Class.pdf",
+    "sha256": "121a8b19fd32ab144894f578c16a9e9fa02fe7ffe3565455384ab3894af37ffe",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/121a8b19fd32-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\04_Audit_Transaction_and_Monitoring\\01_Use_Case.pdf",
+    "sha256": "c8a920d05bacef094ee862068b2ebc84173706dbf2994cbe153972b79f333e46",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c8a920d05bac-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\04_Audit_Transaction_and_Monitoring\\02_ER.pdf",
+    "sha256": "0c227b53f9b3fe3f99c1f999961484df5d12f44993efb19c95823488fc9941fc",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0c227b53f9b3-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\04_Audit_Transaction_and_Monitoring\\03_Activity.pdf",
+    "sha256": "13ccafe6493d4964a1b8d752dec4b1a2eed7a3833ea89f1e4495cdb5d7509a37",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/13ccafe6493d-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\04_Audit_Transaction_and_Monitoring\\04_Sequence.pdf",
+    "sha256": "bcb798a5d869ced0f5db40caabc5bd0916e0124b4408c7787adecbc9a1ad11f1",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/bcb798a5d869-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\04_Audit_Transaction_and_Monitoring\\05_Class.pdf",
+    "sha256": "6da3c0db8b38062abef2a97d20fee96135b887463177aaf3f974844829cd95e1",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6da3c0db8b38-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\05_Mock_Bank_and_Payment\\01_Use_Case.pdf",
+    "sha256": "c9a82444b1345f2d70880e83fb3405d27898c9beb80cdc52b31fae555277ef18",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c9a82444b134-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\05_Mock_Bank_and_Payment\\02_ER.pdf",
+    "sha256": "ba1018b8098ac01c99c87c2e4edfdb389d53972838570cf051b3b06a98392819",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ba1018b8098a-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\05_Mock_Bank_and_Payment\\03_Activity.pdf",
+    "sha256": "eb4867b16e785d0ee2d2ac6058b098261a50e00c334a6b7be121e4a0cc62f4f1",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/eb4867b16e78-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\05_Mock_Bank_and_Payment\\04_Sequence.pdf",
+    "sha256": "becf5a7428f94090367f0e3a0213f33ea303b1067f5e685fc69d7726c6eb299d",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/becf5a7428f9-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Academic_Revision\\Individual_UML\\05_Mock_Bank_and_Payment\\05_Class.pdf",
+    "sha256": "a60347e8959c75760fbff34bc4a483148b5b2ac11f105b730c170e19b97ede8b",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a60347e8959c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Final_Writing_Pass\\AgentPay_Nexus_Interim_Report_Final.docx",
+    "sha256": "8b3dfa5efdb0ffa65801c121b2ffd120eeb10c945718227694d8ad376f4b8afc",
+    "format": ".docx",
+    "embedded_media_files": 23,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/8b3dfa5efdb0-AgentPay_Nexus_Interim_Report_Final.md",
+    "extracted_characters": 95451
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Final_Writing_Pass\\AgentPay_Nexus_Interim_Report_Final.pdf",
+    "sha256": "e0ffae89cdf08f7a151e35e471710268af531309953ad5184d41cfb1650341e8",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e0ffae89cdf0-AgentPay_Nexus_Interim_Report_Final.md",
+    "extracted_characters": 104817
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Guideline_Corrected\\AgentPay_Nexus_Interim_Report_Guideline_Corrected.docx",
+    "sha256": "042a9a6124b08eda910ece2ffc7a789135a20b64c03cc5a329f0d5bcf4aed7d3",
+    "format": ".docx",
+    "embedded_media_files": 48,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/042a9a6124b0-AgentPay_Nexus_Interim_Report_Guideline_Corrected.md",
+    "extracted_characters": 89029
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Guideline_Corrected\\AgentPay_Nexus_Interim_Report_Guideline_Corrected.pdf",
+    "sha256": "92c04d57f20e59e618a38c7a66f16472163657b28ad09f1571e3b2a157d96e9c",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/92c04d57f20e-AgentPay_Nexus_Interim_Report_Guideline_Corrected.md",
+    "extracted_characters": 100479
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Individual_UML\\AgentPay_Nexus_Interim_Report.docx",
+    "sha256": "b4d82df90144f3d3f2e38e2f30862e00cdf3096a0641219496fa4a908e26c3ea",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b4d82df90144-AgentPay_Nexus_Interim_Report.md",
+    "extracted_characters": 90527
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Individual_UML\\AgentPay_Nexus_Interim_Report.pdf",
+    "sha256": "4815f8a97add15985eb5d43b67b2cb32bc7a30c909a16afdd7244c33c2179489",
+    "format": ".pdf",
+    "pages": 86,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/4815f8a97add-AgentPay_Nexus_Interim_Report.md",
+    "extracted_characters": 98391
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Submission_Ready\\AgentPay_Nexus_Interim_Report_Submission_Ready.docx",
+    "sha256": "0e1278082c63d8b0751cdd5408bde1ff957adb54fa5fec2147317570b6f72060",
+    "format": ".docx",
+    "embedded_media_files": 73,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0e1278082c63-AgentPay_Nexus_Interim_Report_Submission_Ready.md",
+    "extracted_characters": 91968
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Submission_Ready\\AgentPay_Nexus_Interim_Report_Submission_Ready.pdf",
+    "sha256": "11e9cfc0d6ac96d164f36139a9d90d4db6cd2a4f32069bb4cf7a0b155f63a2f6",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/11e9cfc0d6ac-AgentPay_Nexus_Interim_Report_Submission_Ready.md",
+    "extracted_characters": 101942
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_UI_Updated\\AgentPay_Nexus_Interim_Report_UI_Colour.docx",
+    "sha256": "4dcbc1d1686953a781712410019328a23ab03fb46367987c5bba1c1e58944ff3",
+    "format": ".docx",
+    "embedded_media_files": 48,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/4dcbc1d16869-AgentPay_Nexus_Interim_Report_UI_Colour.md",
+    "extracted_characters": 92947
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_UI_Updated\\AgentPay_Nexus_Interim_Report_UI_Colour.pdf",
+    "sha256": "247b0a84ce59d587b96d54e5b80874d08c667120b443ad5f0416ee1a765d1c3d",
+    "format": ".pdf",
+    "pages": 91,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/247b0a84ce59-AgentPay_Nexus_Interim_Report_UI_Colour.md",
+    "extracted_characters": 104563
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_UI_Updated\\AgentPay_Nexus_Interim_Report_UI_Updated.docx",
+    "sha256": "60d5e1d28e74115e0b193506255024734254247eecee6a40885636abaa02a3ab",
+    "format": ".docx",
+    "embedded_media_files": 48,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/60d5e1d28e74-AgentPay_Nexus_Interim_Report_UI_Updated.md",
+    "extracted_characters": 92947
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_With_UML\\AgentPay_Nexus_Interim_Report_With_UML.docx",
+    "sha256": "d9eeba1060512316740b80b032b17479ea69ac431c0b10f7aefe976e9cdc6fa1",
+    "format": ".docx",
+    "embedded_media_files": 73,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d9eeba106051-AgentPay_Nexus_Interim_Report_With_UML.md",
+    "extracted_characters": 92791
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_With_UML\\AgentPay_Nexus_Interim_Report_With_UML.pdf",
+    "sha256": "618bf9602f4dca82ca3234dca1c0605cede4fb8c0e163319592576d84cb39f68",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/618bf9602f4d-AgentPay_Nexus_Interim_Report_With_UML.md",
+    "extracted_characters": 102782
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_With_UML\\~$entPay_Nexus_Interim_Report_With_UML.docx",
+    "sha256": "31d8d8769362a39130f498b46c75fae66e67eb112aae47975e713ce0ebf9a7c2",
+    "format": ".docx",
+    "extraction_error": "BadZipFile: File is not a zip file"
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\01_Conversational_Shopping_Agent\\01_Use_Case.pdf",
+    "sha256": "cffe89725f322c10d8c8189f6c247bb7bcfe35adc74ca1626f7eaa9c6edd264b",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/cffe89725f32-01_Use_Case.md",
+    "extracted_characters": 871
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\01_Conversational_Shopping_Agent\\02_ER.pdf",
+    "sha256": "7f1eb102ff26c8047fba1d87fbe378257fa1a1d8be9c9869e065931c335eb984",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7f1eb102ff26-02_ER.md",
+    "extracted_characters": 1249
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\01_Conversational_Shopping_Agent\\03_Activity.pdf",
+    "sha256": "750c6ec4c02608ec97806f86840849c6900db8bd0af31eee2cacf81b91837c0d",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/750c6ec4c026-03_Activity.md",
+    "extracted_characters": 1029
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\01_Conversational_Shopping_Agent\\04_Sequence.pdf",
+    "sha256": "566891107c2affd0920cd700e849cc930f806f653278d0c3cb507204037ee447",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/566891107c2a-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\01_Conversational_Shopping_Agent\\05_Class.pdf",
+    "sha256": "f78201ece0551146ce338a83b4a530d7c1c8004d461d27a7ff6d2304ddcd5768",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/f78201ece055-05_Class.md",
+    "extracted_characters": 1573
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\02_Merchant_and_Cart\\01_Use_Case.pdf",
+    "sha256": "594abe2d1c8db7f14e1b84317f0ef540f9c2c491b73d9a214092739b75b0b40f",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/594abe2d1c8d-01_Use_Case.md",
+    "extracted_characters": 850
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\02_Merchant_and_Cart\\02_ER.pdf",
+    "sha256": "8f061e7b9b95f54c744765824b32702783c3359b9cd9b0c57d9e5ee58809c933",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/8f061e7b9b95-02_ER.md",
+    "extracted_characters": 1321
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\02_Merchant_and_Cart\\03_Activity.pdf",
+    "sha256": "dd9e9855dda5488014d1678f721c6f3532b9f5a80f81a64095ab010a738d5c48",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/dd9e9855dda5-03_Activity.md",
+    "extracted_characters": 1178
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\02_Merchant_and_Cart\\04_Sequence.pdf",
+    "sha256": "ec36a4c1600db2d65cb23599c8722cad627fcdd54a1a246448cab874741a5e55",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ec36a4c1600d-04_Sequence.md",
+    "extracted_characters": 1499
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\02_Merchant_and_Cart\\05_Class.pdf",
+    "sha256": "e11421df219587aafbadf29d9c9cf6816ee97d228485edd400840341b293d563",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e11421df2195-05_Class.md",
+    "extracted_characters": 1639
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\03_Secure_Wallet_and_AP2_Mandates\\01_Use_Case.pdf",
+    "sha256": "e1e0e7799a693484657defca102aa4eb746e317e0e78eea29469d1b334d17500",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e1e0e7799a69-01_Use_Case.md",
+    "extracted_characters": 904
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\03_Secure_Wallet_and_AP2_Mandates\\02_ER.pdf",
+    "sha256": "6dbb40ade4b303c55c7d4c6b1ca407bce67bf05bd5931e46eab4294f8dfa2d7d",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6dbb40ade4b3-02_ER.md",
+    "extracted_characters": 1554
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\03_Secure_Wallet_and_AP2_Mandates\\03_Activity.pdf",
+    "sha256": "c64261a082654f931508fd50bd062a233845d8b689ba999146be6586eb9e1c44",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c64261a08265-03_Activity.md",
+    "extracted_characters": 1209
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\03_Secure_Wallet_and_AP2_Mandates\\04_Sequence.pdf",
+    "sha256": "963cf9812d3d974de25d7936e740b1312d44476f621cdc921119da2ccfeb0264",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/963cf9812d3d-04_Sequence.md",
+    "extracted_characters": 1698
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\03_Secure_Wallet_and_AP2_Mandates\\05_Class.pdf",
+    "sha256": "59345e87b50929b96a3ac494a940b3c32ccb805c4d850cbbba327513c048a8bd",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/59345e87b509-05_Class.md",
+    "extracted_characters": 1649
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\04_Audit_Transaction_and_Monitoring\\01_Use_Case.pdf",
+    "sha256": "a7e08bb6ec035385b1fa1eb831a23d245e203a349c34cf1b21b6846aa95e2494",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a7e08bb6ec03-01_Use_Case.md",
+    "extracted_characters": 927
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\04_Audit_Transaction_and_Monitoring\\02_ER.pdf",
+    "sha256": "6cd5d2ab837308afaea04cc55b2fa4cdb728c21c84d204f564a44232efe98977",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6cd5d2ab8373-02_ER.md",
+    "extracted_characters": 1388
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\04_Audit_Transaction_and_Monitoring\\03_Activity.pdf",
+    "sha256": "44317096da4e5c442cba87db73d4f8aeedcc640527d918281c20829d622dfde3",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/44317096da4e-03_Activity.md",
+    "extracted_characters": 1035
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\04_Audit_Transaction_and_Monitoring\\04_Sequence.pdf",
+    "sha256": "bcb798a5d869ced0f5db40caabc5bd0916e0124b4408c7787adecbc9a1ad11f1",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/bcb798a5d869-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\04_Audit_Transaction_and_Monitoring\\05_Class.pdf",
+    "sha256": "91345cc8da4cb1829ee3f61db268717064ab5af29d1085be573e806f67bca890",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/91345cc8da4c-05_Class.md",
+    "extracted_characters": 1607
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\05_Mock_Bank_and_Payment\\01_Use_Case.pdf",
+    "sha256": "ce8c80f329f922390befd8507b791ea32c5c18bb06f1c3ccdfbc04099d18e2b0",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ce8c80f329f9-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\05_Mock_Bank_and_Payment\\02_ER.pdf",
+    "sha256": "f8fb3740eac03179e7c4b3505cd10e95032a937cb3ecf1e214680b6b1cb85d30",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/f8fb3740eac0-02_ER.md",
+    "extracted_characters": 1503
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\05_Mock_Bank_and_Payment\\03_Activity.pdf",
+    "sha256": "91fb7c92e6c9c24edb86cf18e00713a224aa7d370f02c1c1e1043f09abeaa688",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/91fb7c92e6c9-03_Activity.md",
+    "extracted_characters": 1153
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\05_Mock_Bank_and_Payment\\04_Sequence.pdf",
+    "sha256": "becf5a7428f94090367f0e3a0213f33ea303b1067f5e685fc69d7726c6eb299d",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/becf5a7428f9-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\05_Mock_Bank_and_Payment\\05_Class.pdf",
+    "sha256": "a60347e8959c75760fbff34bc4a483148b5b2ac11f105b730c170e19b97ede8b",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a60347e8959c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions\\All_25_Individual_Diagrams.pdf",
+    "sha256": "7fe522a1241e6158682f2ac6de5e02a3b32af0e33ada4479e463bed20fca95ab",
+    "format": ".pdf",
+    "pages": 25,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7fe522a1241e-All_25_Individual_Diagrams.md",
+    "extracted_characters": 32098
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\01_Use_Case.pdf",
+    "sha256": "9381c49e069e343f10d469f44295fba21251e3946ca686079698a7b7a8faaaf3",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9381c49e069e-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\02_ER.pdf",
+    "sha256": "2a4dbb783fcfbaaed7ea233dc90ad73b8ce29cdc28d1001689b42571ad97a43e",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/2a4dbb783fcf-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\03_Activity.pdf",
+    "sha256": "0f907017e375f657789d783943f8fc8fafe0ff76caae9fd451e51736d18d4fee",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0f907017e375-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\04_Sequence.pdf",
+    "sha256": "566891107c2affd0920cd700e849cc930f806f653278d0c3cb507204037ee447",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/566891107c2a-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\05_Class.pdf",
+    "sha256": "a9ea9111f29c36bb3768db62258bdd5024380275e19dc0616d1dabc72a88e002",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a9ea9111f29c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\01_Use_Case.pdf",
+    "sha256": "594abe2d1c8db7f14e1b84317f0ef540f9c2c491b73d9a214092739b75b0b40f",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/594abe2d1c8d-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\02_ER.pdf",
+    "sha256": "e8fa33c2494d8a07bbd40b80dd1d351025eed776e6145422ca1961f9cb5d3841",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e8fa33c2494d-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\03_Activity.pdf",
+    "sha256": "cb9603dbbcb7b1d05eeb0e0cbd76d66d654decf6c52d294dafdcd346f05b3550",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/cb9603dbbcb7-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\04_Sequence.pdf",
+    "sha256": "6698abacadb7d59f63e895ad52efffb24075de00f7db5a3d0ce3f90527f5b035",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6698abacadb7-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\05_Class.pdf",
+    "sha256": "d6dac779295ce3ab6be871919105e416398e07cdded6eae6db548ccce6471e30",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d6dac779295c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\01_Use_Case.pdf",
+    "sha256": "bbb8393930c15aaab1fe42392c3ad16601ae1e2f38422a2ab993b76fcc847855",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/bbb8393930c1-01_Use_Case.md",
+    "extracted_characters": 998
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\02_ER.pdf",
+    "sha256": "1a95a2ab3e59370529cce2ac369e6f24dfb3159d4d9cc3c0aee84f044e9ad598",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/1a95a2ab3e59-02_ER.md",
+    "extracted_characters": 1566
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\03_Activity.pdf",
+    "sha256": "fcba81abcdd22567d473f5eec462c1800e15e42f12aa6ce7d0956809902a0c63",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/fcba81abcdd2-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\04_Sequence.pdf",
+    "sha256": "d3a68b6a867cd34cf059689559df2203ab98bbd922cb300a230c38c791332a58",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d3a68b6a867c-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\05_Class.pdf",
+    "sha256": "121a8b19fd32ab144894f578c16a9e9fa02fe7ffe3565455384ab3894af37ffe",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/121a8b19fd32-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\01_Use_Case.pdf",
+    "sha256": "a7e08bb6ec035385b1fa1eb831a23d245e203a349c34cf1b21b6846aa95e2494",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a7e08bb6ec03-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\02_ER.pdf",
+    "sha256": "0c227b53f9b3fe3f99c1f999961484df5d12f44993efb19c95823488fc9941fc",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0c227b53f9b3-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\03_Activity.pdf",
+    "sha256": "13ccafe6493d4964a1b8d752dec4b1a2eed7a3833ea89f1e4495cdb5d7509a37",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/13ccafe6493d-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\04_Sequence.pdf",
+    "sha256": "bcb798a5d869ced0f5db40caabc5bd0916e0124b4408c7787adecbc9a1ad11f1",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/bcb798a5d869-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\05_Class.pdf",
+    "sha256": "91345cc8da4cb1829ee3f61db268717064ab5af29d1085be573e806f67bca890",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/91345cc8da4c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\01_Use_Case.pdf",
+    "sha256": "ce8c80f329f922390befd8507b791ea32c5c18bb06f1c3ccdfbc04099d18e2b0",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ce8c80f329f9-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\02_ER.pdf",
+    "sha256": "ba1018b8098ac01c99c87c2e4edfdb389d53972838570cf051b3b06a98392819",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ba1018b8098a-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\03_Activity.pdf",
+    "sha256": "405846dc196d27809f298bf7ecd6e7d0835dc49a35f7aa01343be39c405fa1ba",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/405846dc196d-03_Activity.md",
+    "extracted_characters": 1292
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\04_Sequence.pdf",
+    "sha256": "becf5a7428f94090367f0e3a0213f33ea303b1067f5e685fc69d7726c6eb299d",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/becf5a7428f9-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\05_Class.pdf",
+    "sha256": "a60347e8959c75760fbff34bc4a483148b5b2ac11f105b730c170e19b97ede8b",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a60347e8959c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\All_25_Individual_Diagrams.pdf",
+    "sha256": "955e156725da502c975ba7f8829597676770e65143c0730cc2f1a7fb5727a6dd",
+    "format": ".pdf",
+    "pages": 25,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/955e156725da-All_25_Individual_Diagrams.md",
+    "extracted_characters": 34016
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\overall_review\\Overall_Class_Approval_Corrected.pdf",
+    "sha256": "a269a5c9111fc3796c7f57bf5b2e04e9d37f5e2eb879877fd9ba537318795885",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a269a5c9111f-Overall_Class_Approval_Corrected.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\overall_review\\Overall_ER_Approval_Reference_Candidate.pdf",
+    "sha256": "1408ffc88813b2f71d83b34ea9890739b16f8e25fe4f07fdd2b61f37e0a5fe41",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/1408ffc88813-Overall_ER_Approval_Reference_Candidate.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\overall_review\\Overall_Sequence_Approval_Corrected.pdf",
+    "sha256": "7e90cf42630a8bafabc725f9f005409212c7009b6bea4f18444203f091d5e241",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7e90cf42630a-Overall_Sequence_Approval_Corrected.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\01_Conversational_Shopping_Agent\\01_Use_Case.pdf",
+    "sha256": "9381c49e069e343f10d469f44295fba21251e3946ca686079698a7b7a8faaaf3",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9381c49e069e-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\01_Conversational_Shopping_Agent\\02_ER.pdf",
+    "sha256": "2a4dbb783fcfbaaed7ea233dc90ad73b8ce29cdc28d1001689b42571ad97a43e",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/2a4dbb783fcf-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\01_Conversational_Shopping_Agent\\03_Activity.pdf",
+    "sha256": "0f907017e375f657789d783943f8fc8fafe0ff76caae9fd451e51736d18d4fee",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0f907017e375-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\01_Conversational_Shopping_Agent\\04_Sequence.pdf",
+    "sha256": "566891107c2affd0920cd700e849cc930f806f653278d0c3cb507204037ee447",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/566891107c2a-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\01_Conversational_Shopping_Agent\\05_Class.pdf",
+    "sha256": "a9ea9111f29c36bb3768db62258bdd5024380275e19dc0616d1dabc72a88e002",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a9ea9111f29c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\02_Merchant_and_Cart\\01_Use_Case.pdf",
+    "sha256": "a427374075f9108a481748690e16a752df7594b1f5ab84c2c47e3625833307e8",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a427374075f9-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\02_Merchant_and_Cart\\02_ER.pdf",
+    "sha256": "e8fa33c2494d8a07bbd40b80dd1d351025eed776e6145422ca1961f9cb5d3841",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e8fa33c2494d-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\02_Merchant_and_Cart\\03_Activity.pdf",
+    "sha256": "cb9603dbbcb7b1d05eeb0e0cbd76d66d654decf6c52d294dafdcd346f05b3550",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/cb9603dbbcb7-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\02_Merchant_and_Cart\\04_Sequence.pdf",
+    "sha256": "6698abacadb7d59f63e895ad52efffb24075de00f7db5a3d0ce3f90527f5b035",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6698abacadb7-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\02_Merchant_and_Cart\\05_Class.pdf",
+    "sha256": "d6dac779295ce3ab6be871919105e416398e07cdded6eae6db548ccce6471e30",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d6dac779295c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\03_Secure_Wallet_and_AP2_Mandates\\01_Use_Case.pdf",
+    "sha256": "6606d272efe5d5bfbb82e20b7f37bdbcfe1b5015e08ea65f7cfaa48a478f6154",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6606d272efe5-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\03_Secure_Wallet_and_AP2_Mandates\\02_ER.pdf",
+    "sha256": "01403c96267413706644f68bc25aaa1e2b2e92660979b194548ef961e48a84e4",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/01403c962674-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\03_Secure_Wallet_and_AP2_Mandates\\03_Activity.pdf",
+    "sha256": "fcba81abcdd22567d473f5eec462c1800e15e42f12aa6ce7d0956809902a0c63",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/fcba81abcdd2-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\03_Secure_Wallet_and_AP2_Mandates\\04_Sequence.pdf",
+    "sha256": "d3a68b6a867cd34cf059689559df2203ab98bbd922cb300a230c38c791332a58",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d3a68b6a867c-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\03_Secure_Wallet_and_AP2_Mandates\\05_Class.pdf",
+    "sha256": "121a8b19fd32ab144894f578c16a9e9fa02fe7ffe3565455384ab3894af37ffe",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/121a8b19fd32-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\04_Audit_Transaction_and_Monitoring\\01_Use_Case.pdf",
+    "sha256": "c8a920d05bacef094ee862068b2ebc84173706dbf2994cbe153972b79f333e46",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c8a920d05bac-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\04_Audit_Transaction_and_Monitoring\\02_ER.pdf",
+    "sha256": "0c227b53f9b3fe3f99c1f999961484df5d12f44993efb19c95823488fc9941fc",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0c227b53f9b3-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\04_Audit_Transaction_and_Monitoring\\03_Activity.pdf",
+    "sha256": "13ccafe6493d4964a1b8d752dec4b1a2eed7a3833ea89f1e4495cdb5d7509a37",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/13ccafe6493d-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\04_Audit_Transaction_and_Monitoring\\04_Sequence.pdf",
+    "sha256": "bcb798a5d869ced0f5db40caabc5bd0916e0124b4408c7787adecbc9a1ad11f1",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/bcb798a5d869-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\04_Audit_Transaction_and_Monitoring\\05_Class.pdf",
+    "sha256": "91345cc8da4cb1829ee3f61db268717064ab5af29d1085be573e806f67bca890",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/91345cc8da4c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\05_Mock_Bank_and_Payment\\01_Use_Case.pdf",
+    "sha256": "ce8c80f329f922390befd8507b791ea32c5c18bb06f1c3ccdfbc04099d18e2b0",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ce8c80f329f9-01_Use_Case.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\05_Mock_Bank_and_Payment\\02_ER.pdf",
+    "sha256": "ba1018b8098ac01c99c87c2e4edfdb389d53972838570cf051b3b06a98392819",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ba1018b8098a-02_ER.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\05_Mock_Bank_and_Payment\\03_Activity.pdf",
+    "sha256": "eb4867b16e785d0ee2d2ac6058b098261a50e00c334a6b7be121e4a0cc62f4f1",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/eb4867b16e78-03_Activity.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\05_Mock_Bank_and_Payment\\04_Sequence.pdf",
+    "sha256": "becf5a7428f94090367f0e3a0213f33ea303b1067f5e685fc69d7726c6eb299d",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/becf5a7428f9-04_Sequence.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\05_Mock_Bank_and_Payment\\05_Class.pdf",
+    "sha256": "a60347e8959c75760fbff34bc4a483148b5b2ac11f105b730c170e19b97ede8b",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a60347e8959c-05_Class.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\All_25_Individual_Diagrams.pdf",
+    "sha256": "9fbbd1d738d5793c398932d20df9fc552b2862accbae9145c0e17c20830807c2",
+    "format": ".pdf",
+    "pages": 25,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9fbbd1d738d5-All_25_Individual_Diagrams.md",
+    "extracted_characters": 34535
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\overall_review\\Overall_Class_Approval_Corrected.pdf",
+    "sha256": "a269a5c9111fc3796c7f57bf5b2e04e9d37f5e2eb879877fd9ba537318795885",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a269a5c9111f-Overall_Class_Approval_Corrected.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\overall_review\\Overall_ER_Approval_Reference_Candidate.pdf",
+    "sha256": "1408ffc88813b2f71d83b34ea9890739b16f8e25fe4f07fdd2b61f37e0a5fe41",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/1408ffc88813-Overall_ER_Approval_Reference_Candidate.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_focused_review\\overall_review\\Overall_Sequence_Approval_Corrected.pdf",
+    "sha256": "7e90cf42630a8bafabc725f9f005409212c7009b6bea4f18444203f091d5e241",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7e90cf42630a-Overall_Sequence_Approval_Corrected.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentOps - Complete UML Diagrams Explanation.pdf",
+    "sha256": "0af642f0a8671c955c4592744610df3afa14211f97ed6af1416edfdff8c36d2f",
+    "format": ".pdf",
+    "pages": 30,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0af642f0a867-AgentOps - Complete UML Diagrams Explanation.md",
+    "extracted_characters": 41046
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentOps - Requirement Analysis.pdf",
+    "sha256": "f45d3aaa0e148a2a77ad2f66958b8da53ce37ff1c550060480cc7a8dc71f0aeb",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/f45d3aaa0e14-AgentOps - Requirement Analysis.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentOps_UML_State_Diagram_Explanation.pdf",
+    "sha256": "fa1b880b19ca199fe78e5cb3d4298d8e79efac6abcf215e8fff4ea595e3cbed4",
+    "format": ".pdf",
+    "pages": 4,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/fa1b880b19ca-AgentOps_UML_State_Diagram_Explanation.md",
+    "extracted_characters": 4545
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentPay_Nexus_Final_Proposal.pdf",
+    "sha256": "09b7b2246f0ac26d3a3e5d6f4a06c6f84401679ea30a2b6e84a6197ad7123d5b",
+    "format": ".pdf",
+    "pages": 7,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/09b7b2246f0a-AgentPay_Nexus_Final_Proposal.md",
+    "extracted_characters": 13422
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentPay_Nexus_Final_Proposal_30_Background_Research.pdf",
+    "sha256": "94d3d32efc3001bcd4d319d73587e2b3045465a41cff55d44aad1f2f87289928",
+    "format": ".pdf",
+    "pages": 10,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/94d3d32efc30-AgentPay_Nexus_Final_Proposal_30_Background_Research.md",
+    "extracted_characters": 17758
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentPay_Nexus_Final_Proposal_30_Updated.pdf",
+    "sha256": "d7c612ad4de1d1994d87cbc534431690ac01f3c9ddd2248479e402b3577fad89",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d7c612ad4de1-30_AgentOps_Final Proposal.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentPay_Nexus_Final_Proposal_Choreo_Gantt.pdf",
+    "sha256": "f50379e20e2edec99b622b998d55f04538016629503283e8216e1d1a6a8e85ef",
+    "format": ".pdf",
+    "pages": 7,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/f50379e20e2e-AgentPay_Nexus_Final_Proposal_Choreo_Gantt.md",
+    "extracted_characters": 10049
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentPay_Nexus_Final_Proposal_Choreo_Gantt_Signature.pdf",
+    "sha256": "53deab4c452d3779d4c6645cf47e22bbcb4cefdb4c58e0351fa54d56660650e8",
+    "format": ".pdf",
+    "pages": 7,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/53deab4c452d-AgentPay_Nexus_Final_Proposal_Choreo_Gantt_Signature.md",
+    "extracted_characters": 10080
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentPay_Nexus_Final_Proposal_Gantt.pdf",
+    "sha256": "dfd132ef919d4fcac33e2bc88a09a78f45f86c5f87ec1fcd720bdc36859db15d",
+    "format": ".pdf",
+    "pages": 7,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/dfd132ef919d-AgentPay_Nexus_Final_Proposal_Gantt.md",
+    "extracted_characters": 10124
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentPay_Nexus_Final_Proposal_Reformatted.pdf",
+    "sha256": "634aed1d3d72ed63f15175654c844ca36553a791e664ebc93e6c3920d4024b03",
+    "format": ".pdf",
+    "pages": 7,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/634aed1d3d72-AgentPay_Nexus_Final_Proposal_Reformatted.md",
+    "extracted_characters": 11030
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentPay_Nexus_Final_Proposal_With_Requirements.pdf",
+    "sha256": "ab24c6b1478bb33c5ebc304f48ce9d4af0182aec068e98d2ddbff5de81c332f7",
+    "format": ".pdf",
+    "pages": 10,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ab24c6b1478b-AgentPay_Nexus_Final_Proposal_With_Requirements.md",
+    "extracted_characters": 17080
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentPay_Nexus_UI_UX_VIVA_Cheat_Sheet.pdf",
+    "sha256": "1915224e8219f508ebd58108a64fa5f03b4e6089bccdd9aa6466066e6e8ddc09",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/1915224e8219-AgentPay_Nexus_UI_UX_VIVA_Cheat_Sheet.md",
+    "extracted_characters": 3546
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentPay_Nexus_UI_UX_VIVA_Handbook.pdf",
+    "sha256": "78f3e521857db7e6cb01a58ba9b5c7329ebaa5def7c48f7fc73f852973931a9f",
+    "format": ".pdf",
+    "pages": 33,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/78f3e521857d-AgentPay_Nexus_UI_UX_VIVA_Handbook.md",
+    "extracted_characters": 61252
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\AgentPay_Nexus_UML_Activity_Diagram_Full_Description.pdf",
+    "sha256": "451c68e14b6181239660b60cd95e0a14ac142e01465e57ad91c99d6f94371243",
+    "format": ".pdf",
+    "pages": 8,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/451c68e14b61-AgentPay_Nexus_UML_Activity_Diagram_Full_Description.md",
+    "extracted_characters": 11620
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\agentpay_nexus_updated_project_proposal.pdf",
+    "sha256": "57807554a64dc433485fda861af55d21469026ace02b83bd912bfae482be393e",
+    "format": ".pdf",
+    "pages": 13,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/57807554a64d-agentpay_nexus_updated_project_proposal.md",
+    "extracted_characters": 22901
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\balanced_full_stack_work_distribution.pdf",
+    "sha256": "a5c9f5d7732bef42f29034293f1958d18982d5a2d2b46cf71ec0da3a1eb41824",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a5c9f5d7732b-balanced_full_stack_work_distribution.md",
+    "extracted_characters": 2015
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\common_responsibilities_all_members.pdf",
+    "sha256": "062a7d8c22abb2ea1a2de3d915594a01d20e07ddc5c13c8a4f4aa474383d9c79",
+    "format": ".pdf",
+    "pages": 2,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/062a7d8c22ab-common_responsibilities_all_members.md",
+    "extracted_characters": 2921
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\IN_2311_Take_Home_Assignment_Answers.pdf",
+    "sha256": "0a1f50415cd020a9dbe17a222180a75f2407e8d48a85204c66ab8d21b47c335e",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0a1f50415cd0-IN_2311_Take_Home_Assignment_Answers.md",
+    "extracted_characters": 638
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\Lab6_Exercise_Answers.pdf",
+    "sha256": "c04b7a540febefac3b4373b0cd22bad82a74746fad70ad0d91569b85f923e164",
+    "format": ".pdf",
+    "pages": 2,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c04b7a540feb-Lab6_Exercise_Answers.md",
+    "extracted_characters": 484
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\pdf\\library_book_state_machine_answer.pdf",
+    "sha256": "994426f03e1f2ccdf625471fd8a8ca8d2e02af6ac032ceaa59926684dc17de0c",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/994426f03e1f-library_book_state_machine_answer.md",
+    "extracted_characters": 412
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\uml_exports\\AgentOps_Activity_Diagram.pdf",
+    "sha256": "9aafbee00118250bf9472b22e780c4946da2a7aa08fbf4bf52a066ed9f3d16c0",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9aafbee00118-AgentOps_Activity_Diagram.md",
+    "extracted_characters": 11
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\uml_exports\\AgentOps_CheckoutMandate_State_Diagram.pdf",
+    "sha256": "1a45a532f65b15809441c7b5cdffaa966eaa3bb4d817fd6d6a4a69c055406b18",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/1a45a532f65b-AgentOps_CheckoutMandate_State_Diagram.md",
+    "extracted_characters": 249
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\uml_exports\\AgentOps_Class_Diagram.pdf",
+    "sha256": "bd2935e981429a7b33c576069c3e0c534cdf6dfe9108e24e260aa9ab8f5aa479",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/bd2935e98142-AgentOps_Class_Diagram.md",
+    "extracted_characters": 3865
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\uml_exports\\AgentOps_Order_State_Diagram.pdf",
+    "sha256": "c64c89b69cb8dd50b51da3f4f7e208c087abb2c73925ef35aa7ec5349168a733",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c64c89b69cb8-AgentOps_Order_State_Diagram.md",
+    "extracted_characters": 249
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\uml_exports\\AgentOps_PaymentTransaction_State_Diagram.pdf",
+    "sha256": "1f67df0538b9ea5c76cab4cc3401a5da6132660e0646af56c38209de92d2b041",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/1f67df0538b9-AgentOps_PaymentTransaction_State_Diagram.md",
+    "extracted_characters": 522
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\uml_exports\\AgentOps_Sequence_Diagram.pdf",
+    "sha256": "72244ce45eba5a7a2599fb11431c737c049bb3be246332a3316f96e641cf8cd9",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/72244ce45eba-AgentOps_Sequence_Diagram.md",
+    "extracted_characters": 1787
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\viva\\AgentPay_Nexus_UI_UX_VIVA_Handbook.docx",
+    "sha256": "1ed9da4dbdcf6b1f06a2967c57e5b7f59171460c69ba6f312a2895dd56abe3c1",
+    "format": ".docx",
+    "embedded_media_files": 16,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/1ed9da4dbdcf-AgentPay_Nexus_UI_UX_VIVA_Handbook.md",
+    "extracted_characters": 58993
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\chapter_1_targeted_review\\Full_Report_Final.docx",
+    "sha256": "9e2befb36a8ab1cc4fce9e59b04082fae0c31ba2a24375ec43e5d1ec6dba6f95",
+    "format": ".docx",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9e2befb36a8a-AgentPay_Nexus_Interim_Report_Chapter_1_Review.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\chapter_1_targeted_review\\Full_Report_Final.pdf",
+    "sha256": "5808ca110d6fcd4ada1453055f15ce24be9fb8a4a55abf18dc6c23e457fb438b",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/5808ca110d6f-Full_Report_Final.md",
+    "extracted_characters": 106542
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\chapter_1_targeted_review\\Full_Report_Review.docx",
+    "sha256": "02ffcfb1e533fde053d7b95dbba1cdb8a67c311bc264e802e756b695812bd8e0",
+    "format": ".docx",
+    "embedded_media_files": 23,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/02ffcfb1e533-Full_Report_Review.md",
+    "extracted_characters": 97122
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\chapter_1_targeted_review\\Full_Report_Review.pdf",
+    "sha256": "4bf2ad5671323f2c66be06d109db62805aca51106eb8ca2c24e9e3709240b089",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/4bf2ad567132-Full_Report_Review.md",
+    "extracted_characters": 106506
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\final_idempotency_use_case\\02_Merchant_and_Cart_combined.pdf",
+    "sha256": "8bdc524b3e8204d57dc0c790d1b5731f75fdffde271baa13c4e342fc3e49c51c",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/8bdc524b3e82-02_Merchant_and_Cart_combined.md",
+    "extracted_characters": 7621
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\final_idempotency_use_case\\05_Mock_Bank_and_Payment_combined.pdf",
+    "sha256": "741786938bcdfc2e6febeeb7964a94d57fc4174241bc0f61b476b8e6dd458ae1",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/741786938bcd-05_Mock_Bank_and_Payment_combined.md",
+    "extracted_characters": 7817
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\final_proposal_compliance\\01_Conversational_Shopping_Agent_combined.pdf",
+    "sha256": "e4063149909cff6cf9453f0e0faa35042be70493c4cb7739644df4a67b51e81e",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e4063149909c-01_Conversational_Shopping_Agent_combined.md",
+    "extracted_characters": 6092
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\final_proposal_compliance\\02_Merchant_and_Cart_combined.pdf",
+    "sha256": "65376aae30ba0a1e0a17e02e2d30b46cf188a65bf496b802c1e96268214bbd8a",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/65376aae30ba-02_Merchant_and_Cart_combined.md",
+    "extracted_characters": 7439
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\final_proposal_compliance\\03_Secure_Wallet_and_AP2_Mandates_combined.pdf",
+    "sha256": "f0ee92b2034ddf58670cf97735ab042a834b84247b9ce91d854be20ceecab3e2",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/f0ee92b2034d-03_Secure_Wallet_and_AP2_Mandates_combined.md",
+    "extracted_characters": 7745
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\final_proposal_compliance\\04_Audit_Transaction_and_Monitoring_combined.pdf",
+    "sha256": "2ed631c2194287f911ef1ef04182b467bd3eec81ab3aec1ad5509ffeee7c4534",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/2ed631c21942-04_Audit_Transaction_and_Monitoring_combined.md",
+    "extracted_characters": 6233
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\final_proposal_compliance\\05_Mock_Bank_and_Payment_combined.pdf",
+    "sha256": "24ee25e7b42bb611094c8ff69fa7d22ffeb84e0f3b14e69c6e9c97e4b08070bd",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/24ee25e7b42b-05_Mock_Bank_and_Payment_combined.md",
+    "extracted_characters": 7020
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\guideline_page_fix\\baseline_word_render.pdf",
+    "sha256": "fc550510c86a83f3f43a978571c5c0d5a7b13fe1cffa5aedb93a6d242d040c89",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/fc550510c86a-baseline_word_render.md",
+    "extracted_characters": 100469
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions\\01_Conversational_Shopping_Agent_combined.pdf",
+    "sha256": "2f191bba7eff949398f72c220b4f2486bf3e1c91f2ec80102dada16cfc886698",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/2f191bba7eff-01_Conversational_Shopping_Agent_combined.md",
+    "extracted_characters": 5933
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions\\02_Merchant_and_Cart_combined.pdf",
+    "sha256": "3d806eda24a2e5b706673b14952673368a26ef589488433ce4687163d14f035f",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/3d806eda24a2-02_Merchant_and_Cart_combined.md",
+    "extracted_characters": 6495
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions\\03_Secure_Wallet_and_AP2_Mandates_combined.pdf",
+    "sha256": "1e1fd8af316af1a2ed9eb37a6d8795109a7ff0a31793dced085cfe70ce395145",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/1e1fd8af316a-03_Secure_Wallet_and_AP2_Mandates_combined.md",
+    "extracted_characters": 7022
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions\\04_Audit_Transaction_and_Monitoring_combined.pdf",
+    "sha256": "58865327c980f3ce57105c360f52439010638822e2b50fc14420caeb68d0cde2",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/58865327c980-04_Audit_Transaction_and_Monitoring_combined.md",
+    "extracted_characters": 6043
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions\\05_Mock_Bank_and_Payment_combined.pdf",
+    "sha256": "f16adce653d36f4aeb24fe4843b1fc803088d993863a3e6708ee419903c3d36e",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/f16adce653d3-05_Mock_Bank_and_Payment_combined.md",
+    "extracted_characters": 6581
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions\\activity_retry.pdf",
+    "sha256": "56f908267073b31e4e4e46b4e06622b1fc5b029c5dd1de4b987ab02fc1b6380b",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/56f908267073-activity_retry.md",
+    "extracted_characters": 1029
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions\\probe.pdf",
+    "sha256": "a60fc3049d6042c6dd12e86be5cc757a53465390b218d3a57d521373186a3aeb",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a60fc3049d60-probe.md",
+    "extracted_characters": 871
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions_final\\01_Conversational_Shopping_Agent_combined.pdf",
+    "sha256": "8d1e294be74cc8303f2334cb6ccf50b2fcc46052a0b4d91aa7f64baf244f7672",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/8d1e294be74c-01_Conversational_Shopping_Agent_combined.md",
+    "extracted_characters": 6092
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions_final\\02_Merchant_and_Cart_combined.pdf",
+    "sha256": "eb3d8a2c05138c2d842f3efe21732b0242c802fbc94a4579fe70335b0b4de680",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/eb3d8a2c0513-02_Merchant_and_Cart_combined.md",
+    "extracted_characters": 7425
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates_combined.pdf",
+    "sha256": "f28ecb72fc1d53467c12fdbb6f92a26674958b37478fdaf35018e336f50b6533",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/f28ecb72fc1d-03_Secure_Wallet_and_AP2_Mandates_combined.md",
+    "extracted_characters": 7592
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring_combined.pdf",
+    "sha256": "46e28014e9b985c901109daf6a1bb595d7338e42ec4055770bb933f2feeec656",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/46e28014e9b9-04_Audit_Transaction_and_Monitoring_combined.md",
+    "extracted_characters": 6136
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions_final\\05_Mock_Bank_and_Payment_combined.pdf",
+    "sha256": "c25e941016e2f32212464d3dd8bbe4b6d7460a2f4fd8ea4883e686ec46a7d7e9",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c25e941016e2-05_Mock_Bank_and_Payment_combined.md",
+    "extracted_characters": 6747
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions_focused_review\\02_Merchant_and_Cart_combined.pdf",
+    "sha256": "31d03cf6b42005b2664928e944a686f4dc76dd594997e71d33d9783c00275eeb",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/31d03cf6b420-02_Merchant_and_Cart_combined.md",
+    "extracted_characters": 7439
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions_focused_review\\03_Secure_Wallet_and_AP2_Mandates_combined.pdf",
+    "sha256": "cca63b9ad07ac20f5a0ebc826d97dc8f2fea67d4e868bc6d12af5b419b614117",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/cca63b9ad07a-03_Secure_Wallet_and_AP2_Mandates_combined.md",
+    "extracted_characters": 7745
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions_focused_review\\04_Audit_Transaction_and_Monitoring_combined.pdf",
+    "sha256": "0d14c5202b4d00a0e4817a931bd17ac851d9db19545cfd564f868cc72efadd7c",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0d14c5202b4d-04_Audit_Transaction_and_Monitoring_combined.md",
+    "extracted_characters": 6215
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\individual_contributions_focused_review\\05_Mock_Bank_and_Payment_combined.pdf",
+    "sha256": "3b30f72a37ae532a51801f3ceb0d4c63f6baa2fa72a2f315318de3eeb4891580",
+    "format": ".pdf",
+    "pages": 5,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/3b30f72a37ae-05_Mock_Bank_and_Payment_combined.md",
+    "extracted_characters": 7020
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\checkpoints\\01_Abstract.docx",
+    "sha256": "d6623a03163c1db116267b242d4e5161f667c709e83f12b1dc4753eb5cb5336d",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d6623a03163c-01_Abstract.md",
+    "extracted_characters": 90524
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\checkpoints\\02_Chapter_1.docx",
+    "sha256": "a81db92d3f81ed2b54746901b5710f2b00aff2f7a220ee6ab91fad1dced27d2d",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/a81db92d3f81-02_Chapter_1.md",
+    "extracted_characters": 90729
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\checkpoints\\03_Chapter_2.docx",
+    "sha256": "95b76eaac63163d78980b33d9ba3b428cbc1aaa9736aa3207f7ef347a7c23d1f",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/95b76eaac631-03_Chapter_2.md",
+    "extracted_characters": 91039
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\checkpoints\\04_Chapter_3.docx",
+    "sha256": "8e3cec341e66c2bd648c612d03b3b47aa26e7e504425e2df561135ff129f5544",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/8e3cec341e66-04_Chapter_3.md",
+    "extracted_characters": 91043
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\checkpoints\\05_Chapter_4.docx",
+    "sha256": "0d5119237c477cdb44e4c031a9ca282d9c15778854cbc015b124b3f3b5c4281e",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/0d5119237c47-05_Chapter_4.md",
+    "extracted_characters": 91126
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\checkpoints\\06_Chapter_5.docx",
+    "sha256": "b53bd3e6a693adab7fadd15f89fd75798294d3bef2391902b285a09fc839837d",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b53bd3e6a693-06_Chapter_5.md",
+    "extracted_characters": 91512
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\checkpoints\\07_Chapter_6.docx",
+    "sha256": "1ec79101853b7da01edcf02cac5ce8939afd59140f0b35e4e4e8b1e5126cdc22",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/1ec79101853b-07_Chapter_6.md",
+    "extracted_characters": 91558
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\checkpoints\\08_Chapter_7.docx",
+    "sha256": "473ffc9ff42d6f5514d8175f609fd03ce257bb2dacb42f678b291e9d4bfb9451",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/473ffc9ff42d-08_Chapter_7.md",
+    "extracted_characters": 91797
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\checkpoints\\09_Appendices.docx",
+    "sha256": "5734787e4eb676f7e163fa77d937749b457ca58f2099bd9f67197d2f4cc585f0",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/5734787e4eb6-09_Appendices.md",
+    "extracted_characters": 91800
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\checkpoints\\10_Diagram_descriptions.docx",
+    "sha256": "9906481959f3507cd0fc47c794e47bdca7e3fcb7a5720c288f17774c2123392e",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/9906481959f3-10_Diagram_descriptions.md",
+    "extracted_characters": 94000
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\checkpoints\\11_Interface_descriptions.docx",
+    "sha256": "ec4016163b1cba95cd4ecefb3c195a2fa32172ce8ee6b3e856c0834ca5bb1809",
+    "format": ".docx",
+    "embedded_media_files": 22,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/ec4016163b1c-11_Interface_descriptions.md",
+    "extracted_characters": 94095
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\final_contents_native.pdf",
+    "sha256": "3a0b6081ca2d691e95abf846ada60cab819803878dd9b03a8420ace344b577f3",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/3a0b6081ca2d-final_contents_native.md",
+    "extracted_characters": 103243
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\final_contents_v2_native.pdf",
+    "sha256": "c5241211500ca4ecc61206cdf4c3a2aea7e33fdbab01613a051e15e66638504e",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c5241211500c-AgentPay_Nexus_Interim_Report_Revised.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\final_native.pdf",
+    "sha256": "04fb851f82456b1c32aff1b975eb37e07143b453ac3c6e6c299350572a28791f",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/04fb851f8245-final_native.md",
+    "extracted_characters": 103243
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\interim_academic_revision\\layout_checked.pdf",
+    "sha256": "6604ad9bf4132fcfac5e2823cd82e4173b145895cfb98638e66b9ee0e98b8d09",
+    "format": ".pdf",
+    "pages": 87,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6604ad9bf413-layout_checked.md",
+    "extracted_characters": 102079
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\pdfs\\AgentPay_Nexus_Unsigned_Updated.pdf",
+    "sha256": "c1bf49396af603ef3524682725b2c00b1864a14c18c3b59c3998c9140e52fc6b",
+    "format": ".pdf",
+    "pages": 10,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c1bf49396af6-AgentPay_Nexus_Unsigned_Updated.md",
+    "extracted_characters": 18248
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\presentation_handoff\\AgentPay_Nexus_Presentation_Assets\\04_Reference_Documents\\AgentOps_Proposal.pdf",
+    "sha256": "d7c612ad4de1d1994d87cbc534431690ac01f3c9ddd2248479e402b3577fad89",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d7c612ad4de1-30_AgentOps_Final Proposal.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\presentation_handoff\\AgentPay_Nexus_Presentation_Assets\\04_Reference_Documents\\Guidelines_Interim_Report.pdf",
+    "sha256": "7adb474853424fa09530e3f03b9528d3dbb107376ff0f1c8dccacd290fcf53d4",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7adb47485342-Guidelines to Prepare the Interim Report.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\presentation_handoff\\AgentPay_Nexus_Presentation_Assets\\04_Reference_Documents\\IN2901_Interim_Evaluation_Criteria.pdf",
+    "sha256": "80d1514e8b535bb8b5b5f29e080505fb1117088f85c07ad5084cecc66961271e",
+    "format": ".pdf",
+    "pages": 2,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/80d1514e8b53-IN2901_Interim_Evaluation_Criteria.md",
+    "extracted_characters": 1123
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\ui_report_update\\baseline.docx",
+    "sha256": "3bd700c8e12cd0f6dabf534a2f40e191e80d72fc74d503e9cc7105c23eb8b511",
+    "format": ".docx",
+    "embedded_media_files": 48,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/3bd700c8e12c-baseline.md",
+    "extracted_characters": 89052
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\ui_report_update\\baseline_word.pdf",
+    "sha256": "2f447e4b44b9c49ce5bc915318c191cf8cc9feea18a1b764dffc8302baaccdc9",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/2f447e4b44b9-baseline_word.md",
+    "extracted_characters": 100483
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\ui_report_update\\handoff\\AgentPay_Nexus_Presentation_Assets\\04_Reference_Documents\\AgentOps_Proposal.pdf",
+    "sha256": "d7c612ad4de1d1994d87cbc534431690ac01f3c9ddd2248479e402b3577fad89",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/d7c612ad4de1-30_AgentOps_Final Proposal.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\ui_report_update\\handoff\\AgentPay_Nexus_Presentation_Assets\\04_Reference_Documents\\Guidelines_Interim_Report.pdf",
+    "sha256": "7adb474853424fa09530e3f03b9528d3dbb107376ff0f1c8dccacd290fcf53d4",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7adb47485342-Guidelines to Prepare the Interim Report.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\tmp\\ui_report_update\\handoff\\AgentPay_Nexus_Presentation_Assets\\04_Reference_Documents\\IN2901_Interim_Evaluation_Criteria.pdf",
+    "sha256": "80d1514e8b535bb8b5b5f29e080505fb1117088f85c07ad5084cecc66961271e",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/80d1514e8b53-IN2901_Interim_Evaluation_Criteria.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentOps - UML Class Diagram.pdf",
+    "sha256": "b9d9cc5d1d26291615e2f55772ac187e4905934c8ef91a690478a568c7a7389a",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b9d9cc5d1d26-AgentOps - UML Class Diagram.md",
+    "extracted_characters": 4171
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentOps - UML Sequence Diagram.pdf",
+    "sha256": "bccb6398c6d4b11eb6a257a346668bf567e422de81aae14a993efed78cbb1a7a",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/bccb6398c6d4-AgentOps - UML Sequence Diagram.md",
+    "extracted_characters": 1875
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentOps_Group30_Interim_Report (1).pdf",
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b67918f8e27b-AgentOps_Group30_Interim_Report (1).md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentOps_Group30_Interim_Report.pdf",
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b67918f8e27b-AgentOps_Group30_Interim_Report (1).md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentOps_Team_30_AP2_Draft_Proposal (1).pdf",
+    "sha256": "281d8bf8e44ff7142ef8af0fc61e99b528efab455b713f89ff143f93ce8106a6",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/281d8bf8e44f-AgentOps_Team_30_AP2_Draft_Proposal.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay - Nexus - Final Proposal-Based UML Activity Diagram - Editable.pdf",
+    "sha256": "6afc269cc564c4ea77f7865a4be0337de47f01f73b06d90bcbd73e4bbafef760",
+    "format": ".pdf",
+    "pages": 1,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6afc269cc564-AgentPay - Nexus - Final Proposal-Based UML Activity Diagram - Editable.md",
+    "extracted_characters": 1888
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions (1).pdf",
+    "sha256": "301f327c3ab7fdcb135a23dfdd78e388be06bfdc7b27d0db356007519a886c44",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/301f327c3ab7-AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions (2).pdf",
+    "sha256": "301f327c3ab7fdcb135a23dfdd78e388be06bfdc7b27d0db356007519a886c44",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/301f327c3ab7-AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.docx",
+    "sha256": "7d49621ada40ded30b2ec1e1fd6c84b97f03c3bcb9e1e8a6f8eda8fde8882bca",
+    "format": ".docx",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/7d49621ada40-AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.pdf",
+    "sha256": "301f327c3ab7fdcb135a23dfdd78e388be06bfdc7b27d0db356007519a886c44",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/301f327c3ab7-AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report.docx",
+    "sha256": "b4d82df90144f3d3f2e38e2f30862e00cdf3096a0641219496fa4a908e26c3ea",
+    "format": ".docx",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b4d82df90144-AgentPay_Nexus_Interim_Report.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report.pdf",
+    "sha256": "4815f8a97add15985eb5d43b67b2cb32bc7a30c909a16afdd7244c33c2179489",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/4815f8a97add-AgentPay_Nexus_Interim_Report.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_AP2_Corrected (1).docx",
+    "sha256": "55a3a3537a77064b4433f1caf27444ce848967100d65fdae2ed0ba4ec1163ff3",
+    "format": ".docx",
+    "embedded_media_files": 48,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/55a3a3537a77-AgentPay_Nexus_Interim_Report_AP2_Corrected (1).md",
+    "extracted_characters": 89029
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_AP2_Corrected (1).pdf",
+    "sha256": "55c5e5aed79a7816dceaffb17796ad7fa2160172a7ede79bc6d80fecbcb11059",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/55c5e5aed79a-AgentPay_Nexus_Interim_Report_AP2_Corrected.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_AP2_Corrected.docx",
+    "sha256": "6821028f618d5042c1eb1e8e2f436067fcbd38ab7432040c4d1c9df7608da5d7",
+    "format": ".docx",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/6821028f618d-AgentPay_Nexus_Interim_Report_AP2_Corrected.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_AP2_Corrected.pdf",
+    "sha256": "55c5e5aed79a7816dceaffb17796ad7fa2160172a7ede79bc6d80fecbcb11059",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/55c5e5aed79a-AgentPay_Nexus_Interim_Report_AP2_Corrected.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Diagrams_Cleaned.docx",
+    "sha256": "de5c901ebd6286d4b94db98d507c0085a1da15a4522715ce892f5d9afedc5ae9",
+    "format": ".docx",
+    "embedded_media_files": 48,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/de5c901ebd62-AgentPay_Nexus_Interim_Report_Diagrams_Cleaned.md",
+    "extracted_characters": 89029
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Diagrams_Cleaned.pdf",
+    "sha256": "01a1a6e95d9d0685dc77a4bcc8f331e18a974901fbe7fc0d50c06b66b0bf9273",
+    "format": ".pdf",
+    "pages": 89,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/01a1a6e95d9d-AgentPay_Nexus_Interim_Report_Diagrams_Cleaned.md",
+    "extracted_characters": 100463
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Final.pdf",
+    "sha256": "e0ffae89cdf08f7a151e35e471710268af531309953ad5184d41cfb1650341e8",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/e0ffae89cdf0-AgentPay_Nexus_Interim_Report_Final.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (1).docx",
+    "sha256": "3bd700c8e12cd0f6dabf534a2f40e191e80d72fc74d503e9cc7105c23eb8b511",
+    "format": ".docx",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/3bd700c8e12c-baseline.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (1).pdf",
+    "sha256": "92c04d57f20e59e618a38c7a66f16472163657b28ad09f1571e3b2a157d96e9c",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/92c04d57f20e-AgentPay_Nexus_Interim_Report_Guideline_Corrected.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (2) (1).pdf",
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b67918f8e27b-AgentOps_Group30_Interim_Report (1).md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (2) (2).pdf",
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b67918f8e27b-AgentOps_Group30_Interim_Report (1).md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (2).pdf",
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/b67918f8e27b-AgentOps_Group30_Interim_Report (1).md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected.docx",
+    "sha256": "3bd700c8e12cd0f6dabf534a2f40e191e80d72fc74d503e9cc7105c23eb8b511",
+    "format": ".docx",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/3bd700c8e12c-baseline.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected.pdf",
+    "sha256": "92c04d57f20e59e618a38c7a66f16472163657b28ad09f1571e3b2a157d96e9c",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/92c04d57f20e-AgentPay_Nexus_Interim_Report_Guideline_Corrected.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Revised.pdf",
+    "sha256": "c5241211500ca4ecc61206cdf4c3a2aea7e33fdbab01613a051e15e66638504e",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/c5241211500c-AgentPay_Nexus_Interim_Report_Revised.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Submission_Ready.pdf",
+    "sha256": "11e9cfc0d6ac96d164f36139a9d90d4db6cd2a4f32069bb4cf7a0b155f63a2f6",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/11e9cfc0d6ac-AgentPay_Nexus_Interim_Report_Submission_Ready.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_UI_Colour (1).pdf",
+    "sha256": "24a6b165e276ebef289055194c1aeecff1e9de5cf41e17573d9a44647952ef64",
+    "format": ".pdf",
+    "pages": 93,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/24a6b165e276-AgentPay_Nexus_Interim_Report_UI_Colour (1).md",
+    "extracted_characters": 113889
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_UI_Colour.docx",
+    "sha256": "4dcbc1d1686953a781712410019328a23ab03fb46367987c5bba1c1e58944ff3",
+    "format": ".docx",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/4dcbc1d16869-AgentPay_Nexus_Interim_Report_UI_Colour.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_UI_Colour.pdf",
+    "sha256": "247b0a84ce59d587b96d54e5b80874d08c667120b443ad5f0416ee1a765d1c3d",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/247b0a84ce59-AgentPay_Nexus_Interim_Report_UI_Colour.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_UI_Updated.docx",
+    "sha256": "60d5e1d28e74115e0b193506255024734254247eecee6a40885636abaa02a3ab",
+    "format": ".docx",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/60d5e1d28e74-AgentPay_Nexus_Interim_Report_UI_Updated.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_UI_Updated.pdf",
+    "sha256": "54a4cd1ddc6b36cd1599533cff3f86df69d0528849c57c9281a5004265cf4f0d",
+    "format": ".pdf",
+    "pages": 91,
+    "signature_fields": 0,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/54a4cd1ddc6b-AgentPay_Nexus_Interim_Report_UI_Updated.md",
+    "extracted_characters": 104563
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_With_UML.pdf",
+    "sha256": "618bf9602f4dca82ca3234dca1c0605cede4fb8c0e163319592576d84cb39f68",
+    "format": ".pdf",
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/618bf9602f4d-AgentPay_Nexus_Interim_Report_With_UML.md",
+    "duplicate_bytes": true
+  },
+  {
+    "source_path": "C:\\Users\\USER\\Documents\\ChatGPT\\SE\\output\\pdf\\AgentOps_Team_30_AP2_Draft_Proposal.pdf",
+    "sha256": "63b752b7d93f91b3eb505520a30072d64bbe7d1101d0debdce9023bb04429288",
+    "format": ".pdf",
+    "pages": 3,
+    "text_archive": "project-knowledge/supporting-artifacts/document-text/63b752b7d93f-AgentOps_Team_30_AP2_Draft_Proposal.md",
+    "extracted_characters": 5508,
+    "added_for": "Recovered SE proposal session"
+  }
+]

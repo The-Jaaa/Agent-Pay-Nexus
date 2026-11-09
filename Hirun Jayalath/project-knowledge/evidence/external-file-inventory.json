@@ -1,0 +1,374 @@
+[
+  {
+    "path": "AgentOps \\ AgentPay…\": C:\\Users\\USER\\.codex\\attachments\\47f55e22-a6ac-4da9-9fab-d2a3b893c7fb\\pasted-text.txt",
+    "available": false
+  },
+  {
+    "path": "AgentOps \\ AgentPay…\": C:\\Users\\USER\\.codex\\attachments\\4e642689-927a-49f8-adb4-1efa1e585ee0\\pasted-text.txt",
+    "available": false
+  },
+  {
+    "path": "AgentOps \\ AgentPay…\": C:\\Users\\USER\\.codex\\attachments\\a31f28da-8aeb-4cfc-93e1-68a14bc3a797\\pasted-text.txt",
+    "available": false
+  },
+  {
+    "path": "AgentOps \\ AgentPay…\": C:\\Users\\USER\\.codex\\attachments\\bf5a800d-e60b-43fb-abee-e6590e8ba1fe\\Pasted text.txt",
+    "available": false
+  },
+  {
+    "path": "AgentOps \\ AgentPay…\": C:\\Users\\USER\\.codex\\attachments\\f6cec50e-6ea2-4581-b5e0-d4b211394c43\\pasted-text.txt",
+    "available": false
+  },
+  {
+    "path": "AgentPay - Nexus (A…\": C:\\Users\\USER\\.codex\\attachments\\054734e2-ea33-4951-b796-b4b1858281df\\pasted-text.txt",
+    "available": false
+  },
+  {
+    "path": "C:\\Users\\USER\\.codex\\attachments\\dadff8c9-1329-4edc-b002-9c7aa3179ff3\\Pasted text.txt",
+    "available": true,
+    "bytes": 8300,
+    "sha256": "13016fdf9d97a81f63cbe78335874fbd8cfbd921b94db0be5a22a6d427545324",
+    "archive": "project-knowledge/supporting-artifacts/external-text/13016fdf9d97-Pasted text.txt"
+  },
+  {
+    "path": "C:\\Users\\USER\\.codex\\attachments\\e374cc47-e9ff-4a37-a81f-353399d499ab\\pasted-text.txt",
+    "available": true,
+    "bytes": 19240,
+    "sha256": "db6cb309b9eec9195508a999ba603d418059598c83f9f01693ad39c9979a734b",
+    "archive": "project-knowledge/supporting-artifacts/external-text/db6cb309b9ee-pasted-text.txt"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\30_AgentOps_Final Proposal.pdf",
+    "available": true,
+    "bytes": 360671,
+    "sha256": "d7c612ad4de1d1994d87cbc534431690ac01f3c9ddd2248479e402b3577fad89"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentOps - Requirement Analysis.pdf",
+    "available": true,
+    "bytes": 186705,
+    "sha256": "f45d3aaa0e148a2a77ad2f66958b8da53ce37ff1c550060480cc7a8dc71f0aeb"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentOps project.drawio",
+    "available": true,
+    "bytes": 34032,
+    "sha256": "9a03643a3260a31acc57a3f3e07cbe435a22a9055f9b6d5b41f28134e199bc9d",
+    "archive": "project-knowledge/supporting-artifacts/external-text/9a03643a3260-AgentOps project.drawio"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentOps_ER_diagram.drawio",
+    "available": true,
+    "bytes": 293219,
+    "sha256": "bade4ff94ebef7405878b87c8f5a5ec53beee8e179c3ba30e035423df171deda",
+    "archive": "project-knowledge/supporting-artifacts/external-text/bade4ff94ebe-AgentOps_ER_diagram.drawio"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentOps_ER_diagram.safety-backup-20261019-122010.drawio",
+    "available": true,
+    "bytes": 495001,
+    "sha256": "b78bffe1e763c766c7175df8fcabce0ef20358399e178425da5e6d5da151e52e",
+    "archive": "project-knowledge/supporting-artifacts/external-text/b78bffe1e763-AgentOps_ER_diagram.safety-backup-20261019-122010.drawio"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentOps_Group30_Interim_Report (1).pdf",
+    "available": true,
+    "bytes": 6051231,
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentOps_Team_30_AP2_Draft_Proposal.pdf",
+    "available": true,
+    "bytes": 1059539,
+    "sha256": "281d8bf8e44ff7142ef8af0fc61e99b528efab455b713f89ff143f93ce8106a6"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentPay_Nexus_Final_Proposal_30.pdf",
+    "available": true,
+    "bytes": 210724,
+    "sha256": "d0fa4690b459a45985248824d6c4ec1630557294dee63bf2e56748d0e589c0be"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentPay_Nexus_Final_Proposal_30_Updated.pdf",
+    "available": true,
+    "bytes": 360671,
+    "sha256": "d7c612ad4de1d1994d87cbc534431690ac01f3c9ddd2248479e402b3577fad89"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentPay_Nexus_Final_Use_Case_Corrected.drawio",
+    "available": true,
+    "bytes": 21615,
+    "sha256": "ab3319cf278ad9821f2ec3ed925dc4bbf57ba28de05f4fb49da9591034aeb9b5",
+    "archive": "project-knowledge/supporting-artifacts/external-text/ab3319cf278a-AgentPay_Nexus_Final_Use_Case_Corrected.drawio"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentPay_Nexus_Interim_Report.pdf",
+    "available": true,
+    "bytes": 2158699,
+    "sha256": "05344a156fb32701a3093b14c21d6d1f593b0679395136120498dab52b698151"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (2) (3).pdf",
+    "available": true,
+    "bytes": 6051231,
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda"
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\AgentsOps EER diagram.drawio",
+    "available": false
+  },
+  {
+    "path": "C:\\Users\\USER\\Desktop\\Guidelines to Prepare the Interim Report.pdf",
+    "available": true,
+    "bytes": 178739,
+    "sha256": "7adb474853424fa09530e3f03b9528d3dbb107376ff0f1c8dccacd290fcf53d4"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentOps - UML Class Diagram.pdf",
+    "available": true,
+    "bytes": 177882,
+    "sha256": "b9d9cc5d1d26291615e2f55772ac187e4905934c8ef91a690478a568c7a7389a"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentOps - UML Sequence Diagram.pdf",
+    "available": true,
+    "bytes": 139346,
+    "sha256": "bccb6398c6d4b11eb6a257a346668bf567e422de81aae14a993efed78cbb1a7a"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentOps_Group30_Interim_Report (1).pdf",
+    "available": true,
+    "bytes": 6051231,
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentOps_Group30_Interim_Report.pdf",
+    "available": true,
+    "bytes": 6051231,
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentOps_Team_30_AP2_Draft_Proposal (1).pdf",
+    "available": true,
+    "bytes": 1059539,
+    "sha256": "281d8bf8e44ff7142ef8af0fc61e99b528efab455b713f89ff143f93ce8106a6"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentOps_Team_30_AP2_Draft_Proposal_Latesttt (2).pdf",
+    "available": false
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay - Nexus - Final Proposal-Based UML Activity Diagram - Editable.pdf",
+    "available": true,
+    "bytes": 87488,
+    "sha256": "6afc269cc564c4ea77f7865a4be0337de47f01f73b06d90bcbd73e4bbafef760"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions (1).pdf",
+    "available": true,
+    "bytes": 297574,
+    "sha256": "301f327c3ab7fdcb135a23dfdd78e388be06bfdc7b27d0db356007519a886c44"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions (2).pdf",
+    "available": true,
+    "bytes": 297574,
+    "sha256": "301f327c3ab7fdcb135a23dfdd78e388be06bfdc7b27d0db356007519a886c44"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.docx",
+    "available": true,
+    "bytes": 48079,
+    "sha256": "7d49621ada40ded30b2ec1e1fd6c84b97f03c3bcb9e1e8a6f8eda8fde8882bca"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_25_Diagram_Descriptions_and_Assumptions.pdf",
+    "available": true,
+    "bytes": 297574,
+    "sha256": "301f327c3ab7fdcb135a23dfdd78e388be06bfdc7b27d0db356007519a886c44"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report.docx",
+    "available": true,
+    "bytes": 4090868,
+    "sha256": "b4d82df90144f3d3f2e38e2f30862e00cdf3096a0641219496fa4a908e26c3ea"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report.pdf",
+    "available": true,
+    "bytes": 2145544,
+    "sha256": "4815f8a97add15985eb5d43b67b2cb32bc7a30c909a16afdd7244c33c2179489"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_AP2_Corrected (1).docx",
+    "available": true,
+    "bytes": 9891986,
+    "sha256": "55a3a3537a77064b4433f1caf27444ce848967100d65fdae2ed0ba4ec1163ff3"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_AP2_Corrected (1).pdf",
+    "available": true,
+    "bytes": 4854458,
+    "sha256": "55c5e5aed79a7816dceaffb17796ad7fa2160172a7ede79bc6d80fecbcb11059"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_AP2_Corrected.docx",
+    "available": true,
+    "bytes": 38030913,
+    "sha256": "6821028f618d5042c1eb1e8e2f436067fcbd38ab7432040c4d1c9df7608da5d7"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_AP2_Corrected.pdf",
+    "available": true,
+    "bytes": 4854458,
+    "sha256": "55c5e5aed79a7816dceaffb17796ad7fa2160172a7ede79bc6d80fecbcb11059"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Diagrams_Cleaned.docx",
+    "available": true,
+    "bytes": 10429489,
+    "sha256": "de5c901ebd6286d4b94db98d507c0085a1da15a4522715ce892f5d9afedc5ae9"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Diagrams_Cleaned.pdf",
+    "available": true,
+    "bytes": 7775321,
+    "sha256": "01a1a6e95d9d0685dc77a4bcc8f331e18a974901fbe7fc0d50c06b66b0bf9273"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Final.pdf",
+    "available": true,
+    "bytes": 2401480,
+    "sha256": "e0ffae89cdf08f7a151e35e471710268af531309953ad5184d41cfb1650341e8"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (1).docx",
+    "available": true,
+    "bytes": 10430020,
+    "sha256": "3bd700c8e12cd0f6dabf534a2f40e191e80d72fc74d503e9cc7105c23eb8b511"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (1).pdf",
+    "available": true,
+    "bytes": 5095560,
+    "sha256": "92c04d57f20e59e618a38c7a66f16472163657b28ad09f1571e3b2a157d96e9c"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (2) (1).pdf",
+    "available": true,
+    "bytes": 6051231,
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (2) (2).pdf",
+    "available": true,
+    "bytes": 6051231,
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected (2).pdf",
+    "available": true,
+    "bytes": 6051231,
+    "sha256": "b67918f8e27bcabbe0aa9dd7bb745e3140afbbeeddaca63362c5d4910c1d9dda"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected.docx",
+    "available": true,
+    "bytes": 10430020,
+    "sha256": "3bd700c8e12cd0f6dabf534a2f40e191e80d72fc74d503e9cc7105c23eb8b511"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Guideline_Corrected.pdf",
+    "available": true,
+    "bytes": 5095560,
+    "sha256": "92c04d57f20e59e618a38c7a66f16472163657b28ad09f1571e3b2a157d96e9c"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Revised.pdf",
+    "available": true,
+    "bytes": 2402501,
+    "sha256": "c5241211500ca4ecc61206cdf4c3a2aea7e33fdbab01613a051e15e66638504e"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_Submission_Ready.pdf",
+    "available": true,
+    "bytes": 4863887,
+    "sha256": "11e9cfc0d6ac96d164f36139a9d90d4db6cd2a4f32069bb4cf7a0b155f63a2f6"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_UI_Colour (1).pdf",
+    "available": true,
+    "bytes": 18351286,
+    "sha256": "24a6b165e276ebef289055194c1aeecff1e9de5cf41e17573d9a44647952ef64"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_UI_Colour.docx",
+    "available": true,
+    "bytes": 19567407,
+    "sha256": "4dcbc1d1686953a781712410019328a23ab03fb46367987c5bba1c1e58944ff3"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_UI_Colour.pdf",
+    "available": true,
+    "bytes": 5321226,
+    "sha256": "247b0a84ce59d587b96d54e5b80874d08c667120b443ad5f0416ee1a765d1c3d"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_UI_Updated.docx",
+    "available": true,
+    "bytes": 10431266,
+    "sha256": "60d5e1d28e74115e0b193506255024734254247eecee6a40885636abaa02a3ab"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_UI_Updated.pdf",
+    "available": true,
+    "bytes": 5103894,
+    "sha256": "54a4cd1ddc6b36cd1599533cff3f86df69d0528849c57c9281a5004265cf4f0d"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\AgentPay_Nexus_Interim_Report_With_UML.pdf",
+    "available": true,
+    "bytes": 4877170,
+    "sha256": "618bf9602f4dca82ca3234dca1c0605cede4fb8c0e163319592576d84cb39f68"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\agentpay_nexus_project_proposal_without_comparison.pdf",
+    "available": false
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\Annex to the letter_ Project Details (1) (1).pdf",
+    "available": false
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\captions (1).txt",
+    "available": true,
+    "bytes": 34494,
+    "sha256": "1e9b9d9c91eb4e305d7ec707fb5cad69fda5d8939ab8d8278d14f5c665f5ddbc",
+    "archive": "project-knowledge/supporting-artifacts/external-text/1e9b9d9c91eb-captions (1).txt"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\captions.txt",
+    "available": true,
+    "bytes": 34494,
+    "sha256": "1e9b9d9c91eb4e305d7ec707fb5cad69fda5d8939ab8d8278d14f5c665f5ddbc",
+    "archive": "project-knowledge/supporting-artifacts/external-text/1e9b9d9c91eb-captions.txt"
+  },
+  {
+    "path": "C:\\Users\\USER\\Downloads\\IN 2901 Final Proposal - Guidelines_260917_091033.pdf",
+    "available": false
+  },
+  {
+    "path": "DO NOT RECREATE THE STATE DIAGRAM. Work ONLY on the current: AgentOp…\": C:\\Users\\USER\\.codex\\attachments\\dc10a3a0-a6c4-41dd-a2f3-65d8bb605a37\\pasted-text.txt",
+    "available": false
+  },
+  {
+    "path": "Generate 25 Individual Contribution Diagrams for AgentPay – Nexus You a…\": C:\\Users\\USER\\.codex\\attachments\\a7b4ae29-a38b-41c4-b0f3-12e7f9cdbb94\\Pasted text.txt",
+    "available": false
+  },
+  {
+    "path": "C:\\Users\\USER\\Documents\\ChatGPT\\SE\\output\\pdf\\AgentOps_Team_30_AP2_Draft_Proposal.pdf",
+    "available": true,
+    "bytes": 654144,
+    "sha256": "63b752b7d93f91b3eb505520a30072d64bbe7d1101d0debdce9023bb04429288"
+  }
+]

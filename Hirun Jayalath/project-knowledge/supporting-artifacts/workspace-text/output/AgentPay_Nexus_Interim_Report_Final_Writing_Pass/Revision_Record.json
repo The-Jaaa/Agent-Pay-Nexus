@@ -1,0 +1,206 @@
+{
+  "validation": {
+    "baseline": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Chapter_1_Targeted_Review\\AgentPay_Nexus_Interim_Report_Chapter_1_Review.docx",
+    "output": "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\AgentPay_Nexus_Interim_Report_Final_Writing_Pass\\AgentPay_Nexus_Interim_Report_Final.docx",
+    "changed_paragraphs": 37,
+    "substantive_wording_edits": 12,
+    "redundant_UML_sentences_removed": 25,
+    "word_count_before": 12805,
+    "word_count_after": 12580,
+    "original_sha256": "9e2befb36a8ab1cc4fce9e59b04082fae0c31ba2a24375ec43e5d1ec6dba6f95",
+    "formatting_and_other_parts": "unchanged",
+    "pages_before": 89,
+    "pages_after": 89,
+    "changed_rendered_pages_inspected": 40,
+    "pixel_identical_pages": 49,
+    "matched_heading_caption_locations_checked": 143,
+    "page_location_changes": []
+  },
+  "changes": [
+    {
+      "paragraph": 219,
+      "before": "A purchase involves several distinct tasks: finding products, exchanging information, obtaining consent, processing payment and explaining the result. This review considers how existing approaches address these tasks and where they are relevant to AgentPay Nexus. Their different purposes are important when deciding which responsibilities belong in each project component.",
+      "after": "Finding a product is only one part of a purchase: the system must also exchange checkout information, obtain consent, process payment and explain the result. This review examines how existing approaches address these tasks and what they contribute to AgentPay Nexus. The comparison helps determine which responsibilities belong to the Shopping Agent, Merchant, Wallet, Mock Bank and Audit components."
+    },
+    {
+      "paragraph": 236,
+      "before": "The application needs to coordinate five components while checking evidence and updating shared state consistently. The technologies below are the implementation choices recorded in the proposal. The current HTML screens provide a prototype reference for this work; they do not show that the selected frontend, services and database have already been integrated.",
+      "after": "AgentPay Nexus needs five components to exchange information, verify evidence and update transaction state consistently. This chapter explains how the technologies selected in the proposal support those tasks. The HTML screens provide an initial reference for interface development; the selected frontend, services and database have not yet been integrated."
+    },
+    {
+      "paragraph": 250,
+      "before": "The proposal adopts iterative development so that interfaces and trust boundaries can be reviewed as the components are connected. The Agile principles support frequent delivery and adaptation [3]. For AgentPay Nexus, the intended sequence is to establish a valid purchase path, then add rejection and retry cases. This describes the planned method; it does not establish that sprints or a Scrum process have already been completed.",
+      "after": "The proposal adopts iterative development so that the team can review interfaces and trust boundaries as the components are connected. This follows the Agile emphasis on frequent delivery and adaptation [3]. For AgentPay Nexus, the planned sequence starts with a valid purchase, followed by rejection and retry cases. Completed sprints or an established Scrum process are not documented at this stage."
+    },
+    {
+      "paragraph": 258,
+      "before": "The proposed purchase journey gives recommendation, approval and payment execution to different components. It also defines the outcomes of rejection and repeated requests. This chapter follows the intended behavior from the shopper request to the result; an integrated service demonstration has not yet been completed.",
+      "after": "In the proposed AgentPay Nexus journey, the Shopping Agent recommends products, the Wallet obtains approval and the Mock Bank executes the simulated payment. This chapter follows their interactions from the shopping request to the returned result, including rejection and repeated requests. The flow describes the intended design; an integrated service demonstration has not yet been completed."
+    },
+    {
+      "paragraph": 305,
+      "before": "Discovery, checkout, approval, payment and audit exchanges need consistent identifiers and binding to the same checkout terms. Pending and rejected outcomes must remain explicit in payloads and interfaces. The team still needs to agree versioned payloads and error contracts before integrating the services.",
+      "after": "The services need consistent identifiers to connect discovery, checkout, approval, payment and audit records to the same purchase. Payment evidence must remain bound to the approved checkout terms. Payloads and interfaces must distinguish pending and rejected outcomes. Before integration, the team still needs to agree payload versions and error responses."
+    },
+    {
+      "paragraph": 311,
+      "before": "Eleven interface screens with associated HTML have been prepared across the five component areas and shared demonstration controls. They show navigation, the information available to each role and sample outcomes. This provides a view of the intended user journey before service integration. Appendix D contains the monochrome screenshots and enlarged details.",
+      "after": "The available interface work consists of eleven screens and their associated HTML, covering the five components and shared demonstration controls. The screens show navigation, role-specific information and sample outcomes, allowing the purchase journey to be reviewed before service integration. Appendix D presents monochrome screenshots with enlarged details."
+    },
+    {
+      "paragraph": 324,
+      "before": "The screens cover the five component areas and include rejection and administrative states. They make Wallet approval visible and show the Bank and Audit information needed to explain an outcome. This is useful coverage for design review. It does not amount to a completed usability study or accessibility test.",
+      "after": "The screens make Wallet approval visible and provide Bank decisions and Audit information for reviewing the proposed journey. They also include rejection states and administrative controls across the five component areas. This coverage supports design review, although no usability study or accessibility test has been completed."
+    },
+    {
+      "paragraph": 330,
+      "before": "The interim artifacts describe the intended system and provide prototypes of its interfaces. They establish a basis for development, but the controls still need to be demonstrated in an integrated application. This chapter reviews progress against the objectives, identifies unresolved design issues and sets out the remaining development and evaluation work.",
+      "after": "The requirements, UML models and interface prototypes describe how AgentPay Nexus is intended to work. The payment and approval controls still need to be implemented and demonstrated together. This chapter reviews progress against the objectives, unresolved design issues, and the development and evaluation work that remains."
+    },
+    {
+      "paragraph": 339,
+      "before": "Evaluation will start with deterministic unit and contract tests, followed by journeys across the services. An approved purchase must produce evidence of exact-term approval, one payment execution and one completed order. Negative cases will cover altered or expired evidence, invalid signatures, unauthorized access, insufficient funds, key conflicts and repeated result delivery. Appendix E records the initial scenarios and the evidence each execution should retain.",
+      "after": "Evaluation will begin with deterministic unit and contract tests, followed by complete purchase journeys across the services. For an approved purchase, the evidence must show approval of the exact checkout terms, one payment execution and one completed order. Negative cases will cover altered or expired evidence, invalid signatures, unauthorized access, insufficient funds, key conflicts and repeated result delivery. Appendix E lists the initial scenarios and the records each test execution should retain."
+    },
+    {
+      "paragraph": 371,
+      "before": "The design artifacts describe discovery, cart selection, shared price and stock validation, checkout creation and valid-success order completion. The interface material includes the storefront and active cart together with inventory and order administration. These screens illustrate current price, reserved stock, checkout expiry, a completed order and a controlled changed-price scenario.",
+      "after": "The Merchant design covers discovery, cart selection, price and stock validation, checkout creation, and order completion after a validated successful payment. Its interface prototypes include the storefront and active cart, alongside inventory and order administration. These screens illustrate current prices, reserved stock, checkout expiry, a completed order and a controlled changed-price scenario."
+    },
+    {
+      "paragraph": 439,
+      "before": "Requirement: FR-11. Acceptance condition: A new key enters account checks; a matching replay returns its stored outcome; conflicting reuse rejects without execution.",
+      "after": "Requirement: FR-11. Acceptance condition: A new key enters account checks; a matching replay returns its stored outcome; conflicting reuse is rejected without execution."
+    },
+    {
+      "paragraph": 454,
+      "before": "Requirement: FR-16. Acceptance condition: Expired, altered, unauthorized or duplicate-execution attempts reject and their outcomes are returned and audited.",
+      "after": "Requirement: FR-16. Acceptance condition: Attempts involving expired or altered evidence, unauthorized access or duplicate execution are rejected, and their outcomes are returned and audited."
+    },
+    {
+      "paragraph": 464,
+      "before": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.1 is reserved for the diagram showing request capture, discovery and Wallet handoff; trusted approval remains with Wallet. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.1 is reserved for the diagram showing request capture, discovery and Wallet handoff; trusted approval remains with Wallet."
+    },
+    {
+      "paragraph": 467,
+      "before": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.2 is reserved for the diagram showing sessions, messages, intent and orchestration records as conceptual data. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.2 is reserved for the diagram showing sessions, messages, intent and orchestration records as conceptual data."
+    },
+    {
+      "paragraph": 470,
+      "before": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.3 is reserved for the diagram showing request capture, product selection and the handoff for explicit Wallet review. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.3 is reserved for the diagram showing request capture, product selection and the handoff for explicit Wallet review."
+    },
+    {
+      "paragraph": 473,
+      "before": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.4 is reserved for the diagram showing Agent exchanges with Merchant, Wallet and Audit across the proposed purchase journey. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.4 is reserved for the diagram showing Agent exchanges with Merchant, Wallet and Audit across the proposed purchase journey."
+    },
+    {
+      "paragraph": 476,
+      "before": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.5 is reserved for the diagram showing proposed Agent classes and their responsibilities for intent and orchestration. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Jayalath J.H.P.H.K. ([REDACTED:student-id]). Figure C.5 is reserved for the diagram showing proposed Agent classes and their responsibilities for intent and orchestration."
+    },
+    {
+      "paragraph": 479,
+      "before": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.6 is reserved for the diagram showing catalogue, cart and checkout responsibilities with Wallet and Mock Bank as separate actors. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.6 is reserved for the diagram showing catalogue, cart and checkout responsibilities with Wallet and Mock Bank as separate actors."
+    },
+    {
+      "paragraph": 482,
+      "before": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.7 is reserved for the diagram showing products, checkout and order data, with conceptual relationships and ownership. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.7 is reserved for the diagram showing products, checkout and order data, with conceptual relationships and ownership."
+    },
+    {
+      "paragraph": 485,
+      "before": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.8 is reserved for the diagram showing price and stock checks, approval-dependent evidence and valid-result order completion. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.8 is reserved for the diagram showing price and stock checks, approval-dependent evidence and valid-result order completion."
+    },
+    {
+      "paragraph": 488,
+      "before": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.9 is reserved for the diagram showing checkout exchanges and validation of payment results before completing an order once. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.9 is reserved for the diagram showing checkout exchanges and validation of payment results before completing an order once."
+    },
+    {
+      "paragraph": 491,
+      "before": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.10 is reserved for the diagram showing proposed Merchant concepts for products, checkout, orders and payment-result checks. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Dahamsa WKMS ([REDACTED:student-id]). Figure C.10 is reserved for the diagram showing proposed Merchant concepts for products, checkout, orders and payment-result checks."
+    },
+    {
+      "paragraph": 494,
+      "before": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.11 is reserved for the diagram showing trusted purchase review, explicit approval and payment-evidence responsibilities. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.11 is reserved for the diagram showing trusted purchase review, explicit approval and payment-evidence responsibilities."
+    },
+    {
+      "paragraph": 497,
+      "before": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.12 is reserved for the diagram showing the shared MANDATE parent, checkout/payment subtypes and signature references. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.12 is reserved for the diagram showing the shared MANDATE parent, checkout/payment subtypes and signature references."
+    },
+    {
+      "paragraph": 500,
+      "before": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.13 is reserved for the diagram showing evidence checks, explicit review and payment evidence only after approved checkout. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.13 is reserved for the diagram showing evidence checks, explicit review and payment evidence only after approved checkout."
+    },
+    {
+      "paragraph": 503,
+      "before": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.14 is reserved for the diagram showing approval-dependent checkout verification and the subsequent payment-evidence exchange. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.14 is reserved for the diagram showing approval-dependent checkout verification and the subsequent payment-evidence exchange."
+    },
+    {
+      "paragraph": 506,
+      "before": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.15 is reserved for the diagram showing proposed Wallet, mandate and approval concepts without claiming implemented APIs. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Seneviratne MVTP ([REDACTED:student-id]). Figure C.15 is reserved for the diagram showing proposed Wallet, mandate and approval concepts without claiming implemented APIs."
+    },
+    {
+      "paragraph": 509,
+      "before": "Udeshika P S ([REDACTED:student-id]). Figure C.16 is reserved for the diagram showing source event submission, Audit validation and conditional append of valid events. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Udeshika P S ([REDACTED:student-id]). Figure C.16 is reserved for the diagram showing source event submission, Audit validation and conditional append of valid events."
+    },
+    {
+      "paragraph": 512,
+      "before": "Udeshika P S ([REDACTED:student-id]). Figure C.17 is reserved for the diagram showing audit events, optional context links and proposed read-only projections. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Udeshika P S ([REDACTED:student-id]). Figure C.17 is reserved for the diagram showing audit events, optional context links and proposed read-only projections."
+    },
+    {
+      "paragraph": 515,
+      "before": "Udeshika P S ([REDACTED:student-id]). Figure C.18 is reserved for the diagram showing event validation, rejection or append, and authorized timeline inspection. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Udeshika P S ([REDACTED:student-id]). Figure C.18 is reserved for the diagram showing event validation, rejection or append, and authorized timeline inspection."
+    },
+    {
+      "paragraph": 518,
+      "before": "Udeshika P S ([REDACTED:student-id]). Figure C.19 is reserved for the diagram showing event ingestion and authorized search across Audit, storage and health interfaces. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Udeshika P S ([REDACTED:student-id]). Figure C.19 is reserved for the diagram showing event ingestion and authorized search across Audit, storage and health interfaces."
+    },
+    {
+      "paragraph": 521,
+      "before": "Udeshika P S ([REDACTED:student-id]). Figure C.20 is reserved for the diagram showing AuditEvent with an explicit outcome attribute and proposed service relationships. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Udeshika P S ([REDACTED:student-id]). Figure C.20 is reserved for the diagram showing AuditEvent with an explicit outcome attribute and proposed service relationships."
+    },
+    {
+      "paragraph": 524,
+      "before": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.21 is reserved for the diagram showing mandatory evidence and idempotency checks with guarded new, replay and conflict outcomes. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.21 is reserved for the diagram showing mandatory evidence and idempotency checks with guarded new, replay and conflict outcomes."
+    },
+    {
+      "paragraph": 527,
+      "before": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.22 is reserved for the diagram showing accounts, transactions, optional approved ledger entries and success receipts. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.22 is reserved for the diagram showing accounts, transactions, optional approved ledger entries and success receipts."
+    },
+    {
+      "paragraph": 530,
+      "before": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.23 is reserved for the diagram showing payment checks and explicit audit and result handling for success, rejection, decline and replay. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.23 is reserved for the diagram showing payment checks and explicit audit and result handling for success, rejection, decline and replay."
+    },
+    {
+      "paragraph": 533,
+      "before": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.24 is reserved for the diagram showing atomic key classification, alternative decisions and result delivery without repeat execution. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.24 is reserved for the diagram showing atomic key classification, alternative decisions and result delivery without repeat execution."
+    },
+    {
+      "paragraph": 536,
+      "before": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.25 is reserved for the diagram showing proposed Bank, account, PaymentTransaction, idempotency, ledger and receipt concepts. Its concepts support the component responsibilities discussed in Chapter 5.",
+      "after": "Kamburawala K.K.D.S.V. ([REDACTED:student-id]). Figure C.25 is reserved for the diagram showing proposed Bank, account, PaymentTransaction, idempotency, ledger and receipt concepts."
+    }
+  ]
+}

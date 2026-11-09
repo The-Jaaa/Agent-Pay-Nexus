@@ -1,0 +1,227 @@
+{
+  "baseline_hashes_preserved": {
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\All_25_Individual_Diagrams.pdf": "955e156725da502c975ba7f8829597676770e65143c0730cc2f1a7fb5727a6dd",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\CHANGE_LOG.json": "ec8ab1f2d18b1dad1fa7835dbae0f24b84ac43db8d904995e6ea8c0d256e8973",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\PRESERVATION_MANIFEST.json": "8a61f330898c757fd646c4867c5a7d22c23d56b0cf6d31b1dce68f5bc9308dcd",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\README.md": "053a2f05c5ab1aba112c3ab31004fb4e42b99ad9a70ea09fee96a0fca9088bdf",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\VALIDATION_MATRIX.csv": "fd7beac20a7ab86c0b68669fea6aa8cecef163952fd73a0b98c940aebc4e4003",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\VALIDATION_REPORT.md": "80d3974e8af64566a8f6b144979f0b2b305d129e6fbc277efcf5b3d587e693a2",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\00_All_Five_Diagrams.drawio": "16d2738e705236990a7655939a0d64f048db61b4f77b8db958e3f4922e2df1a1",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\01_Use_Case.drawio": "d05d36195c428bbaca56473418cd1562c7c13edbe0312704e3148430a63bdbdf",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\01_Use_Case.pdf": "9381c49e069e343f10d469f44295fba21251e3946ca686079698a7b7a8faaaf3",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\02_ER.drawio": "6705a7c755abab2594e9680716ba0bae52f29418103f7dd14a0ba753291fa5c9",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\02_ER.pdf": "2a4dbb783fcfbaaed7ea233dc90ad73b8ce29cdc28d1001689b42571ad97a43e",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\03_Activity.drawio": "dc05eb4a7b8c63f9d7e91bb9faf9d098f2a2653718f5fe6e38d6dc6687b39847",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\03_Activity.pdf": "0f907017e375f657789d783943f8fc8fafe0ff76caae9fd451e51736d18d4fee",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\04_Sequence.drawio": "379e3e29554307e2e5b1404ff4830b8695314d608336cf8a9c45fa3475669618",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\04_Sequence.pdf": "566891107c2affd0920cd700e849cc930f806f653278d0c3cb507204037ee447",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\05_Class.drawio": "e5f9a859956dc25a80672b89278d1a6558c99aa526d74107ab9ae8b8486f7ada",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\01_Conversational_Shopping_Agent\\05_Class.pdf": "a9ea9111f29c36bb3768db62258bdd5024380275e19dc0616d1dabc72a88e002",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\00_All_Five_Diagrams.drawio": "0e51536cc74be7658125d2b2cf0c47c384e9159f34e61d2004e08e815c9f37b6",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\01_Use_Case.drawio": "d0ef501d2ac9252c72f74b39f2390f440036040bcbdb8c52655d579ee7fede88",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\01_Use_Case.pdf": "594abe2d1c8db7f14e1b84317f0ef540f9c2c491b73d9a214092739b75b0b40f",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\02_ER.drawio": "5725bb17c8bf12c104a7ca89071c86a2d6ad6ce333bf903d6eb2caf82f33d09e",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\02_ER.pdf": "e8fa33c2494d8a07bbd40b80dd1d351025eed776e6145422ca1961f9cb5d3841",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\03_Activity.drawio": "56c9e98c9848b555e92bb85074518b85dcb295689ef88d4174c4cd4ea99176d6",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\03_Activity.pdf": "cb9603dbbcb7b1d05eeb0e0cbd76d66d654decf6c52d294dafdcd346f05b3550",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\04_Sequence.drawio": "9669f04db835550f51503103f0a13be00e45af8262ee3781b7b7d35f2089dc98",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\04_Sequence.pdf": "6698abacadb7d59f63e895ad52efffb24075de00f7db5a3d0ce3f90527f5b035",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\05_Class.drawio": "8bc9233d8273d332b694a38b8bfb77ee9d5dd8d14380ee36cfcd70c882dfbaca",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\02_Merchant_and_Cart\\05_Class.pdf": "d6dac779295ce3ab6be871919105e416398e07cdded6eae6db548ccce6471e30",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\00_All_Five_Diagrams.drawio": "7d7e40ecbd8027cf3cbaef0962812db18f167c38b60462861b3486ea8b2dbfe5",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\01_Use_Case.drawio": "e00d8db04f6146ba4b146f0bab5b2055a8d7bbd49b97e37ed5c9ee2ed8ac6349",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\01_Use_Case.pdf": "bbb8393930c15aaab1fe42392c3ad16601ae1e2f38422a2ab993b76fcc847855",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\02_ER.drawio": "4f92e90b487e95f58637a08f79ee429aa301d6ce80fa6f880acdac9c8c1f05d0",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\02_ER.pdf": "1a95a2ab3e59370529cce2ac369e6f24dfb3159d4d9cc3c0aee84f044e9ad598",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\03_Activity.drawio": "76df3434ec10b469686324675e77c8aacdf9994ffe2f70222f674626921e0f5d",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\03_Activity.pdf": "fcba81abcdd22567d473f5eec462c1800e15e42f12aa6ce7d0956809902a0c63",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\04_Sequence.drawio": "ffe581e6cf5e8461e2acf38895fc82402c0a7029d85d3e75a243b858ad56098f",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\04_Sequence.pdf": "d3a68b6a867cd34cf059689559df2203ab98bbd922cb300a230c38c791332a58",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\05_Class.drawio": "02189a71da7476b17e1abc6a33c938f0ef9c53f66abb16551adf9b98004f7948",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\03_Secure_Wallet_and_AP2_Mandates\\05_Class.pdf": "121a8b19fd32ab144894f578c16a9e9fa02fe7ffe3565455384ab3894af37ffe",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\00_All_Five_Diagrams.drawio": "a5cad76d816eebd4c53fe80a2adf6c35734ca63b0509b80875a36dd26b6f3eca",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\01_Use_Case.drawio": "be1969903d529dbc54342a87f90714626c4c13b4d531b66615aad55a511df702",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\01_Use_Case.pdf": "a7e08bb6ec035385b1fa1eb831a23d245e203a349c34cf1b21b6846aa95e2494",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\02_ER.drawio": "2778920b6e3a15f7ef53be593621718afed1baae0667fe39b8ae1264ae28c75d",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\02_ER.pdf": "0c227b53f9b3fe3f99c1f999961484df5d12f44993efb19c95823488fc9941fc",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\03_Activity.drawio": "7d81dfd18cd55b0ebc51d5e27a0a2719d3be8affad613c29e54d2f7a8807f784",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\03_Activity.pdf": "13ccafe6493d4964a1b8d752dec4b1a2eed7a3833ea89f1e4495cdb5d7509a37",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\04_Sequence.drawio": "bbb5c4d839b7ab6ddad4049a055af2dfc6692f41c59f37238bd3148b7fab72aa",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\04_Sequence.pdf": "bcb798a5d869ced0f5db40caabc5bd0916e0124b4408c7787adecbc9a1ad11f1",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\05_Class.drawio": "8c983f1eb1d2252961f58c40de2564730c17dff3593e3ade01fb46d33e3819d7",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\04_Audit_Transaction_and_Monitoring\\05_Class.pdf": "91345cc8da4cb1829ee3f61db268717064ab5af29d1085be573e806f67bca890",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\00_All_Five_Diagrams.drawio": "53a53727dd9ad008e521fb15bc6ae9790c78402dda157bf5e5e42aca168a697f",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\01_Use_Case.drawio": "14641df249065defa92f1dfda9e71cf0ea296afdc4daf9210db662961409ca8c",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\01_Use_Case.pdf": "ce8c80f329f922390befd8507b791ea32c5c18bb06f1c3ccdfbc04099d18e2b0",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\02_ER.drawio": "a9a7504d1859dbfe6e8453dadc8b3cd01ad32df5326369007c47f6e32d54bb93",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\02_ER.pdf": "ba1018b8098ac01c99c87c2e4edfdb389d53972838570cf051b3b06a98392819",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\03_Activity.drawio": "759645e3fe894d4434f048a269df6f768b51035752551a71fd2bb587bb6ade52",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\03_Activity.pdf": "405846dc196d27809f298bf7ecd6e7d0835dc49a35f7aa01343be39c405fa1ba",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\04_Sequence.drawio": "0e2ab6053c9db3494339d3dc86ed793f34a2d784d302484fb37fa923ed685fda",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\04_Sequence.pdf": "becf5a7428f94090367f0e3a0213f33ea303b1067f5e685fc69d7726c6eb299d",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\05_Class.drawio": "d45e231c6ccad69a3dd78841f89099c018c5097543408df67f391358dd1f4bdd",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\05_Mock_Bank_and_Payment\\05_Class.pdf": "a60347e8959c75760fbff34bc4a483148b5b2ac11f105b730c170e19b97ede8b",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\overall_review\\Overall_Class_Approval_Corrected.drawio": "472ec1ee2f326845d531358677292edd1914d34127bd3f345eb763d9528b69cb",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\overall_review\\Overall_Class_Approval_Corrected.pdf": "a269a5c9111fc3796c7f57bf5b2e04e9d37f5e2eb879877fd9ba537318795885",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\overall_review\\Overall_ER_Approval_Reference_Candidate.drawio": "23eb8473b4fdc9f5c6c4f2bd7428734dddac08d0b4b4121d6d0c43261497ed3a",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\overall_review\\Overall_ER_Approval_Reference_Candidate.pdf": "1408ffc88813b2f71d83b34ea9890739b16f8e25fe4f07fdd2b61f37e0a5fe41",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\overall_review\\Overall_Sequence_Approval_Corrected.drawio": "7ced0978ffa1aef2f65ac870e8e665d407de36623048b28f909c5c5f91dd489c",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\overall_review\\Overall_Sequence_Approval_Corrected.pdf": "7e90cf42630a8bafabc725f9f005409212c7009b6bea4f18444203f091d5e241",
+    "C:\\Users\\USER\\Documents\\ChatGPT\\proj\\output\\individual_contributions_final\\overall_review\\Overall_Use_Case_Reference_Unchanged.drawio": "ab3319cf278ad9821f2ec3ed925dc4bbf57ba28de05f4fb49da9591034aeb9b5",
+    "C:\\Users\\USER\\Desktop\\30_AgentOps_Final Proposal.pdf": "d7c612ad4de1d1994d87cbc534431690ac01f3c9ddd2248479e402b3577fad89",
+    "C:\\Users\\USER\\Desktop\\AgentOps_ER_diagram.drawio": "bade4ff94ebef7405878b87c8f5a5ec53beee8e179c3ba30e035423df171deda",
+    "C:\\Users\\USER\\Desktop\\AgentPay_Nexus_Final_Use_Case_Corrected.drawio": "ab3319cf278ad9821f2ec3ed925dc4bbf57ba28de05f4fb49da9591034aeb9b5"
+  },
+  "files": [
+    {
+      "file": "01_Conversational_Shopping_Agent/01_Use_Case.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "d05d36195c428bbaca56473418cd1562c7c13edbe0312704e3148430a63bdbdf",
+      "after_sha256": "d05d36195c428bbaca56473418cd1562c7c13edbe0312704e3148430a63bdbdf"
+    },
+    {
+      "file": "01_Conversational_Shopping_Agent/02_ER.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "6705a7c755abab2594e9680716ba0bae52f29418103f7dd14a0ba753291fa5c9",
+      "after_sha256": "6705a7c755abab2594e9680716ba0bae52f29418103f7dd14a0ba753291fa5c9"
+    },
+    {
+      "file": "01_Conversational_Shopping_Agent/03_Activity.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "dc05eb4a7b8c63f9d7e91bb9faf9d098f2a2653718f5fe6e38d6dc6687b39847",
+      "after_sha256": "dc05eb4a7b8c63f9d7e91bb9faf9d098f2a2653718f5fe6e38d6dc6687b39847"
+    },
+    {
+      "file": "01_Conversational_Shopping_Agent/04_Sequence.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "379e3e29554307e2e5b1404ff4830b8695314d608336cf8a9c45fa3475669618",
+      "after_sha256": "379e3e29554307e2e5b1404ff4830b8695314d608336cf8a9c45fa3475669618"
+    },
+    {
+      "file": "01_Conversational_Shopping_Agent/05_Class.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "e5f9a859956dc25a80672b89278d1a6558c99aa526d74107ab9ae8b8486f7ada",
+      "after_sha256": "e5f9a859956dc25a80672b89278d1a6558c99aa526d74107ab9ae8b8486f7ada"
+    },
+    {
+      "file": "02_Merchant_and_Cart/01_Use_Case.drawio",
+      "status": "CORRECTED",
+      "before_sha256": "d0ef501d2ac9252c72f74b39f2390f440036040bcbdb8c52655d579ee7fede88",
+      "after_sha256": "631c1c06a6642519ee788f44965a6f4b4d2adc35c1b562093f730e598224e29f"
+    },
+    {
+      "file": "02_Merchant_and_Cart/02_ER.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "5725bb17c8bf12c104a7ca89071c86a2d6ad6ce333bf903d6eb2caf82f33d09e",
+      "after_sha256": "5725bb17c8bf12c104a7ca89071c86a2d6ad6ce333bf903d6eb2caf82f33d09e"
+    },
+    {
+      "file": "02_Merchant_and_Cart/03_Activity.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "56c9e98c9848b555e92bb85074518b85dcb295689ef88d4174c4cd4ea99176d6",
+      "after_sha256": "56c9e98c9848b555e92bb85074518b85dcb295689ef88d4174c4cd4ea99176d6"
+    },
+    {
+      "file": "02_Merchant_and_Cart/04_Sequence.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "9669f04db835550f51503103f0a13be00e45af8262ee3781b7b7d35f2089dc98",
+      "after_sha256": "9669f04db835550f51503103f0a13be00e45af8262ee3781b7b7d35f2089dc98"
+    },
+    {
+      "file": "02_Merchant_and_Cart/05_Class.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "8bc9233d8273d332b694a38b8bfb77ee9d5dd8d14380ee36cfcd70c882dfbaca",
+      "after_sha256": "8bc9233d8273d332b694a38b8bfb77ee9d5dd8d14380ee36cfcd70c882dfbaca"
+    },
+    {
+      "file": "03_Secure_Wallet_and_AP2_Mandates/01_Use_Case.drawio",
+      "status": "CORRECTED",
+      "before_sha256": "e00d8db04f6146ba4b146f0bab5b2055a8d7bbd49b97e37ed5c9ee2ed8ac6349",
+      "after_sha256": "4bc42c03bdb3212379a5cadd41b6a94b4f4a4f557e6089ebf093859486505a3e"
+    },
+    {
+      "file": "03_Secure_Wallet_and_AP2_Mandates/02_ER.drawio",
+      "status": "CORRECTED",
+      "before_sha256": "4f92e90b487e95f58637a08f79ee429aa301d6ce80fa6f880acdac9c8c1f05d0",
+      "after_sha256": "18c6538735d37e4d60e5fcbdc3476ef5bb679ac722b7ad5504e6c88c09b13cf3"
+    },
+    {
+      "file": "03_Secure_Wallet_and_AP2_Mandates/03_Activity.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "76df3434ec10b469686324675e77c8aacdf9994ffe2f70222f674626921e0f5d",
+      "after_sha256": "76df3434ec10b469686324675e77c8aacdf9994ffe2f70222f674626921e0f5d"
+    },
+    {
+      "file": "03_Secure_Wallet_and_AP2_Mandates/04_Sequence.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "ffe581e6cf5e8461e2acf38895fc82402c0a7029d85d3e75a243b858ad56098f",
+      "after_sha256": "ffe581e6cf5e8461e2acf38895fc82402c0a7029d85d3e75a243b858ad56098f"
+    },
+    {
+      "file": "03_Secure_Wallet_and_AP2_Mandates/05_Class.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "02189a71da7476b17e1abc6a33c938f0ef9c53f66abb16551adf9b98004f7948",
+      "after_sha256": "02189a71da7476b17e1abc6a33c938f0ef9c53f66abb16551adf9b98004f7948"
+    },
+    {
+      "file": "04_Audit_Transaction_and_Monitoring/01_Use_Case.drawio",
+      "status": "CORRECTED",
+      "before_sha256": "be1969903d529dbc54342a87f90714626c4c13b4d531b66615aad55a511df702",
+      "after_sha256": "2cd098a7cbfb2fb4d3a0c7845eec20a2a4624c862920a46a09e95900079d7733"
+    },
+    {
+      "file": "04_Audit_Transaction_and_Monitoring/02_ER.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "2778920b6e3a15f7ef53be593621718afed1baae0667fe39b8ae1264ae28c75d",
+      "after_sha256": "2778920b6e3a15f7ef53be593621718afed1baae0667fe39b8ae1264ae28c75d"
+    },
+    {
+      "file": "04_Audit_Transaction_and_Monitoring/03_Activity.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "7d81dfd18cd55b0ebc51d5e27a0a2719d3be8affad613c29e54d2f7a8807f784",
+      "after_sha256": "7d81dfd18cd55b0ebc51d5e27a0a2719d3be8affad613c29e54d2f7a8807f784"
+    },
+    {
+      "file": "04_Audit_Transaction_and_Monitoring/04_Sequence.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "bbb5c4d839b7ab6ddad4049a055af2dfc6692f41c59f37238bd3148b7fab72aa",
+      "after_sha256": "bbb5c4d839b7ab6ddad4049a055af2dfc6692f41c59f37238bd3148b7fab72aa"
+    },
+    {
+      "file": "04_Audit_Transaction_and_Monitoring/05_Class.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "8c983f1eb1d2252961f58c40de2564730c17dff3593e3ade01fb46d33e3819d7",
+      "after_sha256": "8c983f1eb1d2252961f58c40de2564730c17dff3593e3ade01fb46d33e3819d7"
+    },
+    {
+      "file": "05_Mock_Bank_and_Payment/01_Use_Case.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "14641df249065defa92f1dfda9e71cf0ea296afdc4daf9210db662961409ca8c",
+      "after_sha256": "14641df249065defa92f1dfda9e71cf0ea296afdc4daf9210db662961409ca8c"
+    },
+    {
+      "file": "05_Mock_Bank_and_Payment/02_ER.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "a9a7504d1859dbfe6e8453dadc8b3cd01ad32df5326369007c47f6e32d54bb93",
+      "after_sha256": "a9a7504d1859dbfe6e8453dadc8b3cd01ad32df5326369007c47f6e32d54bb93"
+    },
+    {
+      "file": "05_Mock_Bank_and_Payment/03_Activity.drawio",
+      "status": "CORRECTED",
+      "before_sha256": "759645e3fe894d4434f048a269df6f768b51035752551a71fd2bb587bb6ade52",
+      "after_sha256": "aa57730396cec4cf0f659a0615c2d5662399260b42d89282ac85da6a27d56307"
+    },
+    {
+      "file": "05_Mock_Bank_and_Payment/04_Sequence.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "0e2ab6053c9db3494339d3dc86ed793f34a2d784d302484fb37fa923ed685fda",
+      "after_sha256": "0e2ab6053c9db3494339d3dc86ed793f34a2d784d302484fb37fa923ed685fda"
+    },
+    {
+      "file": "05_Mock_Bank_and_Payment/05_Class.drawio",
+      "status": "UNCHANGED",
+      "before_sha256": "d45e231c6ccad69a3dd78841f89099c018c5097543408df67f391358dd1f4bdd",
+      "after_sha256": "d45e231c6ccad69a3dd78841f89099c018c5097543408df67f391358dd1f4bdd"
+    }
+  ]
+}
