@@ -1,0 +1,830 @@
+You are performing the FINAL UML VALIDATION AND CORRECTION PASS for my
+Software Engineering project:
+
+AgentOps / AgentPay - Nexus
+
+Project specification:
+
+“30_AgentOps_Final Proposal.pdf”
+
+The UML diagrams have already been created.
+
+Your task is now to:
+
+1. VALIDATE every UML diagram carefully
+2. FIND any real UML, logical, semantic, or consistency problems
+3. CORRECT those problems where editing is possible
+4. PRESERVE everything that is already correct
+
+THIS IS NOT A REDESIGN TASK.
+
+========================================================
+IMPORTANT — COMPONENT DIAGRAM EXCLUDED
+========================================================
+
+DO NOT inspect, validate, modify, or use the Component Diagram.
+
+Completely ignore it for this task.
+
+Validate ONLY:
+
+1. Activity Diagram
+2. Class Diagram
+3. Sequence Diagram
+4. PaymentTransaction State Diagram
+5. Order State Diagram
+6. CheckoutMandate (Cart Mandate) State Diagram
+
+========================================================
+SOURCE OF TRUTH
+========================================================
+
+Use this priority:
+
+1. 30_AgentOps_Final Proposal.pdf
+2. Final UML diagrams
+3. Previously validated terminology and lifecycle decisions
+
+Do NOT invent behavior to make a diagram look more complete.
+
+If the proposal does not define something:
+
+DO NOT invent it.
+
+Instead:
+
+- preserve the simplest valid interpretation
+OR
+- report the ambiguity clearly
+
+========================================================
+MAIN OBJECTIVE
+========================================================
+
+Determine whether the six UML diagrams are:
+
+- correct UML
+- logically valid
+- internally consistent
+- mutually consistent
+- consistent with the project proposal
+- free from unsupported assumptions
+- readable and submission-ready
+
+If an actual issue exists:
+
+CORRECT IT.
+
+If something is already correct:
+
+DO NOT change it.
+
+========================================================
+STAGE 1 — ACTIVITY DIAGRAM VALIDATION
+========================================================
+
+Inspect the FINAL Activity Diagram carefully.
+
+Validate:
+
+### Workflow correctness
+
+Check that the workflow matches the project proposal.
+
+Verify:
+
+- correct starting point
+- correct major actions
+- correct sequence of activities
+- correct checkout flow
+- Cart Mandate / CheckoutMandate handling
+- payment flow
+- result handling
+- order outcome
+- relevant failure/alternative paths
+
+Do not require the Activity Diagram to show every internal implementation detail.
+
+It is intentionally a high-level overall workflow.
+
+### UML notation
+
+Check:
+
+- exactly valid initial node usage
+- correct final node usage
+- actions represented correctly
+- decisions represented using decision nodes
+- guards attached to outgoing decision flows
+- merge nodes used correctly where required
+- fork/join used only for genuine parallel behavior
+- no fake concurrency
+- control-flow direction is understandable
+
+### Decision validation
+
+For every decision:
+
+- verify that outgoing guards are meaningful
+- guards should be mutually understandable
+- every important path should lead somewhere valid
+- avoid duplicated or contradictory branches
+
+### Flow validation
+
+Ensure there are no:
+
+- disconnected actions
+- dead-end flows without reason
+- arrows pointing backward accidentally
+- impossible transitions
+- duplicate paths representing the same logic
+- connector ambiguity
+
+Correct genuine issues only.
+
+========================================================
+STAGE 2 — CLASS DIAGRAM VALIDATION
+========================================================
+
+Inspect the FINAL Class Diagram in detail.
+
+Validate EVERY class.
+
+For each class verify:
+
+- class name
+- responsibility
+- attributes
+- operations/methods
+- visibility notation
+- parameter notation
+- return types where used
+- relationships
+
+Check whether every modeled class is justified by the project.
+
+Do NOT add classes simply because a noun exists in the proposal.
+
+### Relationship validation
+
+Validate:
+
+- association
+- dependency
+- aggregation
+- composition
+- inheritance/generalization
+
+Ensure the relationship type actually matches the semantics.
+
+Do NOT use composition unless lifecycle ownership genuinely requires it.
+
+Do NOT use aggregation merely because two objects are related.
+
+### Multiplicity validation
+
+Check every multiplicity:
+
+- 1
+- 0..1
+- *
+- 0..*
+- 1..*
+
+Confirm that the multiplicity makes sense according to the AgentOps design.
+
+Check both ends of associations.
+
+Correct unsupported or contradictory multiplicities.
+
+### Navigation / arrow validation
+
+Make sure arrow direction does not incorrectly imply ownership or inheritance.
+
+Generalization arrows must point toward the parent/general classifier.
+
+Dependencies must use the correct UML dependency notation.
+
+### Method consistency
+
+Check whether important operations correspond to actual responsibilities.
+
+Pay particular attention to methods involved in:
+
+- checkout
+- mandate validation
+- payment
+- transaction handling
+- order completion/rejection
+- auditing
+
+Do NOT invent extra methods merely for symmetry.
+
+========================================================
+STAGE 3 — SEQUENCE DIAGRAM VALIDATION
+========================================================
+
+Perform a COMPLETE validation of the FINAL Sequence Diagram.
+
+This diagram MUST now be included in the audit.
+
+### Scenario correctness
+
+First identify exactly which end-to-end scenario the diagram represents.
+
+Confirm that the sequence is supported by:
+
+- the project proposal
+- the final Class Diagram
+- the Activity Diagram where applicable
+
+### Participant validation
+
+Check every participant.
+
+Verify that:
+
+- each participant has a real role
+- unnecessary participants are removed
+- required participants are not missing
+- participant names are consistent with Class Diagram terminology
+
+### Message validation
+
+Inspect EVERY message from top to bottom.
+
+For every message check:
+
+- sender
+- receiver
+- message name
+- chronological order
+- responsibility
+- whether receiver is capable of performing that operation
+
+Where a message corresponds to a Class Diagram operation:
+
+the naming and responsibility should be compatible.
+
+Do NOT require literal one-to-one naming if the diagrams intentionally work at
+different abstraction levels, but there must be no contradiction.
+
+### Return messages
+
+Check whether return messages are:
+
+- meaningful
+- correctly directed
+- dashed if explicitly represented as UML return messages
+
+Do not add meaningless returns everywhere.
+
+### Activation bars
+
+Check:
+
+- start point
+- end point
+- nested execution where applicable
+- no impossible activation structure
+
+### Combined fragments
+
+If alt / opt / loop fragments are used:
+
+validate:
+
+- correct fragment type
+- correct guards
+- correct operands
+- correct messages inside each branch
+
+Use ALT only for mutually exclusive alternatives.
+
+Use OPT only for optional behavior.
+
+Use LOOP only when actual repetition exists.
+
+### Ordering
+
+Ensure there is no situation where:
+
+- an object responds before receiving the request
+- payment happens before required mandate validation
+- order result is finalized before payment result
+- audit/event behavior occurs in an impossible order
+
+Correct genuine chronological errors.
+
+========================================================
+STAGE 4 — PAYMENTTRANSACTION STATE MACHINE VALIDATION
+========================================================
+
+Validate the FINAL PaymentTransaction State Diagram.
+
+Possible validated states may include:
+
+Created
+Verifying Mandate
+Ready for Authorization
+Processing
+Authorized
+Completed
+Rejected
+Declined
+Pending
+
+Use ONLY states actually present in the final diagram.
+
+### Check state-machine correctness
+
+Verify:
+
+- one valid initial pseudostate
+- meaningful first transition
+- valid states
+- valid transition direction
+- correct guard conditions
+- correct event/action syntax where used
+- valid terminal/final behavior
+- no accidental pseudostates
+- no fake intermediate states
+
+### Lifecycle validation
+
+Ensure:
+
+- mandate verification occurs before authorization where required
+- authorization/processing order makes sense
+- approved behavior leads correctly toward successful completion
+- invalid mandate path can reject correctly
+- bank/payment decline path can lead to Declined
+- pending outcome is represented consistently if specified
+
+Do not invent retries or new states unless explicitly supported by the proposal.
+
+========================================================
+STAGE 5 — ORDER STATE MACHINE VALIDATION
+========================================================
+
+Validate the FINAL Order State Diagram.
+
+Check:
+
+- initial state
+- waiting/payment-result state
+- guards
+- actions
+- Completed
+- Rejected
+- Pending
+- final pseudostates
+
+Previously validated transition semantics include:
+
+[approved] / complete(payment)
+
+[declined / invalid] / reject(reason)
+
+[pending]
+
+Confirm that the actual final Class Diagram operations and proposal still support
+these transition actions.
+
+If wording must be corrected to match the actual final class operations,
+correct it carefully.
+
+========================================================
+PENDING — IMPORTANT INTERPRETATION
+========================================================
+
+Preserve the validated interpretation:
+
+Pending is terminal for the CURRENT MODELED PAYMENT ATTEMPT because the project
+proposal does not define a later retry/resolution transition.
+
+Do NOT interpret this as:
+
+“The Order can never change again in the real system.”
+
+It means only:
+
+“The current state machine ends the modeled payment-attempt lifecycle here.”
+
+Do NOT invent retry/resume behavior.
+
+========================================================
+STAGE 6 — CHECKOUTMANDATE STATE MACHINE VALIDATION
+========================================================
+
+Validate the FINAL:
+
+CheckoutMandate (Cart Mandate) State Diagram
+
+Terminology:
+
+Proposal terminology:
+Cart Mandate
+
+Structural UML terminology:
+CheckoutMandate
+
+Final documented terminology:
+CheckoutMandate (Cart Mandate)
+
+Treat these as the SAME modeled concept.
+
+Do NOT create a second separate CartMandate class/entity.
+
+Validate states such as, if actually present:
+
+Awaiting Approval
+Bound for Payment
+Rejected
+
+Check:
+
+- initial transition
+- approval path
+- rejection/invalid path
+- guards/events
+- final behavior
+
+Preserve the validated interpretation that:
+
+Bound for Payment is terminal in the CURRENT modeled lifecycle because the
+proposal does not explicitly define later:
+
+- consumed
+- used
+- revoked
+- expired
+
+states.
+
+DO NOT invent those states.
+
+========================================================
+STAGE 7 — CROSS-DIAGRAM CONSISTENCY AUDIT
+========================================================
+
+After individually validating all six diagrams, compare them against each other.
+
+This is extremely important.
+
+========================================================
+ACTIVITY ↔ CLASS
+========================================================
+
+Check that important workflow actions have reasonable structural support.
+
+Example:
+
+If the Activity Diagram shows mandate validation,
+the Class Diagram should contain responsibilities capable of supporting it.
+
+Do NOT require every Activity action to exist literally as a class method.
+
+Check semantic compatibility rather than forcing artificial one-to-one mapping.
+
+========================================================
+CLASS ↔ SEQUENCE
+========================================================
+
+Check:
+
+- participant names
+- responsibilities
+- message receivers
+- important operation names
+- ownership of behavior
+
+A sequence message should not ask a class to perform behavior that contradicts
+its Class Diagram responsibility.
+
+========================================================
+ACTIVITY ↔ SEQUENCE
+========================================================
+
+Check that the primary flow is chronologically compatible.
+
+The Sequence Diagram may be more detailed than the Activity Diagram.
+
+That is acceptable.
+
+But they must not contradict each other.
+
+========================================================
+CLASS ↔ STATE DIAGRAMS
+========================================================
+
+For:
+
+PaymentTransaction
+Order
+CheckoutMandate
+
+confirm that:
+
+- the classifier exists or is structurally represented
+- state-transition actions are compatible with its operations/responsibilities
+- state names do not contradict structural concepts
+
+========================================================
+ACTIVITY ↔ STATE DIAGRAMS
+========================================================
+
+Check that lifecycle outcomes shown by the state machines agree with the
+high-level workflow.
+
+For example:
+
+successful payment
+rejection
+decline
+pending
+
+must not contradict the Activity Diagram.
+
+========================================================
+SEQUENCE ↔ STATE DIAGRAMS
+========================================================
+
+This check is important.
+
+Determine whether Sequence Diagram interactions would cause state changes in a
+logical order.
+
+For example:
+
+mandate validation
+→ authorization
+→ payment result
+→ order result
+
+must not contradict the state machines.
+
+Do NOT add explicit state-change messages unless the design requires them.
+
+Just ensure semantic consistency.
+
+========================================================
+STAGE 8 — UML NOTATION VALIDATION
+========================================================
+
+Check formal UML correctness across all six diagrams.
+
+### Activity
+
+- initial/final nodes
+- actions
+- decision/merge
+- guards
+- fork/join
+
+### Class
+
+- compartments
+- visibility
+- operation notation
+- relationship notation
+- multiplicity
+- generalization direction
+- aggregation/composition symbols
+
+### Sequence
+
+- lifelines
+- messages
+- returns
+- activations
+- combined fragments
+- guard syntax
+- top-to-bottom ordering
+
+### State
+
+- initial pseudostate
+- normal states
+- transitions
+- guards
+- actions
+- choice nodes if present
+- final pseudostates
+
+Correct genuine notation errors.
+
+========================================================
+STAGE 9 — VISUAL VALIDATION
+========================================================
+
+After logical corrections, perform a visual check.
+
+DO NOT redesign diagrams merely for appearance.
+
+Fix only presentation problems such as:
+
+- text outside shapes
+- clipped text
+- unreadable labels
+- connector crossing through shapes
+- unclear arrowheads
+- overlapping labels
+- excessive connector crossings
+- inconsistent spacing
+- accidental pseudostate symbols
+- guards too far from transitions
+
+Use clean straight or orthogonal routing where appropriate.
+
+For Sequence Diagrams:
+
+horizontal messages naturally cross lifelines.
+
+DO NOT treat crossing a lifeline as the same error as a connector passing
+through a Class/State shape.
+
+========================================================
+CORRECTION POLICY
+========================================================
+
+VERY IMPORTANT:
+
+DO NOT redraw a complete diagram if only one small issue exists.
+
+Use the principle:
+
+MINIMUM NECESSARY CORRECTION.
+
+Preserve:
+
+- existing correct classes
+- layout where possible
+- validated relationships
+- validated states
+- validated transitions
+- diagram titles
+- established terminology
+
+Only change something when you can identify a real reason.
+
+========================================================
+VIEW-ONLY DOCUMENT RULE
+========================================================
+
+If any Lucidchart document is VIEW ONLY:
+
+DO NOT automatically duplicate it.
+
+DO NOT create another copy and consume another editable-document slot.
+
+Instead:
+
+1. Validate it normally.
+2. Record any issue found.
+3. If a correction cannot be made because it is View Only, report the exact
+   required correction clearly.
+
+Only edit documents that are genuinely editable.
+
+========================================================
+DO NOT TOUCH COMPONENT DIAGRAM
+========================================================
+
+Again:
+
+DO NOT open it for validation.
+DO NOT modify it.
+DO NOT use it to force architectural changes into the other diagrams.
+
+This audit consists only of:
+
+Activity
+Class
+Sequence
+PaymentTransaction State
+Order State
+CheckoutMandate State
+
+========================================================
+FINAL REPORT
+========================================================
+
+After completing all validation and corrections, give me a concise report using:
+
+========================================================
+FINAL UML VALIDATION REPORT
+========================================================
+
+Activity Diagram:
+PASS / CORRECTED / ISSUE REMAINS
+
+Issues found:
+- ...
+
+Corrections made:
+- ...
+
+Class Diagram:
+PASS / CORRECTED / ISSUE REMAINS
+
+Issues found:
+- ...
+
+Corrections made:
+- ...
+
+Sequence Diagram:
+PASS / CORRECTED / ISSUE REMAINS
+
+Issues found:
+- ...
+
+Corrections made:
+- ...
+
+PaymentTransaction State Diagram:
+PASS / CORRECTED / ISSUE REMAINS
+
+Issues found:
+- ...
+
+Corrections made:
+- ...
+
+Order State Diagram:
+PASS / CORRECTED / ISSUE REMAINS
+
+Issues found:
+- ...
+
+Corrections made:
+- ...
+
+CheckoutMandate (Cart Mandate) State Diagram:
+PASS / CORRECTED / ISSUE REMAINS
+
+Issues found:
+- ...
+
+Corrections made:
+- ...
+
+========================================================
+CROSS-DIAGRAM CONSISTENCY
+========================================================
+
+Activity ↔ Class:
+PASS / ISSUE
+
+Activity ↔ Sequence:
+PASS / ISSUE
+
+Class ↔ Sequence:
+PASS / ISSUE
+
+Class ↔ State Diagrams:
+PASS / ISSUE
+
+Activity ↔ State Diagrams:
+PASS / ISSUE
+
+Sequence ↔ State Diagrams:
+PASS / ISSUE
+
+========================================================
+FINAL RESULT
+========================================================
+
+State clearly:
+
+- whether all six diagrams are valid
+- whether they are mutually consistent
+- whether they match the proposal
+- whether any ambiguity remains
+- whether any View Only document still requires a manual correction
+
+Do NOT claim PASS unless you actually inspected the diagram.
+
+Do NOT hide ambiguities.
+
+Do NOT invent missing behavior just to produce a PASS result.
+
+========================================================
+FINAL GOAL
+========================================================
+
+The final result must be:
+
+VALID UML
++
+CONSISTENT WITH THE PROPOSAL
++
+CONSISTENT ACROSS ALL SIX DIAGRAMS
++
+MINIMUM NECESSARY CORRECTIONS
++
+READY FOR UNIVERSITY SUBMISSION
+
+Do not modify anything outside these six UML diagrams.

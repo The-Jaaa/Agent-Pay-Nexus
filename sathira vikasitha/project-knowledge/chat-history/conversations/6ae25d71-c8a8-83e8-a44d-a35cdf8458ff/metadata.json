@@ -1,0 +1,14 @@
+{
+  "id": "6ae25d71-c8a8-83e8-a44d-a35cdf8458ff",
+  "title": "GitHub Backup Prompt",
+  "source_kind": "chatgpt",
+  "created_utc": "2026-10-28T20:39:14.457393+00:00",
+  "updated_utc": "2026-10-28T20:44:25.799154+00:00",
+  "turns": 3,
+  "messages": 6,
+  "pagination_exhausted": true,
+  "source_surface": "codex_app.read_thread",
+  "redactions": {},
+  "omissions": {},
+  "coverage": "All messages returned by read surface; tool traces and attachments unavailable"
+}

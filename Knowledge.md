@@ -82,3 +82,30 @@ Recreated all 25 editable Draw.io pages. Aligned the Merchant and Wallet branche
 
 **Notes for Other Agents:**  
 The diagrams are proposed designs. No application code changed. Draw.io rendering and application tests were not run.
+
+### [2026-11-22 06:43 UTC+05:30] — Copy the full project into Sathira's folder
+
+**User:** Sathira Vikasitha  
+**Agent:** Codex  
+**Model:** Unknown / not exposed  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Sathira requested the complete tracked Hirun Jayalath snapshot with the previously corrected diagrams in the same contributor folder.
+
+**Entry:**  
+Copied all 931 tracked files and installed the five corrected Draw.io files from commit `5511c50` at `agentpay-nexus/docs/uml/` in the copy. Verified each copied path, mode and Git object hash against the source tree or the corrected diagram blobs.
+
+**Files / Components Affected:**  
+- `sathira vikasitha/`
+- `Knowledge.md`
+
+**Decisions:**  
+- Place the corrected files in the copied project's existing UML directory. Keep archived diagrams and application source byte-identical to the source snapshot.
+
+**Action Items / Next Steps:**  
+- [x] Verify the complete copied tree and the five replacements.
+
+**Notes for Other Agents:**  
+The diagram corrections describe the proposed design. Application tests were not run for this copy.

@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en" style=""><head></head><body class="bg-slateDark text-slate-100 min-h-screen flex flex-col antialiased selection:bg-wso2/30 selection:text-white"><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentPay Nexus - Audit Console • Service Health &amp; Failure Rejections</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            wso2: '#ff7300',
+            wso2Hover: '#e06500',
+            slateDark: '#0B0F19',
+            slateSurface: '#111827',
+            slateBorder: '#1E293B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0B0F19;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 3px;
+    }
+  </style>
+
+
+
+  <!-- TOP HEADER BAR (56px) -->
+  <header class="h-14 border-b border-slateBorder bg-slateSurface/90 backdrop-blur px-5 flex items-center justify-between sticky top-0 z-40 shrink-0">
+    <!-- Left: Logo & Model Selector -->
+    <div class="flex items-center gap-4">
+      <button class="text-slate-400 hover:text-white p-1 rounded-md transition-colors" title="Toggle Sidebar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+
+      <!-- AgentPay Nexus Logo -->
+      <div class="flex items-center gap-2.5 cursor-pointer">
+        <div class="w-8 h-8 rounded-lg bg-slateDark border border-slateBorder flex items-center justify-center p-1 shadow-sm"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgF_r46nN-xAJcLNl0kYssUzMUGwzrrr_GXnoGryDY558HxlDzUN1AIvLaxkWOFk5vbknHAEh_bQQeJkC14e50WJUp_qp7hDtBWPiRiA2NVqU-19BObLQrkCxBLrde55ud3N5s_OkMp8iok-j-tlkDABXLH-4ofQACioPRXqvVvn82TM_OomZ7ntHFzbmyosaAwidko4o68gDqvH-s944jEcs0DHpPQ3LC8XIk0ohiDXYY9_CtRE_avI7R9vj0XExWig" alt="AgentPay Nexus Logo" class="w-full h-full object-contain rounded"></div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-sm font-semibold tracking-tight text-white whitespace-nowrap">AgentPay</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-wso2 px-1.5 py-0.5 rounded bg-wso2/10 border border-wso2/20">Nexus</span>
+        </div>
+      </div>
+
+      <!-- Model Selector Pill -->
+      
+      
+    </div>
+
+    <!-- Center: Segmented 5-Module Role Switcher Pill Bar (Single-Line Compact) -->
+    <div class="hidden md:flex items-center bg-slateDark border border-slateBorder p-1 rounded-full gap-1 shadow-inner">
+      <button class="px-3.5 py-1 text-xs font-medium text-slate-400 hover:text-slate-200 rounded-full transition-colors whitespace-nowrap">Shopper</button>
+      <button class="px-3.5 py-1 text-xs font-medium text-slate-400 hover:text-slate-200 rounded-full transition-colors whitespace-nowrap">Secure Wallet</button>
+      <button class="px-3.5 py-1 text-xs font-medium text-slate-400 hover:text-slate-200 rounded-full transition-colors whitespace-nowrap">Merchant</button>
+      <button class="px-3.5 py-1 text-xs font-medium text-slate-400 hover:text-slate-200 rounded-full transition-colors whitespace-nowrap">Mock Bank</button>
+      <button class="px-4 py-1 text-xs font-semibold text-white bg-wso2 rounded-full shadow-md transition-all whitespace-nowrap flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+        <span class="">Audit Console</span>
+      </button>
+    </div>
+
+    <!-- Right: AP2 Inspector & System Auditor -->
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 bg-blue-950/40 border border-blue-800/60 px-3 py-1 rounded-full text-xs font-medium text-blue-300">
+        <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+        <span class="whitespace-nowrap">AP2 Inspector (On)</span>
+      </div>
+      <div class="flex items-center gap-2 bg-slateDark border border-slateBorder pl-2 pr-3 py-1 rounded-full text-xs text-slate-300">
+        <div class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-[10px]">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+        </div>
+        <span class="font-medium whitespace-nowrap">System Auditor</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex-1 flex overflow-hidden">
+    <!-- LEFT SIDEBAR (220px width) -->
+    <aside class="w-[220px] shrink-0 border-r border-slateBorder bg-slateDark/70 flex flex-col justify-between p-4 hidden md:flex">
+      <div class="space-y-6">
+        <!-- Section: AUDIT & MONITORING -->
+        <div>
+          <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 mb-2">Audit &amp; Monitoring</div>
+          <nav class="space-y-1.5">
+            <button class="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slateSurface/60 rounded-lg transition-colors">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              <span class="">Trace Timeline</span>
+            </button>
+            <button class="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-semibold text-white bg-wso2 rounded-lg shadow-sm">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+              <span class="">Health &amp; Rejections</span>
+            </button>
+            <button class="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slateSurface/60 rounded-lg transition-colors">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+              <span class="">Demo &amp; Fault Reset</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Section: SAVED TRACE FILTERS -->
+        <div>
+          <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 mb-2">Saved Trace Filters</div>
+          <nav class="space-y-1">
+            <button class="w-full flex items-center justify-between px-3 py-2 text-xs font-mono text-slate-300 hover:bg-slateSurface/60 rounded-lg transition-colors">
+              <div class="flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-slate-400 font-sans" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <span class="">trc_9f82a1</span>
+              </div>
+            </button>
+            <button class="w-full flex items-center justify-between px-3 py-2 text-xs text-slate-300 hover:bg-slateSurface/60 rounded-lg transition-colors">
+              <div class="flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <span class="">Blocked Tamper</span>
+              </div>
+              <span class="text-[10px] font-bold text-rose-300 bg-rose-500/20 border border-rose-500/30 px-1.5 py-0.5 rounded-full">5</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Bottom link: Demo Controls & Reset -->
+      <div class="pt-4 border-t border-slateBorder/60">
+        <button class="w-full flex items-center gap-2 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          <span class="">Demo Controls &amp; Reset</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
+      
+      <!-- Page Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4"><div><div class="flex items-center gap-2.5"><h1 class="text-2xl font-bold tracking-tight text-white">Microservice Health &amp; Failure Rejections</h1></div><p class="text-sm text-slate-400 mt-1">Monitor microservice operational status, observed response latency, and blocked pre-authorization verification events.</p></div><div class="flex flex-wrap items-center gap-3"><div class="flex items-center gap-2 text-xs bg-slateSurface border border-slateBorder px-3 py-1.5 rounded-lg text-slate-300 shadow-sm"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="">Demo Environment • WSO2 Choreo / Docker Compose</span></div><button class="text-xs font-medium text-slate-300 hover:text-white bg-slateSurface hover:bg-slateBorder border border-slateBorder px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors"><svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg><span class="">Export Incident Log</span></button></div></div>
+
+      <!-- TOP SECTION: 5 Compact Service Health Cards in a Single Row -->
+      <div class="space-y-3"><div><div class="text-xs font-semibold text-slate-400 tracking-wider mb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1"><div class="flex items-center gap-2"><span class="uppercase font-semibold text-slate-200">Core Application Services (5/5 Demo Ready)</span><span class="text-[10px] text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">Sample Telemetry • Illustrative demo status</span></div><span class="text-slate-400 font-normal text-[11px]">Evaluation Target: Non-LLM APIs ≤ 2.0s at 25 demo users (target SLA, illustrative demo status; not a live cloud SLA guarantee)</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"><div class="bg-slateSurface border border-slateBorder rounded-xl p-4 shadow-sm flex flex-col justify-between hover:border-slate-700 transition-colors"><div><div class="flex items-center justify-between mb-2"><span class="text-xs font-semibold text-white tracking-tight">1. Shopping Agent</span><span class="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full whitespace-nowrap">Demo Ready</span></div><div class="flex items-baseline gap-1 mt-1"><span class="text-xl font-bold text-white tracking-tight font-mono">142 ms</span><span class="text-[10px] text-slate-400">sample latency</span></div></div><div class="mt-3 pt-3 border-t border-slateBorder/60 flex items-center justify-between text-[11px]"><span class="text-slate-400">Channel</span><span class="text-slate-300 font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>SSE stream active</span></div></div><div class="bg-slateSurface border border-slateBorder rounded-xl p-4 shadow-sm flex flex-col justify-between hover:border-slate-700 transition-colors"><div><div class="flex items-center justify-between mb-2"><span class="text-xs font-semibold text-white tracking-tight">2. Merchant &amp; Cart</span><span class="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full whitespace-nowrap">Demo Ready</span></div><div class="flex items-baseline gap-1 mt-1"><span class="text-xl font-bold text-white tracking-tight font-mono">18 ms</span><span class="text-[10px] text-slate-400">sample latency</span></div></div><div class="mt-3 pt-3 border-t border-slateBorder/60 flex items-center justify-between text-[11px]"><span class="text-slate-400">Status</span><span class="text-slate-300 font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Catalogue ready</span></div></div><div class="bg-slateSurface border border-slateBorder rounded-xl p-4 shadow-sm flex flex-col justify-between hover:border-slate-700 transition-colors"><div><div class="flex items-center justify-between mb-2"><span class="text-xs font-semibold text-white tracking-tight">3. Secure Wallet</span><span class="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full whitespace-nowrap">Demo Ready</span></div><div class="flex items-baseline gap-1 mt-1"><span class="text-xl font-bold text-white tracking-tight font-mono">24 ms</span><span class="text-[10px] text-slate-400">sample latency</span></div></div><div class="mt-3 pt-3 border-t border-slateBorder/60 flex items-center justify-between text-[11px]"><span class="text-slate-400">Status</span><span class="text-slate-300 font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-wso2"></span>Signing ready</span></div></div><div class="bg-slateSurface border border-slateBorder rounded-xl p-4 shadow-sm flex flex-col justify-between hover:border-slate-700 transition-colors"><div><div class="flex items-center justify-between mb-2"><span class="text-xs font-semibold text-white tracking-tight">4. Mock Bank &amp; Payment</span><span class="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full whitespace-nowrap">Demo Ready</span></div><div class="flex items-baseline gap-1 mt-1"><span class="text-xl font-bold text-white tracking-tight font-mono">31 ms</span><span class="text-[10px] text-slate-400">sample latency</span></div></div><div class="mt-3 pt-3 border-t border-slateBorder/60 flex items-center justify-between text-[11px]"><span class="text-slate-400">Status</span><span class="text-slate-300 font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Idempotency active</span></div></div><div class="bg-slateSurface border border-slateBorder rounded-xl p-4 shadow-sm flex flex-col justify-between hover:border-slate-700 transition-colors"><div><div class="flex items-center justify-between mb-2"><span class="text-xs font-semibold text-white tracking-tight">5. Audit &amp; Monitoring</span><span class="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full whitespace-nowrap">Demo Ready</span></div><div class="flex items-baseline gap-1 mt-1"><span class="text-xl font-bold text-white tracking-tight font-mono">12 ms</span><span class="text-[10px] text-slate-400">sample latency</span></div></div><div class="mt-3 pt-3 border-t border-slateBorder/60 flex items-center justify-between text-[11px]"><span class="text-slate-400">Status</span><span class="text-slate-300 font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Telemetry ingestion</span></div></div></div></div><div class="bg-slateDark/70 border border-slateBorder/80 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="flex items-center gap-3"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slateSurface border border-slateBorder px-2 py-1 rounded">Supporting Infrastructure</span><div class="flex items-center gap-2"><span class="text-xs font-semibold text-white">PostgreSQL Database</span><span class="text-[11px] font-mono text-slate-400">(Docker Compose / Choreo Managed DB)</span></div></div><div class="flex items-center gap-4 text-xs"><div class="flex items-baseline gap-1"><span class="font-mono font-bold text-white">9 ms</span><span class="text-[10px] text-slate-400">query sample</span></div><div class="flex items-center gap-1.5 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span class="text-[11px]">Append-only audit ledger store</span></div><span class="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full whitespace-nowrap">Healthy (Demo)</span></div></div></div>
+
+      <!-- BOTTOM SECTION: Full-Width Card - Failure-Safe Security & Rejection Feed (FR-16) -->
+      <div class="bg-slateSurface border border-slateBorder rounded-xl p-5 shadow-sm space-y-4"><div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slateBorder/80"><div><h2 class="text-base font-semibold text-white tracking-tight">Pre-Authorization Failure &amp; Rejection Log</h2><p class="text-xs text-slate-400 mt-0.5">Recorded rejection events prior to payment execution, verifying deterministic security guardrails across services.</p></div><div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 lg:pb-0 shrink-0"><button class="px-2.5 py-1 text-xs font-semibold text-white bg-slateDark border border-slateBorder rounded-md hover:bg-slate-800 transition-colors whitespace-nowrap">All Events (5)</button><button class="px-2.5 py-1 text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slateDark rounded-md transition-colors whitespace-nowrap">Altered Data</button><button class="px-2.5 py-1 text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slateDark rounded-md transition-colors whitespace-nowrap">Invalid Signature</button><button class="px-2.5 py-1 text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slateDark rounded-md transition-colors whitespace-nowrap">Expired Mandate</button><button class="px-2.5 py-1 text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slateDark rounded-md transition-colors whitespace-nowrap">Duplicate Request</button><button class="px-2.5 py-1 text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slateDark rounded-md transition-colors whitespace-nowrap">Unauthorized</button></div></div><div class="overflow-x-auto custom-scrollbar"><table class="w-full text-left text-xs border-collapse min-w-[840px]"><thead><tr class="text-slate-400 border-b border-slateBorder text-[11px] uppercase tracking-wider"><th class="py-3 px-3 font-semibold whitespace-nowrap">Date / Time (UTC)</th><th class="py-3 px-3 font-semibold whitespace-nowrap">Trace ID</th><th class="py-3 px-3 font-semibold whitespace-nowrap">Detecting Service</th><th class="py-3 px-3 font-semibold whitespace-nowrap">Failure Type</th><th class="py-3 px-3 font-semibold">Rejection Reason</th><th class="py-3 pl-3 pr-4 font-semibold text-right whitespace-nowrap">Outcome Status</th></tr></thead><tbody class="divide-y divide-slateBorder/60"><tr class="hover:bg-slateDark/50 transition-colors"><td class="py-3.5 px-3 font-mono text-slate-300 whitespace-nowrap">14:28:10 UTC</td><td class="py-3.5 px-3 font-mono text-blue-400 font-medium whitespace-nowrap"><a href="#" class="hover:underline flex items-center gap-1"><span class="">trc_8a11f2</span><svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a></td><td class="py-3.5 px-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 text-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-wso2"></span>Secure Wallet</span></td><td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-medium bg-rose-950/40 text-rose-300 border border-rose-800/50">Price Alteration</span></td><td class="py-3.5 px-3 text-slate-300"><div class="leading-relaxed"><span class="">Merchant price changed mid-checkout (</span><span class="line-through text-slate-500">$128.00</span><span class=""> → </span><span class="text-rose-400 font-semibold">$145.00</span><span class="">); hash mismatch with </span><code class="font-mono text-slate-400 bg-slateDark px-1 py-0.5 rounded">#CHK-8841</code><span class="">.</span><button class="ml-1.5 text-[11px] text-blue-400 hover:text-blue-300 inline-flex items-center gap-0.5">View evidence ▾</button></div></td><td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap">Re-approval needed</span></td></tr><tr class="hover:bg-slateDark/50 transition-colors"><td class="py-3.5 px-3 font-mono text-slate-300 whitespace-nowrap">14:20:04 UTC</td><td class="py-3.5 px-3 font-mono text-blue-400 font-medium whitespace-nowrap"><a href="#" class="hover:underline flex items-center gap-1"><span class="">trc_7c90e1</span><svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a></td><td class="py-3.5 px-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 text-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Mock Bank</span></td><td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-medium bg-rose-950/40 text-rose-300 border border-rose-800/50">Invalid Signature</span></td><td class="py-3.5 px-3 text-slate-300"><div class="leading-relaxed"><span class="">Payment Mandate </span><code class="font-mono text-slate-400 bg-slateDark px-1 py-0.5 rounded">#PM-3081</code><span class=""> signature verification failed (tampered payload).</span><button class="ml-1.5 text-[11px] text-blue-400 hover:text-blue-300 inline-flex items-center gap-0.5">View evidence ▾</button></div></td><td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30 whitespace-nowrap">Signature rejected</span></td></tr><tr class="hover:bg-slateDark/50 transition-colors"><td class="py-3.5 px-3 font-mono text-slate-300 whitespace-nowrap">14:15:42 UTC</td><td class="py-3.5 px-3 font-mono text-blue-400 font-medium whitespace-nowrap"><a href="#" class="hover:underline flex items-center gap-1"><span class="">trc_6b44d9</span><svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a></td><td class="py-3.5 px-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 text-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Merchant Service</span></td><td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-medium bg-amber-950/40 text-amber-300 border border-amber-800/50">Expired Mandate</span></td><td class="py-3.5 px-3 text-slate-300"><div class="leading-relaxed"><span class="">Checkout Mandate </span><code class="font-mono text-slate-400 bg-slateDark px-1 py-0.5 rounded">#CHK-8802</code><span class=""> TTL expired (&gt; 5m window); inventory lock released.</span><button class="ml-1.5 text-[11px] text-blue-400 hover:text-blue-300 inline-flex items-center gap-0.5">View evidence ▾</button></div></td><td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30 whitespace-nowrap">Expired</span></td></tr><tr class="hover:bg-slateDark/50 transition-colors"><td class="py-3.5 px-3 font-mono text-slate-300 whitespace-nowrap">14:10:19 UTC</td><td class="py-3.5 px-3 font-mono text-blue-400 font-medium whitespace-nowrap"><a href="#" class="hover:underline flex items-center gap-1"><span class="">trc_5e21a0</span><svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a></td><td class="py-3.5 px-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 text-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Mock Bank</span></td><td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-medium bg-blue-950/40 text-blue-300 border border-blue-800/50">Duplicate Request</span></td><td class="py-3.5 px-3 text-slate-300"><div class="leading-relaxed"><span class="">Repeated request with cached idempotency key </span><code class="font-mono text-slate-400 bg-slateDark px-1 py-0.5 rounded">idem_7721x_9041</code><span class="">; returned original response without debiting ledger.</span><button class="ml-1.5 text-[11px] text-blue-400 hover:text-blue-300 inline-flex items-center gap-0.5">View evidence ▾</button></div></td><td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30 whitespace-nowrap">Duplicate ignored</span></td></tr><tr class="hover:bg-slateDark/50 transition-colors"><td class="py-3.5 px-3 font-mono text-slate-300 whitespace-nowrap">13:55:02 UTC</td><td class="py-3.5 px-3 font-mono text-blue-400 font-medium whitespace-nowrap"><a href="#" class="hover:underline flex items-center gap-1"><span class="">trc_4d19b8</span><svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a></td><td class="py-3.5 px-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 text-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-wso2"></span>Secure Wallet</span></td><td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-medium bg-rose-950/40 text-rose-300 border border-rose-800/50">Unauthorized Role</span></td><td class="py-3.5 px-3 text-slate-300"><div class="leading-relaxed"><span class="">Role 'Shopper' attempted to access Merchant Admin inventory endpoint (RBAC violation).</span><button class="ml-1.5 text-[11px] text-blue-400 hover:text-blue-300 inline-flex items-center gap-0.5">View evidence ▾</button></div></td><td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30 whitespace-nowrap">Access denied</span></td></tr></tbody></table></div><div class="pt-3 border-t border-slateBorder/60 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-2"><div class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg><span class="">All 5 rejection scenarios halted processing before payment confirmation or ledger mutation • Append-only audit ledger active</span></div><span class="font-mono text-[11px] text-slate-500">Illustrative telemetry · not live</span></div></div>
+
+    </main>
+  </div>
+
+
+
+
+
+
+
+</body></html>

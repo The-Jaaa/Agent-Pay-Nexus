@@ -1,0 +1,127 @@
+[
+  {
+    "figure": "C.1",
+    "title": "Conversational Shopping Agent use case diagram",
+    "source": "Individual_UML/01_Conversational_Shopping_Agent/01_Use_Case.drawio"
+  },
+  {
+    "figure": "C.2",
+    "title": "Conversational Shopping Agent entity relationship diagram",
+    "source": "Individual_UML/01_Conversational_Shopping_Agent/02_ER.drawio"
+  },
+  {
+    "figure": "C.3",
+    "title": "Conversational Shopping Agent activity diagram",
+    "source": "Individual_UML/01_Conversational_Shopping_Agent/03_Activity.drawio"
+  },
+  {
+    "figure": "C.4",
+    "title": "Conversational Shopping Agent sequence diagram",
+    "source": "Individual_UML/01_Conversational_Shopping_Agent/04_Sequence.drawio"
+  },
+  {
+    "figure": "C.5",
+    "title": "Conversational Shopping Agent class diagram",
+    "source": "Individual_UML/01_Conversational_Shopping_Agent/05_Class.drawio"
+  },
+  {
+    "figure": "C.6",
+    "title": "Merchant and Cart use case diagram",
+    "source": "Individual_UML/02_Merchant_and_Cart/01_Use_Case.drawio"
+  },
+  {
+    "figure": "C.7",
+    "title": "Merchant and Cart entity relationship diagram",
+    "source": "Individual_UML/02_Merchant_and_Cart/02_ER.drawio"
+  },
+  {
+    "figure": "C.8",
+    "title": "Merchant and Cart activity diagram",
+    "source": "Individual_UML/02_Merchant_and_Cart/03_Activity.drawio"
+  },
+  {
+    "figure": "C.9",
+    "title": "Merchant and Cart sequence diagram",
+    "source": "Individual_UML/02_Merchant_and_Cart/04_Sequence.drawio"
+  },
+  {
+    "figure": "C.10",
+    "title": "Merchant and Cart class diagram",
+    "source": "Individual_UML/02_Merchant_and_Cart/05_Class.drawio"
+  },
+  {
+    "figure": "C.11",
+    "title": "Secure Wallet and AP2 Mandates use case diagram",
+    "source": "Individual_UML/03_Secure_Wallet_and_AP2_Mandates/01_Use_Case.drawio"
+  },
+  {
+    "figure": "C.12",
+    "title": "Secure Wallet and AP2 Mandates entity relationship diagram",
+    "source": "Individual_UML/03_Secure_Wallet_and_AP2_Mandates/02_ER.drawio"
+  },
+  {
+    "figure": "C.13",
+    "title": "Secure Wallet and AP2 Mandates activity diagram",
+    "source": "Individual_UML/03_Secure_Wallet_and_AP2_Mandates/03_Activity.drawio"
+  },
+  {
+    "figure": "C.14",
+    "title": "Secure Wallet and AP2 Mandates sequence diagram",
+    "source": "Individual_UML/03_Secure_Wallet_and_AP2_Mandates/04_Sequence.drawio"
+  },
+  {
+    "figure": "C.15",
+    "title": "Secure Wallet and AP2 Mandates class diagram",
+    "source": "Individual_UML/03_Secure_Wallet_and_AP2_Mandates/05_Class.drawio"
+  },
+  {
+    "figure": "C.16",
+    "title": "Audit Transaction and Monitoring use case diagram",
+    "source": "Individual_UML/04_Audit_Transaction_and_Monitoring/01_Use_Case.drawio"
+  },
+  {
+    "figure": "C.17",
+    "title": "Audit Transaction and Monitoring entity relationship diagram",
+    "source": "Individual_UML/04_Audit_Transaction_and_Monitoring/02_ER.drawio"
+  },
+  {
+    "figure": "C.18",
+    "title": "Audit Transaction and Monitoring activity diagram",
+    "source": "Individual_UML/04_Audit_Transaction_and_Monitoring/03_Activity.drawio"
+  },
+  {
+    "figure": "C.19",
+    "title": "Audit Transaction and Monitoring sequence diagram",
+    "source": "Individual_UML/04_Audit_Transaction_and_Monitoring/04_Sequence.drawio"
+  },
+  {
+    "figure": "C.20",
+    "title": "Audit Transaction and Monitoring class diagram",
+    "source": "Individual_UML/04_Audit_Transaction_and_Monitoring/05_Class.drawio"
+  },
+  {
+    "figure": "C.21",
+    "title": "Mock Bank and Payment use case diagram",
+    "source": "Individual_UML/05_Mock_Bank_and_Payment/01_Use_Case.drawio"
+  },
+  {
+    "figure": "C.22",
+    "title": "Mock Bank and Payment entity relationship diagram",
+    "source": "Individual_UML/05_Mock_Bank_and_Payment/02_ER.drawio"
+  },
+  {
+    "figure": "C.23",
+    "title": "Mock Bank and Payment activity diagram",
+    "source": "Individual_UML/05_Mock_Bank_and_Payment/03_Activity.drawio"
+  },
+  {
+    "figure": "C.24",
+    "title": "Mock Bank and Payment sequence diagram",
+    "source": "Individual_UML/05_Mock_Bank_and_Payment/04_Sequence.drawio"
+  },
+  {
+    "figure": "C.25",
+    "title": "Mock Bank and Payment class diagram",
+    "source": "Individual_UML/05_Mock_Bank_and_Payment/05_Class.drawio"
+  }
+]

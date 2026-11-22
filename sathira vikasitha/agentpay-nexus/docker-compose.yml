@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: agentpay
+      POSTGRES_USER: agentpay
+      POSTGRES_PASSWORD: agentpay
+    volumes:
+      - agentpay-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentpay"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://agentpay:agentpay@db:5432/agentpay
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-agentpay-demo-admin}
+      MERCHANT_SIGNING_SECRET: ${MERCHANT_SIGNING_SECRET:-local-merchant-demo-secret}
+      TRUSTED_SURFACE_SIGNING_SECRET: ${TRUSTED_SURFACE_SIGNING_SECRET:-local-trusted-surface-demo-secret}
+      TRUSTED_SURFACE_KEY_ID: ${TRUSTED_SURFACE_KEY_ID:-trusted-surface-demo-key}
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  web:
+    build: ./frontend
+    ports: ["5173:80"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  agentpay-data:
+

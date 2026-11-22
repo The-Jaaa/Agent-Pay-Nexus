@@ -1,0 +1,736 @@
+
+==========================================================================================
+01_Jayalath_Shopping_Agent.drawio
+
+
+--- PAGE 1 Use Case ---
+AgentPay - Nexus | Use Case
+Jayalath J.H.P.H.K. ([REDACTED:student-id]) | Conversational Shopping Agent
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+Conversational Shopping Agent
+Shopper
+Submit shopping request
+Store original intent and constraints
+<<include>>
+Find products
+Search Merchant catalogue
+Merchant
+View request, checkout and payment progress
+Stream status updates
+Prepare Checkout and Payment Mandate content
+Request Trusted Surface review and signing
+Wallet
+Shopping Agent records intent, queries Merchant, receives the merchant-signed Checkout JWT, assembles Checkout and Payment Mandate content, and passes it to Wallet. Wallet acts as the Trusted Surface: it displays the exact terms and obtains user-authorized signatures. The Agent does not approve the purchase or own the user signing credential. Repeated actor symbols denote the same actor. FR-02,03,04,07,08,09,14,16; NFR-02,03,08,11,12,13
+
+--- PAGE 2 ER ---
+AgentPay - Nexus | ER
+Jayalath J.H.P.H.K. ([REDACTED:student-id]) | Conversational Shopping Agent
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+USER [external]
+PK participant_id display_name; status
+SHOPPING_SESSION
+PK session_id FK user_id -> USER UQ trace_id; original_intent constraints; status; started_at
+REQUEST_RECORD [proposed]
+PK request_id FK session_id -> SHOPPING_SESSION request_text; captured_at
+INTENT_CONSTRAINT [proposed]
+PK constraint_id FK request_id -> REQUEST_RECORD constraint_name; constraint_value
+PROGRESS_UPDATE [proposed]
+PK progress_id FK session_id -> SHOPPING_SESSION status; occurred_at; trace_id
+CHECKOUT [external]
+PK checkout_id FK session_id -> SHOPPING_SESSION transaction_id (correlation ref) status; total_amount; expires_at
+starts
+1
+0..*
+records
+interpreted as
+streams
+produces
+Proposed decomposition: REQUEST_RECORD, INTENT_CONSTRAINT and PROGRESS_UPDATE support the assigned records/UI; original_intent and constraints remain the established session snapshot. No intent mandate or autonomous purchase is assumed. Notation: endpoint min..max cardinalities; PK primary key, FK foreign key, UQ unique. All schema details are design candidates.
+
+--- PAGE 3 Activity ---
+AgentPay - Nexus | Activity
+Jayalath J.H.P.H.K. ([REDACTED:student-id]) | Conversational Shopping Agent
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+Shopper
+Shopping Agent
+Ask shopper to clarify; await new request
+Merchant / Wallet (Trusted Surface)
+Submit natural-language purchase request
+Store session, original intent and trace ID
+Interpret constraints through LLM adapter
+Constraints clear?
+[no]
+Merchant: search catalogue deterministically
+[yes]
+Matching products?
+Return no matches and actionable progress
+Present results; stream request progress
+Select product and quantity
+Merchant: create validated checkout and signed Checkout JWT
+Wallet Trusted Surface: display content and obtain user-authorized signatures
+Stream approval/payment outcome; emit audit event
+Unclear constraints request clarification; no matches returns a searchable outcome. A revised request starts another attempt. Merchant supplies a signed Checkout JWT. Shopping Agent prepares both mandate contents; Wallet owns review, explicit approval and obtaining user-authorized signatures. The signing credential/key remains a team or WSO2 decision. Critical progress/outcome events carry trace and allocated transaction IDs.
+Label
+[NO]
+Prepare Checkout and Payment Mandate content
+
+--- PAGE 4 Sequence ---
+AgentPay - Nexus | Sequence
+Jayalath J.H.P.H.K. ([REDACTED:student-id]) | Conversational Shopping Agent
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+alt
+shopper: User
+agent: ShoppingAgent
+merchant: MerchantService
+wallet: WalletService
+audit: AuditService
+startShoppingSession(purchaseRequest)
+recordRequest(); interpretIntent(request)
+collectEvent(REQUEST_CAPTURED, traceId)
+searchCatalogue(criteria)
+matchingProducts(merchant, price, availability)
+[products found]
+presentProductOptions(results); streamProgress()
+selectProduct(productId, quantity)
+createCheckout(selection)
+validatedCheckout + merchantSignedCheckoutJWT
+prepare Checkout and Payment Mandate content; request Trusted Surface review
+user-authorized mandates OR rejection / pending
+streamProgress(checkout, approval, payment status)
+[no matching products]
+noMatches(criteria); requestRefinement()
+collectEvent(PROGRESS_UPDATED, traceId, transactionId?)
+Solid filled arrow: call; dashed open arrow: return. Thin rectangles: execution; alt operands are mutually exclusive. Shopping Agent assembles both mandate contents from the merchant-signed Checkout JWT. Wallet is the Trusted Surface that obtains user authorization; the credential/key mechanism remains unresolved. All requests carry trace IDs; transaction IDs are propagated when allocated. FR-02,03,04,07,08,09,14,16; NFR-02,03,08,11,12,13
+
+--- PAGE 5 Class ---
+AgentPay - Nexus | Class
+Jayalath J.H.P.H.K. ([REDACTED:student-id]) | Conversational Shopping Agent
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+ShoppingAgent
+- agentId: String - principalId: String - provider: String
++ interpretIntent(request): Constraints + searchProducts(criteria): Product[] + requestCheckout(selection): Checkout + prepareMandateContents(checkoutJwt): Map
+ShoppingSession
+- sessionId: String; traceId: String - originalIntent: String - status: SessionStatus
++ recordRequest(request): void + updateProgress(status): void + close(): void
+RequestRecord [proposed]
+- requestId: String - requestText: String - capturedAt: DateTime
++ capture(request): void + getConstraints(): Constraints
+Constraints [proposed]
+- budget: Decimal? - criteria: Map - quantity: Integer
++ isComplete(): Boolean + toSearchCriteria(): Map
+<<interface>> MerchantCatalogue
+External Merchant catalogue/checkout contract
++ searchCatalogue(criteria): Product[] + createCheckout(selection): Checkout
+ProgressStream [proposed]
+- sessionId: String - lastStatus: SessionStatus
++ publish(status): void + subscribe(sessionId): Stream
+manages
+1
+0..*
+records
+interpreted constraints
+queries / checkout dependency
+publishes progress
+All attributes, method signatures and helper classes are proposed design candidates; named service/domain concepts reuse the overall UML. Shopping Agent prepares Checkout and Payment Mandate content from the merchant-signed Checkout JWT. Wallet obtains consent and user-authorized signatures; the signing credential/key remains unresolved. Solid line: association with multiplicities; dashed line: dependency. Merchant owns catalogue and checkout validation.
+
+==========================================================================================
+02_Dahamsa_Merchant_Cart.drawio
+
+
+--- PAGE 1 Use Case ---
+AgentPay - Nexus | Use Case
+Dahamsa WKMS ([REDACTED:student-id]) | Merchant and Cart
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+Merchant and Cart
+Shopping Agent
+Discover products
+Search catalogue
+<<include>>
+Shopper
+Manage cart selection
+Validate current price and stock
+Create checkout
+Wallet
+Handle payment result
+Complete order and update inventory
+<<extend>> [valid success]
+One shared price/stock validation use case is included by cart selection and checkout creation. Include arrows point to the shared function; valid-success extension points to result handling. Mock Bank provides the bound payment result; Wallet can relay that result (Bank Activity). These are independent systems, shown as separate actors, not a combined role. Repeated Shopping Agent drawings represent the same actor. Merchant validates binding/status and completes each order once; replay returns the existing order with no second stock update. FR-04,05,06,13,16; NFR-05.
+Mock Bank
+
+--- PAGE 2 ER ---
+AgentPay - Nexus | ER
+Dahamsa WKMS ([REDACTED:student-id]) | Merchant and Cart
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+PRODUCT
+PK product_id FK merchant_id -> MERCHANT [external] name; unit_price; currency; active
+INVENTORY_RECORD
+PK,FK product_id -> PRODUCT quantity_on_hand; updated_at
+CART [proposed]
+PK cart_id FK session_id -> SHOPPING_SESSION [external] FK product_id -> PRODUCT (nullable) quantity; status
+CHECKOUT
+PK checkout_id FK product_id -> PRODUCT FK cart_id -> CART (nullable) [proposed] FK session_id -> SHOPPING_SESSION [external] FK merchant_id -> MERCHANT [external] quantity; unit_price_snapshot; total_amount currency; expires_at; status
+ORDER
+PK order_id FK,UQ checkout_id -> CHECKOUT FK,UQ transaction_id -> PAYMENT_TRANSACTION status; completed_at
+PAYMENT_TRANSACTION [external]
+PK transaction_id merchant_id; amount; currency status; decision_reason
+has stock
+1
+selected in
+0..1
+0..*
+snapshotted as
+fulfilled as
+valid success determines
+Proposed single-product cart; CHECKOUT.cart_id is nullable for a direct Agent checkout. Attributes are a focused subset, not a full DDL schema. CHECKOUT.product_id references PRODUCT independently of CART; order/inventory commit only after valid success, once per transaction. PK/FK/UQ and min..max cardinalities are conceptual. Team approval is required for cart persistence, optional FK and one-item baseline.
+
+--- PAGE 3 Activity ---
+AgentPay - Nexus | Activity
+Dahamsa WKMS ([REDACTED:student-id]) | Merchant and Cart
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+Shopper / Shopping Agent
+Merchant and Cart
+[no]
+Wallet / Mock Bank
+Reject evidence; no payment
+Browse catalogue; choose product and quantity
+Update cart selection
+Price and stock valid?
+Reject checkout; return updated terms
+[invalid]
+Create expiring checkout snapshot; sign Checkout JWT
+[valid]
+Shopping Agent prepares mandate content; Wallet displays exact terms
+User approval obtained and content unchanged?
+Return rejection; no payment execution
+Submit PaymentMandate; Bank verifies and decides
+[yes]
+Bound success result valid?
+Keep order incomplete; show rejection/pending
+Already completed?
+Return existing order; no second stock change
+Atomically complete order and reduce inventory
+Emit audit event and return order confirmation
+Merchant signs the Checkout JWT before approval; Shopping Agent prepares both mandate contents and Wallet obtains user-authorized signatures. Merchant verifies the CheckoutMandate against the original Checkout JWT. Bank verifies the submitted PaymentMandate; its credential/key allocation remains unresolved. Declined, pending, invalid and replay outcomes preserve one order/inventory commit and emit redacted audit events.
+Merchant verifies CheckoutMandate against signed Checkout JWT
+User-authorized CheckoutMandate received?
+Request renewed review; no payment
+[valid and approved]
+User-authorized PaymentMandate available?
+Label
+[Invalid}
+
+--- PAGE 4 Sequence ---
+AgentPay - Nexus | Sequence
+Dahamsa WKMS ([REDACTED:student-id]) | Merchant and Cart
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+alt
+agent: ShoppingAgent
+merchant: MerchantService
+wallet: WalletService
+bank: MockBankService
+audit: AuditService
+createCheckout(productId, quantity)
+validatePriceAndStock(checkout)
+[price and stock valid]
+checkout + merchantSignedCheckoutJWT
+prepare mandate contents; request Trusted Surface review
+[explicit approval and unchanged valid terms]
+submit user-authorized CheckoutMandate for Merchant verification
+Checkout Receipt: accepted OR rejection / fresh review
+use user-authorized PaymentMandate; credential role unresolved
+authorizePayment(paymentMandate, idempotencyKey)
+paymentResult(transactionId, checkoutHash, amount, status)
+validatePaymentResult(binding, authenticity, status)
+[valid success and not previously completed]
+atomic completeOrder() + inventory update
+collectEvent(ORDER_COMPLETED, traceId, transactionId)
+orderConfirmation(orderId, receipt)
+[replay / invalid result / decline / pending]
+existingOrder OR structured rejection/pending; no stock change
+[approval rejected or terms expired/changed]
+rejection or freshReviewRequired; no payment
+[price or stock invalid]
+checkoutRejected(currentTerms)
+Merchant creates and signs the Checkout JWT before approval, then verifies the user-authorized CheckoutMandate against it. Shopping Agent prepares both mandate contents; Wallet Trusted Surface obtains user-authorized signatures. Payment signing credential ownership remains unresolved. Other result/replay branches are preserved. Message names remain conceptual contracts, not confirmed internal APIs.
+Shopping Agent receives user-authorized mandates from Trusted Surface
+[CheckoutMandate accepted; terms unchanged]
+[CheckoutMandate rejected / terms changed]
+freshReviewRequired; no PaymentMandate or payment
+
+--- PAGE 5 Class ---
+AgentPay - Nexus | Class
+Dahamsa WKMS ([REDACTED:student-id]) | Merchant and Cart
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+MerchantService
+- merchantId: String - principalId: String - catalogueVersion: String
++ searchCatalogue(criteria): Product[] + createCheckout(item, qty): Checkout + createSignedCheckoutJWT(checkout): String + verifyCheckoutMandate(mandate): Boolean + completeOrder(result): Order
+Product
+- productId: String; name: String - unitPrice: Decimal - stockQuantity: Integer
++ isAvailable(qty): Boolean
+Cart [proposed]
+- cartId: String; sessionId: String - selectedProduct: Product? - quantity: Integer
++ select(product, qty): void + clear(): void
+Checkout
+- checkoutId: String; status: Status - total: Decimal; quantity: Integer - expiresAt: DateTime
++ calculateTotal(): Decimal + validateCurrentTerms(): Boolean + expire(): void
+Order
+- orderId: String; status: Status - transactionId: String - completedAt: DateTime?
++ complete(validSuccess): void + reject(reason): void
+PaymentResultValidator [proposed]
+- acceptedSchemaVersion: String <<external result is untrusted>>
++ verifyBinding(result, checkout): Boolean + isSuccessful(result): Boolean + isAlreadyCompleted(txId): Boolean
+catalogues
+1
+0..*
+manages
+creates snapshots
+0..1
+produces after valid success
+guards completion
+Proposed signatures. MerchantService creates and signs the Checkout JWT and verifies the user-authorized CheckoutMandate against the original JWT. Shopping Agent prepares mandate content; Wallet Trusted Surface obtains user-authorized signatures. Payment signing credential ownership remains unresolved. Result validation gates a single order/inventory commit. Solid line: association with multiplicities; dashed open arrow: dependency.
+
+==========================================================================================
+03_Seneviratne_Wallet_AP2.drawio
+
+
+--- PAGE 1 Use Case ---
+AgentPay - Nexus | Use Case
+Seneviratne MVTP ([REDACTED:student-id]) | Secure Wallet and AP2 Mandates
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+Secure Wallet and AP2 Mandates
+Shopping Agent
+Review checkout
+Verify merchant terms
+<<include>>
+Shopper
+Decide purchase
+Display exact terms and constraints
+Obtain user-authorized signatures for closed Checkout and Payment Mandates
+<<extend>> [approved & valid]
+Merchant / Shopping Agent
+Verify incoming checkout evidence
+Verify schema, signature, expiry, identity, binding and constraints
+One Decide purchase use case displays exact terms (include) and obtains explicit approval/rejection. Shopping Agent prepares both closed mandate contents from the merchant-signed Checkout JWT. This use case extends the decision only [approved & valid] to obtain user-authorized signatures. Wallet is the Trusted Surface; the signing credential/key remains a team or WSO2 decision. Rejection, expiry or changed terms cannot authorize payment. FR-07,08,09,10,16.
+
+--- PAGE 2 ER ---
+AgentPay - Nexus | ER
+Seneviratne MVTP ([REDACTED:student-id]) | Secure Wallet and AP2 Mandates
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+CHECKOUT [external]
+PK checkout_id merchant_id; total_amount; currency checkout_hash [proposed]; expires_at
+APPROVAL_REQUEST
+PK approval_id FK checkout_id -> CHECKOUT [proposed] FK wallet_id -> WALLET [external] presented_summary; status requested_at; decided_at
+CheckoutMandate
+PK,FK mandate_id -> MANDATE FK,UQ checkout_id -> CHECKOUT FK,UQ approval_id -> APPROVAL_REQUEST [proposed]
+PAYMENT_MANDATE
+PK,FK mandate_id -> MANDATE FK,UQ checkout_mandate_id -> CheckoutMandate FK credential_id -> MOCK_CREDENTIAL FK wallet_id -> WALLET [external] amount; currency; approved_at
+MOCK_CREDENTIAL
+PK credential_id FK wallet_id -> WALLET [external] account_id [external ref]; credential_ref credential_type; status
+SIGNATURE
+PK signature_id FK mandate_id -> MANDATE key_ref; algorithm; signature_value signed_at
+review attempts
+1
+0..*
+approved decision binds
+0..1
+authorizes
+selected credential
+MANDATE specialization is disjoint and total in this Wallet projection: each parent has exactly one CHECKOUT or PAYMENT subtype; subtype PK = FK. Each signed MANDATE has 1..* SIGNATURE records; each SIGNATURE belongs to exactly one MANDATE. No direct subtype-to-signature FK is implied. Approval must match the same checkout/hash. Physical tables and proposed approval FK direction still require team ratification.
+MANDATE
+PK mandate_id mandate_type: CHECKOUT | PAYMENT FK issuer_id -> PARTICIPANT [external] schema_version; issued_at; expires_at checkout_hash; payload_hash
+checkout subtype
+payment subtype
+has signatures
+1..*
+
+--- PAGE 3 Activity ---
+AgentPay - Nexus | Activity
+Seneviratne MVTP ([REDACTED:student-id]) | Secure Wallet and AP2 Mandates
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+Shopper
+Secure Wallet (Trusted Surface)
+Approve unchanged terms?
+[approved]
+Shopping Agent / Merchant / Mock Bank
+Merchant: supply signed Checkout JWT
+Verify Checkout JWT signature, expiry, identity and content binding
+Checkout JWT and mandate content valid?
+Reject invalid JWT/content; emit audit
+[invalid]
+Display item, amount, merchant, expiry, constraints
+[valid]
+Make explicit approval or rejection decision
+Record rejected/expired review; no mandates
+[rejected / expired]
+Record approval bound to exact checkout hash
+Obtain user-authorized signatures on both closed mandates
+Return user-authorized Checkout and Payment Mandates to Shopping Agent
+Merchant verifies CheckoutMandate; payment-side role verifies PaymentMandate
+Mandates accepted?
+Return structured rejection; emit audit
+Accept for deterministic processing; emit audit
+Merchant signs the Checkout JWT before review. Shopping Agent prepares both mandate contents and the Wallet Trusted Surface obtains user-authorized signatures after explicit approval. The Merchant verifies the CheckoutMandate; payment-side roles verify the PaymentMandate. The user credential or protected provider key remains unresolved. Rejection, expiry or changed terms creates no user-authorized mandate. Every critical outcome is audited.
+Signed mandates issued?
+Reject / request renewed review; no payment
+[valid and approved]
+Shopping Agent: assemble Checkout and Payment Mandate content
+
+--- PAGE 4 Sequence ---
+AgentPay - Nexus | Sequence
+Seneviratne MVTP ([REDACTED:student-id]) | Secure Wallet and AP2 Mandates
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+alt
+shopper: User
+wallet: WalletService
+merchant: MerchantService
+bank: MockBankService
+audit: AuditService
+reviewMandateContents(preparedByShoppingAgent, merchantSignedCheckoutJWT)
+verifyCheckoutJWT(signature, expiry, identity, contentBinding)
+[Checkout JWT and mandate content valid]
+displayExactTerms(item, merchant, amount, expiry, constraints)
+approve OR reject
+[explicit approval; unchanged valid terms]
+recordApproval(exactCheckoutHash); obtainUserAuthorizedSignatures()
+submit user-authorized CheckoutMandate via Shopping Agent
+verify signature and checkout_hash against Merchant Checkout JWT
+Checkout Receipt: accepted OR rejection
+[CheckoutMandate accepted; user-authorized PaymentMandate available]
+selectUserAuthorizedPaymentMandate(credentialRoleUnresolved)
+submitPaymentMandate(paymentMandate, idempotencyKey)
+verify PaymentMandate(schema, signature, expiry, binding, constraints)
+verified payment decision OR structured rejection
+collectEvent(APPROVAL_AND_PAYMENT_OUTCOME, traceId, txId?)
+display payment status / receipt
+[merchant terms changed or invalid]
+freshReviewRequired; no user-authorized mandates or payment
+[rejected / expired]
+recordRejectedReview(); no user-authorized mandates
+collectEvent(USER_REJECTED, traceId)
+purchase not authorized
+[checkout evidence invalid]
+collectEvent(MANDATE_REJECTED, traceId)
+structured validation failure; no user-authorized mandate
+The Shopping Agent prepares both closed mandate contents from the merchant-signed Checkout JWT before Trusted Surface review. After explicit approval, Wallet obtains user-authorized signatures and returns the mandates to the Shopping Agent. Merchant verifies CheckoutMandate; payment-side roles verify PaymentMandate. The local user credential or Agent Provider signing key remains a team or WSO2 decision; no Wallet, Shopping Agent or Credential Provider identity is assumed.
+verify approved CheckoutMandate: signature, expiry, identity, binding
+
+--- PAGE 5 Class ---
+AgentPay - Nexus | Class
+Seneviratne MVTP ([REDACTED:student-id]) | Secure Wallet and AP2 Mandates
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+WalletService
+- walletId: String - principalId: String - signingKeyRef: String
++ reviewMandateContents(contents): void + obtainApproval(): Boolean + obtainUserAuthorizedSignatures(): void
+ApprovalRequest [proposed class]
+- approvalId: String; status: Status - checkoutHash: String - decidedAt: DateTime?
++ approve(exactTerms): void + reject(reason): void
+CheckoutMandate
+- mandateId: String; checkoutHash: String - approvedPrice: Decimal - expiresAt: DateTime
++ verifyUserAuthorization(): Boolean + matchesCheckout(checkoutJwt): Boolean
+PaymentMandate
+- mandateId: String; walletId: String - credentialRef: String - approvedAt: DateTime
++ bindToCheckout(checkout): void + isUserAuthorized(): Boolean
+MandateVerifier [proposed]
+- schemaVersion: String <<deterministic verification>>
++ verifySchemaAndSignature(m): Boolean + verifyExpiryIdentityBinding(m): Boolean + verifyConstraints(m): Boolean
+MockCredential [proposed class]
+- credentialRef: String - accountId: String; status: Status <<mock values only>>
++ isUsable(): Boolean
+obtains decision
+1
+0..*
+approved decision binds
+0..1
+bound evidence
+uses verifier
+selected credential
+All signatures/helpers are proposed. Merchant signs the Checkout JWT; Shopping Agent prepares both mandate contents; Wallet Trusted Surface obtains user-authorized signatures. CheckoutMandate and PaymentMandate represent user authorization. The user credential or protected Agent Provider key remains a team or WSO2 decision. Solid line: association with multiplicities; dashed open arrow: dependency. Approval persistence and FK direction require team review.
+
+==========================================================================================
+04_Udeshika_Audit.drawio
+
+
+--- PAGE 1 Use Case ---
+AgentPay - Nexus | Use Case
+Udeshika P S ([REDACTED:student-id]) | Audit, Transaction and Monitoring
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+Audit, Transaction and Monitoring
+Submit audit event
+<<extend>> [event valid]
+Source component
+Validate required fields
+<<include>>
+Return structured rejection
+Append immutable record
+Authorized team member
+Search transaction timeline
+Inspect verification and errors
+<<extend>> [details requested]
+Monitor component health
+Read health status
+Component health endpoints
+Source components submit events only. Audit service always validates the submitted data; append occurs only for a valid event. Append immutable record and Return structured rejection extend submission under mutually exclusive guards. Neither is directly invoked by a source actor. Search is read-only; trace/allocated transaction IDs are preserved; redact secrets. FR-14,15; NFR-03,12,13.
+<<extend>> [event invalid]
+
+--- PAGE 2 ER ---
+AgentPay - Nexus | ER
+Udeshika P S ([REDACTED:student-id]) | Audit, Transaction and Monitoring
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+SHOPPING_SESSION [external]
+PK session_id UQ trace_id; status
+AUDIT_EVENT
+PK event_id trace_id (required correlation key) FK session_id -> SHOPPING_SESSION (nullable) FK transaction_id -> PAYMENT_TRANSACTION (nullable) actor_id; action; occurred_at; outcome
+PAYMENT_TRANSACTION [external]
+PK transaction_id status; amount; decided_at
+EVENT_DETAILS [proposed view]
+PK,FK event_id -> AUDIT_EVENT verification / error details Redacted JSON; stored in AUDIT_EVENT.details
+SERVICE_STATUS [proposed view]
+PK component_id status; checked_at Health endpoint projection, not audit history
+TIMELINE [proposed view]
+trace_id; transaction_id (nullable) ordered event references Derived from AUDIT_EVENT; no duplicate storage
+session context
+0..1
+0..*
+transaction context
+details projection
+derived grouping
+AUDIT_EVENT is append-only; trace required, transaction/session refs nullable before allocation. FK references use only mock identities/data. Dashed arrows denote read-only derivations, not FK relationships: EVENT_DETAILS and TIMELINE. SERVICE_STATUS is operational telemetry. These views/storage choices and timeline query key need team approval; no extra tables or many-to-many association are confirmed.
+
+--- PAGE 3 Activity ---
+AgentPay - Nexus | Activity
+Udeshika P S ([REDACTED:student-id]) | Audit, Transaction and Monitoring
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+Source component
+Audit service / store
+[invalid]
+Dashboard user
+Emit redacted event: trace, transaction?, actor, action, time, outcome
+Validate schema and required event data
+Event valid?
+Return structured event rejection
+Append immutable AUDIT_EVENT; preserve identifiers
+[valid]
+Correlate trace and available transaction/session IDs
+Make chronological timeline searchable
+Search by trace / transaction; inspect errors
+Check role authorization?
+Deny access to audit search
+[unauthorized]
+Read timeline and current component health
+[authorized]
+Display redacted results and health status
+Invalid event data is rejected before append. Valid events are immutable; correlation preserves trace and allocated transaction/session IDs. Unauthorized search is denied; it is not a checkout rejection. Dashboard reads do not alter audit history. Health/search data is operational; redact secrets and complete credentials. FR-14,15; NFR-03,12,13.
+
+--- PAGE 4 Sequence ---
+AgentPay - Nexus | Sequence
+Udeshika P S ([REDACTED:student-id]) | Audit, Transaction and Monitoring
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+alt
+source: Component
+audit: AuditService
+store: EventStore
+dashboard: AuditDashboard
+health: HealthMonitor
+collectEvent(event, traceId, transactionId?)
+validateRequiredFields(); redactSensitiveDetails()
+[event valid]
+appendImmutable(event)
+stored eventId
+eventAccepted(eventId)
+[event invalid]
+structured event rejection
+searchByTrace(traceId) / buildTimeline(transactionId)
+authorizeRole(search)
+[authorized]
+findByTrace / findByTransaction
+immutable events ordered by timestamp
+getServiceHealth()
+component statuses and checkedAt
+timeline, verification outcomes, errors, health
+[unauthorized]
+accessDenied
+Solid filled arrow: call; dashed open arrow: return. Thin rectangles: execution; alt operands are mutually exclusive. Messages and helper APIs are proposed contracts. All requests carry trace IDs; transaction IDs are propagated when allocated. FR-14,15,17; NFR-01,03,07,12,13
+
+--- PAGE 5 Class ---
+AgentPay - Nexus | Class
+Udeshika P S ([REDACTED:student-id]) | Audit, Transaction and Monitoring
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+AuditService
+- auditStoreId: String - retentionMode: AppendOnly
++ collectEvent(event): void + searchByTrace(traceId): AuditEvent[] + buildTimeline(txId): AuditEvent[]
+AuditEvent
+- eventId: String; traceId: String - transactionId: String?; actor: String - action: String; timestamp: DateTime - outcome: String
++ validateRequiredFields(): Boolean + outcome(): String <<immutable after append>>
+EventStore [proposed]
+<<append-only repository>> - storageRef: String
++ append(event): void + findByTrace(traceId): AuditEvent[] + findByTransaction(txId): AuditEvent[]
+AuditSearch [proposed]
+- filters: SearchCriteria <<read-only / role-authorized>>
++ chronological(events): AuditEvent[] + inspectErrors(events): AuditEvent[]
+HealthMonitor [proposed]
+- componentEndpoints: Map - checkedAt: DateTime
++ getServiceHealth(): ServiceStatus[]
+AuditDashboard [proposed]
+- selectedTraceId: String? - selectedTransactionId: String?
++ displayTimeline(events): void + displayHealth(statuses): void
+collects
+1
+0..*
+uses append-only store
+queried by
+uses health interface
+returns redacted results
+All attributes, method signatures and helper classes are proposed design candidates; named service/domain concepts reuse the overall UML. Solid line: association with multiplicities; dashed line: dependency. No new inheritance is assumed. Search results are read-only. There is no audit update/delete use case. Invalid events return a structured rejection.
+
+==========================================================================================
+05_Kamburawala_Mock_Bank.drawio
+
+
+--- PAGE 1 Use Case ---
+AgentPay - Nexus | Use Case
+Kamburawala K.K.D.S.V. ([REDACTED:student-id]) | Mock Bank and Payment
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+Mock Bank and Payment
+Wallet
+Process mock payment request
+Verify payment evidence
+<<include>>
+Authorize or decline verified new request
+Check account, balance and limits
+Validate idempotency key and request
+Return previously recorded result without payment re-execution
+<<extend>> [same key; matching request]
+Return payment decision
+Issue success receipt
+<<extend>> [authorized]
+Merchant
+Evidence validation is mandatory; invalid evidence terminates with a structured rejection. After valid evidence, idempotency validation is mandatory (atomic key claim + request comparison). Extension point: key classification. Exactly one guard holds: new key; same key/matching request; same key/conflicting request. Extensions point to this base use case. Only a new key continues account/balance/limit checks. Replay returns the stored pending/declined/success outcome; conflict returns rejection. Neither re-executes payment or creates a ledger entry. Authorized execution records decision/debit/ledger/receipt once; Merchant independently validates success and completes each order once. All outcomes emit audit events. One Wallet actor represents all Wallet interactions. FR-10,11,12,14,16; NFR-02,03,05,06,12. Use cases specify responsibilities, not execution order; see the unchanged Activity and Sequence diagrams.
+<<extend>> [new key]
+Reject conflicting idempotency-key reuse
+<<extend>> [same key; conflicting request]
+
+--- PAGE 2 ER ---
+AgentPay - Nexus | ER
+Kamburawala K.K.D.S.V. ([REDACTED:student-id]) | Mock Bank and Payment
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+BANK_ACCOUNT
+PK account_id FK user_id -> USER [external] balance; daily_limit; per_txn_limit currency; status
+PAYMENT_TRANSACTION
+PK transaction_id FK account_id -> BANK_ACCOUNT FK,UQ payment_mandate_id [external] UQ idempotency_key; request_hash [proposed] amount; currency; status; decision_reason
+LEDGER_ENTRY
+PK entry_id FK account_id -> BANK_ACCOUNT FK,UQ transaction_id -> PAYMENT_TRANSACTION amount; balance_after; entry_type
+RECEIPT
+PK receipt_id FK,UQ transaction_id -> PAYMENT_TRANSACTION UQ receipt_no; total_amount issued_at; receipt_document
+PAYMENT_MANDATE [external]
+PK mandate_id checkout_mandate_id; amount; currency credential_ref; signature; expires_at
+IDEMPOTENCY_REFERENCE [proposed view]
+UQ idempotency_key transaction_id; request_hash; status Read-only PAYMENT_TRANSACTION view Atomic key claim occurs in base storage
+funds
+1
+0..*
+approved debit
+0..1
+success receipt
+authorizes
+key/result projection
+Conceptual single-debit ledger. Ledger.account_id must equal its transaction account; amounts/currency and receipt must match the decision. Idempotency reference is a read-only view: atomic unique-key claim and request-hash comparison occur in transactional base storage. Team review: one-debit ledger, optional success receipt, request_hash and view persistence. Replays never create another ledger/order.
+
+--- PAGE 3 Activity ---
+AgentPay - Nexus | Activity
+Kamburawala K.K.D.S.V. ([REDACTED:student-id]) | Mock Bank and Payment
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+Wallet
+Mock Bank
+Ledger / result store
+Submit payment evidence, trace ID and idempotency key
+Verify schema, signature, expiry, identity, checkout binding and constraints
+Evidence valid?
+Prepare evidence rejection; no debit or ledger
+[invalid]
+Atomically claim key; compare request hash
+[valid]
+New key?
+Same hash: select prior outcome; different hash: key conflict
+[existing]
+Check account status, balance and spending limits
+[new]
+All checks valid?
+Persist decline and reason; no debit or ledger
+Atomically authorize, debit once and write ledger entry
+Store one decision and receipt linked to transaction
+Emit success audit; return approved result to Wallet
+Receive result; forward bound result to Merchant
+Every shown outcome emits a redacted audit event with trace and any allocated transaction ID, then returns a result to Wallet. Replay uses the stored result (including pending/declined/success); changed payload with the same key returns conflict. Neither creates another ledger entry. Invalid evidence/declines never debit. Final nodes end this invocation; they do not suppress auditing or result delivery. Merchant still validates success separately.
+Emit rejection audit
+Return structured evidence rejection to Wallet
+Emit replay / key-conflict audit
+Return prior outcome OR key-conflict rejection
+Emit decline audit
+Return structured decline to Wallet
+
+--- PAGE 4 Sequence ---
+AgentPay - Nexus | Sequence
+Kamburawala K.K.D.S.V. ([REDACTED:student-id]) | Mock Bank and Payment
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+alt
+wallet: WalletService
+bank: MockBankService
+store: PaymentStore
+merchant: MerchantService
+audit: AuditService
+authorizePayment(paymentMandate, idempotencyKey)
+verifyMandate(schema, signature, expiry, identity, binding)
+[evidence valid]
+atomic claimOrGet(key, requestHash)
+new claim OR previous result OR key conflict
+[new key]
+checkAccountStatus(); checkBalanceAndLimits()
+[account, balance and limits valid]
+atomic debit + one ledger entry + decision + receipt
+paymentApproved(transactionId, receipt)
+[insufficient funds / limits / account invalid]
+recordDecline(transactionId, reason); no ledger
+paymentDeclined(reason)
+[same key and same payload]
+return prior result; no second execution
+[same key and different payload]
+rejectIdempotencyConflict(); no debit
+[evidence invalid / altered / expired]
+rejectEvidence(); no debit
+collectEvent(PAYMENT_OUTCOME, traceId, transactionId?)
+receipt OR structured rejection/pending
+paymentResult(bound to checkout)
+verify success and binding; complete once only
+Solid filled arrow: call; dashed open arrow: return. Thin rectangles: execution; alt operands are mutually exclusive. Messages and helper APIs are proposed contracts. All requests carry trace IDs; transaction IDs are propagated when allocated. FR-10,11,12,14,16; NFR-02,03,05,06,12
+
+--- PAGE 5 Class ---
+AgentPay - Nexus | Class
+Kamburawala K.K.D.S.V. ([REDACTED:student-id]) | Mock Bank and Payment
+Proposed conceptual design | Final proposal Section 7 and Appendices B/C | Mock assets only
+MockBankService
+- bankId: String - principalId: String
++ verifyMandate(m): Boolean + checkBalanceAndLimits(a, amount): Boolean + authorizePayment(m): PaymentTransaction
+Account
+- accountId: String; balance: Decimal - dailyLimit: Decimal; status: Status - perTxnLimit: Decimal
++ canAuthorize(amount): Boolean + debit(amount): void
+PaymentTransaction
+- transactionId: String; status: Status - idempotencyKey: String - amount: Decimal; decisionReason: String
++ authorize(): void + decline(reason): void + generateReceipt(): String
+IdempotencyGuard [proposed]
+- requestHash: String <<atomic unique key claim>>
++ claimOrGet(key, hash): Result + rejectConflictingReuse(): void
+LedgerEntry [proposed class]
+- entryId: String; transactionId: String - amount: Decimal - balanceAfter: Decimal
++ recordOnce(transaction): void
+Receipt [proposed class]
+- receiptId: String; transactionId: String - totalAmount: Decimal - issuedAt: DateTime
++ issueForAuthorized(transaction): void
+checks account
+1
+0..*
+records decision
+guarded by
+records approved debit
+0..1
+issues success receipt
+All attributes, method signatures and helper classes are proposed design candidates; named service/domain concepts reuse the overall UML. Solid line: association with multiplicities; dashed line: dependency. No new inheritance is assumed. Invalid evidence is rejected. New valid requests are authorized or declined deterministically.

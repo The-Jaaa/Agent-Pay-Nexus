@@ -1,0 +1,51 @@
+{
+  "id": "01a0d20d-55c6-7a00-ba85-81a7924d63a4",
+  "title": "Create AgentOps UML class diagram",
+  "created_utc": "2026-09-24T16:17:55+00:00",
+  "updated_utc": "2026-10-19T07:05:21+00:00",
+  "source_kind": "codex",
+  "raw_rollout_available": false,
+  "snapshot_in_progress": false,
+  "files": [
+    "stored-items.jsonl",
+    "transcript.md"
+  ],
+  "counts": {
+    "stored_items": {
+      "userMessage": 10,
+      "internal_items_excluded": 217,
+      "agentMessage": 18,
+      "commandExecution": 31,
+      "mcpToolCall": 133,
+      "imageView": 2,
+      "fileChange": 12
+    }
+  },
+  "redactions": {
+    "private-key": 0,
+    "provider-token": 0,
+    "bearer": 0,
+    "jwt": 0,
+    "access-link": 144,
+    "email": 0,
+    "student-id": 15,
+    "phone": 0,
+    "credential-url": 0
+  },
+  "omissions": {
+    "inline-media": 68,
+    "binary": 38
+  },
+  "messages_by_stream": {
+    "stored-items": 28
+  },
+  "coverage": "Stored item projection only; original rollout missing",
+  "validation_reexport": {
+    "method": "Same captured stored item IDs and same original rollout line numbers/byte cutoff; no later turns selected",
+    "checked_utc": "2026-10-28T21:30:08.567686+00:00",
+    "privacy_redactions_this_pass": {
+      "student-id": 15,
+      "access-link": 144
+    }
+  }
+}

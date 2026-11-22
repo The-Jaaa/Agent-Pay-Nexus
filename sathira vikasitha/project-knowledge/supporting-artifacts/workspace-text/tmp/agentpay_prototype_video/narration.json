@@ -1,0 +1,78 @@
+[
+  {
+    "index": 0,
+    "narration": "This video demonstrates the AgentPay Nexus Figma prototype. It is a simulated, agent-assisted shopping and payment experience. No real money is transferred."
+  },
+  {
+    "index": 1,
+    "narration": "The shopper asks the agent to find in-stock wireless noise-cancelling headphones under one hundred and fifty dollars. The agent compares options and prepares, but cannot approve, a checkout."
+  },
+  {
+    "index": 2,
+    "narration": "The selected Sony headset costs one hundred and twenty-eight dollars. Clicking Review and Pay in Secure Wallet moves the user away from the shopping agent and into the trusted approval surface."
+  },
+  {
+    "index": 3,
+    "narration": "The Secure Wallet shows the merchant, product, exact amount, expiry, budget comparison, and security checks. This supports informed consent before any payment request is created."
+  },
+  {
+    "index": 4,
+    "narration": "After selecting a payment method, the wallet owner clicks Approve and Request Payment Authorization. The prototype then represents a signed Checkout Mandate and Payment Mandate bound to these exact terms."
+  },
+  {
+    "index": 5,
+    "narration": "The Mock Bank verifies the signature, checkout binding, available balance, spending limit, and idempotency key. It authorizes only when every deterministic check passes."
+  },
+  {
+    "index": 6,
+    "narration": "A successful authorization produces one simulated debit, one receipt, and one merchant order. The shopper receives a clear confirmation with transaction evidence."
+  },
+  {
+    "index": 7,
+    "narration": "The Audit Console connects shopper, merchant, wallet, bank, and order events using one trace identifier. Selecting an event reveals authorized technical evidence."
+  },
+  {
+    "index": 8,
+    "narration": "The shopper activity view keeps the original request, budget, and status visible. This explains why the agent selected the product and supports traceability."
+  },
+  {
+    "index": 9,
+    "narration": "Wallet settings manage payment methods and spending limits. The Mandate Vault lets an authorized user inspect approvals, signatures, checkout bindings, and expiry."
+  },
+  {
+    "index": 10,
+    "narration": "The merchant manages inventory and orders, prepares the storefront checkout, and maintains merchant identity. It signs checkout evidence before the wallet asks for consent."
+  },
+  {
+    "index": 11,
+    "narration": "The second bank view shows mock accounts, balances, limits, and digital receipts. These are demonstration records, not connections to a real bank."
+  },
+  {
+    "index": 12,
+    "narration": "The audit health view exposes service status and rejected security events. Ordinary shoppers do not see this technical evidence."
+  },
+  {
+    "index": 13,
+    "narration": "The Demo Admin screen provides scenarios A through F. Clicking a scenario previews its assumptions and expected result. In Figma, this does not mutate a backend."
+  },
+  {
+    "index": 14,
+    "narration": "Scenario B changes the price from one hundred and twenty-eight to one hundred and forty-five dollars. Old consent becomes invalid and fresh consent is required. Scenario C is declined when balance or limit is insufficient."
+  },
+  {
+    "index": 15,
+    "narration": "Scenario D stops an expired checkout and releases the reservation. Scenario E rejects an invalid or tampered signature before any bank mutation."
+  },
+  {
+    "index": 16,
+    "narration": "Scenario F repeats the same payment request. Idempotency returns the original result, creates no second ledger entry, and prevents a duplicate debit."
+  },
+  {
+    "index": 17,
+    "narration": "Remember the main responsibility split. The agent prepares. The merchant checks and signs. The wallet asks the human. The bank authorizes. Audit records the evidence."
+  },
+  {
+    "index": 18,
+    "narration": "For the viva, explain who uses each screen, what they click, why the design is safe, what backend operation would follow, and what could go wrong. This Figma file is a prototype, not the implemented payment system."
+  }
+]
