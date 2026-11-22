@@ -53,3 +53,32 @@ Copied all 930 tracked files from private backup commit `6bd06d0cb2c06adadbae3d2
 
 **Notes for Other Agents:**  
 The nested backup includes its own `AGENTS.md` and `CLAUDE.md` for that snapshot. Follow this repository's root `AGENTS.md` for shared coordination and append future team work to this root log. The current Codex chat was captured only to a fixed in-progress cutoff, so later messages need a subsequent export.
+
+
+### [2026-11-22 06:34 UTC+05:30] — Recreate AgentPay Nexus conceptual diagrams
+
+**User:** Sathira Vikasitha  
+**Agent:** Codex  
+**Model:** GPT-6 (variant not exposed)  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Sathira requested corrected copies of the five component diagram files in a new contributor folder.
+
+**Entry:**  
+Recreated all 25 editable Draw.io pages. Aligned the Merchant and Wallet branches so a Merchant rejection after signing blocks PaymentMandate submission and requires a fresh review. Clarified the proposed Shopping Agent, Audit, and Mock Bank behavior and added an MVP comparison note to every page.
+
+**Files / Components Affected:**  
+- `sathira vikasitha/` (five Draw.io files)
+- `Knowledge.md`
+
+**Decisions:**  
+- The revised Merchant conceptual ER requires a cart for every checkout.
+- The revised bank conceptual design retains one terminal transaction per payment mandate. A recorded decline requires a new mandate for fresh authorization. An eligible replay returns the stored result.
+
+**Action Items / Next Steps:**  
+- [x] Validate XML, page names, unique cell IDs, and cell references across all five files.
+
+**Notes for Other Agents:**  
+The diagrams are proposed designs. No application code changed. Draw.io rendering and application tests were not run.
