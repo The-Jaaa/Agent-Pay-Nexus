@@ -1,0 +1,66 @@
+# Choreo source configuration for the AgentPay Nexus API (Service component, Dockerfile build).
+# Reference: Choreo docs › Develop components › Manage component source configurations (schema 1.2).
+schemaVersion: 1.2
+
+endpoints:
+  - name: agentpay-api
+    displayName: AgentPay Nexus API
+    service:
+      # The FastAPI routes live under /api; openapi.yaml paths are relative to this base path.
+      basePath: /api
+      port: 8000
+    type: REST
+    networkVisibilities:
+      - Public
+    schemaFilePath: openapi.yaml
+
+configurations:
+  env:
+    - name: DATABASE_URL
+      valueFrom:
+        configForm:
+          displayName: Database URL (PostgreSQL, e.g. from a Choreo-managed database)
+          required: true
+          type: secret
+    - name: ADMIN_TOKEN
+      valueFrom:
+        configForm:
+          displayName: Demo administrator token (X-Admin-Token)
+          required: true
+          type: secret
+    - name: AUDIT_TOKEN
+      valueFrom:
+        configForm:
+          displayName: Audit-search token (X-Audit-Token)
+          required: true
+          type: secret
+    - name: MERCHANT_SIGNING_SECRET
+      valueFrom:
+        configForm:
+          displayName: Merchant Checkout JWT signing secret (demo HMAC)
+          required: true
+          type: secret
+    - name: TRUSTED_SURFACE_SIGNING_SECRET
+      valueFrom:
+        configForm:
+          displayName: Trusted Surface mandate signing secret (demo HMAC)
+          required: true
+          type: secret
+    - name: TRUSTED_SURFACE_KEY_ID
+      valueFrom:
+        configForm:
+          displayName: Trusted Surface key ID
+          required: false
+          type: string
+    - name: CORS_ORIGINS
+      valueFrom:
+        configForm:
+          displayName: Allowed browser origins (comma-separated; only needed if the web app calls the API cross-origin)
+          required: false
+          type: string
+    - name: APP_ENV
+      valueFrom:
+        configForm:
+          displayName: Environment name (e.g. choreo-dev); enables warnings for missing secrets
+          required: false
+          type: string
