@@ -10,6 +10,11 @@ class SessionCreate(BaseModel):
     constraints: dict = {}
 
 
+class SessionRefine(BaseModel):
+    """A follow-up message in the same shopping conversation ("cheaper", "only Sony", "under $100")."""
+    message: str = Field(min_length=1, max_length=300)
+
+
 class CartCreate(BaseModel):
     session_id: str
     product_id: str

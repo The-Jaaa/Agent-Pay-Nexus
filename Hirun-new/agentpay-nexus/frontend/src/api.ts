@@ -76,11 +76,20 @@ export function useApi<T>(path: string | null, options: { interval?: number; hea
 }
 
 export type Product = { id: string; merchant_id: string; name: string; description: string; price: number; currency: string; stock: number };
+export type AgentConstraints = {
+  keywords?: string[]; max_price?: string | null; min_price?: string | null; sort?: "relevance" | "price_low" | "price_high";
+  quantity?: number; required?: string[]; excluded?: string[];
+} & Record<string, unknown>;
+/** When nothing fits: the closest match (and the budget it needs), or examples of what the merchant sells. */
+export type AgentSuggestion =
+  | { reason: "closest_match"; product_id: string; name: string; unit_price: number; budget_needed: number }
+  | { reason: "not_sold"; examples: string[] };
 export type ShoppingSession = {
-  id: string; trace_id: string; status: string; budget: number; query: string;
-  constraints: { keywords?: string[] } & Record<string, unknown>; products: Product[];
+  id: string; trace_id: string; status: string; budget: number; query: string; constraints: AgentConstraints;
+  products: (Product & { matched?: string[] })[]; quantity: number; understood: string; total_matches: number;
+  suggestion: AgentSuggestion | null; refined?: boolean;
 };
-export type SessionSummary = { id: string; trace_id: string; status: string; budget: number; original_intent: string; created_at: string };
+export type SessionSummary = { id: string; trace_id: string; status: string; budget: number; original_intent: string; constraints?: AgentConstraints; created_at: string };
 export type Progress = { step: string; message: string; trace_id?: string; created_at: string };
 export type CheckoutItem = { product_id: string; name: string; quantity: number; unit_price: string };
 export type Checkout = {

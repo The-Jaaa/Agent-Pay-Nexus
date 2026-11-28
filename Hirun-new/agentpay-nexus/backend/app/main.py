@@ -15,6 +15,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .database import Base, SessionLocal, engine, get_db
+from .intent import Intent, describe, parse_followup, parse_request, rank_offers
 from .models import (
     Account,
     ApprovalRequest,
@@ -43,6 +44,7 @@ from .schemas import (
     PaymentAuthorization,
     RejectionDecision,
     SessionCreate,
+    SessionRefine,
     WalletPayment,
 )
 from .security import (
@@ -216,17 +218,46 @@ def api_root():
 # ===========================================================================
 # Jayalath: Conversational Shopping Agent
 # ===========================================================================
-STOPWORDS = {
-    "the", "and", "for", "with", "under", "below", "less", "than", "that", "this", "some", "any", "please", "want",
-    "need", "buy", "find", "get", "like", "would", "pair", "new", "good", "best", "cheap", "from", "about", "usd",
-    "one", "something", "thing", "things", "item", "items", "stuff", "product", "products", "can", "you", "show", "me",
-}
+def interpret_intent(query: str, constraints: dict) -> tuple[Intent, dict]:
+    """Deterministic interpretation of the request: product words, price limits, sort order and quantity
+    (see app/intent.py). The LLM adapter remains a proposed extension."""
+    intent = parse_request(query)
+    return intent, {**constraints, **intent.as_constraints()}
 
 
-def interpret_intent(query: str, constraints: dict) -> dict:
-    """Deterministic interpretation of the request (the LLM adapter remains a proposed extension)."""
-    keywords = [word for word in re.findall(r"[a-z0-9]+", query.lower()) if len(word) >= 3 and word not in STOPWORDS and not word.isdigit()]
-    return {"keywords": list(dict.fromkeys(keywords)), **constraints}
+def agent_search(db: Session, intent: Intent, budget: Decimal) -> tuple[list[tuple[Product, list[str]]], dict | None]:
+    """Ask the Merchant catalogue (its existing search, unchanged), then the agent applies the price limits,
+    quantity, skipped offers and ranking. When nothing fits, work out the closest thing to suggest."""
+    limit = min(budget, intent.max_price) if intent.max_price is not None else budget
+    candidates = search_catalogue(db, intent.search_words, None)
+    ranked = rank_offers(candidates, intent, limit)
+    if ranked or not intent.terms:
+        return ranked, None
+    relaxed = Intent(keywords=intent.keywords, terms=intent.terms, quantity=intent.quantity, required=intent.required)
+    wider = rank_offers(candidates, relaxed, Decimal("1e12"))
+    if wider:
+        cheapest = min((product for product, _ in wider), key=lambda product: product.price)
+        return [], {"reason": "closest_match", "product_id": cheapest.id, "name": cheapest.name, "unit_price": as_float(cheapest.price),
+                    "budget_needed": as_float(cheapest.price * intent.quantity)}
+    examples = [product.name for product in search_catalogue(db, [], None)[:3]]
+    return [], {"reason": "not_sold", "examples": examples}
+
+
+def session_result(session: ShoppingSession, intent: Intent, ranked: list, suggestion: dict | None, query: str) -> dict:
+    return {
+        "id": session.id, "trace_id": session.trace_id, "status": session.status, "budget": as_float(session.budget),
+        "query": query, "constraints": json.loads(session.constraints_json), "quantity": intent.quantity,
+        "understood": describe(intent, session.budget), "total_matches": len(ranked), "suggestion": suggestion,
+        "products": [{**product_view(product), "matched": matched} for product, matched in ranked],
+    }
+
+
+def record_search(db: Session, session: ShoppingSession, intent: Intent, ranked: list, step: str, prefix: str = "") -> None:
+    session.status = "offers_ready" if ranked else "no_matches"
+    if ranked:
+        add_progress(db, session, step, f"{prefix}{len(ranked)} matching product(s) found ({describe(intent, session.budget)})")
+    else:
+        add_progress(db, session, "no_matches", f"{prefix}No catalogue item matches ({describe(intent, session.budget)}); refine the request")
 
 
 def add_progress(db: Session, session: ShoppingSession, step: str, message: str) -> None:
@@ -239,8 +270,8 @@ def product_view(row: Product) -> dict:
 
 @app.post("/api/shopping/sessions", status_code=201)
 def create_session(body: SessionCreate, db: Session = Depends(get_db)):
-    interpreted = interpret_intent(body.query, body.constraints)
-    if not interpreted["keywords"]:
+    intent, interpreted = interpret_intent(body.query, body.constraints)
+    if not intent.keywords:
         trace_id = uid("trace")
         audit(db, "shopping-agent", "shopping.request.unclear", "rejected", trace_id, {"query": body.query}, actor_id=body.shopper_id)
         db.commit()
@@ -252,26 +283,44 @@ def create_session(body: SessionCreate, db: Session = Depends(get_db)):
     db.add(session)
     db.flush()
     db.add(ShoppingRequest(id=uid("request"), session_id=session.id, query=body.query, constraints_json=json.dumps(interpreted, sort_keys=True)))
-    audit(db, "shopping-agent", "shopping.request.captured", "success", session.trace_id, {"budget": str(body.budget), "keywords": interpreted["keywords"]}, actor_id=body.shopper_id, session_id=session.id)
-    products = search_catalogue(db, interpreted["keywords"], body.budget)
-    if products:
-        session.status = "offers_ready"
-        add_progress(db, session, "catalogue_search", f"{len(products)} matching product(s) found within the budget")
-    else:
-        session.status = "no_matches"
-        add_progress(db, session, "no_matches", "No catalogue item matches the request and budget; refine the request")
-    audit(db, "shopping-agent", "shopping.progress.updated", "success", session.trace_id, {"status": session.status, "matches": len(products)}, session_id=session.id)
+    audit(db, "shopping-agent", "shopping.request.captured", "success", session.trace_id, {"budget": str(body.budget), **intent.as_constraints()}, actor_id=body.shopper_id, session_id=session.id)
+    ranked, suggestion = agent_search(db, intent, body.budget)
+    record_search(db, session, intent, ranked, "catalogue_search")
+    audit(db, "shopping-agent", "shopping.progress.updated", "success", session.trace_id, {"status": session.status, "matches": len(ranked)}, session_id=session.id)
     db.commit()
-    return {
-        "id": session.id, "trace_id": session.trace_id, "status": session.status, "budget": as_float(session.budget),
-        "query": body.query, "constraints": interpreted, "products": [product_view(row) for row in products],
-    }
+    return session_result(session, intent, ranked, suggestion, body.query)
+
+
+@app.post("/api/shopping/sessions/{session_id}/refine")
+def refine_session(session_id: str, body: SessionRefine, db: Session = Depends(get_db)):
+    """A follow-up in the same conversation refines the last search. Returns refined=false when the message is a
+    new request instead, so the client starts a new session."""
+    session = db.get(ShoppingSession, session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Shopping session not found")
+    if session.status not in {"offers_ready", "no_matches"}:
+        raise HTTPException(status_code=409, detail="This request has already moved to checkout; start a new request")
+    stored = json.loads(session.constraints_json)
+    current = Intent.from_constraints(stored)
+    shown, _ = agent_search(db, current, session.budget)
+    top = (shown[0][0].id, shown[0][0].price) if shown else None
+    refined = parse_followup(body.message, current, top)
+    if refined is None:
+        return {"refined": False}
+    session.constraints_json = json.dumps({**stored, **refined.as_constraints()}, sort_keys=True)
+    db.add(ShoppingRequest(id=uid("request"), session_id=session.id, query=body.message, constraints_json=session.constraints_json))
+    ranked, suggestion = agent_search(db, refined, session.budget)
+    record_search(db, session, refined, ranked, "refined", f'Refined with "{body.message}": ')
+    audit(db, "shopping-agent", "shopping.request.refined", "success", session.trace_id, {"message": body.message, **refined.as_constraints(), "matches": len(ranked)}, actor_id=session.shopper_id, session_id=session.id)
+    db.commit()
+    return {"refined": True, **session_result(session, refined, ranked, suggestion, body.message)}
 
 
 @app.get("/api/shopping/sessions")
 def list_sessions(db: Session = Depends(get_db)):
     rows = db.scalars(select(ShoppingSession).order_by(ShoppingSession.created_at.desc())).all()
-    return [{"id": row.id, "trace_id": row.trace_id, "status": row.status, "budget": as_float(row.budget), "original_intent": row.original_intent, "created_at": iso(row.created_at)} for row in rows]
+    return [{"id": row.id, "trace_id": row.trace_id, "status": row.status, "budget": as_float(row.budget), "original_intent": row.original_intent,
+             "constraints": json.loads(row.constraints_json or "{}"), "created_at": iso(row.created_at)} for row in rows]
 
 
 @app.get("/api/shopping/sessions/{session_id}/progress")

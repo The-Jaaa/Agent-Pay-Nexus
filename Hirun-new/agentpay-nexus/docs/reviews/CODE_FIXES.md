@@ -43,6 +43,19 @@ See **`CHOREO_DEPLOYMENT.md`** for the click-by-click deployment guide.
 - **Theme:** the accent is now the exact **WSO2 orange `#FF7300`**. All colours are theme variables. There's a **light theme** with a toggle in the top bar; it's remembered, and the first visit follows the OS setting.
 - **Verified in a local container runtime:** both images build, run as UID 10014 with `--read-only`, both probes pass, and the full purchase plus a declined payment work in a browser through the containers on **PostgreSQL 17**. Not verified: a real Choreo deployment (needs your account).
 
+## Round 5: Shopping Agent (Jayalath): request understanding, follow-ups, suggestions
+Details: **`docs/SHOPPING_AGENT.md`**. This round changes only the Shopping Agent; the Merchant search, carts and checkouts are used unchanged.
+- **New `backend/app/intent.py`:** price words ("under $150", "above $100", "120 dollars"), cheapest/premium order, quantity ("2 headphones"), synonyms and plurals, filler words ignored.
+- **Ranking:** the agent applies the limits itself and ranks the offers. An offer must match most of the request, so a "wireless" keyboard is no longer offered for "wireless noise-cancelling headphones".
+- **New `POST /api/shopping/sessions/{id}/refine`:** follow-ups "cheaper", "show another one", "only Sony", "under $100", "make it 2" and "any price" refine the same session. A message naming new products returns `refined: false`. Each follow-up is recorded, shown in the timeline and audited.
+- **Helpful empty results:** the closest match and the budget it needs (with a one-click retry), or examples of what the merchant sells.
+- **UI:** an "I understood" line, follow-up chips, quantity in the checkout summary and the cart, and Activity tiles for the price limit, order and quantity.
+- **UML:** Shopping Agent class diagram (Constraints implemented as `Intent`; `refine()` and `rankOffers()`) and the MVP note.
+- **Verified:**
+  - backend tests: 27 passed (3 new; 1 updated because the keyboard is no longer offered for headphones);
+  - frontend: 9 tests passed (2 new), type check and build pass;
+  - browser test: search, follow-ups, quantity 2 through Wallet approval and payment, and the closest-match retry. No console errors.
+
 ## Verification
 - **Backend:** `python -m pytest -q` → **24 passed** (4 original + 20 new).
 - **Frontend:** TypeScript check passes, `vitest` passes (7), production build passes.
