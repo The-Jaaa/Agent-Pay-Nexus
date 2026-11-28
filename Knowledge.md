@@ -192,3 +192,21 @@ Hirun asked to put everything, including the fixed work, in a new folder `Hirun-
 
 **Notes for Other Agents:**  
 The previous entry's paths under `agentpay-nexus/` now live under `Hirun-new/agentpay-nexus/`. The app code did not change in this move.
+
+### [2026-11-28 UTC+05:30] — Figma v2 UI completed: light screens and the Activity screen
+
+**User:** Hirun Jayalath  
+**Agent:** Claude (Claude Code)  
+**Model:** Not recorded  
+**Type:** Documentation  
+**Status:** Completed
+
+**Entry:**  
+- The Figma file (link in `Hirun-new/agentpay-nexus/docs/FIGMA.md`) now has 12 screens in each theme, Dark and Light.
+- Added screen 02 Shopping activity.
+- Light screens are copies with every colour bound to the Light tokens. Checked that no Dark-bound colour is left on the Light page.
+- Updated `FIGMA.md`.
+
+**Files / Components Affected:**  
+- `Hirun-new/agentpay-nexus/docs/FIGMA.md`
+- `Knowledge.md`
