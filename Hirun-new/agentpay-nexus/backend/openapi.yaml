@@ -100,6 +100,44 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /shopping/sessions/{session_id}/events:
+    get:
+      summary: Session Events
+      operationId: session_events_api_shopping_sessions__session_id__events_get
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Session Id
+      - name: timeout
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 900
+          minimum: 1
+          default: 300
+          title: Timeout
+      - name: last-event-id
+        in: header
+        required: false
+        schema:
+          title: Last-Event-Id
+          type: string
+          nullable: true
+      responses:
+        '200':
+          description: Server-Sent Events stream of session progress
+          content:
+            text/event-stream: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
   /shopping/checkouts/{checkout_id}/mandate-contents:
     post:
       summary: Request Trusted Surface Review

@@ -1,6 +1,6 @@
 import { FormEvent, useMemo, useState } from "react";
 import { ArrowRight, Bot, CircleCheck, History, PackageSearch, SendHorizontal, ShieldCheck, Sparkles, TriangleAlert } from "lucide-react";
-import { ApiError, Checkout, money, post, Product, Progress, relative, SessionSummary, ShoppingSession, shortId, time, useApi } from "../api";
+import { ApiError, Checkout, money, post, Product, relative, SessionSummary, ShoppingSession, shortId, StreamState, time, useApi, useProgressStream } from "../api";
 import { handoff, useNav } from "../nav";
 import { Alert, Badge, Card, Empty, KV, PageHeader, Spinner, StatusBadge, Tech, Thumb, useApp } from "../ui";
 
@@ -241,6 +241,14 @@ const STEP_TEXT: Record<string, string> = {
   checkout_created: "Checkout locked by merchant", wallet_handoff: "Sent to Secure Wallet", user_approved: "You approved the exact terms",
   checkout_mandate: "Merchant checked your approval", order_completed: "Order completed", refined: "Search refined",
 };
+function StreamBadge({ state }: { state: StreamState }) {
+  if (state === "live") return <Badge tone="ok" dot>Live</Badge>;
+  if (state === "ended") return <Badge tone="neutral" dot>Finished</Badge>;
+  if (state === "reconnecting") return <Badge tone="warn" dot>Reconnecting…</Badge>;
+  if (state === "polling") return <Badge tone="neutral" dot>Refreshing every 3 s</Badge>;
+  return <Badge tone="neutral" dot>Connecting…</Badge>;
+}
+
 const SORT_TEXT = { relevance: "Best match first", price_low: "Cheapest first", price_high: "Premium first" } as const;
 
 export function Activity() {
@@ -249,7 +257,8 @@ export function Activity() {
   const [chosen, setChosen] = useState<string | null>(handoff.get("session"));
   const sessionId = chosen && sessions.data?.some((s) => s.id === chosen) ? chosen : sessions.data?.[0]?.id ?? null;
   const session = sessions.data?.find((s) => s.id === sessionId);
-  const progress = useApi<Progress[]>(sessionId ? `/shopping/sessions/${sessionId}/progress` : null, { interval: 3000 });
+  const progress = useProgressStream(sessionId);
+  const liveStatus = progress.status ?? session?.status;  // the stream reports status changes before the list refresh does
   const checkoutBySession = useMemo(() => new Map((checkouts.data ?? []).map((c) => [c.session_id, c])), [checkouts.data]);
   const checkout = sessionId ? checkoutBySession.get(sessionId) : undefined;
   const understood = session?.constraints ?? checkout?.constraints ?? {};
@@ -267,7 +276,7 @@ export function Activity() {
       ) : (
         <div className="stack">
           <div className="split-wide">
-            <Card title="Current request" subtitle={`Started ${relative(session.created_at)}`} actions={<StatusBadge status={session.status} />}>
+            <Card title="Current request" subtitle={`Started ${relative(session.created_at)}`} actions={<StatusBadge status={liveStatus} />}>
               <div className="stack">
                 <div className="callout" style={{ fontStyle: "italic", color: "var(--text)" }}>"{session.original_intent}"</div>
                 <div className="grid cols-2">
@@ -281,14 +290,14 @@ export function Activity() {
                 <Tech><KV compact rows={[["Session", <span className="mono">{session.id}</span>], ["Trace", <span className="mono">{session.trace_id}</span>]]} /></Tech>
               </div>
             </Card>
-            <Card title="Agent activity" subtitle="Live, refreshed every few seconds">
-              {!progress.data?.length ? <Empty title="No activity recorded yet" /> : (
-                <div className="steps">
-                  {progress.data.map((row, i) => {
-                    const last = i === progress.data!.length - 1;
+            <Card title="Agent activity" subtitle="Each step appears as it happens" actions={<StreamBadge state={progress.state} />}>
+              {!progress.steps.length ? <Empty title="No activity recorded yet" /> : (
+                <div className="steps" aria-live="polite">
+                  {progress.steps.map((row, i) => {
+                    const last = i === progress.steps.length - 1;
                     const failed = row.step === "no_matches" || row.message.includes("rejected");
                     return (
-                      <div key={i} className={`step ${failed ? "failed" : last && session.status !== "completed" ? "current" : "done"}`}>
+                      <div key={i} className={`step ${failed ? "failed" : last && liveStatus !== "completed" ? "current" : "done"}`}>
                         <div className="node">{failed ? <TriangleAlert /> : <CircleCheck />}</div>
                         <div>
                           <h4>{STEP_TEXT[row.step] ?? row.step}<span className="time">{time(row.created_at)}</span></h4>

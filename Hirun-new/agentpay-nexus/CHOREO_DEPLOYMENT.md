@@ -114,6 +114,7 @@ Then open http://localhost:5173 (the API is on http://localhost:8000, and its he
 | `/readyz` returns 503 | Wrong `DATABASE_URL`, missing `?sslmode=require`, or the database's IP allowlist blocks Choreo. |
 | Data disappears after a restart | `DATABASE_URL` isn't set, so the API fell back to SQLite in `/tmp`. Set the PostgreSQL URL. |
 | Web app shows "Sign in" again and again | Managed-auth session expired, or the API returns 401. Check the connection and that `managedAuth: true` is set. |
+| Activity says "Refreshing every 3 s" instead of "Live" | The gateway buffers or doesn't allow streaming responses (`/shopping/sessions/{id}/events`). The page still works by refreshing every 3 s. |
 | Browser console shows CORS errors | `apiUrl` is an absolute cross-origin URL. Use the relative `/choreo-apis/...` path, or set `CORS_ORIGINS` on the API. |
 | Audit pages say "Audit-search role required" | `auditToken` in `config.js` doesn't match the API's `AUDIT_TOKEN`. |
 | Admin buttons fail with 403 | `adminToken` in `config.js` doesn't match the API's `ADMIN_TOKEN`. |

@@ -10,6 +10,7 @@ from uuid import uuid4
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from sqlalchemy import delete, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -323,10 +324,71 @@ def list_sessions(db: Session = Depends(get_db)):
              "constraints": json.loads(row.constraints_json or "{}"), "created_at": iso(row.created_at)} for row in rows]
 
 
+def progress_rows(db: Session, session_id: str) -> list[SessionProgress]:
+    return list(db.scalars(select(SessionProgress).where(SessionProgress.session_id == session_id).order_by(SessionProgress.created_at)).all())
+
+
+def progress_view(row: SessionProgress) -> dict:
+    return {"step": row.step, "message": row.message, "trace_id": row.trace_id, "created_at": iso(row.created_at)}
+
+
 @app.get("/api/shopping/sessions/{session_id}/progress")
 def session_progress(session_id: str, db: Session = Depends(get_db)):
-    rows = db.scalars(select(SessionProgress).where(SessionProgress.session_id == session_id).order_by(SessionProgress.created_at)).all()
-    return [{"step": row.step, "message": row.message, "trace_id": row.trace_id, "created_at": iso(row.created_at)} for row in rows]
+    return [progress_view(row) for row in progress_rows(db, session_id)]
+
+
+# Live progress (UML ProgressStream). Server-Sent Events: one "progress" event per new step, a "status" event when
+# the session status changes, then "end" once the purchase is completed (or "timeout"). Each progress event has an
+# id, so a browser that reconnects (Last-Event-ID) only receives the steps it missed.
+STREAM_POLL_SECONDS = 0.5
+STREAM_KEEPALIVE_SECONDS = 15
+STREAM_END_STATUSES = {"completed"}
+
+
+def sse(event: str, data: dict, event_id: int | None = None) -> str:
+    head = f"id: {event_id}\n" if event_id is not None else ""
+    return f"{head}event: {event}\ndata: {json.dumps(data, separators=(',', ':'))}\n\n"
+
+
+@app.get("/api/shopping/sessions/{session_id}/events", response_class=StreamingResponse,
+         responses={200: {"content": {"text/event-stream": {}}, "description": "Server-Sent Events stream of session progress"}})
+def session_events(session_id: str, timeout: int = Query(default=300, ge=1, le=900), last_event_id: str | None = Header(default=None)):
+    with SessionLocal() as db:
+        if not db.get(ShoppingSession, session_id):
+            raise HTTPException(status_code=404, detail="Shopping session not found")
+    start = int(last_event_id) if last_event_id and last_event_id.isdigit() else 0
+
+    def stream():
+        sent, status, deadline = start, None, time.monotonic() + timeout
+        last_write = time.monotonic()
+        yield "retry: 3000\n\n"  # browsers reconnect after 3 s if the connection drops
+        while True:
+            with SessionLocal() as db:
+                session = db.get(ShoppingSession, session_id)
+                rows = progress_rows(db, session_id)
+            for index, row in enumerate(rows[sent:], start=sent + 1):
+                yield sse("progress", progress_view(row), index)
+                last_write = time.monotonic()
+            sent = max(sent, len(rows))
+            if session is None:
+                yield sse("end", {"status": "deleted"})
+                return
+            if session.status != status:
+                status = session.status
+                yield sse("status", {"status": status, "steps": sent})
+                last_write = time.monotonic()
+            if status in STREAM_END_STATUSES:
+                yield sse("end", {"status": status})
+                return
+            if time.monotonic() >= deadline:
+                yield sse("timeout", {"status": status})
+                return
+            if time.monotonic() - last_write >= STREAM_KEEPALIVE_SECONDS:
+                yield ": keep-alive\n\n"  # comment line keeps proxies from closing an idle stream
+                last_write = time.monotonic()
+            time.sleep(STREAM_POLL_SECONDS)
+
+    return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 def prepare_mandate_contents(db: Session, checkout: Checkout) -> list[Mandate]:

@@ -64,7 +64,24 @@ After the agent shows offers, the shopper can refine **the same search**:
   - the interpret, rank and no-match steps are renamed to match the code;
   - the MVP note is updated.
 
-Still proposed: the LLM adapter (it would replace `parse_request()` with the same output) and live progress streaming.
+Live progress streaming is now implemented (`ProgressStream (SSE)` on the Class page; "stream progress live (SSE)" on the Activity page). Still proposed: the LLM adapter, which would replace `parse_request()` with the same output.
+
+## 5b. Live progress (Server-Sent Events)
+`GET /api/shopping/sessions/{id}/events` keeps a connection open and **pushes each step as it happens**. The Activity page no longer asks the server every 3 seconds.
+
+| Event | When | Data |
+|---|---|---|
+| `progress` (with an `id`: 1, 2, 3…) | every new step: catalogue searched, cart, checkout, Wallet handoff, approval, Merchant check, order completed, search refined | the step, message, trace ID and time |
+| `status` | the session status changes | the status and the number of steps so far |
+| `end` | the purchase is completed; the stream closes | the final status |
+| `timeout` | nothing finished within `?timeout=` seconds (default 300, maximum 900) | the current status |
+
+- **Reconnecting:** the browser reconnects by itself after 3 seconds and sends the last `id` it received (`Last-Event-ID`). The server then sends **only the steps it missed**.
+- **Idle connections:** a keep-alive comment every 15 seconds stops proxies from closing a quiet stream.
+- **Fallback:** if streaming fails 3 times (for example a proxy that doesn't allow streaming), the page switches to refreshing every 3 seconds.
+- **On screen:** a badge shows the state: **Live**, **Reconnecting…**, **Refreshing every 3 s** or **Finished**.
+- **How it's built:** the server checks the database every 0.5 seconds for new steps. That's simple and works with SQLite and PostgreSQL, with no message broker. The other components only write progress rows as before; they don't change.
+- **Measured locally:** a step appeared in the browser about 140 ms after the action.
 
 ## 6. Tests
 - **Backend:** 3 new tests in `backend/tests/test_flow.py`:
@@ -72,7 +89,11 @@ Still proposed: the LLM adapter (it would replace `parse_request()` with the sam
   - suggestions;
   - follow-ups: cheaper, any price, only, quantity, new-request detection, audit, 409 after checkout.
 - **Frontend:** `src/Assistant.test.tsx`: a follow-up goes to `/refine`; a new request starts a new session and shows the suggestions.
+- **Streaming:**
+  - backend: every step arrives in order with ids, the stream ends on completion, a reconnect resumes, and an open session times out;
+  - frontend (`src/ProgressStream.test.tsx`): steps arrive live, `end` closes the stream, and three failures switch to refreshing.
 
 ## Limits (for the viva)
+- **Streaming:** each open stream holds one server worker thread and checks the database every 0.5 s. That's fine for a demo. A production system would use a message broker or database notifications. Behind Choreo's gateway, streaming may be buffered; the page then falls back to refreshing every 3 s.
 - The rules are deterministic, so unusual wording may not be understood. That is the reason for the proposed LLM adapter.
 - With the current 3 demo products, many searches find nothing. The rules don't depend on the catalogue size and get more useful when the Merchant catalogue grows.

@@ -56,6 +56,17 @@ Details: **`docs/SHOPPING_AGENT.md`**. This round changes only the Shopping Agen
   - frontend: 9 tests passed (2 new), type check and build pass;
   - browser test: search, follow-ups, quantity 2 through Wallet approval and payment, and the closest-match retry. No console errors.
 
+## Round 6: Shopping Agent live progress (Server-Sent Events)
+- **New `GET /api/shopping/sessions/{id}/events`:**
+  - `progress` events with ids, plus `status`, `end` and `timeout` events;
+  - Last-Event-ID resume, keep-alive, and a time limit set with `?timeout=`.
+- **Activity page:** steps appear as they happen, with a Live/Finished badge; it falls back to refreshing every 3 s if streaming fails.
+- **UML:** `ProgressStream (SSE)` is implemented; the Activity steps "stream progress live (SSE)"; MVP notes updated.
+- **Verified:**
+  - backend: 29 tests pass (2 new);
+  - frontend: 11 tests pass (2 new); type check and build pass;
+  - browser test: with Activity open, a purchase made through the API shows each step within about 140 ms, then "Finished" and "Completed"; no console errors.
+
 ## Verification
 - **Backend:** `python -m pytest -q` → **24 passed** (4 original + 20 new).
 - **Frontend:** TypeScript check passes, `vitest` passes (7), production build passes.
