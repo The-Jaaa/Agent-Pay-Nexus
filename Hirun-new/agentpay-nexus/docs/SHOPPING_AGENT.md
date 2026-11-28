@@ -51,10 +51,18 @@ After the agent shows offers, the shopper can refine **the same search**:
 - **Activity:** "Price limit" and "Order & quantity" tiles, plus "Search refined" steps in the timeline.
 
 ## 5. UML
-`docs/uml/01_Jayalath_Shopping_Agent.drawio`, Class page:
-- `Constraints` is now implemented (as `Intent` in the code), with its fields and `refine()`;
-- `ShoppingAgent` gains `refine()` and `rankOffers()`;
-- the MVP note is updated.
+`docs/uml/01_Jayalath_Shopping_Agent.drawio`:
+- **Class page:**
+  - `Constraints` is now implemented (as `Intent` in the code), with its fields and `refine()`;
+  - `ShoppingAgent` gains `refine()` and `rankOffers()`;
+  - the MVP note is updated.
+- **Activity page:**
+  - after the results, the shopper decides **"Refine the results?"**:
+    - **[follow-up]:** the agent refines the constraints (cheaper, another, only X, price, quantity), records the request and audits it, then the **Merchant search runs again**;
+    - **[new products named]:** back to "Submit request";
+    - **[choose an offer]:** checkout as before;
+  - the interpret, rank and no-match steps are renamed to match the code;
+  - the MVP note is updated.
 
 Still proposed: the LLM adapter (it would replace `parse_request()` with the same output) and live progress streaming.
 
