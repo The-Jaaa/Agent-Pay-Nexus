@@ -31,7 +31,9 @@ function AgentReply({ turn, isCurrent, locked, selected, onSelect, onAsk, onBudg
   const firstLabel = session.constraints.sort === "price_low" ? "Lowest price" : session.constraints.sort === "price_high" ? "Premium pick" : "Best match";
   return (
     <>
-      <p className="agent-text subtle" style={{ fontSize: 13 }}>{turn.followUp ? "Refined: " : "I understood: "}{session.understood}</p>
+      <p className="agent-text subtle" style={{ fontSize: 13 }}>
+        {!turn.followUp && <ReaderBadge constraints={session.constraints} />}{turn.followUp ? "Refined: " : "I understood: "}{session.understood}
+      </p>
       {session.products.length === 0 ? (
         <>
           <p className="agent-text">
@@ -84,6 +86,13 @@ function AgentReply({ turn, isCurrent, locked, selected, onSelect, onAsk, onBudg
       )}
     </>
   );
+}
+
+/** Shows whether Claude or the rules read the request; hover for why the rules were used when the AI was on. */
+function ReaderBadge({ constraints }: { constraints: ShoppingSession["constraints"] }) {
+  if (constraints.interpreter === "ai") return <span style={{ marginRight: 6 }}><Badge tone="accent"><Sparkles />Read by AI</Badge></span>;
+  if (constraints.interpreter_note) return <span style={{ marginRight: 6 }} title={constraints.interpreter_note}><Badge>Rules · {constraints.interpreter_note}</Badge></span>;
+  return null;
 }
 
 export function Assistant() {
@@ -280,7 +289,8 @@ export function Activity() {
               <div className="stack">
                 <div className="callout" style={{ fontStyle: "italic", color: "var(--text)" }}>"{session.original_intent}"</div>
                 <div className="grid cols-2">
-                  <div className="card stat"><div className="label">Understood as</div><div style={{ marginTop: 8 }} className="row wrap">{(keywords.length ? keywords : ["—"]).map((k) => <Badge key={k} tone="neutral">{k}</Badge>)}</div></div>
+                  <div className="card stat"><div className="label">Understood as</div><div style={{ marginTop: 8 }} className="row wrap">{(keywords.length ? keywords : ["—"]).map((k) => <Badge key={k} tone="neutral">{k}</Badge>)}</div>
+                    <div className="hint">{understood.interpreter === "ai" ? "Read by AI (Claude)" : understood.interpreter_note ? `Read by rules (${understood.interpreter_note})` : "Read by rules"}</div></div>
                   <div className="card stat"><div className="label">Price limit</div><div className="value" style={{ fontSize: 20 }}>{money(maxPrice ?? session.budget)}</div>
                     <div className="hint">{understood.max_price ? `From your request; budget ${money(session.budget)}` : "Your budget"}{understood.min_price ? ` · from ${money(Number(understood.min_price))}` : ""}</div></div>
                   <div className="card stat"><div className="label">Order & quantity</div><div className="value" style={{ fontSize: 16 }}>{sort} · qty {quantity}</div>

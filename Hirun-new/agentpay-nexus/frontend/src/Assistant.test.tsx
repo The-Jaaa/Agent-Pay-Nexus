@@ -54,6 +54,13 @@ describe("Shopping assistant conversation", () => {
     expect(screen.getAllByText("Lowest price")).toHaveLength(1);
   });
 
+  it("shows when the request was read by AI", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => session({ constraints: { keywords: ["headphones"], interpreter: "ai" } }) })));
+    render(<AppProvider><Assistant /></AppProvider>);
+    send("something to listen to music");
+    expect(await screen.findByText("Read by AI")).toBeInTheDocument();
+  });
+
   it("starts a new search when the follow-up is a new request", async () => {
     render(<AppProvider><Assistant /></AppProvider>);
     send("headphones");

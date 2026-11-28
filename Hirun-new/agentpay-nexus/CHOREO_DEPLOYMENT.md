@@ -61,6 +61,9 @@ The browser talks only to the web app. The web app calls the API through Choreo'
    | `TRUSTED_SURFACE_KEY_ID` | e.g. `trusted-surface-dev-key` |
    | `APP_ENV` | `choreo-dev` |
    | `CORS_ORIGINS` | leave empty (not needed with `/choreo-apis`) |
+   | `AGENT_LLM` | optional: `anthropic` to let Claude read shopping requests (leave empty for the rules) |
+   | `AGENT_LLM_MODEL` | optional: default `claude-opus-5-5` |
+   | `ANTHROPIC_API_KEY` | optional secret: only needed with `AGENT_LLM=anthropic` |
 5. **DevOps → Health Checks → + Create.**
    - Liveness: HTTP GET, port `8000`, path `/healthz`.
    - Readiness: HTTP GET, port `8000`, path `/readyz`.

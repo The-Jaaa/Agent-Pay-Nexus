@@ -64,3 +64,22 @@ configurations:
           displayName: Environment name (e.g. choreo-dev); enables warnings for missing secrets
           required: false
           type: string
+    # Shopping Agent: optional AI request reading (off unless AGENT_LLM=anthropic; falls back to the rules on any problem)
+    - name: AGENT_LLM
+      valueFrom:
+        configForm:
+          displayName: Shopping Agent AI request reading ("anthropic" to turn on; leave empty for the rules)
+          required: false
+          type: string
+    - name: AGENT_LLM_MODEL
+      valueFrom:
+        configForm:
+          displayName: Claude model for AI request reading (default claude-opus-5-5)
+          required: false
+          type: string
+    - name: ANTHROPIC_API_KEY
+      valueFrom:
+        configForm:
+          displayName: Anthropic API key (only needed when AGENT_LLM=anthropic)
+          required: false
+          type: secret
