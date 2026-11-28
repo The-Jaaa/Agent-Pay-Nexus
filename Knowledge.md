@@ -281,3 +281,20 @@ Hirun asked for work on his own component (Shopping Agent) only, with no effect 
 
 **Notes for Other Agents:**  
 The class diagram was edited as XML; only text values changed, with no layout changes. The local branch `hirun/catalogue-lkr` is not part of this work and must not be pushed without the team's agreement.
+
+### [2026-11-29 02:17 UTC+05:30] — Shopping Agent activity diagram: follow-up refinement loop
+**User:** Hirun Jayalath | **Agent:** Claude (Claude Code) | **Model:** Not recorded | **Type:** Update | **Status:** Completed
+
+**Update:**  
+Updated the Activity page of `Hirun-new/agentpay-nexus/docs/uml/01_Jayalath_Shopping_Agent.drawio` to match the merged Shopping Agent code (`main`, merge of #4).
+- Added a "Refine the results?" decision with three branches:
+  - **[follow-up]:** the agent refines the constraints, records the request and audits it, then the Merchant search runs again;
+  - **[new products named]:** back to "Submit request";
+  - **[choose an offer]:** checkout.
+- Renamed the interpret, rank and no-match steps to match the code, and updated the MVP note.
+- Moved the lower part of the flow down by 230 px and made the lanes and page taller. Nothing else in the flow changed.
+
+Edited as XML. The layout was checked with a rendered outline, not in draw.io itself. `docs/SHOPPING_AGENT.md` is updated.
+
+**Next:**  
+Hirun opens the diagram in draw.io to check the label positions.
