@@ -67,6 +67,17 @@ Details: **`docs/SHOPPING_AGENT.md`**. This round changes only the Shopping Agen
   - frontend: 11 tests pass (2 new); type check and build pass;
   - browser test: with Activity open, a purchase made through the API shows each step within about 140 ms, then "Finished" and "Completed"; no console errors.
 
+## Round 7: Shopping Agent optional AI request reading (Claude)
+- **New `backend/app/llm_intent.py`:** with `AGENT_LLM=anthropic` and an API key, Claude (`claude-opus-5-5`, low effort, structured outputs, server-side refusal fallbacks) reads the request into the same `Intent` the rules produce.
+- **Fallback:** any problem uses the rules, and the reason is saved (`interpreter`, `interpreter_note`).
+- **Validation:** the answer is validated and clamped before use.
+- **Config:** Choreo config form, Docker Compose and `.env.example`; `anthropic==2.14.0` added to `requirements.txt`.
+- **UI:** "Read by AI" or "Rules · reason" in the Assistant; the reader is shown in the Activity page's "Understood as" tile.
+- **UML:** the LLM adapter is implemented as an optional provider, and the leftover "proposed" streaming labels are updated.
+- **Verified:**
+  - backend: 33 tests pass (4 new, using a mock Anthropic API; no live call was made);
+  - frontend: 12 tests pass (1 new); type check and build pass.
+
 ## Verification
 - **Backend:** `python -m pytest -q` → **24 passed** (4 original + 20 new).
 - **Frontend:** TypeScript check passes, `vitest` passes (7), production build passes.

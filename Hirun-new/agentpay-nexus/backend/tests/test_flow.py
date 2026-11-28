@@ -496,3 +496,105 @@ def test_progress_stream_times_out_for_an_open_session_and_rejects_unknown_ones(
         events = read_events(client, session["id"])
         assert [name for _, name, _ in events] == ["progress", "status", "timeout"]
         assert client.get("/api/shopping/sessions/session_unknown/events").status_code == 404
+
+
+# ---------------------------------------------------------------------------
+# Shopping Agent: optional AI request reading (Claude), with the rules as fallback.
+# Claude is never called for real in tests: a mock HTTP transport plays the Anthropic API.
+# ---------------------------------------------------------------------------
+def ai_client(reply=None, *, status: int = 200, stop_reason: str = "end_turn", raw_text: str | None = None, timeout: bool = False):
+    import json
+
+    import anthropic
+    import httpx2
+
+    calls = []
+
+    def handler(request):
+        calls.append(json.loads(request.content))
+        if timeout:
+            raise httpx2.ReadTimeout("timed out", request=request)
+        if status != 200:
+            return httpx2.Response(status, json={"type": "error", "error": {"type": "api_error", "message": "boom"}})
+        text = raw_text if raw_text is not None else json.dumps(reply)
+        return httpx2.Response(200, json={
+            "id": "msg_test", "type": "message", "role": "assistant", "model": "claude-opus-5-5",
+            "content": [{"type": "text", "text": text}] if stop_reason != "refusal" else [],
+            "stop_reason": stop_reason, "stop_sequence": None, "usage": {"input_tokens": 10, "output_tokens": 20},
+        })
+
+    client = anthropic.Anthropic(api_key="test-key", max_retries=0, http_client=httpx2.Client(transport=httpx2.MockTransport(handler)))
+    return client, calls
+
+
+def with_ai(client):
+    from app import llm_intent
+
+    llm_intent.LLM_PROVIDER = "anthropic"
+    llm_intent.set_client(client)
+
+
+def without_ai():
+    from app import llm_intent
+
+    llm_intent.LLM_PROVIDER = "off"
+    llm_intent.set_client(None)
+
+
+GOOD_READING = {"product_words": ["Wireless", "headphones"], "max_price": 130, "min_price": None, "sort": "price_low", "quantity": 1, "is_product_request": True}
+
+
+def test_ai_reading_is_off_by_default_and_the_rules_are_used():
+    without_ai()
+    with TestClient(app, headers=AUDITOR) as client:
+        session = client.post("/api/shopping/sessions", json={"query": "headphones", "budget": 150}).json()
+        assert session["constraints"]["interpreter"] == "rules" and session["constraints"]["interpreter_note"] is None
+
+
+def test_ai_reading_drives_the_search_when_enabled():
+    fake, calls = ai_client(GOOD_READING)
+    with_ai(fake)
+    try:
+        with TestClient(app, headers=AUDITOR) as client:
+            client.post("/api/admin/reset-all", headers=ADMIN)
+            session = client.post("/api/shopping/sessions", json={"query": "something wireless to listen to music, cheap please, max 130", "budget": 150}).json()
+            assert session["constraints"]["interpreter"] == "ai"
+            assert session["constraints"]["keywords"] == ["wireless", "headphones"] and session["constraints"]["max_price"] == "130.00"
+            assert [product["id"] for product in session["products"]] == ["product-sony"]  # the wireless headphones up to $130
+            request = calls[0]
+            assert request["model"] == "claude-opus-5-5" and request["output_config"]["effort"] == "low"
+            assert request["output_config"]["format"]["type"] == "json_schema" and request["fallbacks"] == "default"
+            assert request["messages"] == [{"role": "user", "content": "something wireless to listen to music, cheap please, max 130"}]
+    finally:
+        without_ai()
+
+
+def test_ai_problems_fall_back_to_the_rules():
+    cases = {
+        "AI error 500": ai_client(status=500),
+        "AI timed out": ai_client(timeout=True),
+        "AI declined": ai_client(stop_reason="refusal"),
+        "AI unavailable": ai_client(raw_text="not json"),
+        "AI found no product words": ai_client({**GOOD_READING, "product_words": [], "is_product_request": False}),
+    }
+    try:
+        with TestClient(app, headers=AUDITOR) as client:
+            for note, (fake, _) in cases.items():
+                with_ai(fake)
+                session = client.post("/api/shopping/sessions", json={"query": "noise cancelling headphones", "budget": 150}).json()
+                assert session["constraints"]["interpreter"] == "rules", note
+                assert session["constraints"]["interpreter_note"] == note
+                assert session["constraints"]["keywords"] == ["noise", "cancelling", "headphones"]
+    finally:
+        without_ai()
+
+
+def test_ai_answer_is_validated_before_use():
+    from app.intent import parse_request
+    from app.llm_intent import RequestReading, to_intent
+
+    odd = RequestReading(product_words=["Sony!!", "the", "  ", "wh-1000"], max_price=-5, min_price=500, sort="price_high", quantity=99, is_product_request=True)
+    intent = to_intent(odd, parse_request("sony"))
+    assert intent.keywords == ["sony", "wh"] and intent.max_price is None and intent.min_price == 500 and intent.quantity == 10
+    swapped = RequestReading(product_words=["laptop"], max_price=100, min_price=200, sort="relevance", quantity=1, is_product_request=True)
+    assert to_intent(swapped, parse_request("laptop")).min_price is None  # impossible range: keep the maximum only

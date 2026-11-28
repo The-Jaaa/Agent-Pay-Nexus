@@ -114,6 +114,8 @@ export type Product = { id: string; merchant_id: string; name: string; descripti
 export type AgentConstraints = {
   keywords?: string[]; max_price?: string | null; min_price?: string | null; sort?: "relevance" | "price_low" | "price_high";
   quantity?: number; required?: string[]; excluded?: string[];
+  /** Who read the request: Claude ("ai") or the rules; the note says why the rules were used when the AI was on. */
+  interpreter?: "ai" | "rules"; interpreter_note?: string | null;
 } & Record<string, unknown>;
 /** When nothing fits: the closest match (and the budget it needs), or examples of what the merchant sells. */
 export type AgentSuggestion =

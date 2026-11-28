@@ -16,7 +16,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .database import Base, SessionLocal, engine, get_db
-from .intent import Intent, describe, parse_followup, parse_request, rank_offers
+from .intent import Intent, describe, parse_followup, rank_offers
+from .llm_intent import read_request
 from .models import (
     Account,
     ApprovalRequest,
@@ -220,10 +221,10 @@ def api_root():
 # Jayalath: Conversational Shopping Agent
 # ===========================================================================
 def interpret_intent(query: str, constraints: dict) -> tuple[Intent, dict]:
-    """Deterministic interpretation of the request: product words, price limits, sort order and quantity
-    (see app/intent.py). The LLM adapter remains a proposed extension."""
-    intent = parse_request(query)
-    return intent, {**constraints, **intent.as_constraints()}
+    """Interpretation of the request: product words, price limits, sort order and quantity. Read by Claude when
+    AGENT_LLM=anthropic (app/llm_intent.py), otherwise, or if the AI is unavailable, by the rules in app/intent.py."""
+    reading = read_request(query)
+    return reading.intent, {**constraints, **reading.intent.as_constraints(), "interpreter": reading.interpreter, "interpreter_note": reading.note}
 
 
 def agent_search(db: Session, intent: Intent, budget: Decimal) -> tuple[list[tuple[Product, list[str]]], dict | None]:

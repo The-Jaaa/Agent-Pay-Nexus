@@ -29,6 +29,10 @@ services:
       TRUSTED_SURFACE_SIGNING_SECRET: ${TRUSTED_SURFACE_SIGNING_SECRET:-local-trusted-surface-demo-secret}
       TRUSTED_SURFACE_KEY_ID: ${TRUSTED_SURFACE_KEY_ID:-trusted-surface-demo-key}
       CORS_ORIGINS: http://localhost:5173
+      # Optional AI request reading for the Shopping Agent (off unless AGENT_LLM=anthropic).
+      AGENT_LLM: ${AGENT_LLM:-off}
+      AGENT_LLM_MODEL: ${AGENT_LLM_MODEL:-claude-opus-5-5}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ports: ["8000:8000"]
     depends_on:
       db:

@@ -339,3 +339,46 @@ Live progress streaming was "proposed" in the Shopping Agent UML (`ProgressStrea
 
 **Notes for Other Agents:**  
 Each open stream uses one worker thread. Fine for a demo; a production system would use a broker or LISTEN/NOTIFY.
+
+### [2026-11-29 02:33 UTC+05:30] — Shopping Agent: optional AI request reading (Claude)
+
+**User:** Hirun Jayalath  
+**Agent:** Claude (Claude Code)  
+**Model:** Not recorded  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+The LLM adapter was the last "proposed" Shopping Agent item in the UML. Hirun asked for AI request reading. Only the Shopping Agent changes.
+
+**Entry:**  
+- New `backend/app/llm_intent.py`, off unless `AGENT_LLM=anthropic` and an Anthropic API key are set:
+  - Claude (`claude-opus-5-5`, effort low) reads the request into the same `Intent` the rules produce;
+  - structured outputs (Pydantic `RequestReading`) via `client.beta.messages.parse`, with server-side refusal fallbacks (`fallbacks: "default"`), a 10 s timeout and 1 retry;
+  - the answer is validated and clamped before use.
+- Any problem uses the rules: missing credentials, timeout, rate limit, API error, refusal, invalid answer, or no product words. `constraints.interpreter` (`ai` or `rules`) and `constraints.interpreter_note` record what happened.
+- Follow-up refinements still use the rules.
+- UI: "Read by AI" / "Rules · reason" badge in the Assistant, and the reader in the Activity page's "Understood as" tile.
+- Config: Choreo config form (`AGENT_LLM`, `AGENT_LLM_MODEL`, `ANTHROPIC_API_KEY` secret), Docker Compose and `.env.example`; `anthropic==2.14.0` added to `requirements.txt`.
+- UML: the provider is now `rules | anthropic (Claude, optional)`; the leftover "proposed" streaming labels in the sequence and use-case diagrams are updated.
+
+**Files / Components Affected:**  
+- `Hirun-new/agentpay-nexus/backend/app/{llm_intent.py,main.py}`
+- `Hirun-new/agentpay-nexus/backend/requirements.txt`
+- `Hirun-new/agentpay-nexus/backend/.choreo/component.yaml`
+- `Hirun-new/agentpay-nexus/backend/tests/test_flow.py`
+- `Hirun-new/agentpay-nexus/frontend/src/{api.ts,pages/Shopper.tsx,Assistant.test.tsx}`
+- `Hirun-new/agentpay-nexus/{docker-compose.yml,.env.example,CHOREO_DEPLOYMENT.md}`
+- `Hirun-new/agentpay-nexus/docs/{SHOPPING_AGENT.md,reviews/CODE_FIXES.md,uml/01_Jayalath_Shopping_Agent.drawio}`
+
+**Decisions:**  
+- AI reading is optional, off by default, and always falls back to the rules.
+- The shopper's text is sent to Anthropic only when AI reading is turned on.
+
+**Action Items / Next Steps:**  
+- [x] Backend: 33 tests pass (4 new, with a mock Anthropic API). Frontend: 12 tests pass (1 new); type check and build pass.
+- [x] Checked by running the API with AI on and no credentials: the rules were used with the note "AI unavailable".
+- [ ] One live search with a real API key. Not done here: it needs a key and spends money.
+
+**Notes for Other Agents:**  
+No live Claude call was made in this work. With the key unset, an empty `ANTHROPIC_API_KEY` in Compose has no effect, because `AGENT_LLM` defaults to off.

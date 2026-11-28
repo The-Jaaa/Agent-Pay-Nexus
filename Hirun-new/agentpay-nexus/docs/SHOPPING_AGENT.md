@@ -64,7 +64,7 @@ After the agent shows offers, the shopper can refine **the same search**:
   - the interpret, rank and no-match steps are renamed to match the code;
   - the MVP note is updated.
 
-Live progress streaming is now implemented (`ProgressStream (SSE)` on the Class page; "stream progress live (SSE)" on the Activity page). Still proposed: the LLM adapter, which would replace `parse_request()` with the same output.
+Live progress streaming is implemented (`ProgressStream (SSE)` on the Class page; "stream progress live (SSE)" on the Activity, sequence and use-case pages). AI request reading is implemented as an optional adapter (`provider: rules | anthropic` on the Class page; "Claude when enabled, else rules" on the Activity page).
 
 ## 5b. Live progress (Server-Sent Events)
 `GET /api/shopping/sessions/{id}/events` keeps a connection open and **pushes each step as it happens**. The Activity page no longer asks the server every 3 seconds.
@@ -83,6 +83,32 @@ Live progress streaming is now implemented (`ProgressStream (SSE)` on the Class 
 - **How it's built:** the server checks the database every 0.5 seconds for new steps. That's simple and works with SQLite and PostgreSQL, with no message broker. The other components only write progress rows as before; they don't change.
 - **Measured locally:** a step appeared in the browser about 140 ms after the action.
 
+## 5c. AI request reading (optional, Claude)
+`backend/app/llm_intent.py` lets **Claude** read the request instead of the rules. It returns the **same fields**: product words, price limits, order and quantity. The rest of the agent (search, ranking, follow-ups, suggestions) doesn't change.
+
+| | |
+|---|---|
+| **Off by default** | It turns on only with `AGENT_LLM=anthropic` **and** an Anthropic API key (`ANTHROPIC_API_KEY`). Without them the rules are used, as before. |
+| **Model** | `claude-opus-5-5` by default (change it with `AGENT_LLM_MODEL`), at **low effort**, because reading one sentence is a short task. |
+| **Always valid JSON** | Structured outputs: Claude must answer in a fixed JSON shape (a Pydantic model), so there's no text parsing. |
+| **Checked before use** | Words are cleaned (lower case, filler and number-only words removed, at most 8). Prices must be positive. An impossible range keeps only the maximum. Quantity is clamped to 1–10. |
+| **Safe fallback** | The rules are used if anything goes wrong: no key, a 10 s timeout, a rate limit, an API error, Claude declining, an invalid answer, or no product words. The reason is saved (`interpreter_note`) and shown on screen. |
+| **Refusals** | The request asks the API to retry on a fallback model if Claude declines (server-side `fallbacks`); if that also declines, the rules are used. |
+| **What the AI can do** | Only read text. It can't search, buy, approve or pay. The shopper's text is treated as data, and the system prompt tells Claude to ignore instructions inside it. |
+| **On screen** | "Read by AI" next to "I understood", or "Rules · *reason*" when the AI was on but not used. Activity shows "Read by AI (Claude)" or "Read by rules". |
+
+**Example:** "something wireless to listen to music, cheap please, max 130". The rules only see *wireless, listen, music*. Claude understands *wireless headphones*, at most $130, cheapest first.
+
+**Turning it on:**
+- **Choreo:** in the API's config form, set `AGENT_LLM` = `anthropic` and add the `ANTHROPIC_API_KEY` secret.
+- **Docker Compose:** put `AGENT_LLM=anthropic` and `ANTHROPIC_API_KEY=...` in `.env`.
+- **Locally:** export the same two variables before starting the API.
+
+**Cost and privacy:**
+- Each **new** search makes one call to Claude; follow-ups use the rules. At low effort that's a small request, but it **costs money per search**.
+- The shopper's request text is **sent to Anthropic**. Mention both in the viva.
+- The demo works fully with the AI off.
+
 ## 6. Tests
 - **Backend:** 3 new tests in `backend/tests/test_flow.py`:
   - request reading: price words, sort, quantity, synonyms;
@@ -92,8 +118,18 @@ Live progress streaming is now implemented (`ProgressStream (SSE)` on the Class 
 - **Streaming:**
   - backend: every step arrives in order with ids, the stream ends on completion, a reconnect resumes, and an open session times out;
   - frontend (`src/ProgressStream.test.tsx`): steps arrive live, `end` closes the stream, and three failures switch to refreshing.
+- **AI reading:**
+  - backend:
+    - off by default, so the rules are used;
+    - when on, Claude's answer drives the search, and the request sends the right model, effort, schema and fallbacks;
+    - an API error, timeout, refusal, invalid JSON or an answer with no product words falls back to the rules, with the reason saved;
+    - odd values are cleaned up;
+  - frontend: the "Read by AI" badge.
 
 ## Limits (for the viva)
 - **Streaming:** each open stream holds one server worker thread and checks the database every 0.5 s. That's fine for a demo. A production system would use a message broker or database notifications. Behind Choreo's gateway, streaming may be buffered; the page then falls back to refreshing every 3 s.
-- The rules are deterministic, so unusual wording may not be understood. That is the reason for the proposed LLM adapter.
+- The rules are deterministic, so unusual wording may not be understood. The optional AI reading helps, but only when it's turned on.
+- **AI reading:**
+  - adds about 1–5 s to a new search;
+  - has not been tested against the live API here. The tests use a mock of the Anthropic API that checks the exact request (model, effort, JSON schema, fallbacks) and every fallback path. Try one real search with a key before the viva.
 - With the current 3 demo products, many searches find nothing. The rules don't depend on the catalogue size and get more useful when the Merchant catalogue grows.
