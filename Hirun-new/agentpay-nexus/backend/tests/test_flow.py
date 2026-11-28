@@ -212,7 +212,7 @@ def test_agent_interprets_request_searches_and_asks_for_clarification():
         session = client.post("/api/shopping/sessions", json={"query": "wireless noise cancelling headphones", "budget": 150}).json()
         assert session["constraints"]["keywords"] == ["wireless", "noise", "cancelling", "headphones"]
         ids = [product["id"] for product in session["products"]]
-        assert ids == ["product-sony", "product-jbl", "product-keyboard"]  # ranked by matched keywords, all within budget
+        assert ids == ["product-sony", "product-jbl"]  # ranked by matched words; the keyboard is only "wireless", not headphones
         assert all(product["price"] <= 150 for product in session["products"])
         none = client.post("/api/shopping/sessions", json={"query": "garden hose", "budget": 150}).json()
         assert none["status"] == "no_matches" and none["products"] == []
@@ -389,3 +389,64 @@ def test_committed_openapi_matches_the_api():
     except ImportError:  # optional dev dependency
         return
     validate(committed)
+
+
+# ---------------------------------------------------------------------------
+# Shopping Agent: request reading, follow-ups and suggestions
+# ---------------------------------------------------------------------------
+def test_agent_reads_price_words_sort_quantity_and_synonyms():
+    from app.intent import parse_request
+
+    intent = parse_request("Two pairs of wireless headphones for my mum under $300")
+    assert intent.keywords == ["wireless", "headphones"] and intent.max_price == 300 and intent.quantity == 2
+    assert parse_request("cheapest keyboard").sort == "price_low"
+    assert parse_request("premium headphones").sort == "price_high"
+    above = parse_request("headphones above $100")
+    assert above.min_price == 100 and above.max_price is None
+    assert parse_request("headphones 120 dollars").max_price == 120
+    assert "earphone" in parse_request("headphones").search_words
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        earphones = client.post("/api/shopping/sessions", json={"query": "earphones", "budget": 150}).json()
+        assert {product["id"] for product in earphones["products"]} == {"product-sony", "product-jbl"}  # synonym of headphones
+        cheap = client.post("/api/shopping/sessions", json={"query": "cheapest headphones", "budget": 300}).json()
+        assert [product["id"] for product in cheap["products"]] == ["product-jbl", "product-sony"]
+        pair = client.post("/api/shopping/sessions", json={"query": "2 headphones", "budget": 220}).json()
+        assert pair["quantity"] == 2 and [product["id"] for product in pair["products"]] == ["product-jbl"]  # 2 x $128 > $220
+        limited = client.post("/api/shopping/sessions", json={"query": "headphones under $110", "budget": 500}).json()
+        assert [product["id"] for product in limited["products"]] == ["product-jbl"]
+
+
+def test_agent_suggests_closest_match_or_what_is_sold():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        over = client.post("/api/shopping/sessions", json={"query": "headphones", "budget": 50}).json()
+        assert over["status"] == "no_matches" and over["suggestion"]["reason"] == "closest_match"
+        assert over["suggestion"]["product_id"] == "product-jbl" and over["suggestion"]["budget_needed"] == 99
+        unknown = client.post("/api/shopping/sessions", json={"query": "garden hose", "budget": 150}).json()
+        assert unknown["suggestion"]["reason"] == "not_sold" and len(unknown["suggestion"]["examples"]) == 3
+
+
+def test_agent_refines_the_last_search_with_follow_ups():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        session = client.post("/api/shopping/sessions", json={"query": "wireless noise cancelling headphones", "budget": 150}).json()
+        assert [product["id"] for product in session["products"]] == ["product-sony", "product-jbl"]
+        refine = lambda message: client.post(f"/api/shopping/sessions/{session['id']}/refine", json={"message": message})
+        cheaper = refine("cheaper").json()
+        assert cheaper["refined"] is True and [product["id"] for product in cheaper["products"]] == ["product-jbl"]
+        reset = refine("any price").json()
+        assert len(reset["products"]) == 2
+        only = refine("only sony").json()
+        assert [product["id"] for product in only["products"]] == ["product-sony"]
+        assert refine("make it 2").json()["quantity"] == 2
+        assert refine("keyboard under $100").json() == {"refined": False}  # a new request, not a refinement
+        steps = [row["step"] for row in client.get(f"/api/shopping/sessions/{session['id']}/progress").json()]
+        assert steps.count("refined") >= 3
+        events = client.get("/api/audit/events", params={"trace_id": session["trace_id"]}).json()
+        assert any(event["event_type"] == "shopping.request.refined" for event in events)
+        create_cart = client.post("/api/merchant/carts", json={"session_id": session["id"], "product_id": "product-jbl", "quantity": 1})
+        checkout = client.post(f"/api/merchant/checkouts/{create_cart.json()['id']}").json()
+        assert checkout["status"] == "pending_approval"
+        late = refine("cheaper")
+        assert late.status_code == 409  # already handed to checkout

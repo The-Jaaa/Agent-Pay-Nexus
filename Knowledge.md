@@ -233,3 +233,51 @@ The previous entry's paths under `agentpay-nexus/` now live under `Hirun-new/age
 
 **Notes for Other Agents:**  
 Next topic, still under discussion and not started: a larger or real catalogue, using catalogue-provider adapters with a simulated checkout.
+
+### [2026-11-29 02:11 UTC+05:30] — Shopping Agent: request understanding, follow-ups and suggestions
+
+**User:** Hirun Jayalath  
+**Agent:** Claude (Claude Code)  
+**Model:** Not recorded  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Hirun asked for work on his own component (Shopping Agent) only, with no effect on the other components. The earlier catalogue/LKR work, which belongs mostly to Dahamsa's Merchant module, stays unpushed on the local branch `hirun/catalogue-lkr` for Dahamsa and the team. This work starts again from `main` (USD, 3 products).
+
+**Entry:**  
+- New `backend/app/intent.py`:
+  - reads price words, cheapest/premium order, quantity, synonyms and plurals; ignores filler words;
+  - ranks the Merchant's offers; an offer must match most of the request's words.
+- New `POST /api/shopping/sessions/{id}/refine` for follow-ups:
+  - handles "cheaper", "show another one", "only X", "under $N", "make it 2" and "any price";
+  - a message that names new products returns `refined: false`.
+- Empty results suggest the closest match and the budget it needs, or examples of what the merchant sells.
+- UI (Assistant, Activity): an "understood" line, follow-up chips, quantity in the summary and the cart, and price-limit/order tiles.
+- The Merchant's `search_catalogue`, carts and checkouts are used unchanged.
+- UML: Shopping Agent class diagram updated. Doc: `Hirun-new/agentpay-nexus/docs/SHOPPING_AGENT.md`.
+
+**Files / Components Affected:**  
+- `Hirun-new/agentpay-nexus/backend/app/intent.py` (new)
+- `Hirun-new/agentpay-nexus/backend/app/main.py` (Shopping Agent section only)
+- `Hirun-new/agentpay-nexus/backend/app/schemas.py` (`SessionRefine`)
+- `Hirun-new/agentpay-nexus/backend/openapi.yaml`
+- `Hirun-new/agentpay-nexus/backend/tests/test_flow.py`
+- `Hirun-new/agentpay-nexus/frontend/src/{api.ts,pages/Shopper.tsx,Assistant.test.tsx}`
+- `Hirun-new/agentpay-nexus/docs/uml/01_Jayalath_Shopping_Agent.drawio`
+- `Hirun-new/agentpay-nexus/docs/{SHOPPING_AGENT.md,reviews/CODE_FIXES.md}`
+- `Hirun-new/agentpay-nexus/README.md`
+
+**Decisions:**  
+- Shopping Agent work stays separate from Merchant changes. The agent ranks offers itself and does not change the Merchant search.
+- Changing the budget box starts a new search rather than refining the previous one.
+
+**Action Items / Next Steps:**  
+- [x] Backend: 27 tests pass (3 new, 1 updated). `openapi.yaml` regenerated and valid.
+- [x] Frontend: 9 tests, type check and build pass.
+- [x] Browser test: search, follow-ups, quantity-2 purchase through Wallet and Bank, closest-match retry; no console errors.
+- [ ] Optional: live progress streaming and the LLM adapter (still proposed in the UML).
+- [ ] Shopping Agent activity diagram: add the follow-up refinement loop (not updated yet).
+
+**Notes for Other Agents:**  
+The class diagram was edited as XML; only text values changed, with no layout changes. The local branch `hirun/catalogue-lkr` is not part of this work and must not be pushed without the team's agreement.

@@ -1,0 +1,70 @@
+# Shopping Agent (Jayalath): how the agent understands and refines requests
+
+This changes **only the Shopping Agent**. The Merchant's catalogue search (`search_catalogue`), carts and checkouts are used through their existing interfaces, unchanged. The Wallet, Bank and Audit are untouched, apart from the agent writing its own audit events.
+
+## 1. Understanding the request (`backend/app/intent.py`)
+| The shopper writes | The agent understands |
+|---|---|
+| "wireless noise-cancelling headphones under $150" | words *wireless, noise, cancelling, headphones*; at most **$150** |
+| "headphones above $100" / "headphones 120 dollars" | at least $100 / at most $120 |
+| "cheapest headphones" / "premium headphones" | cheapest first / most expensive first |
+| "2 headphones", "two pairs of headphones" | **quantity 2**: the total (2 × price) must fit the budget |
+| "earphones" | also searches *headphone, earbud, headset* (synonyms); plurals match the singular |
+| "earphones for my mum" | filler words ("for my mum") are ignored |
+| "please find the best one" | no product words, so the agent asks the shopper to describe the product (unchanged) |
+
+- **Price limit:** the lower of the limit in the request and the budget box.
+- **Searching:** the agent sends the words and their synonyms to the Merchant's search, then ranks the offers itself.
+- **Ranking:**
+  - an offer must match **most** of the request's words, so a keyboard that is only "wireless" isn't shown for "wireless noise-cancelling headphones";
+  - in-stock offers come first;
+  - then more matched words, or the requested price order.
+
+## 2. Follow-up messages (`POST /api/shopping/sessions/{id}/refine`)
+After the agent shows offers, the shopper can refine **the same search**:
+
+| Follow-up | Effect |
+|---|---|
+| "cheaper" | only offers cheaper than the first one, cheapest first |
+| "show another one" | skip the first offer |
+| "only Sony", "with noise cancelling" | every offer must mention these words |
+| "under $100", "above $50" | new price limit |
+| "make it 2" | quantity 2 |
+| "any price" | remove the extra limits (the budget still applies) |
+| "something more expensive" | most expensive first |
+
+- **A new request instead:** a message that names new products, such as "keyboard under $100", is **not** a refinement. The API answers `{"refined": false}` and the screen starts a new search.
+- **New budget:** changing the budget box also starts a new search.
+- **Audit:** each follow-up is stored as a request record (`ShoppingRequest`), shown as a "Search refined" step in Activity, and audited as `shopping.request.refined`.
+- **After checkout:** once the checkout has been created, refining returns 409 ("start a new request").
+
+## 3. Helpful "no results" replies
+- **Something matches but costs too much:** "Nothing fits. The closest match is JBL Tune 770NC at $99.00 ($198.00 for 2)." The reply has a **"Search again with a $198 budget"** button.
+- **The merchant doesn't sell it** ("garden hose"): the agent says so and suggests products it does sell, as buttons.
+
+## 4. Screens
+- **Assistant:**
+  - an "I understood: …" line;
+  - follow-up chips (Cheaper, Show another one, Only *brand*, Any price);
+  - "Lowest price" / "Premium pick" labels;
+  - quantity in the checkout summary (price × qty, total), and the cart is created with that quantity.
+- **Activity:** "Price limit" and "Order & quantity" tiles, plus "Search refined" steps in the timeline.
+
+## 5. UML
+`docs/uml/01_Jayalath_Shopping_Agent.drawio`, Class page:
+- `Constraints` is now implemented (as `Intent` in the code), with its fields and `refine()`;
+- `ShoppingAgent` gains `refine()` and `rankOffers()`;
+- the MVP note is updated.
+
+Still proposed: the LLM adapter (it would replace `parse_request()` with the same output) and live progress streaming.
+
+## 6. Tests
+- **Backend:** 3 new tests in `backend/tests/test_flow.py`:
+  - request reading: price words, sort, quantity, synonyms;
+  - suggestions;
+  - follow-ups: cheaper, any price, only, quantity, new-request detection, audit, 409 after checkout.
+- **Frontend:** `src/Assistant.test.tsx`: a follow-up goes to `/refine`; a new request starts a new session and shows the suggestions.
+
+## Limits (for the viva)
+- The rules are deterministic, so unusual wording may not be understood. That is the reason for the proposed LLM adapter.
+- With the current 3 demo products, many searches find nothing. The rules don't depend on the catalogue size and get more useful when the Merchant catalogue grows.

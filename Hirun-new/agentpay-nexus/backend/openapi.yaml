@@ -44,6 +44,39 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /shopping/sessions/{session_id}/refine:
+    post:
+      summary: Refine Session
+      description: 'A follow-up in the same conversation refines the last search.
+        Returns refined=false when the message is a
+
+        new request instead, so the client starts a new session.'
+      operationId: refine_session_api_shopping_sessions__session_id__refine_post
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Session Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionRefine'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
   /shopping/sessions/{session_id}/progress:
     get:
       summary: Session Progress
@@ -808,6 +841,19 @@ components:
       - query
       - budget
       title: SessionCreate
+    SessionRefine:
+      properties:
+        message:
+          type: string
+          maxLength: 300
+          minLength: 1
+          title: Message
+      type: object
+      required:
+      - message
+      title: SessionRefine
+      description: A follow-up message in the same shopping conversation ("cheaper",
+        "only Sony", "under $100").
     ValidationError:
       properties:
         loc:

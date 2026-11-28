@@ -6,6 +6,7 @@
 > - UML review and fixes: [docs/reviews/UML_REVIEW.md](docs/reviews/UML_REVIEW.md), [docs/reviews/UML_CHANGES.md](docs/reviews/UML_CHANGES.md); diagrams in [docs/uml/](docs/uml/)
 > - Code vs UML check (before the fixes): [docs/reviews/CODE_VS_UML.md](docs/reviews/CODE_VS_UML.md)
 > - Screenshots: [docs/screenshots/](docs/screenshots/)
+> - Shopping Agent: request understanding, follow-ups and suggestions: [docs/SHOPPING_AGENT.md](docs/SHOPPING_AGENT.md)
 >
 > Some details below (e.g. the five-tab UI) describe the earlier baseline; CODE_FIXES.md is current.
 
