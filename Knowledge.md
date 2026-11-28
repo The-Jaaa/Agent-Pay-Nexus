@@ -210,3 +210,26 @@ The previous entry's paths under `agentpay-nexus/` now live under `Hirun-new/age
 **Files / Components Affected:**  
 - `Hirun-new/agentpay-nexus/docs/FIGMA.md`
 - `Knowledge.md`
+
+### [2026-11-28 UTC+05:30] — Old vs new UI comparison and screenshots
+
+**User:** Hirun Jayalath  
+**Agent:** Claude (Claude Code)  
+**Model:** Not recorded  
+**Type:** Documentation  
+**Status:** Completed
+
+**Entry:**  
+- Ran the original app from `Hirun Jayalath/agentpay-nexus`, in a scratch copy. The repository folder was not modified.
+- Captured the same purchase in the old app and placed the screenshots side by side with the new app.
+- Added `Hirun-new/agentpay-nexus/docs/BEFORE_AFTER.md`. It covers colours: the same dark background and WSO2 orange; blue accents removed; light theme added. It also covers the usability changes and the new UI's known limits.
+- Added the full set of new-app screenshots under `docs/screenshots/app/`.
+
+**Files / Components Affected:**  
+- `Hirun-new/agentpay-nexus/docs/BEFORE_AFTER.md`
+- `Hirun-new/agentpay-nexus/docs/screenshots/before-after/` (5 comparisons, plus the old-app originals in `old-app/`)
+- `Hirun-new/agentpay-nexus/docs/screenshots/app/`
+- `Knowledge.md`
+
+**Notes for Other Agents:**  
+Next topic, still under discussion and not started: a larger or real catalogue, using catalogue-provider adapters with a simulated checkout.
