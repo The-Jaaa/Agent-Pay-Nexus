@@ -450,3 +450,49 @@ def test_agent_refines_the_last_search_with_follow_ups():
         assert checkout["status"] == "pending_approval"
         late = refine("cheaper")
         assert late.status_code == 409  # already handed to checkout
+
+
+# ---------------------------------------------------------------------------
+# Shopping Agent: live progress stream (Server-Sent Events)
+# ---------------------------------------------------------------------------
+def read_events(client: TestClient, session_id: str, **headers) -> list[tuple[str | None, str, dict]]:
+    import json
+
+    events, event_id, name = [], None, None
+    with client.stream("GET", f"/api/shopping/sessions/{session_id}/events", params={"timeout": 1}, headers=headers) as response:
+        assert response.status_code == 200 and response.headers["content-type"].startswith("text/event-stream")
+        for line in response.iter_lines():
+            if line.startswith("id: "):
+                event_id = line[4:]
+            elif line.startswith("event: "):
+                name = line[7:]
+            elif line.startswith("data: "):
+                events.append((event_id, name, json.loads(line[6:])))
+                event_id = name = None
+    return events
+
+
+def test_progress_stream_sends_every_step_and_ends_when_the_order_completes():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        checkout_id, mandate_id = build_approved_checkout(client, "product-jbl")
+        client.post("/api/wallet/payments", json={"payment_mandate_id": mandate_id, "idempotency_key": f"stream-{mandate_id}"})
+        session_id = next(row for row in client.get("/api/merchant/checkouts").json() if row["id"] == checkout_id)["session_id"]
+        events = read_events(client, session_id)
+        steps = [data["step"] for _, name, data in events if name == "progress"]
+        assert steps == [row["step"] for row in client.get(f"/api/shopping/sessions/{session_id}/progress").json()]
+        assert steps[0] == "catalogue_search" and steps[-1] == "order_completed"
+        assert [event_id for event_id, name, _ in events if name == "progress"] == [str(i) for i in range(1, len(steps) + 1)]
+        assert events[-1][1:] == ("end", {"status": "completed"})
+        # A browser that reconnects with Last-Event-ID only receives the steps it missed.
+        resumed = read_events(client, session_id, **{"Last-Event-ID": str(len(steps) - 1)})
+        assert [data["step"] for _, name, data in resumed if name == "progress"] == ["order_completed"]
+
+
+def test_progress_stream_times_out_for_an_open_session_and_rejects_unknown_ones():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        session = client.post("/api/shopping/sessions", json={"query": "headphones", "budget": 150}).json()
+        events = read_events(client, session["id"])
+        assert [name for _, name, _ in events] == ["progress", "status", "timeout"]
+        assert client.get("/api/shopping/sessions/session_unknown/events").status_code == 404

@@ -298,3 +298,44 @@ Edited as XML. The layout was checked with a rendered outline, not in draw.io it
 
 **Next:**  
 Hirun opens the diagram in draw.io to check the label positions.
+
+### [2026-11-29 02:25 UTC+05:30] — Shopping Agent live progress streaming (Server-Sent Events)
+
+**User:** Hirun Jayalath  
+**Agent:** Claude (Claude Code)  
+**Model:** Not recorded  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Live progress streaming was "proposed" in the Shopping Agent UML (`ProgressStream`). Hirun asked for it. Only the Shopping Agent changes.
+
+**Entry:**  
+- New `GET /api/shopping/sessions/{id}/events` (Server-Sent Events):
+  - one `progress` event per new step, with ids 1..n;
+  - a `status` event when the status changes; `end` when the session completes; `timeout` after `?timeout=` seconds (default 300, maximum 900);
+  - Last-Event-ID resume, a 15 s keep-alive, and a 3 s retry.
+- The server checks the database every 0.5 s with its own database session, so it needs no broker and works on SQLite and PostgreSQL.
+- Frontend `useProgressStream` hook (EventSource): the Activity page shows steps as they happen with a Live/Reconnecting/Finished badge. After 3 failures it falls back to refreshing every 3 s. The status badge uses the live status.
+- UML: `ProgressStream (SSE)` on the Class page and "stream progress live (SSE)" on the Activity page; MVP notes updated.
+- Docs: SHOPPING_AGENT.md section 5b, CODE_FIXES Round 6, CHOREO_DEPLOYMENT troubleshooting row.
+
+**Files / Components Affected:**  
+- `Hirun-new/agentpay-nexus/backend/app/main.py` (Shopping Agent section)
+- `Hirun-new/agentpay-nexus/backend/openapi.yaml`
+- `Hirun-new/agentpay-nexus/backend/tests/test_flow.py`
+- `Hirun-new/agentpay-nexus/frontend/src/{api.ts,pages/Shopper.tsx,ProgressStream.test.tsx}`
+- `Hirun-new/agentpay-nexus/docs/uml/01_Jayalath_Shopping_Agent.drawio`
+- `Hirun-new/agentpay-nexus/docs/{SHOPPING_AGENT.md,reviews/CODE_FIXES.md}`
+- `Hirun-new/agentpay-nexus/CHOREO_DEPLOYMENT.md`
+
+**Decisions:**  
+- Use database polling inside the stream rather than a message broker, to keep the demo simple. Polling every 3 s is the fallback.
+
+**Action Items / Next Steps:**  
+- [x] Backend: 29 tests pass (2 new). Frontend: 11 tests pass (2 new); type check and build pass.
+- [x] Browser test: with Activity open, purchase steps made through the API appeared in about 140 ms each, then "Finished"; no console errors.
+- [ ] On Choreo: check whether the gateway passes the stream through ("Live" badge) or the page falls back to refreshing.
+
+**Notes for Other Agents:**  
+Each open stream uses one worker thread. Fine for a demo; a production system would use a broker or LISTEN/NOTIFY.

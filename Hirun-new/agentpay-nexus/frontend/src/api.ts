@@ -75,6 +75,41 @@ export function useApi<T>(path: string | null, options: { interval?: number; hea
   return { data, error, loading, reload };
 }
 
+/** Live session progress over Server-Sent Events (UML ProgressStream), with polling as the fallback.
+ *  "live": connected; "reconnecting": the browser is retrying (it resumes after the last step it received);
+ *  "ended": the purchase is completed; "polling": streaming isn't available, so the list refreshes every 3 s. */
+export type StreamState = "connecting" | "live" | "reconnecting" | "ended" | "polling";
+const MAX_STREAM_FAILURES = 3;
+
+export function useProgressStream(sessionId: string | null) {
+  const [steps, setSteps] = useState<Progress[]>([]);
+  const [state, setState] = useState<StreamState>("connecting");
+  const [status, setStatus] = useState<string | null>(null);
+  const polled = useApi<Progress[]>(state === "polling" && sessionId ? `/shopping/sessions/${sessionId}/progress` : null, { interval: 3000 });
+  useEffect(() => {
+    setSteps([]);
+    setStatus(null);
+    if (!sessionId) return;
+    if (typeof EventSource === "undefined") { setState("polling"); return; }
+    setState("connecting");
+    let failures = 0;
+    const source = new EventSource(`${API_BASE}/shopping/sessions/${sessionId}/events`, { withCredentials: MANAGED_AUTH });
+    const read = (event: Event) => JSON.parse((event as MessageEvent).data);
+    source.addEventListener("open", () => { failures = 0; setState("live"); });
+    source.addEventListener("progress", (event) => { setSteps((list) => [...list, read(event) as Progress]); setState("live"); });
+    source.addEventListener("status", (event) => setStatus(read(event).status));
+    source.addEventListener("end", (event) => { setStatus(read(event).status); setState("ended"); source.close(); });
+    // "timeout": the server closed an idle stream; the browser reconnects by itself and resumes (Last-Event-ID).
+    source.onerror = () => {
+      failures += 1;
+      if (source.readyState === EventSource.CLOSED || failures >= MAX_STREAM_FAILURES) { source.close(); setState("polling"); }
+      else setState("reconnecting");
+    };
+    return () => source.close();
+  }, [sessionId]);
+  return { steps: state === "polling" ? polled.data ?? [] : steps, state, status };
+}
+
 export type Product = { id: string; merchant_id: string; name: string; description: string; price: number; currency: string; stock: number };
 export type AgentConstraints = {
   keywords?: string[]; max_price?: string | null; min_price?: string | null; sort?: "relevance" | "price_low" | "price_high";
