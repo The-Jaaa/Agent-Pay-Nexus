@@ -249,6 +249,7 @@ const STEP_TEXT: Record<string, string> = {
   catalogue_search: "Catalogue searched", no_matches: "No matching products", cart_created: "Item added to cart",
   checkout_created: "Checkout locked by merchant", wallet_handoff: "Sent to Secure Wallet", user_approved: "You approved the exact terms",
   checkout_mandate: "Merchant checked your approval", order_completed: "Order completed", refined: "Search refined",
+  payment_approved: "Payment approved by the bank", payment_declined: "Payment declined by the bank",
 };
 function StreamBadge({ state }: { state: StreamState }) {
   if (state === "live") return <Badge tone="ok" dot>Live</Badge>;
@@ -305,7 +306,7 @@ export function Activity() {
                 <div className="steps" aria-live="polite">
                   {progress.steps.map((row, i) => {
                     const last = i === progress.steps.length - 1;
-                    const failed = row.step === "no_matches" || row.message.includes("rejected");
+                    const failed = row.step === "no_matches" || row.step === "payment_declined" || row.message.includes("rejected");
                     return (
                       <div key={i} className={`step ${failed ? "failed" : last && liveStatus !== "completed" ? "current" : "done"}`}>
                         <div className="node">{failed ? <TriangleAlert /> : <CircleCheck />}</div>

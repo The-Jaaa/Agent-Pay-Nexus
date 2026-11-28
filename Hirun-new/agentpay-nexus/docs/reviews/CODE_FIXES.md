@@ -78,6 +78,15 @@ Details: **`docs/SHOPPING_AGENT.md`**. This round changes only the Shopping Agen
   - backend: 33 tests pass (4 new, using a mock Anthropic API; no live call was made);
   - frontend: 12 tests pass (1 new); type check and build pass.
 
+## Round 8: Shopping Agent payment progress (FR-03) and coverage (NFR-09)
+- **Payment steps:** the timeline and the live stream now include the Mock Bank's decision on the session's checkouts ("Payment approved by the bank" or "Payment declined by the bank: insufficient funds"). They're read from the Bank's records; the Bank's code is unchanged.
+- **Error-path tests (FR-16):** 404 for unknown ids; 409 for the wrong checkout state, a tampered Checkout JWT, a rejected CheckoutMandate, and a relay before approval. Mandate content is prepared only once.
+- **Coverage (NFR-09):** Shopping Agent statement coverage is **95.1%**, against a 75% target. Measured with `scripts/coverage_shopping_agent.py`; `coverage` added to `requirements.txt`.
+- **Verified:**
+  - backend: 38 tests pass (5 new);
+  - frontend: 12 tests pass;
+  - browser test: with Activity open, a declined payment (scenario B) appeared live in red; no console errors.
+
 ## Verification
 - **Backend:** `python -m pytest -q` → **24 passed** (4 original + 20 new).
 - **Frontend:** TypeScript check passes, `vitest` passes (7), production build passes.

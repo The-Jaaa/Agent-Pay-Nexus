@@ -71,7 +71,7 @@ Live progress streaming is implemented (`ProgressStream (SSE)` on the Class page
 
 | Event | When | Data |
 |---|---|---|
-| `progress` (with an `id`: 1, 2, 3…) | every new step: catalogue searched, cart, checkout, Wallet handoff, approval, Merchant check, order completed, search refined | the step, message, trace ID and time |
+| `progress` (with an `id`: 1, 2, 3…) | every new step: catalogue searched, search refined, cart, checkout, Wallet handoff, approval, Merchant check, **payment approved or declined**, order completed | the step, message, trace ID and time |
 | `status` | the session status changes | the status and the number of steps so far |
 | `end` | the purchase is completed; the stream closes | the final status |
 | `timeout` | nothing finished within `?timeout=` seconds (default 300, maximum 900) | the current status |
@@ -82,6 +82,12 @@ Live progress streaming is implemented (`ProgressStream (SSE)` on the Class page
 - **On screen:** a badge shows the state: **Live**, **Reconnecting…**, **Refreshing every 3 s** or **Finished**.
 - **How it's built:** the server checks the database every 0.5 seconds for new steps. That's simple and works with SQLite and PostgreSQL, with no message broker. The other components only write progress rows as before; they don't change.
 - **Measured locally:** a step appeared in the browser about 140 ms after the action.
+
+**Payment steps (FR-03):** the timeline (`/progress` and the stream) also shows the Mock Bank's decision on the session's checkouts, read-only from the Bank's records:
+- "Payment approved by the bank";
+- "Payment declined by the bank": for example *"Mock Bank declined the payment of 99.00 USD: insufficient funds"*, shown in red.
+
+The Bank's code is unchanged. Evidence that fails the Bank's checks is rejected before any payment is recorded; the Wallet shows that rejection.
 
 ## 5c. AI request reading (optional, Claude)
 `backend/app/llm_intent.py` lets **Claude** read the request instead of the rules. It returns the **same fields**: product words, price limits, order and quantity. The rest of the agent (search, ranking, follow-ups, suggestions) doesn't change.
@@ -125,6 +131,22 @@ Live progress streaming is implemented (`ProgressStream (SSE)` on the Class page
     - an API error, timeout, refusal, invalid JSON or an answer with no product words falls back to the rules, with the reason saved;
     - odd values are cleaned up;
   - frontend: the "Read by AI" badge.
+
+## 7. Requirements status (proposal Appendix B/C)
+| Requirement | Shopping Agent status |
+|---|---|
+| **FR-02** Conversational request capture | ✅ The original request and the understood constraints are stored for each session, and each follow-up is stored too |
+| **FR-03** Streaming of request, checkout and payment progress | ✅ Live Server-Sent Events, including the bank's payment decision. The chat reply itself arrives in one piece, not word by word |
+| **FR-14** Audit events | ✅ Request captured, unclear request, progress, refinement, mandate content, CheckoutMandate result |
+| **FR-16** Failure-safe rejection | ✅ For the agent's part: unknown ids → 404; wrong state, tampered Checkout JWT or rejected CheckoutMandate → 409 (and audited). ⚠️ Session ownership checks wait for real login (FR-01) |
+| **NFR-02** Deterministic controls | ✅ The AI only reads the request; prices, stock, signatures and payments are decided by code |
+| **NFR-09** Tests and coverage (≥ 75%) | ✅ **95.1%** statement coverage of the Shopping Agent code. Run `python -m coverage run --branch -m pytest -q`, then `python scripts/coverage_shopping_agent.py` |
+| **NFR-12** Privacy | ✅ Mock data only; the API key is a secret; no secrets in logs. The shopper's text goes to Anthropic only when AI reading is on |
+| **NFR-13** Observability | ✅ A trace ID on every session, progress and audit event |
+| **NFR-04** Performance (25 users, 2 s) | ❌ Not measured yet (load test) |
+| **NFR-08** Accessibility | ⚠️ Keyboard-usable buttons and labels; not formally audited |
+
+Coverage on 2026-11-29: `intent.py` 94.5%, `llm_intent.py` 90.5%, and the Shopping Agent section of `main.py` 97.7%. The lines not covered are some defensive fallbacks, the stream's 15-second keep-alive, and the "session deleted while streaming" path.
 
 ## Limits (for the viva)
 - **Streaming:** each open stream holds one server worker thread and checks the database every 0.5 s. That's fine for a demo. A production system would use a message broker or database notifications. Behind Choreo's gateway, streaming may be buffered; the page then falls back to refreshing every 3 s.
