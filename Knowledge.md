@@ -382,3 +382,17 @@ The LLM adapter was the last "proposed" Shopping Agent item in the UML. Hirun as
 
 **Notes for Other Agents:**  
 No live Claude call was made in this work. With the key unset, an empty `ANTHROPIC_API_KEY` in Compose has no effect, because `AGENT_LLM` defaults to off.
+
+### [2026-11-29 02:56 UTC+05:30] — Figma: Shopping Agent screens updated
+**User:** Hirun Jayalath | **Agent:** Claude (Claude Code) | **Model:** Not recorded | **Type:** Update | **Status:** Completed
+
+**Update:**  
+Updated the Shopping Agent screens in the Figma v2 UI file (link in `Hirun-new/agentpay-nexus/docs/FIGMA.md`), Dark and Light, to match the merged code (PRs #4–#7):
+- **01 Shopping assistant:** "Read by AI" badge, the "I understood" line, a "Cheaper" follow-up with "Lowest price", follow-up chips, and the new composer placeholder.
+- **New 01b:** a "not sold" reply with product examples, the closest match with the budget-retry chip, a quantity-2 offer and summary, and "Rules · AI timed out".
+- **02 Shopping activity:** Live badge, "Search refined" step, "Read by AI (Claude)" hint, and price-limit and order/quantity tiles.
+
+The later screens moved one slot right, so each page now has 13 screens. The light copies were rebound to the Light tokens, including the per-range text colours; no Dark-bound colours are left on the Light page. `FIGMA.md` is updated.
+
+**Next:**  
+None.
