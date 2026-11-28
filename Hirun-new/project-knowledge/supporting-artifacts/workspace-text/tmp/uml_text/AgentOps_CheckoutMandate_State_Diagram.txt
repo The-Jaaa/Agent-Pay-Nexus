@@ -1,0 +1,7 @@
+CheckoutMandate State Diagram
+AgentPay - Nexus | Validated lifecycle from the proposal
+Awaiting Approval
+Rejected Bound for Payment
+create() / signByMerchant()
+reviewAndVerify()
+[rejected or invalid] / reject() [approved & valid] / bind()

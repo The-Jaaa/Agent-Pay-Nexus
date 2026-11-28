@@ -1,0 +1,69 @@
+{
+  "id": "01a16cd8-a8e4-7e60-88db-be03da89c667",
+  "title": "Create 2FA flowchart",
+  "created_utc": "2026-10-24T07:38:20+00:00",
+  "updated_utc": "2026-10-27T09:55:09+00:00",
+  "source_kind": "codex",
+  "raw_rollout_available": true,
+  "snapshot_in_progress": false,
+  "files": [
+    "rollout-visible.jsonl",
+    "stored-items.jsonl",
+    "transcript.md"
+  ],
+  "counts": {
+    "rollout": {
+      "engine_events_excluded": 2799,
+      "internal_items_excluded": 552,
+      "message": 331,
+      "custom_tool_call": 332,
+      "custom_tool_call_output": 332,
+      "function_call": 20,
+      "function_call_output": 20
+    },
+    "stored_items": {
+      "userMessage": 124,
+      "internal_items_excluded": 512,
+      "agentMessage": 198,
+      "commandExecution": 171,
+      "mcpToolCall": 102,
+      "webSearch": 3,
+      "imageView": 155,
+      "plan": 3,
+      "fileChange": 25
+    }
+  },
+  "source_rollout_filename": "rollout-2026-10-24T13-08-20-01a16cd8-a8e4-7e60-88db-be03da89c667.jsonl",
+  "source_bytes": 83050396,
+  "source_sha256": "94b42fc94bf10fb3bbcef6afad19d180d37512670a1d19c9e94b4232e9d29dbe",
+  "redactions": {
+    "private-key": 0,
+    "provider-token": 3,
+    "bearer": 0,
+    "jwt": 0,
+    "access-link": 34,
+    "email": 11,
+    "student-id": 200,
+    "phone": 8,
+    "credential-url": 0
+  },
+  "omissions": {
+    "inline-media": 368,
+    "binary": 2
+  },
+  "messages_by_stream": {
+    "rollout": 331,
+    "stored-items": 322
+  },
+  "coverage": "Visible rollout plus stored item projection",
+  "validation_reexport": {
+    "method": "Same captured stored item IDs and same original rollout line numbers/byte cutoff; no later turns selected",
+    "checked_utc": "2026-10-28T21:30:39.218926+00:00",
+    "privacy_redactions_this_pass": {
+      "student-id": 200,
+      "email": 11,
+      "provider-token": 3,
+      "access-link": 34
+    }
+  }
+}

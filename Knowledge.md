@@ -164,3 +164,31 @@ Added a new root folder `agentpay-nexus/` as a clean shared project. It has no s
 
 **Notes for Other Agents:**  
 Not verified: an actual Choreo build and deploy, managed sign-in with real cookies, gateway forwarding of `X-Admin-Token`/`X-Audit-Token`, and the Trivy scan result. Admin and audit tokens reach the browser through `config.js`; that is acceptable for the mock-data demo only. The UML/Figma review reports are working notes; the diagrams are the source of truth. No secrets are committed; the tokens in `config.js` and `.env.example` are documented demo placeholders.
+
+### [2026-11-28 UTC+05:30] — Hirun-new folder: complete updated project in one place
+
+**User:** Hirun Jayalath  
+**Agent:** Claude (Claude Code)  
+**Model:** Not recorded  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Hirun asked to put everything, including the fixed work, in a new folder `Hirun-new`.
+
+**Entry:**  
+- Created `Hirun-new/` as a copy of `Hirun Jayalath/`: AGENTS/CLAUDE files, the knowledge archive, scripts and tools.
+- Its `agentpay-nexus/` is the fixed app, moved from the root `agentpay-nexus/` folder. That folder no longer exists.
+- Added `Hirun-new/agentpay-nexus/docs/FIGMA.md` with a link to the new Figma v2 UI file (12 dark screens; light screens blocked by Figma's plan limit).
+- Updated the Choreo component directories to `Hirun-new/agentpay-nexus/backend` and `.../frontend`, and the root README.
+- Pinned `pydantic==2.13.5` in `backend/requirements.txt` and regenerated `openapi.yaml`: an unpinned newer pydantic added a decimal `pattern`, which failed the OpenAPI-drift test. Backend 24 tests pass and `openapi.yaml` validates.
+- `Hirun Jayalath/` and `sathira vikasitha/` are unchanged.
+
+**Files / Components Affected:**  
+- `Hirun-new/` (new)
+- `agentpay-nexus/` (moved into `Hirun-new/`)
+- `README.md`
+- `Knowledge.md`
+
+**Notes for Other Agents:**  
+The previous entry's paths under `agentpay-nexus/` now live under `Hirun-new/agentpay-nexus/`. The app code did not change in this move.

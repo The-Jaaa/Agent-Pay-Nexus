@@ -1,0 +1,30 @@
+{
+  "id": "01a18442-4442-77f2-9dfe-cd35b1209eb0",
+  "source_kind": "codex",
+  "source_filename": "rollout-2026-10-29T02-14-57-01a18442-4442-77f2-9dfe-cd35b1209eb0.jsonl",
+  "prior_snapshot_bytes": 1362733,
+  "snapshot_bytes": 4121633,
+  "source_sha256": "61fe7ee6dc06e384a60bd99278eb4eb4b5e34b9b5cfae026e697510197ab9483",
+  "supplement_sha256": "c2d40b48a87ed188c6542d1842eacc12a353ae8a9b66df25bcc5cd79493b8bb2",
+  "source_lines_after_cutoff": 577,
+  "visible_records": 144,
+  "visible_messages": 10,
+  "counts": {
+    "function_call": 11,
+    "engine_events_excluded": 355,
+    "function_call_output": 11,
+    "internal_items_excluded": 78,
+    "custom_tool_call": 56,
+    "custom_tool_call_output": 56,
+    "message": 10
+  },
+  "redactions": {
+    "student-id": 15,
+    "email": 22
+  },
+  "omissions": {
+    "inline-media": 2
+  },
+  "captured_utc": "2026-11-08T21:21:24.536236+00:00",
+  "coverage": "Local original rollout visible records at a fixed byte cutoff; no engine reasoning or inline media"
+}

@@ -1,0 +1,157 @@
+[
+  {
+    "figure": "5.1",
+    "title": "Top level architecture of AgentPay Nexus",
+    "source": "output/diagrams/AgentOps_Overall_UML_Component_Diagram.drawio"
+  },
+  {
+    "figure": "C.1",
+    "title": "Overall use case diagram",
+    "source": "overall_review/Overall_Use_Case_Reference_Unchanged.drawio"
+  },
+  {
+    "figure": "C.2",
+    "title": "Overall entity relationship diagram",
+    "source": "overall_review/Overall_ER_Approval_Reference_Candidate.drawio"
+  },
+  {
+    "figure": "C.3",
+    "title": "Overall activity diagram",
+    "source": "output/diagrams/AgentPay_Nexus_Proposal_Based_Native_Activity_Diagram.drawio"
+  },
+  {
+    "figure": "C.4",
+    "title": "Overall sequence diagram",
+    "source": "overall_review/Overall_Sequence_Approval_Corrected.drawio"
+  },
+  {
+    "figure": "C.5",
+    "title": "Overall class diagram",
+    "source": "overall_review/Overall_Class_Approval_Corrected.drawio"
+  },
+  {
+    "figure": "C.6",
+    "title": "Conversational Shopping Agent use case diagram",
+    "source": "01_Conversational_Shopping_Agent/01_Use_Case.drawio"
+  },
+  {
+    "figure": "C.7",
+    "title": "Conversational Shopping Agent entity relationship diagram",
+    "source": "01_Conversational_Shopping_Agent/02_ER.drawio"
+  },
+  {
+    "figure": "C.8",
+    "title": "Conversational Shopping Agent activity diagram",
+    "source": "01_Conversational_Shopping_Agent/03_Activity.drawio"
+  },
+  {
+    "figure": "C.9",
+    "title": "Conversational Shopping Agent sequence diagram",
+    "source": "01_Conversational_Shopping_Agent/04_Sequence.drawio"
+  },
+  {
+    "figure": "C.10",
+    "title": "Conversational Shopping Agent class diagram",
+    "source": "01_Conversational_Shopping_Agent/05_Class.drawio"
+  },
+  {
+    "figure": "C.11",
+    "title": "Merchant and Cart use case diagram",
+    "source": "02_Merchant_and_Cart/01_Use_Case.drawio"
+  },
+  {
+    "figure": "C.12",
+    "title": "Merchant and Cart entity relationship diagram",
+    "source": "02_Merchant_and_Cart/02_ER.drawio"
+  },
+  {
+    "figure": "C.13",
+    "title": "Merchant and Cart activity diagram",
+    "source": "02_Merchant_and_Cart/03_Activity.drawio"
+  },
+  {
+    "figure": "C.14",
+    "title": "Merchant and Cart sequence diagram",
+    "source": "02_Merchant_and_Cart/04_Sequence.drawio"
+  },
+  {
+    "figure": "C.15",
+    "title": "Merchant and Cart class diagram",
+    "source": "02_Merchant_and_Cart/05_Class.drawio"
+  },
+  {
+    "figure": "C.16",
+    "title": "Secure Wallet and AP2 Mandates use case diagram",
+    "source": "03_Secure_Wallet_and_AP2_Mandates/01_Use_Case.drawio"
+  },
+  {
+    "figure": "C.17",
+    "title": "Secure Wallet and AP2 Mandates entity relationship diagram",
+    "source": "03_Secure_Wallet_and_AP2_Mandates/02_ER.drawio"
+  },
+  {
+    "figure": "C.18",
+    "title": "Secure Wallet and AP2 Mandates activity diagram",
+    "source": "03_Secure_Wallet_and_AP2_Mandates/03_Activity.drawio"
+  },
+  {
+    "figure": "C.19",
+    "title": "Secure Wallet and AP2 Mandates sequence diagram",
+    "source": "03_Secure_Wallet_and_AP2_Mandates/04_Sequence.drawio"
+  },
+  {
+    "figure": "C.20",
+    "title": "Secure Wallet and AP2 Mandates class diagram",
+    "source": "03_Secure_Wallet_and_AP2_Mandates/05_Class.drawio"
+  },
+  {
+    "figure": "C.21",
+    "title": "Audit Transaction and Monitoring use case diagram",
+    "source": "04_Audit_Transaction_and_Monitoring/01_Use_Case.drawio"
+  },
+  {
+    "figure": "C.22",
+    "title": "Audit Transaction and Monitoring entity relationship diagram",
+    "source": "04_Audit_Transaction_and_Monitoring/02_ER.drawio"
+  },
+  {
+    "figure": "C.23",
+    "title": "Audit Transaction and Monitoring activity diagram",
+    "source": "04_Audit_Transaction_and_Monitoring/03_Activity.drawio"
+  },
+  {
+    "figure": "C.24",
+    "title": "Audit Transaction and Monitoring sequence diagram",
+    "source": "04_Audit_Transaction_and_Monitoring/04_Sequence.drawio"
+  },
+  {
+    "figure": "C.25",
+    "title": "Audit Transaction and Monitoring class diagram",
+    "source": "04_Audit_Transaction_and_Monitoring/05_Class.drawio"
+  },
+  {
+    "figure": "C.26",
+    "title": "Mock Bank and Payment use case diagram",
+    "source": "05_Mock_Bank_and_Payment/01_Use_Case.drawio"
+  },
+  {
+    "figure": "C.27",
+    "title": "Mock Bank and Payment entity relationship diagram",
+    "source": "05_Mock_Bank_and_Payment/02_ER.drawio"
+  },
+  {
+    "figure": "C.28",
+    "title": "Mock Bank and Payment activity diagram",
+    "source": "05_Mock_Bank_and_Payment/03_Activity.drawio"
+  },
+  {
+    "figure": "C.29",
+    "title": "Mock Bank and Payment sequence diagram",
+    "source": "05_Mock_Bank_and_Payment/04_Sequence.drawio"
+  },
+  {
+    "figure": "C.30",
+    "title": "Mock Bank and Payment class diagram",
+    "source": "05_Mock_Bank_and_Payment/05_Class.drawio"
+  }
+]

@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AgentPay Nexus - Shopping Activity &amp; Intent Guardrails</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<script>tailwind.config = {theme: {extend: {fontFamily: {sans: ["Inter", "sans-serif"], "headline-lg": ["Inter"], "display-lg": ["Inter"], "label-lg": ["Inter"], "body-lg": ["Inter"]}, colors: {background: "#0d141d", surface: "#0d141d", "surface-card": "#111827", "surface-container-high": "#232a34", "surface-container-lowest": "#080f17", border: "#1E293B", "border-subtle": "#1E293B", "wso2-orange": "#FF7300", "google-blue": "#3B82F6", "emerald-accent": "#10B981", "amber-accent": "#F59E0B", "rose-accent": "#EF4444", error: "#ffb4ab", secondary: "#adc6ff", "on-primary-fixed-variant": "#773200", "on-surface": "#dce3f0", "surface-variant": "#2e353f", "on-secondary-container": "#e6ecff", "tertiary-fixed-dim": "#4edea3", "outline-variant": "#594236", "on-background": "#dce3f0", tertiary: "#4edea3", "inverse-on-surface": "#2a313b", primary: "#ffb68f", "surface-tint": "#ffb68f", "on-tertiary": "#003824", "secondary-fixed-dim": "#adc6ff", "inverse-primary": "#9d4400", "on-primary-fixed": "#331100", "on-primary": "#542100", "on-tertiary-container": "#003d28", "surface-bright": "#333a44", "on-tertiary-fixed-variant": "#005236", outline: "#a88b7c", "on-secondary-fixed": "#001a42", "surface-container-low": "#151c25", "surface-dim": "#0d141d", "on-tertiary-fixed": "#002113", "on-error": "#690005", "secondary-container": "#0566d9", "primary-container": "#ff7300", "on-primary-container": "#5a2400", "primary-fixed": "#ffdbca", "surface-container-highest": "#2e353f", "on-secondary": "#002e6a", "tertiary-container": "#00b37c", "on-secondary-fixed-variant": "#004395", "on-surface-variant": "#e1c0b0", "inverse-surface": "#dce3f0", "on-error-container": "#ffdad6", "surface-container": "#192029", "secondary-fixed": "#d8e2ff", "tertiary-fixed": "#6ffbbe", "primary-fixed-dim": "#ffb68f", "error-container": "#93000a"}, fontSize: {"headline-lg": ["24px", {lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "600"}], "display-lg": ["40px", {lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "600"}], "label-lg": ["13px", {lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600"}], "body-lg": ["16px", {lineHeight: "26px", letterSpacing: "0em", fontWeight: "400"}]}, spacing: {"space-xl": "2.5rem", "gutter-mobile": "1rem", "space-lg": "1.5rem", "space-md": "1rem", margin: "2rem", gutter: "1.5rem", "space-sm": "0.5rem", "margin-mobile": "1rem", "space-xs": "0.25rem"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B0F19;
+      color: #F3F4F6;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-[#0B0F19] text-[#F3F4F6] min-h-screen flex flex-col font-sans select-none overflow-hidden">
+
+  <!-- 1. TOP HEADER BAR (56px) -->
+  <header class="h-14 border-b border-[#1E293B] bg-[#0d1422]/90 backdrop-blur-md px-4 flex items-center justify-between shrink-0 z-30">
+    <!-- Left: Collapse Icon + Logo + Model Pill -->
+    <div class="flex items-center space-x-3">
+      <button class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors focus:outline-none" title="Collapse Sidebar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+      </button>
+
+      <!-- App Logo -->
+      <div class="flex items-center space-x-2.5">
+        <img alt="AgentPay Nexus Logo" class="w-7 h-7 object-contain rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl-AGHCaYRstozrTGGpGfQ7wzXoU4MkemwfJyAKjnMF9-WyAMwZIRo6rO1V3nkWUnMB94w6ZQVV1RDhPyTURA5r3P4Yt4sSect9_j8k1I4lUGSEOxwwK3-T8ra1XWzuMwNIMqCBl3MPBvKsSTXxdQM7NbIsHt_RlVPopnJMiKmbWtuQaXDYe-6H8ZyY0dwrf7tX1TS0PkXYhR9Q2SteuP4YnXgGGobocsW1ByLlXz-0raoOY206lVJzV1gyclRvLmIgQ">
+        <span class="font-bold text-[15px] tracking-tight text-white flex items-center gap-1.5">
+          AgentPay <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-[#FF7300] font-semibold">Nexus</span>
+        </span>
+      </div>
+
+      <!-- Model Selector Pill -->
+      <div class="ml-2 hidden sm:flex items-center gap-1.5 px-2.5 h-8 rounded-full bg-[#111827] border border-[#1E293B] text-xs font-medium text-slate-300 whitespace-nowrap"><span class="text-slate-300">Demo Model</span><svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></div>
+    </div>
+
+    <!-- Center: Segmented Role Switcher -->
+    <div class="flex items-center bg-[#111827]/80 p-1 rounded-full border border-[#1E293B] shadow-inner"><button class="h-8 px-3.5 text-xs font-semibold rounded-full bg-[#FF7300] text-white shadow-sm transition-all flex items-center gap-1 whitespace-nowrap"><span class="">Shopper</span></button><button class="h-8 px-3 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors flex items-center whitespace-nowrap">Secure Wallet</button><button class="h-8 px-3 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors flex items-center whitespace-nowrap">Merchant</button><button class="h-8 px-3 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors flex items-center whitespace-nowrap">Mock Bank</button><button class="h-8 px-3 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors flex items-center whitespace-nowrap">Audit Console</button></div>
+
+    <!-- Right: AP2 Inspector Badge + Shopper Pill -->
+    <div class="flex items-center space-x-3"><div class="h-8 flex items-center gap-1.5 px-3 rounded-full bg-[#3B82F6]/10 border border-[#3B82F6]/30 text-xs font-medium text-[#60A5FA] whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[#3B82F6] animate-pulse"></span><span class="">AP2 Inspector (On)</span></div><div class="h-8 flex items-center gap-2 pl-2 pr-3 rounded-full bg-[#111827] border border-[#1E293B] text-xs font-medium text-slate-200 hover:border-slate-600 transition-colors cursor-pointer whitespace-nowrap"><div class="w-5 h-5 rounded-full bg-gradient-to-tr from-[#FF7300] to-orange-400 flex items-center justify-center text-[10px] text-white font-bold">S</div><span class="">Shopper</span></div></div>
+  </header>
+
+  <!-- MAIN APP CONTAINER (Sidebar + Work Area) -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- 2. COLLAPSIBLE LEFT SIDEBAR (220px width) -->
+    <aside class="w-[220px] bg-[#0d1420] border-r border-[#1E293B] flex flex-col justify-between shrink-0 p-3 select-none">
+      <div class="space-y-4">
+        <!-- New Shopping Session Button -->
+        <button class="w-full py-2 px-3 rounded-lg bg-[#111827] hover:bg-[#1a2233] border border-[#1E293B] hover:border-slate-600 text-xs font-medium text-slate-200 flex items-center justify-center gap-2 transition-all shadow-sm">
+          <svg class="w-4 h-4 text-[#FF7300]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          <span class="">New Shopping Session</span>
+        </button>
+
+        <!-- View Switcher Under Shopper -->
+        <div class="space-y-1">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 px-2 py-1">
+            Shopper Navigation
+          </div>
+          <button class="w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-[#111827]/50 flex items-center gap-2 transition-colors">
+            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+            <span class="">Active Chat Workspace</span>
+          </button>
+          <button class="w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium bg-[#FF7300]/15 text-[#FF7300] border border-[#FF7300]/30 flex items-center gap-2 transition-colors"><svg class="w-3.5 h-3.5 text-[#FF7300] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg><span class="font-semibold truncate">Shopping Activity</span></button>
+        </div>
+
+        <!-- Section: Recent Chats -->
+        <div class="space-y-1">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 px-2 py-1">
+            Recent Chats
+          </div>
+          <div class="space-y-1">
+            <button class="w-full text-left px-2.5 py-1.5 rounded-md text-xs text-slate-300 hover:text-white hover:bg-[#111827] truncate flex items-center gap-2 transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FF7300]"></span>
+              <span class="truncate">Wireless Headset under $150</span>
+            </button>
+            <button class="w-full text-left px-2.5 py-1.5 rounded-md text-xs text-slate-400 hover:text-white hover:bg-[#111827] truncate flex items-center gap-2 transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+              <span class="truncate">Mechanical Keyboard setup</span>
+            </button>
+            <button class="w-full text-left px-2.5 py-1.5 rounded-md text-xs text-slate-400 hover:text-white hover:bg-[#111827] truncate flex items-center gap-2 transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+              <span class="truncate">27-inch 4K Office Monitor</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom link: Demo Controls & Reset -->
+      <div class="pt-3 border-t border-[#1E293B]">
+        <button class="w-full text-left px-2 py-1.5 text-xs text-slate-400 hover:text-slate-200 flex items-center gap-2 transition-colors">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          <span class="">Demo Controls &amp; Reset</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 3. MAIN CONTENT AREA (Clean 2-Row Layout) -->
+    <main class="flex-1 overflow-y-auto p-6 lg:p-8 space-y-6">
+
+      <!-- Top Page Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1E293B] pb-5"><div><div class="flex items-center gap-2.5 mb-1"><h1 class="text-xl font-bold tracking-tight text-white">Shopping Activity</h1></div><p class="text-xs text-slate-400">View your current shopping request, budget preferences, and past searches.</p></div></div>
+
+      <!-- TOP ROW: 2 Clean Cards Side-by-Side (50% / 50%) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Left Card: Extracted Intent Guardrails • Active Session -->
+        <div class="bg-[#111827] border border-[#1E293B] rounded-xl p-5 shadow-sm flex flex-col justify-between"><div><div class="flex items-center justify-between mb-3.5"><div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-[#3B82F6] animate-ping"></div><h2 class="text-sm font-semibold text-white tracking-wide">Current Shopping Preferences</h2></div><div class="flex items-center gap-2"><span class="text-[11px] font-medium text-slate-300 bg-[#0B0F19] px-2.5 py-0.5 rounded border border-[#1E293B] whitespace-nowrap">Recent request</span><button class="text-[10px] text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap"><svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span class="">Inspect session metadata</span></button></div></div><div class="mb-4 p-3.5 rounded-lg bg-[#080d14] border border-[#1E293B]"><div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-2 flex items-center gap-1.5"><svg class="w-3 h-3 text-[#3B82F6] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path></svg><span class="">SHOPPING REQUEST</span></div><p class="text-xs text-slate-200 italic leading-relaxed">“Find a wireless noise-canceling headset under $150 that is in stock and prepare checkout.”</p></div><div class="grid grid-cols-2 gap-3"><div class="p-3 rounded-lg bg-[#0d1420] border border-[#1E293B] hover:border-[#3B82F6]/50 transition-colors"><div class="flex items-center justify-between mb-1.5"><span class="text-xs text-slate-400 font-medium">Category</span><svg class="w-3.5 h-3.5 text-[#3B82F6] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg></div><div class="text-sm font-semibold text-slate-100">Wireless Noise-Canceling Headset</div></div><div class="p-3 rounded-lg bg-[#0d1420] border border-[#1E293B] hover:border-[#3B82F6]/50 transition-colors"><div class="flex items-center justify-between mb-1.5"><span class="text-xs text-slate-400 font-medium">Budget Limit</span><svg class="w-3.5 h-3.5 text-[#3B82F6] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div><div class="text-sm font-semibold text-slate-100">Under $150.00</div></div><div class="p-3 rounded-lg bg-[#0d1420] border border-[#1E293B] hover:border-[#3B82F6]/50 transition-colors"><div class="flex items-center justify-between mb-1.5"><span class="text-xs text-slate-400 font-medium">Availability</span><svg class="w-3.5 h-3.5 text-[#3B82F6] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg></div><div class="text-sm font-semibold text-slate-100">In Stock Only</div></div><div class="p-3 rounded-lg bg-[#0d1420] border border-[#1E293B] hover:border-[#3B82F6]/50 transition-colors"><div class="flex items-center justify-between mb-1.5"><span class="text-xs text-slate-400 font-medium">Approval</span><svg class="w-3.5 h-3.5 text-[#3B82F6] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg></div><div class="text-sm font-semibold text-slate-100">Confirm in Wallet</div></div></div></div></div>
+
+        <!-- Right Card: Deterministic Agent Execution Log (MCP + AP2) -->
+        <div class="bg-[#111827] border border-[#1E293B] rounded-xl p-5 shadow-sm flex flex-col justify-between"><div><div class="flex items-center justify-between mb-3.5"><div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></div><h2 class="text-sm font-semibold text-white tracking-wide">Assistant Activity</h2></div></div><div class="relative pl-6 space-y-4 before:absolute before:left-2.5 before:top-2 before:bottom-3 before:w-0.5 before:bg-[#1E293B]"><div class="relative"><div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#0B0F19] border-2 border-[#3B82F6] flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-[#3B82F6]"></span></div><div class="bg-[#0d1420] p-3 rounded-lg border border-[#1E293B]"><div class="flex items-center justify-between mb-1 gap-2"><span class="text-xs font-semibold text-white">Merchant catalogue searched</span><span class="text-[10px] text-slate-400 whitespace-nowrap">14:02:11 UTC</span></div><p class="text-xs text-slate-300 leading-relaxed">Found 2 matching headsets under $150.00 (TechZone LK at $128.00, AudioHub at $142.00).</p></div></div><div class="relative"><div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#0B0F19] border-2 border-[#10B981] flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span></div><div class="bg-[#0d1420] p-3 rounded-lg border border-[#1E293B]"><div class="flex items-center justify-between mb-1 gap-2"><span class="text-xs font-semibold text-white">Stock &amp; price confirmed</span><span class="text-[10px] text-slate-400 whitespace-nowrap">14:02:12 UTC</span></div><p class="text-xs text-slate-300 leading-relaxed">14 units on hand, 1 reserved for checkout (13 available for other shoppers) with TechZone LK at $128.00.</p></div></div><div class="relative"><div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#0B0F19] border-2 border-[#FF7300] flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-[#FF7300]"></span></div><div class="bg-[#0d1420] p-3 rounded-lg border border-[#FF7300]/30 shadow-sm"><div class="flex items-center justify-between mb-1 gap-2"><span class="text-xs font-semibold text-[#FF7300]">Sent to Wallet</span><span class="text-[10px] px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-medium border border-amber-500/30 whitespace-nowrap flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Waiting for wallet approval</span></div><p class="text-xs text-slate-300 leading-relaxed mb-2">Merchant checkout details and signed checkout evidence were sent to your Secure Wallet for review. Waiting for your approval.</p><div class="pt-1.5 border-t border-[#1E293B]/60 flex items-center justify-between text-[11px]"><button class="text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1 cursor-pointer"><svg class="w-3 h-3 text-[#3B82F6]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg><span class="">View technical details ▾</span></button><span class="text-[10px] text-slate-500 font-mono">AP2 evidence details</span></div></div></div></div></div></div>
+
+      </div>
+
+      <!-- BOTTOM ROW: Full-Width Card ("Shopping Session History") -->
+      <div class="bg-[#111827] border border-[#1E293B] rounded-xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4"><div><h2 class="text-sm font-semibold text-white tracking-wide flex items-center gap-2"><span class="">Past Shopping Requests</span><span class="text-[11px] font-normal text-slate-400">(3 Sessions Recorded)</span></h2></div><div class="flex items-center gap-2 text-xs"><span class="text-slate-400">Filter:</span><button class="px-3 py-1 rounded-md bg-[#0B0F19] text-white border border-[#1E293B] font-medium whitespace-nowrap">All</button><button class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-colors whitespace-nowrap">Approved</button><button class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-colors whitespace-nowrap">Pending</button><button class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-colors whitespace-nowrap">Blocked</button></div></div>
+
+        <!-- Table Container -->
+        <div class="overflow-x-auto border border-[#1E293B] rounded-lg">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#0d1420] border-b border-[#1E293B] text-slate-400 font-medium"><th class="py-3 px-4">Date</th><th class="py-3 px-4">Request</th><th class="py-3 px-4">Budget Limit</th><th class="py-3 px-4">Selected Item</th><th class="py-3 px-4 text-right">Status</th></tr>
+            </thead>
+            <tbody class="divide-y divide-[#1E293B]"><tr class="bg-[#151c28]/60 hover:bg-[#1a2333] transition-colors"><td class="py-3.5 px-4 font-medium text-slate-200 whitespace-nowrap"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#FF7300] animate-ping"></span><span class="text-white font-semibold">Just now</span></div></td><td class="py-3.5 px-4 text-slate-200"><div class="font-medium text-white">Wireless noise-canceling headset</div><div class="text-[11px] text-slate-400">Active noise canceling, under $150, in stock</div></td><td class="py-3.5 px-4 text-slate-200 whitespace-nowrap"><span class="font-mono bg-[#0B0F19] px-2 py-0.5 rounded border border-[#1E293B] text-slate-300">Under $150.00</span></td><td class="py-3.5 px-4 text-slate-200"><div class="font-medium text-white">Sony WH-CH720N ($128.00) • TechZone LK</div><div class="text-[11px] text-slate-400">14 on hand, 1 reserved, 13 available to others</div></td><td class="py-3.5 px-4 text-right whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-medium text-[11px] whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Waiting for wallet approval</span></td></tr><tr class="hover:bg-[#151c28]/40 transition-colors"><td class="py-3.5 px-4 font-medium text-slate-400 whitespace-nowrap">Yesterday</td><td class="py-3.5 px-4 text-slate-200"><div class="font-medium text-white">Mechanical keyboard setup</div><div class="text-[11px] text-slate-400">Wireless hot-swappable tactile switch</div></td><td class="py-3.5 px-4 text-slate-200 whitespace-nowrap"><span class="font-mono bg-[#0B0F19] px-2 py-0.5 rounded border border-[#1E293B] text-slate-300">Under $100.00</span></td><td class="py-3.5 px-4 text-slate-200"><div class="font-medium text-white">Keychron K2 ($89.00) • Keychron Direct</div><div class="text-[11px] text-slate-400">Fulfilled</div></td><td class="py-3.5 px-4 text-right whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Approved &amp; Paid</span></td></tr><tr class="hover:bg-[#151c28]/40 transition-colors"><td class="py-3.5 px-4 font-medium text-slate-400 whitespace-nowrap">Oct 15</td><td class="py-3.5 px-4 text-slate-200"><div class="font-medium text-white">27-inch 4K Office Monitor</div><div class="text-[11px] text-slate-400">IPS panel, USB-C 65W power delivery</div></td><td class="py-3.5 px-4 text-slate-200 whitespace-nowrap"><span class="font-mono bg-[#0B0F19] px-2 py-0.5 rounded border border-[#1E293B] text-slate-300">Under $200.00</span></td><td class="py-3.5 px-4 text-slate-200"><div class="font-medium text-white">LG UltraFine ($215.00)</div><div class="text-[11px] text-rose-400">Breached $200.00 ceiling by $15.00</div></td><td class="py-3.5 px-4 text-right whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 font-medium text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Blocked (Exceeded Budget)</span></td></tr></tbody>
+          </table>
+        </div>
+
+        <!-- Table Footer / Audit Note -->
+        
+      </div>
+
+    </main>
+  </div>
+
+
+
+
+
+
+
+</body></html>

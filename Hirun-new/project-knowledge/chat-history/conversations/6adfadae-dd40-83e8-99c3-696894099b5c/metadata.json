@@ -1,0 +1,26 @@
+{
+  "id": "6adfadae-dd40-83e8-99c3-696894099b5c",
+  "title": "Merchant Operations Guide",
+  "source_kind": "chatgpt",
+  "created_utc": "2026-10-26T19:44:59.520083+00:00",
+  "updated_utc": "2026-10-27T11:09:19.771226+00:00",
+  "coverage": "All messages returned by chat surface; no further cursor; attachments/tool traces not included",
+  "messages": 10,
+  "turns": 5,
+  "pagination_exhausted": true,
+  "files": [
+    "surface-export.json",
+    "transcript.md"
+  ],
+  "redactions": {
+    "private-key": 0,
+    "provider-token": 0,
+    "bearer": 0,
+    "jwt": 0,
+    "access-link": 0,
+    "email": 0,
+    "student-id": 0,
+    "phone": 0,
+    "credential-url": 0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "pages": 91,
+  "chapters": 7,
+  "reserved_drawio_spaces": 31,
+  "ui_screens": 11,
+  "contribution_pages": 5,
+  "functional_requirements": 17,
+  "non_functional_requirements": 13,
+  "user_stories": 17,
+  "source_files_preserved": 39,
+  "render_backend": "Microsoft Word native PDF export; packaged render_docx PNG workflow",
+  "visual_review": "All page layouts reviewed; intentional UML frames remain; source UI screenshots have full views and enlarged excerpts.",
+  "files": {
+    "AgentPay_Nexus_Interim_Report.docx": {
+      "bytes": 4091950,
+      "sha256": "b2b8a67f0c4ab9df5834149f26a39428bdc335d0318c13c5c06821dda895a23b"
+    },
+    "AgentPay_Nexus_Interim_Report.pdf": {
+      "bytes": 2158699,
+      "sha256": "05344a156fb32701a3093b14c21d6d1f593b0679395136120498dab52b698151"
+    },
+    "Before_Submission.md": {
+      "bytes": 2219,
+      "sha256": "d778e0c9547020d6c511ca86822f54e9d01bf2b7567c44926124cd3b4e9cb22a"
+    },
+    "UML_Insertion_Guide.json": {
+      "bytes": 4958,
+      "sha256": "2d7bb72259dff6bfceeb3a3f1aedec3ab0ca2e0c9a31b4adadeb374a7dff1aed"
+    },
+    "UML_Insertion_Guide.md": {
+      "bytes": 6753,
+      "sha256": "376c7a561482908d41de0ffb5b324568de6f72abf86a6e7e91629735334b9790"
+    }
+  }
+}

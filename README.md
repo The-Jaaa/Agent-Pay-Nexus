@@ -11,7 +11,7 @@ Before substantial work, read both files. After substantial work, append an entr
 
 ## Shared application (current)
 
-[agentpay-nexus/](agentpay-nexus/) is the clean, shared project folder: backend, new UI, corrected UML (`docs/uml/`), review reports (`docs/reviews/`) and the [Choreo deployment guide](agentpay-nexus/CHOREO_DEPLOYMENT.md). New work should go here, on a branch, via a pull request.
+[Hirun-new/](Hirun-new/) is Hirun's complete, updated project: everything from `Hirun Jayalath/` (knowledge archive, handover, scripts) plus the fixed app in [Hirun-new/agentpay-nexus/](Hirun-new/agentpay-nexus/): backend, new UI, corrected UML (`docs/uml/`), review reports (`docs/reviews/`), the [Figma v2 UI link](Hirun-new/agentpay-nexus/docs/FIGMA.md) and the [Choreo deployment guide](Hirun-new/agentpay-nexus/CHOREO_DEPLOYMENT.md). New work should go here, on a branch, via a pull request.
 
 ## Hirun Jayalath's project backup
 

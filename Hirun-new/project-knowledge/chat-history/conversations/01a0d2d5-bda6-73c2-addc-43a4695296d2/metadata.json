@@ -1,0 +1,51 @@
+{
+  "id": "01a0d2d5-bda6-73c2-addc-43a4695296d2",
+  "title": "Create AgentOps sequence diagram",
+  "created_utc": "2026-09-24T09:53:38+00:00",
+  "updated_utc": "2026-09-24T16:17:00+00:00",
+  "source_kind": "codex",
+  "raw_rollout_available": false,
+  "snapshot_in_progress": false,
+  "files": [
+    "stored-items.jsonl",
+    "transcript.md"
+  ],
+  "counts": {
+    "stored_items": {
+      "userMessage": 11,
+      "internal_items_excluded": 373,
+      "agentMessage": 31,
+      "commandExecution": 31,
+      "mcpToolCall": 300,
+      "fileChange": 9,
+      "webSearch": 3
+    }
+  },
+  "redactions": {
+    "private-key": 0,
+    "provider-token": 0,
+    "bearer": 0,
+    "jwt": 0,
+    "access-link": 145,
+    "email": 0,
+    "student-id": 20,
+    "phone": 0,
+    "credential-url": 0
+  },
+  "omissions": {
+    "inline-media": 160,
+    "binary": 78
+  },
+  "messages_by_stream": {
+    "stored-items": 42
+  },
+  "coverage": "Stored item projection only; original rollout missing",
+  "validation_reexport": {
+    "method": "Same captured stored item IDs and same original rollout line numbers/byte cutoff; no later turns selected",
+    "checked_utc": "2026-10-28T21:30:07.291330+00:00",
+    "privacy_redactions_this_pass": {
+      "student-id": 20,
+      "access-link": 145
+    }
+  }
+}
