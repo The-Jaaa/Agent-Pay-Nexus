@@ -1,0 +1,391 @@
+import os
+from datetime import timedelta
+from pathlib import Path
+
+TEST_DB = Path(__file__).with_name("test_agentpay.db")
+if TEST_DB.exists():
+    TEST_DB.unlink()
+os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DB.as_posix()}"
+os.environ["ADMIN_TOKEN"] = "test-admin"
+os.environ["AUDIT_TOKEN"] = "test-auditor"
+AUDITOR = {"X-Audit-Token": "test-auditor"}
+ADMIN = {"X-Admin-Token": "test-admin"}
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.main import app  # noqa: E402
+
+
+def create_checkout(client: TestClient, product_id: str = "product-sony") -> dict:
+    session = client.post("/api/shopping/sessions", json={"query": "headphones", "budget": 200, "constraints": {}}).json()
+    cart_response = client.post("/api/merchant/carts", json={"session_id": session["id"], "product_id": product_id, "quantity": 1})
+    assert cart_response.status_code == 201
+    return client.post(f"/api/merchant/checkouts/{cart_response.json()['id']}").json()
+
+
+def build_approved_checkout(client: TestClient, product_id: str = "product-sony", verify_with_merchant: bool = True, credential_id: str = "credential-demo") -> tuple[str, str]:
+    checkout = create_checkout(client, product_id)
+    prepared = client.post(f"/api/shopping/checkouts/{checkout['id']}/mandate-contents")
+    assert prepared.status_code == 201
+    approval = client.post(f"/api/wallet/reviews/{checkout['id']}/approve", json={"credential_id": credential_id})
+    assert approval.status_code == 200, approval.text
+    if verify_with_merchant:
+        assert client.post(f"/api/shopping/checkouts/{checkout['id']}/checkout-mandate").status_code == 200
+    payment_mandate = next(row for row in approval.json()["mandates"] if row["type"] == "PaymentMandate")
+    return checkout["id"], payment_mandate["id"]
+
+
+def test_connected_flow_is_idempotent_and_completes_order_once():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers={"X-Admin-Token": "test-admin"})
+        checkout_id, mandate_id = build_approved_checkout(client)
+        request = {"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "same-request-0001"}
+        first = client.post("/api/bank/authorize", json=request)
+        replay = client.post("/api/bank/authorize", json=request)
+        assert first.status_code == 200
+        assert first.json()["outcome"] == "approved"
+        assert replay.json()["replayed"] is True
+        assert len(client.get("/api/bank/ledger").json()) == 1
+
+        complete = client.post("/api/merchant/orders/complete", json={"transaction_id": first.json()["id"]})
+        complete_again = client.post("/api/merchant/orders/complete", json={"transaction_id": first.json()["id"]})
+        assert complete.json()["status"] == "completed"
+        assert complete_again.json()["replayed"] is True
+        assert len(client.get("/api/merchant/orders").json()) == 1
+        assert client.get("/api/merchant/checkouts").json()[0]["id"] == checkout_id
+
+        events = client.get("/api/audit/events").json()
+        assert any(event["event_type"] == "payment.result.replayed" for event in events)
+        assert all(event["outcome"] for event in events)
+
+
+def test_conflicting_request_with_same_idempotency_key_is_rejected_and_audited():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers={"X-Admin-Token": "test-admin"})
+        _, first_mandate = build_approved_checkout(client, "product-jbl")
+        first = client.post("/api/bank/authorize", json={"payment_mandate_id": first_mandate, "account_id": "account-demo", "idempotency_key": "conflicting-key-001"})
+        assert first.status_code == 200
+        _, second_mandate = build_approved_checkout(client, "product-keyboard")
+        conflict = client.post("/api/bank/authorize", json={"payment_mandate_id": second_mandate, "account_id": "account-demo", "idempotency_key": "conflicting-key-001"})
+        assert conflict.status_code == 409
+        events = client.get("/api/audit/events?component=mock-bank&outcome=failure").json()
+        assert any(event["event_type"] == "payment.idempotency_conflict" for event in events)
+
+
+def test_declined_payment_has_no_ledger_entry_but_has_result_and_audit():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers={"X-Admin-Token": "test-admin"})
+        client.post("/api/admin/scenarios/B", headers={"X-Admin-Token": "test-admin"})
+        _, mandate_id = build_approved_checkout(client)
+        result = client.post("/api/bank/authorize", json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "declined-request-1"})
+        assert result.json()["outcome"] == "declined"
+        assert result.json()["reason"] == "insufficient_funds"
+        assert client.get("/api/bank/ledger").json() == []
+        events = client.get("/api/audit/events?component=mock-bank&outcome=declined").json()
+        assert any(event["transaction_id"] == result.json()["id"] for event in events)
+
+
+def test_admin_actions_require_authorization():
+    with TestClient(app, headers=AUDITOR) as client:
+        assert client.post("/api/admin/reset-all").status_code == 403
+
+
+
+def test_rejected_checkout_cannot_be_approved_later():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers={"X-Admin-Token": "test-admin"})
+        session = client.post("/api/shopping/sessions", json={"query": "headphones", "budget": 200, "constraints": {}}).json()
+        cart = client.post("/api/merchant/carts", json={"session_id": session["id"], "product_id": "product-jbl", "quantity": 1}).json()
+        checkout = client.post(f"/api/merchant/checkouts/{cart['id']}").json()
+        assert client.post(f"/api/wallet/reviews/{checkout['id']}/reject", json={}).json()["status"] == "rejected"
+
+        late_approval = client.post(f"/api/wallet/reviews/{checkout['id']}/approve", json={"credential_id": "credential-demo"})
+        assert late_approval.status_code == 409
+        assert client.get("/api/wallet/mandates").json() == []
+        events = client.get("/api/audit/events?component=secure-wallet&outcome=failure").json()
+        assert any(event["event_type"] == "checkout.approval" for event in events)
+
+
+def test_payment_mandate_is_single_use_after_a_decline():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers={"X-Admin-Token": "test-admin"})
+        client.post("/api/admin/scenarios/B", headers={"X-Admin-Token": "test-admin"})
+        _, mandate_id = build_approved_checkout(client)
+        declined = client.post("/api/bank/authorize", json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "single-use-first-1"})
+        assert declined.json()["outcome"] == "declined"
+
+        client.post("/api/admin/scenarios/A", headers={"X-Admin-Token": "test-admin"})
+        retry = client.post("/api/bank/authorize", json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "single-use-second-1"})
+        assert retry.status_code == 409
+        assert client.get("/api/bank/ledger").json() == []
+        assert len(client.get("/api/bank/transactions").json()) == 1
+        # The same key still replays the recorded decline.
+        replay = client.post("/api/bank/authorize", json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "single-use-first-1"})
+        assert replay.json()["replayed"] is True and replay.json()["outcome"] == "declined"
+        events = client.get("/api/audit/events?component=mock-bank&outcome=failure").json()
+        assert any(event["event_type"] == "payment.mandate_already_used" for event in events)
+
+
+def test_admin_actions_are_audited_including_denied_attempts():
+    with TestClient(app, headers=AUDITOR) as client:
+        headers = {"X-Admin-Token": "test-admin"}
+        client.post("/api/admin/reset/merchant", headers=headers)
+        client.post("/api/admin/reset-all", headers=headers)
+        client.post("/api/admin/scenarios/C", headers=headers)
+        client.post("/api/admin/prepare/merchant", headers=headers)
+        client.post("/api/admin/reset-all", headers={"X-Admin-Token": "wrong-token"})
+
+        events = client.get("/api/audit/events?component=admin").json()
+        types = {event["event_type"] for event in events}
+        assert {"admin.component.reset", "admin.reset_all", "admin.scenario.prepared", "admin.fixture.prepared", "admin.access.denied"} <= types
+        assert any(event["event_type"] == "admin.access.denied" and event["outcome"] == "rejected" for event in events)
+
+
+def test_audit_history_survives_data_resets():
+    with TestClient(app, headers=AUDITOR) as client:
+        headers = {"X-Admin-Token": "test-admin"}
+        client.post("/api/admin/reset-all", headers=headers)
+        _, mandate_id = build_approved_checkout(client)
+        payment = client.post("/api/bank/authorize", json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "survives-reset-01"}).json()
+        before = {event["id"] for event in client.get("/api/audit/events?limit=500").json()}
+
+        client.post("/api/admin/reset-all", headers=headers)
+        client.post("/api/admin/reset/mock-bank", headers=headers)
+
+        after = {event["id"] for event in client.get("/api/audit/events?limit=500").json()}
+        assert before <= after
+        assert client.get(f"/api/audit/events?transaction_id={payment['id']}").json()
+        assert client.get("/api/bank/transactions").json() == []
+
+
+def test_audit_store_cannot_be_reset_or_modified():
+    from sqlalchemy import delete, update
+
+    from app.database import SessionLocal
+    from app.models import AuditEvent, AuditImmutableError
+
+    with TestClient(app, headers=AUDITOR) as client:
+        headers = {"X-Admin-Token": "test-admin"}
+        client.post("/api/admin/prepare/audit", headers=headers)
+        count = len(client.get("/api/audit/events?limit=500").json())
+
+        refused = client.post("/api/admin/reset/audit", headers=headers)
+        assert refused.status_code == 409
+        events = client.get("/api/audit/events?limit=500").json()
+        assert len(events) == count + 1
+        assert any(event["event_type"] == "admin.audit.reset_refused" for event in events)
+
+    with SessionLocal() as db:
+        row = db.query(AuditEvent).first()
+        for attempt in (
+            lambda: db.execute(delete(AuditEvent)),
+            lambda: db.execute(update(AuditEvent).values(outcome="tampered")),
+        ):
+            try:
+                attempt()
+                raise AssertionError("bulk change to audit_events was allowed")
+            except AuditImmutableError:
+                db.rollback()
+        row = db.query(AuditEvent).first()
+        row.outcome = "tampered"
+        try:
+            db.commit()
+            raise AssertionError("row update to audit_events was allowed")
+        except AuditImmutableError:
+            db.rollback()
+        db.delete(db.query(AuditEvent).first())
+        try:
+            db.commit()
+            raise AssertionError("row delete from audit_events was allowed")
+        except AuditImmutableError:
+            db.rollback()
+
+
+# ---------------------------------------------------------------------------
+# Code vs UML alignment tests
+# ---------------------------------------------------------------------------
+def test_agent_interprets_request_searches_and_asks_for_clarification():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        unclear = client.post("/api/shopping/sessions", json={"query": "please find the best one", "budget": 150})
+        assert unclear.status_code == 422
+        session = client.post("/api/shopping/sessions", json={"query": "wireless noise cancelling headphones", "budget": 150}).json()
+        assert session["constraints"]["keywords"] == ["wireless", "noise", "cancelling", "headphones"]
+        ids = [product["id"] for product in session["products"]]
+        assert ids == ["product-sony", "product-jbl", "product-keyboard"]  # ranked by matched keywords, all within budget
+        assert all(product["price"] <= 150 for product in session["products"])
+        none = client.post("/api/shopping/sessions", json={"query": "garden hose", "budget": 150}).json()
+        assert none["status"] == "no_matches" and none["products"] == []
+
+
+def test_wallet_shows_exact_terms_and_requires_agent_prepared_content():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        checkout = create_checkout(client, "product-jbl")
+        review = next(row for row in client.get("/api/wallet/reviews").json() if row["id"] == checkout["id"])
+        assert review["evidence_verified"] is True
+        assert review["items"][0]["name"] == "JBL Tune 770NC" and review["items"][0]["quantity"] == 1
+        assert review["merchant_id"] == "merchant-demo" and review["constraints"]["keywords"] == ["headphones"] and review["budget"] == 200
+        early = client.post(f"/api/wallet/reviews/{checkout['id']}/approve", json={"credential_id": "credential-demo"})
+        assert early.status_code == 409 and "Shopping Agent" in early.json()["detail"]
+
+
+def test_wallet_rejects_tampered_checkout_evidence():
+    from app.database import SessionLocal
+    from app.models import Checkout as CheckoutRow
+
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        checkout = create_checkout(client, "product-jbl")
+        client.post(f"/api/shopping/checkouts/{checkout['id']}/mandate-contents")
+        with SessionLocal() as db:
+            db.get(CheckoutRow, checkout["id"]).total = 1
+            db.commit()
+        approval = client.post(f"/api/wallet/reviews/{checkout['id']}/approve", json={"credential_id": "credential-demo"})
+        assert approval.status_code == 409 and "invalid" in approval.json()["detail"]
+        assert client.get("/api/wallet/mandates").json() == []
+
+
+def test_bank_requires_merchant_verified_checkout_mandate_and_creates_no_transaction():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        _, mandate_id = build_approved_checkout(client, "product-jbl", verify_with_merchant=False)
+        result = client.post("/api/bank/authorize", json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "unverified-cm-01"})
+        assert result.status_code == 422 and "checkout_mandate_not_verified" in result.json()["detail"]
+        assert client.get("/api/bank/transactions").json() == []
+        events = client.get("/api/audit/events?component=mock-bank").json()
+        assert any(event["event_type"] == "payment.evidence.rejected" for event in events)
+
+
+def test_bank_rejects_expired_mandate(monkeypatch):
+    import app.main as main_module
+
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        _, mandate_id = build_approved_checkout(client, "product-jbl")
+        later = main_module.now_utc() + timedelta(minutes=30)
+        monkeypatch.setattr(main_module, "now_utc", lambda: later)
+        result = client.post("/api/bank/authorize", json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "expired-mandate-1"})
+        assert result.status_code == 422 and "mandate_expired" in result.json()["detail"]
+        assert client.get("/api/bank/ledger").json() == []
+
+
+def test_bank_rejects_credential_not_owned_by_account():
+    from decimal import Decimal
+
+    from app.database import SessionLocal
+    from app.models import Account as AccountRow, MockCredential
+
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        with SessionLocal() as db:
+            db.add(AccountRow(id="account-other", owner_id="shopper-demo", masked_number="•••• 1111", balance=Decimal("500"), payment_limit=Decimal("250")))
+            db.flush()
+            db.add(MockCredential(id="credential-other", owner_id="shopper-demo", account_id="account-other", label="Other", masked_value="•••• 0000"))
+            db.commit()
+        _, mandate_id = build_approved_checkout(client, "product-jbl", credential_id="credential-other")
+        result = client.post("/api/bank/authorize", json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "not-owned-cred-1"})
+        assert result.status_code == 422 and "credential_not_owned" in result.json()["detail"]
+
+
+def test_bank_daily_limit_is_enforced():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        client.post("/api/admin/scenarios/G", headers=ADMIN)
+        _, mandate_id = build_approved_checkout(client, "product-jbl")
+        result = client.post("/api/bank/authorize", json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "daily-limit-001"}).json()
+        assert result["outcome"] == "declined" and result["reason"] == "daily_limit_exceeded"
+
+
+def test_wallet_submits_payment_and_forwards_result_to_merchant():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        checkout_id, mandate_id = build_approved_checkout(client, "product-jbl")
+        result = client.post("/api/wallet/payments", json={"payment_mandate_id": mandate_id, "idempotency_key": f"pay-{mandate_id}"}).json()
+        assert result["payment"]["outcome"] == "approved" and result["payment"]["currency"] == "USD"
+        assert result["order"]["status"] == "completed" and result["forward_error"] is None
+        again = client.post("/api/wallet/payments", json={"payment_mandate_id": mandate_id, "idempotency_key": f"pay-{mandate_id}"}).json()
+        assert again["payment"]["replayed"] is True and again["order"]["replayed"] is True
+        assert len(client.get("/api/merchant/orders").json()) == 1
+        assert len(client.get("/api/bank/ledger").json()) == 1
+
+
+def test_merchant_rejects_payment_result_that_does_not_match_checkout():
+    from decimal import Decimal
+
+    from app.database import SessionLocal
+    from app.models import PaymentTransaction
+
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        _, mandate_id = build_approved_checkout(client, "product-jbl")
+        payment = client.post("/api/bank/authorize", json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "mismatch-result-1"}).json()
+        with SessionLocal() as db:
+            db.get(PaymentTransaction, payment["id"]).amount = Decimal("1.00")
+            db.commit()
+        result = client.post("/api/merchant/orders/complete", json={"transaction_id": payment["id"]})
+        assert result.status_code == 409 and "amount_or_currency_mismatch" in result.json()["detail"]
+        assert client.get("/api/merchant/orders").json() == []
+
+
+def test_audit_events_have_actor_session_and_nested_redaction():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        session = client.post("/api/shopping/sessions", json={"query": "headphones", "budget": 200}).json()
+        events = client.get(f"/api/audit/events?trace_id={session['trace_id']}").json()
+        assert events and all(event["session_id"] == session["id"] for event in events)
+        assert any(event["actor_id"] == "shopper-demo" for event in events)
+        client.post("/api/audit/events", json={"trace_id": session["trace_id"], "component": "merchant", "event_type": "test.nested", "outcome": "success", "details": {"outer": {"signature": "abc", "items": [{"api_token": "x", "ok": 1}]}}})
+        nested = client.get(f"/api/audit/events?trace_id={session['trace_id']}&component=merchant").json()[0]["details"]
+        assert nested == {"outer": {"signature": "[redacted]", "items": [{"api_token": "[redacted]", "ok": 1}]}}
+
+
+def test_audit_search_requires_role_and_denials_are_recorded():
+    with TestClient(app) as client:
+        assert client.get("/api/audit/events").status_code == 403
+        events = client.get("/api/audit/events?component=audit", headers=AUDITOR).json()
+        assert any(event["event_type"] == "audit.search.denied" and event["outcome"] == "rejected" for event in events)
+
+
+def test_health_monitor_reports_status_latency_and_check_time():
+    with TestClient(app) as client:
+        health = client.get("/api/health").json()
+        assert set(health) == {"shopping-agent", "merchant", "secure-wallet", "mock-bank", "audit"}
+        for value in health.values():
+            assert value["status"] == "healthy" and value["latency_ms"] >= 0 and value["checked_at"]
+
+
+# ---------------------------------------------------------------------------
+# Choreo deployment readiness
+# ---------------------------------------------------------------------------
+def test_liveness_and_readiness_probes():
+    with TestClient(app) as client:
+        live = client.get("/healthz")
+        assert live.status_code == 200 and live.json() == {"status": "ok"}
+        ready = client.get("/readyz")
+        assert ready.status_code == 200 and ready.json()["status"] == "ready"
+
+
+def test_database_url_accepts_choreo_postgres_urls():
+    from app.database import normalize_database_url
+
+    assert normalize_database_url("postgres://u:p@db.example:5432/defaultdb?sslmode=require") == "postgresql+psycopg://u:p@db.example:5432/defaultdb?sslmode=require"
+    assert normalize_database_url("postgresql://u:p@h/db") == "postgresql+psycopg://u:p@h/db"
+    assert normalize_database_url("postgresql+psycopg://u:p@h/db") == "postgresql+psycopg://u:p@h/db"
+    assert normalize_database_url("sqlite:////tmp/agentpay.db") == "sqlite:////tmp/agentpay.db"
+
+
+def test_committed_openapi_matches_the_api():
+    import yaml
+
+    from app.openapi_export import choreo_openapi
+
+    committed = yaml.safe_load((Path(__file__).parents[1] / "openapi.yaml").read_text())
+    assert committed == choreo_openapi(), "Run `python -m app.openapi_export` to refresh backend/openapi.yaml"
+    assert "/shopping/sessions" in committed["paths"] and not any(path.startswith("/api") for path in committed["paths"])
+    assert committed["openapi"] == "3.0.3" and "'type': 'null'" not in str(committed)
+    try:
+        from openapi_spec_validator import validate
+    except ImportError:  # optional dev dependency
+        return
+    validate(committed)

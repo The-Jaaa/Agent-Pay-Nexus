@@ -1,0 +1,66 @@
+{
+  "id": "01a025fb-4e78-7102-9884-ffa1070a0873",
+  "title": "Plan balanced team workload",
+  "created_utc": "2026-09-01T08:12:30+00:00",
+  "updated_utc": "2026-10-19T06:57:14+00:00",
+  "source_kind": "codex",
+  "raw_rollout_available": true,
+  "snapshot_in_progress": false,
+  "files": [
+    "rollout-visible.jsonl",
+    "stored-items.jsonl",
+    "transcript.md"
+  ],
+  "counts": {
+    "rollout": {
+      "engine_events_excluded": 6915,
+      "internal_items_excluded": 1789,
+      "message": 236,
+      "custom_tool_call": 609,
+      "custom_tool_call_output": 609,
+      "function_call": 892,
+      "function_call_output": 892
+    },
+    "stored_items": {
+      "userMessage": 39,
+      "agentMessage": 46,
+      "commandExecution": 16,
+      "internal_items_excluded": 68,
+      "dynamicToolCall": 2,
+      "imageView": 7,
+      "fileChange": 3,
+      "webSearch": 3
+    }
+  },
+  "source_rollout_filename": "rollout-2026-09-01T13-42-30-01a025fb-4e78-7102-9884-ffa1070a0873_01a05c06-e3b4-7f21-8e2c-0455dcadb2d0.jsonl",
+  "source_bytes": 236487083,
+  "source_sha256": "8d4cd45cbc66276f6faa692c41c3ad0889ad99d2e2bb84c8892fa0ec4a5fafd9",
+  "redactions": {
+    "private-key": 0,
+    "provider-token": 0,
+    "bearer": 0,
+    "jwt": 0,
+    "access-link": 857,
+    "email": 140,
+    "student-id": 89,
+    "phone": 1,
+    "credential-url": 0
+  },
+  "omissions": {
+    "inline-media": 446
+  },
+  "messages_by_stream": {
+    "rollout": 236,
+    "stored-items": 85
+  },
+  "coverage": "Visible rollout plus stored item projection",
+  "validation_reexport": {
+    "method": "Same captured stored item IDs and same original rollout line numbers/byte cutoff; no later turns selected",
+    "checked_utc": "2026-10-28T21:30:03.085686+00:00",
+    "privacy_redactions_this_pass": {
+      "email": 140,
+      "student-id": 89,
+      "access-link": 857
+    }
+  }
+}

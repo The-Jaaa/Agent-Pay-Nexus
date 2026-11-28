@@ -1,0 +1,25 @@
+# Dependencies, caches and local runtime state
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+dist/
+*.tsbuildinfo
+*.db
+*.sqlite*
+.env
+.env.*
+!.env.example
+
+# Original generated binaries and temporary tooling remain local. Their searchable
+# redacted text, editable diagram history and hash inventories live in project-knowledge.
+/tmp/
+/output/
+/.codex-remote-attachments/
+/project-knowledge/local-only/
+*.pem
+*.p12
+*.pfx
+*.key
+auth.json

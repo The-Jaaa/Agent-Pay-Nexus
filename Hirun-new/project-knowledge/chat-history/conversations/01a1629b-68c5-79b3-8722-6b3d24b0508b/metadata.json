@@ -1,0 +1,50 @@
+{
+  "id": "01a1629b-68c5-79b3-8722-6b3d24b0508b",
+  "title": "Describe 25 diagrams by contribution",
+  "created_utc": "2026-10-22T07:55:14+00:00",
+  "updated_utc": "2026-10-24T07:31:23+00:00",
+  "source_kind": "codex",
+  "raw_rollout_available": true,
+  "snapshot_in_progress": false,
+  "files": [
+    "rollout-visible.jsonl",
+    "stored-items.jsonl",
+    "transcript.md"
+  ],
+  "counts": {
+    "rollout": {
+      "engine_events_excluded": 20,
+      "internal_items_excluded": 9,
+      "message": 7
+    },
+    "stored_items": {
+      "userMessage": 2,
+      "agentMessage": 2
+    }
+  },
+  "source_rollout_filename": "rollout-2026-10-22T13-25-14-01a1629b-68c5-79b3-8722-6b3d24b0508b.jsonl",
+  "source_bytes": 210450,
+  "source_sha256": "9af54c9a339be55f47d9eabe16de52e6b426cc4d83b75c15817a5c18017821ec",
+  "redactions": {
+    "private-key": 0,
+    "provider-token": 0,
+    "bearer": 0,
+    "jwt": 0,
+    "access-link": 0,
+    "email": 0,
+    "student-id": 0,
+    "phone": 0,
+    "credential-url": 0
+  },
+  "omissions": {},
+  "messages_by_stream": {
+    "rollout": 7,
+    "stored-items": 4
+  },
+  "coverage": "Visible rollout plus stored item projection",
+  "validation_reexport": {
+    "method": "Same captured stored item IDs and same original rollout line numbers/byte cutoff; no later turns selected",
+    "checked_utc": "2026-10-28T21:30:30.078231+00:00",
+    "privacy_redactions_this_pass": {}
+  }
+}

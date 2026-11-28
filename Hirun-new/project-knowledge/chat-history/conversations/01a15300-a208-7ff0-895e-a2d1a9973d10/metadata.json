@@ -1,0 +1,70 @@
+{
+  "id": "01a15300-a208-7ff0-895e-a2d1a9973d10",
+  "title": "Create 25 contribution diagrams",
+  "created_utc": "2026-10-19T07:11:52+00:00",
+  "updated_utc": "2026-10-27T08:41:40+00:00",
+  "source_kind": "codex",
+  "raw_rollout_available": true,
+  "snapshot_in_progress": false,
+  "files": [
+    "rollout-visible.jsonl",
+    "stored-items.jsonl",
+    "transcript.md"
+  ],
+  "counts": {
+    "rollout": {
+      "engine_events_excluded": 4548,
+      "internal_items_excluded": 990,
+      "message": 214,
+      "custom_tool_call": 841,
+      "custom_tool_call_output": 841,
+      "function_call": 49,
+      "function_call_output": 49
+    },
+    "stored_items": {
+      "userMessage": 53,
+      "agentMessage": 153,
+      "commandExecution": 538,
+      "internal_items_excluded": 927,
+      "mcpToolCall": 124,
+      "webSearch": 19,
+      "imageView": 367,
+      "fileChange": 192,
+      "plan": 2,
+      "sleep": 1
+    }
+  },
+  "source_rollout_filename": "rollout-2026-10-19T12-41-52-01a15300-a208-7ff0-895e-a2d1a9973d10.jsonl",
+  "source_bytes": 151807417,
+  "source_sha256": "5d5b5386336af56d771246f5898eebb3fe0d8cf903dac44f937926d2a2ff7d87",
+  "redactions": {
+    "private-key": 0,
+    "provider-token": 0,
+    "bearer": 0,
+    "jwt": 0,
+    "access-link": 65,
+    "email": 85,
+    "student-id": 1963,
+    "phone": 4,
+    "credential-url": 4
+  },
+  "omissions": {
+    "inline-media": 432,
+    "binary": 3
+  },
+  "messages_by_stream": {
+    "rollout": 214,
+    "stored-items": 206
+  },
+  "coverage": "Visible rollout plus stored item projection",
+  "validation_reexport": {
+    "method": "Same captured stored item IDs and same original rollout line numbers/byte cutoff; no later turns selected",
+    "checked_utc": "2026-10-28T21:30:30.059707+00:00",
+    "privacy_redactions_this_pass": {
+      "access-link": 65,
+      "student-id": 1963,
+      "email": 85,
+      "credential-url": 4
+    }
+  }
+}

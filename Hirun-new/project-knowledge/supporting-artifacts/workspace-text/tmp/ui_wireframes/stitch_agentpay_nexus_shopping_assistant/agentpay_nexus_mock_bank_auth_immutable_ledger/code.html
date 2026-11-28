@@ -1,0 +1,293 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AgentPay Nexus - Mock Bank</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#192029",
+            "surface-bright": "#333a44",
+            "on-primary-container": "#5a2400",
+            "on-background": "#dce3f0",
+            "on-tertiary-fixed-variant": "#005236",
+            "surface-variant": "#2e353f",
+            "surface-container-high": "#232a34",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-secondary-fixed": "#001a42",
+            "secondary-fixed": "#d8e2ff",
+            "surface-container-low": "#151c25",
+            "secondary-container": "#0566d9",
+            "tertiary-container": "#00b37c",
+            "on-primary-fixed-variant": "#773200",
+            "inverse-primary": "#9d4400",
+            "error": "#ffb4ab",
+            "outline-variant": "#594236",
+            "on-tertiary-container": "#003d28",
+            "primary-fixed-dim": "#ffb68f",
+            "surface-container-highest": "#2e353f",
+            "on-secondary": "#002e6a",
+            "secondary": "#adc6ff",
+            "on-error": "#690005",
+            "on-surface": "#dce3f0",
+            "surface": "#0d141d",
+            "on-tertiary": "#003824",
+            "on-surface-variant": "#e1c0b0",
+            "primary-fixed": "#ffdbca",
+            "surface-dim": "#0d141d",
+            "surface-container-lowest": "#080f17",
+            "on-secondary-container": "#e6ecff",
+            "tertiary": "#4edea3",
+            "on-primary-fixed": "#331100",
+            "on-tertiary-fixed": "#002113",
+            "inverse-on-surface": "#2a313b",
+            "on-secondary-fixed-variant": "#004395",
+            "surface-tint": "#ffb68f",
+            "outline": "#a88b7c",
+            "primary": "#ffb68f",
+            "error-container": "#93000a",
+            "on-error-container": "#ffdad6",
+            "background": "#0d141d",
+            "on-primary": "#542100",
+            "primary-container": "#ff7300",
+            "tertiary-fixed": "#6ffbbe",
+            "secondary-fixed-dim": "#adc6ff",
+            "inverse-surface": "#dce3f0"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "gutter-mobile": "1rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "margin-mobile": "1rem"
+          },
+          fontFamily: {
+            "body-lg": ["Inter", "sans-serif"],
+            "display-lg": ["Inter", "sans-serif"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "label-lg": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overscroll-behavior: none;
+        margin: 0;
+        background-color: #0b0f19;
+        color: #dce3f0;
+      }
+    }
+  </style>
+<meta content="web_dashboard" name="shell-type">
+</head>
+<body class="bg-[#0B0F19] text-on-surface font-body-lg antialiased min-h-screen">
+<!-- 1. TOP HEADER BAR (56px fixed) -->
+<header class="fixed top-0 left-0 right-0 h-14 border-b border-[#1E293B] bg-surface z-40 px-gutter"><div class="h-14 flex items-center justify-between whitespace-nowrap"><div class="flex items-center gap-space-md"><button aria-label="Toggle sidebar" class="text-slate-400 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-surface-variant focus:outline-none"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBQ7ljNFJy85jYdJHoOmUOGlwM_76zdsEtQk0ihScrIXKT0B8ky_6TnT9W7hvvn66BRdpXDXgQ-GTkfGgDOcmlbNjHzgHvnl-2DDWO0LBwGLYDofzQjg4e3Pw06_FERJEYne1ZIGhULzgP7A8cJ15JwrX7Y61I5vbiKm49ywH1Plcl3dJB4Whzub4FEDB16S3vAhF1Ud2YV6r5l_513ISqhPZOdeAPXlQNOGw_qiCg-dr_xUefX0D5aw9t4tpWXKIOWA" alt="AgentPay Nexus Logo" class="w-7 h-7 object-contain rounded-lg"><div class="flex items-center gap-1.5"><span class="font-bold text-sm tracking-tight text-white">AgentPay</span><span class="text-[11px] font-semibold tracking-wider text-[#FF7300] uppercase bg-[#FF7300]/10 px-1.5 py-0.5 rounded border border-[#FF7300]/20">Nexus</span></div></div></div><nav class="hidden md:flex items-center bg-surface-container-lowest p-1 rounded-full border border-[#1E293B] text-xs font-label-lg shadow-inner shrink-0"><a class="px-3 py-1 rounded-full text-slate-400 hover:text-slate-200 transition-colors" data-path="shopper" href="#">Shopper</a><a class="px-3 py-1 rounded-full text-slate-400 hover:text-slate-200 transition-colors" data-path="secure-wallet" href="#">Secure Wallet</a><a class="px-3 py-1 rounded-full text-slate-400 hover:text-slate-200 transition-colors" data-path="merchant" href="#">Merchant</a><a class="px-3.5 py-1 rounded-full bg-[#FF7300] text-white font-medium shadow-sm transition-all flex items-center gap-1.5" data-path="agentpay-nexus-mock-bank-account-digital-receipts" href="#"><span class="w-1.5 h-1.5 rounded-full bg-white"></span><span class="">Mock Bank</span></a><a class="px-3 py-1 rounded-full text-slate-400 hover:text-slate-200 transition-colors" data-path="audit-console" href="#">Audit Console</a></nav><div class="flex items-center gap-space-sm shrink-0"><div class="hidden lg:flex items-center gap-1.5 px-2.5 h-6 rounded-full text-[11px] font-medium text-slate-300 bg-surface-container-low border border-[#1E293B]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50"></span><span class="text-slate-400">Idempotency Mode:</span><span class="font-semibold text-slate-200">Strict</span></div><div class="flex items-center gap-2 pl-2 border-l border-[#1E293B]"><div class="w-7 h-7 rounded-full bg-[#3B82F6]/15 border border-[#3B82F6]/30 flex items-center justify-center text-[#3B82F6] font-semibold text-xs">B</div><div class="flex flex-col text-left"><span class="text-xs font-medium text-slate-200 leading-tight">Account Holder</span><span class="text-[10px] text-slate-400 leading-tight">Mock Bank</span></div></div></div></div></header>
+<!-- 2. COLLAPSIBLE LEFT SIDEBAR (220px fixed) -->
+<aside class="fixed top-14 left-0 bottom-0 w-[220px] bg-surface border-r border-[#1E293B] flex flex-col justify-between shrink-0 p-3.5 select-none z-30">
+<div class="space-y-6">
+<!-- Section: MOCK BANK PORTAL -->
+<div>
+<div class="px-2 mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">MOCK BANK PORTAL</div>
+<nav class="space-y-1" data-active-classes="bg-[#FF7300]/15 border border-[#FF7300]/40 text-[#FF7300] font-medium">
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-surface-variant text-xs transition-colors" data-path="agentpay-nexus-mock-bank-account-digital-receipts" href="#">
+<span class="">Account &amp; Digital Receipts</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#FF7300]/15 border border-[#FF7300]/40 text-[#FF7300] font-medium text-xs transition-colors shadow-sm" data-path="agentpay-nexus-mock-bank-auth-immutable-ledger" href="#">
+<span class="">Auth &amp; Immutable Ledger</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#FF7300]"></span>
+</a>
+</nav>
+</div>
+<!-- Section: LINKED WALLET CARDS -->
+<div>
+<div class="px-2 mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">LINKED WALLET CARDS</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-200 hover:bg-surface-variant text-xs transition-colors" data-path="card-virtual-visa-4242" href="#">
+<span class="">Nexus Virtual Visa •••• 4242</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50"></span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-surface-variant text-xs transition-colors" data-path="card-commercial-debit-8819" href="#">
+<span class="">Commercial Debit •••• 8819</span>
+</a>
+</nav>
+</div>
+<!-- AP2 Settlement Compliance Badge -->
+
+</div>
+<!-- Bottom Link: Demo Controls & Reset -->
+<div class="pt-3 border-t border-[#1E293B]">
+<button class="flex items-center gap-2 text-xs text-slate-400 hover:text-slate-300 transition-colors w-full px-2 py-1.5 rounded-lg hover:bg-surface-variant">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Demo Controls &amp; Reset</span>
+</button>
+</div>
+</aside>
+<!-- 3. MAIN CONTENT AREA (Offset by top 56px and left 220px) -->
+<main class="pt-14 pl-[220px] min-h-screen bg-[#0B0F19]"><div class="flex flex-col w-full p-gutter max-w-7xl mx-auto space-y-space-lg text-on-surface">
+<!-- PAGE HEADER & ACTION TOOLBAR -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col space-y-1"><div class="flex items-center gap-2.5"><h1 class="font-headline-lg text-headline-lg text-slate-100 tracking-tight">Deterministic Authorization &amp; Immutable Ledger</h1></div><p class="font-body-lg text-body-lg text-slate-400">Verify incoming payment mandates against signatures, balance limits, and replay protection before recording ledger mutations.</p></div>
+<!-- Right Header Utilities -->
+
+</div>
+<!-- TOP SECTION: 2-COLUMN SPLIT (50% / 50%) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg"><!-- LEFT CARD: Deterministic Authorization Checklist --><div class="bg-surface-container rounded-xl p-space-lg shadow-sm flex flex-col justify-between border border-[#1E293B]"><div><div class="flex items-center justify-between pb-4 border-b border-[#1E293B]/60"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-xl">verified_user</span><div><h2 class="font-semibold text-slate-100 text-sm">Deterministic Authorization Checklist</h2><p class="text-[11px] text-slate-400">Mandate #PM-3092 • $128.00 USD • Nexus Virtual Visa •••• 4242</p></div></div><span class="inline-flex items-center px-2.5 h-6 rounded text-xs font-medium text-emerald-400 bg-emerald-950/60 whitespace-nowrap">5/5 Checks Passed</span></div><div class="mt-3 bg-surface-container-low rounded-lg p-3 space-y-2.5"><div class="flex items-center justify-between text-xs py-1 px-2 rounded hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span><span class="font-medium text-slate-200">Digital Signature Valid</span></div><span class="text-emerald-400 font-mono text-[11px] font-semibold">Ed25519 Verified</span></div><div class="flex items-center justify-between text-xs py-1 px-2 rounded hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span><span class="font-medium text-slate-200">Checkout Mandate Binding Verified</span></div><span class="text-slate-300 font-mono text-[11px]">Bound to #CHK-8841</span></div><div class="flex items-center justify-between text-xs py-1 px-2 rounded hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span><span class="font-medium text-slate-200">Available Balance Sufficient</span></div><span class="text-emerald-400 font-mono text-[11px] font-semibold">$850.00 ≥ $128.00</span></div><div class="flex items-center justify-between text-xs py-1 px-2 rounded hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span><span class="font-medium text-slate-200">Spending Limit Satisfied</span></div><span class="text-slate-300 font-mono text-[11px]">$128.00 ≤ $500.00 Daily Limit</span></div><div class="flex items-center justify-between text-xs py-1 px-2 rounded hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span><span class="font-medium text-slate-200">Replay Protection / Idempotency Clean</span></div><span class="text-primary font-mono text-[11px]">Key Cached (#TXN-90412)</span></div></div></div><div class="mt-4 pt-3 flex items-center justify-between text-[11px] text-slate-400 bg-surface-container-lowest/60 px-3 py-2 rounded border border-[#1E293B]/40"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-base">lock</span><span class="">Payee: <strong class="text-slate-200 font-medium">TechZone LK</strong> • Mandate Valid</span></div><span class="font-mono text-emerald-400 font-medium">Pre-flight Complete</span></div></div><!-- RIGHT CARD: Idempotency & Replay Defense Controller --><div class="bg-surface-container rounded-xl p-space-lg shadow-sm flex flex-col justify-between border border-[#1E293B]"><div><div class="flex items-center justify-between pb-4 border-b border-[#1E293B]/60"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-xl">sync_lock</span><div><h2 class="font-semibold text-slate-100 text-sm">Idempotency &amp; Replay Defense</h2><p class="text-[11px] text-slate-400">Strict once-and-only-once deterministic execution</p></div></div><span class="inline-flex items-center px-2.5 h-6 rounded text-xs font-medium text-blue-400 bg-blue-950/60 whitespace-nowrap">Active Guard</span></div><p class="text-xs text-slate-400 mt-3 mb-3 leading-relaxed">Duplicate requests are checked using an idempotency key; this demo shows one debit and returns the original result for retries.</p><div class="bg-surface-container-low rounded-lg p-3 space-y-2"><div class="flex items-center justify-between text-xs"><span class="text-slate-400">Idempotency Key Cached:</span><code class="px-2 py-0.5 rounded bg-surface-container-highest font-mono text-[11px] text-primary">idem_7721x_9041</code></div><div class="flex items-center justify-between text-xs"><span class="text-slate-400">Original Transaction:</span><span class="font-mono text-slate-200 text-[11px]">#TXN-90412</span></div><div class="flex items-center justify-between text-xs"><span class="text-slate-400">Execution State:</span><span class="text-emerald-400 font-medium text-xs flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Deduplicated &amp; Protected</span></div></div></div><div class="mt-4 pt-3 border-t border-[#1E293B] flex flex-col space-y-2"><button class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#FF7300] text-white text-xs font-semibold hover:brightness-110 active:scale-[0.99] transition-all shadow-md" id="simulateDuplicateBtn"><span class="material-symbols-outlined text-base">replay</span><span class="">Run Duplicate-Request Test (Replay #PM-3092)</span></button><span class="text-[11px] text-center text-slate-400 leading-normal">Simulates re-sending mandate #PM-3092 with identical key to verify that no secondary debit occurs and original receipt is safely returned.</span></div></div></div>
+<!-- BOTTOM SECTION: Full-Width Card (Immutable Bank Ledger Table FR-12) -->
+<div class="space-y-6">
+<!-- PAYMENT FINANCIAL LEDGER CARD -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-sm border border-[#1E293B] space-y-4">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div><h2 class="font-semibold text-slate-100 text-sm flex items-center gap-2"><span class="material-symbols-outlined text-slate-400 text-base">account_balance_wallet</span>Payment Decisions and Ledger Entries</h2><p class="text-xs text-slate-400 mt-0.5">Authoritative immutable ledger mutations. Replays and duplicate checks never generate ledger mutations.</p></div><div class="relative min-w-[260px]"><span class="material-symbols-outlined absolute left-2.5 top-2 text-slate-400 text-sm">search</span><input class="w-full bg-surface-container-low text-xs text-slate-200 placeholder-slate-400 rounded-lg pl-8 pr-3 py-1.5 focus:outline-none focus:bg-surface-container-high transition-colors" id="ledgerSearch" placeholder="Search ledger mutations..." type="text"></div></div>
+  <div class="overflow-x-auto rounded-lg bg-surface-container-low border border-[#1E293B]">
+    <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
+      <thead>
+        <tr class="bg-surface-container-lowest text-slate-400 font-medium border-b border-[#1E293B]">
+          <th class="py-3 px-4 font-normal">Ledger ID</th>
+          <th class="py-3 px-4 font-normal">Timestamp</th>
+          <th class="py-3 px-4 font-normal">Transaction ID</th>
+          <th class="py-3 px-4 font-normal">Idempotency Key</th>
+          <th class="py-3 px-4 font-normal">Payee</th>
+          <th class="py-3 px-4 font-normal text-right">Debit / Impact</th>
+          <th class="py-3 px-4 font-normal text-right">Balance After</th>
+          <th class="py-3 px-4 font-normal text-center">Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[#1E293B]/40" id="ledgerTableBody">
+        <tr class="ledger-row hover:bg-surface-container-high/50 transition-colors" data-type="settled">
+          <td class="py-3 px-4 font-mono font-medium text-slate-200">#LED-70412</td>
+          <td class="py-3 px-4 text-slate-400 font-mono text-[11px]">Today (14:32 UTC)</td>
+          <td class="py-3 px-4 font-mono text-slate-300">#TXN-90412</td>
+          <td class="py-3 px-4 font-mono text-[11px] text-slate-400">idem_7721x_9041</td>
+          <td class="py-3 px-4 text-slate-200 font-medium">TechZone LK</td>
+          <td class="py-3 px-4 text-right font-mono font-bold text-[#FF7300]">-$128.00 USD</td>
+          <td class="py-3 px-4 text-right font-mono text-slate-200">$722.00 USD</td>
+          <td class="py-3 px-4 text-center"><span class="inline-flex items-center px-2.5 h-6 rounded text-[11px] font-medium text-emerald-400 bg-emerald-950/60 whitespace-nowrap">Approved</span></td>
+        </tr>
+        <tr class="ledger-row hover:bg-surface-container-high/50 transition-colors" data-type="settled">
+          <td class="py-3 px-4 font-mono font-medium text-slate-200">#LED-70390</td>
+          <td class="py-3 px-4 text-slate-400 font-mono text-[11px]">Oct 14</td>
+          <td class="py-3 px-4 font-mono text-slate-300">#TXN-90388</td>
+          <td class="py-3 px-4 font-mono text-[11px] text-slate-400">idem_4410a_8810</td>
+          <td class="py-3 px-4 text-slate-200 font-medium">Keychron Direct</td>
+          <td class="py-3 px-4 text-right font-mono font-bold text-[#FF7300]">-$89.00 USD</td>
+          <td class="py-3 px-4 text-right font-mono text-slate-200">$850.00 USD</td>
+          <td class="py-3 px-4 text-center"><span class="inline-flex items-center px-2.5 h-6 rounded text-[11px] font-medium text-emerald-400 bg-emerald-950/60 whitespace-nowrap">Approved</span></td>
+        </tr>
+        <tr class="ledger-row hover:bg-surface-container-high/50 transition-colors" data-type="declined">
+          <td class="py-3 px-4 font-mono font-medium text-slate-400">#LED-70311</td>
+          <td class="py-3 px-4 text-slate-400 font-mono text-[11px]">Oct 12</td>
+          <td class="py-3 px-4 font-mono text-slate-300">#TXN-90315</td>
+          <td class="py-3 px-4 font-mono text-[11px] text-slate-400">idem_1109c_8792</td>
+          <td class="py-3 px-4 text-slate-200 font-medium">DisplayMart</td>
+          <td class="py-3 px-4 text-right font-mono text-slate-400">$0.00</td>
+          <td class="py-3 px-4 text-right font-mono text-slate-200">$939.00 USD</td>
+          <td class="py-3 px-4 text-center"><span class="inline-flex items-center px-2.5 h-6 rounded text-[11px] font-medium text-red-400 bg-red-950/60 whitespace-nowrap">Declined (Limit)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DEDICATED DUPLICATE REQUEST & RETRY AUDIT LOG -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-sm border border-[#1E293B] space-y-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1 border-b border-[#1E293B]/60"><div><h2 class="font-semibold text-slate-100 text-sm flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-base">sync_problem</span>Duplicate Request &amp; Retry Audit Log</h2><p class="text-xs text-slate-400 mt-0.5">Intercepted replay attempts and idempotent retries. Cached verification results are returned without writing new ledger mutations.</p></div><span class="inline-flex items-center px-2.5 h-6 rounded text-[11px] font-medium text-blue-400 bg-blue-950/60 border border-[#3B82F6]/30 self-start sm:self-auto"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 mr-1.5"></span>Idempotency Cache Validated</span></div><div class="rounded-lg bg-surface-container-low border border-[#1E293B] p-4"><div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"><div class="lg:col-span-4 space-y-1.5"><div class="flex items-center gap-2"><span class="font-mono font-semibold text-xs text-blue-400">Retry request #TXN-90412-R</span><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold tracking-wider bg-[#3B82F6]/15 text-blue-400 border border-[#3B82F6]/30">Replay Attempt</span></div><div class="text-[11px] text-slate-400 font-mono">14:32:18 UTC (3s after original)</div><div class="text-[11px] text-slate-400 font-mono">Original Txn: <span class="text-slate-200 font-semibold">#TXN-90412</span> • Mandate: <span class="text-slate-300">#PM-3092</span></div><div class="text-[11px] text-slate-400 font-mono">Key: <code class="text-primary font-mono">idem_7721x_9041</code></div></div><div class="lg:col-span-5 space-y-2 border-t lg:border-t-0 lg:border-l border-[#1E293B] pt-3 lg:pt-0 lg:pl-5"><div class="text-xs text-slate-200 font-semibold flex items-center gap-1.5"><span class="material-symbols-outlined text-emerald-400 text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>Duplicate ignored — original result returned</div><p class="text-[11px] text-slate-400 leading-relaxed">Resolved deterministically from idempotency cache. Original mandate confirmation receipt returned to client.</p><div class="flex flex-wrap items-center gap-2 pt-0.5"><span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium text-emerald-400 bg-emerald-950/60 border border-emerald-400/30"><span class="w-1 h-1 rounded-full bg-emerald-400 mr-1"></span>No new ledger entry</span><span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium text-blue-400 bg-blue-950/60 border border-[#3B82F6]/30"><span class="w-1 h-1 rounded-full bg-blue-400 mr-1"></span>No second debit</span></div></div><div class="lg:col-span-3 flex flex-col items-start lg:items-end justify-center border-t lg:border-t-0 lg:border-l border-[#1E293B] pt-3 lg:pt-0 lg:pl-5 space-y-1.5"><div class="flex items-center gap-2"><span class="text-[11px] text-slate-400">Additional debit:</span><span class="font-mono font-bold text-xs text-emerald-400">$0.00</span></div><div class="text-[11px] text-slate-400 font-mono">Account balance unchanged: <span class="text-slate-200 font-semibold">$722.00</span></div><span class="inline-flex items-center px-2.5 h-6 rounded text-[11px] font-medium text-blue-400 bg-blue-950/60 border border-[#3B82F6]/30 mt-1">Deduplicated &amp; Protected</span></div></div></div></div>
+
+<!-- Toast Notification for Simulated Replay -->
+<div class="hidden transition-all duration-300 ease-out p-3 rounded-lg bg-surface-container-high border border-[#1E293B] flex items-center justify-between" id="duplicateAlertToast">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-blue-400">verified</span>
+    <div class="flex flex-col">
+      <span class="text-xs font-semibold text-slate-200">Duplicate Execution Suppressed</span>
+      <span class="text-[11px] text-slate-400">Idempotency key <code class="text-primary font-mono">idem_7721x_9041</code> resolved from cache. Balance unaffected ($722.00 USD). Zero additional debit recorded.</span>
+    </div>
+  </div>
+  <button class="text-slate-400 hover:text-slate-200 p-1" onclick="document.getElementById('duplicateAlertToast').classList.add('hidden')">
+    <span class="material-symbols-outlined text-sm">close</span>
+  </button>
+</div>
+</div>
+<script>
+    // Tab filter handling
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const tableRows = document.querySelectorAll('.ledger-row');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => {
+          t.classList.remove('bg-surface-container-high', 'text-white');
+          t.classList.add('text-slate-400');
+        });
+        tab.classList.add('bg-surface-container-high', 'text-white');
+        tab.classList.remove('text-slate-400');
+
+        const filter = tab.getAttribute('data-filter');
+        tableRows.forEach(row => {
+          if (filter === 'all' || row.getAttribute('data-type') === filter) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Real-time search filter
+    const searchInput = document.getElementById('ledgerSearch');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        tableRows.forEach(row => {
+          const text = row.innerText.toLowerCase();
+          row.style.display = text.includes(query) ? '' : 'none';
+        });
+      });
+    }
+
+    // Duplicate replay simulation
+    const simulateBtn = document.getElementById('simulateDuplicateBtn');
+    const toast = document.getElementById('duplicateAlertToast');
+    if (simulateBtn && toast) {
+      simulateBtn.addEventListener('click', () => {
+        simulateBtn.disabled = true;
+        simulateBtn.classList.add('opacity-75');
+        const originalText = simulateBtn.innerHTML;
+        simulateBtn.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">refresh</span> Processing Idempotency Check...';
+
+        setTimeout(() => {
+          toast.classList.remove('hidden');
+          simulateBtn.disabled = false;
+          simulateBtn.classList.remove('opacity-75');
+          simulateBtn.innerHTML = originalText;
+        }, 600);
+      });
+    }
+  </script>
+</div></main>
+
+
+</body></html>

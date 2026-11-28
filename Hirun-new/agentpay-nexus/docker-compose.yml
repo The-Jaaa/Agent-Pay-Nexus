@@ -1,0 +1,54 @@
+# Local / fallback deployment (NFR-07): PostgreSQL + API + web, mirroring the Choreo setup.
+#   docker compose up --build     then open http://localhost:5173
+# Containers run as the same non-root user and read-only filesystem rules Choreo enforces.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: agentpay
+      POSTGRES_USER: agentpay
+      POSTGRES_PASSWORD: agentpay
+    volumes:
+      - agentpay-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentpay"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      APP_ENV: compose
+      DATABASE_URL: postgres://agentpay:agentpay@db:5432/agentpay
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-agentpay-demo-admin}
+      AUDIT_TOKEN: ${AUDIT_TOKEN:-agentpay-demo-auditor}
+      MERCHANT_SIGNING_SECRET: ${MERCHANT_SIGNING_SECRET:-local-merchant-demo-secret}
+      TRUSTED_SURFACE_SIGNING_SECRET: ${TRUSTED_SURFACE_SIGNING_SECRET:-local-trusted-surface-demo-secret}
+      TRUSTED_SURFACE_KEY_ID: ${TRUSTED_SURFACE_KEY_ID:-trusted-surface-demo-key}
+      CORS_ORIGINS: http://localhost:5173
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/readyz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  web:
+    build: ./frontend
+    read_only: true
+    tmpfs: [/tmp]
+    ports: ["5173:8080"]
+    # The image's default config.js points at http://localhost:8000/api with demo tokens.
+    # Mount your own to change it, e.g.:  - ./frontend/public/config.js:/usr/share/nginx/html/config.js:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  agentpay-data:

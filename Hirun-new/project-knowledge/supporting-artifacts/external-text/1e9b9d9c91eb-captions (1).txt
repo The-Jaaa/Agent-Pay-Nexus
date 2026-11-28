@@ -1,0 +1,433 @@
+[0:03] Hi everyone, welcome all for the interim evaluation prep support session. So I'm
+[0:09] gi parah again uh a lecturer from department of information technology. So
+[0:15] in there in in this session I hope to discuss how you can perform well uh in
+[0:22] your entering at your intering evaluation and what are the things you
+[0:25] have to prepare uh for
+[0:29] your intering. Okay.
+[0:33] So let's see what are things we can uh discuss.
+[0:40] Okay. So these are the four objectives for our session. So first to identify
+[0:47] the expected presentation flow and what are the what are the things that
+[0:51] evaluators will look from you and how to demonstrate effectively.
+[0:57] Um then show your contribution clearly and also check what are the things you
+[1:03] need to be check before you walk to the Bible. So
+[1:10] yeah these are the objectives. Okay let's go.
+[1:14] Yeah, so far you already uh completed your proposal evaluation. Then uh the
+[1:21] proposal evaluation will it carried I think uh 5% from your final grade. So
+[1:28] far all of you have uh secured your 5% from your final grade. So now this is
+[1:35] inter evaluation. uh it carried 15% from your final mark.
+[1:44] So yeah, this is kind of a very crucial for your final grade. Therefore, try
+[1:50] your best to do at this interim evaluation. Okay, the very first things.
+[1:57] So if you remember at the very first session the physical sessions we
+[2:02] discussed what are the things we have to do in this software development projects
+[2:07] what are the things you need to do and what are the things what are the process
+[2:12] of evaluations and those things and how the the final marks and what are the
+[2:17] portions each evaluation will carry. So here in the interim or as I told that
+[2:26] session as well. So you have to design your diagrams or design diagrams
+[2:32] especially the UML diagrams and the ER diagrams. You have to finalize them and
+[2:37] you have to check them again whether they are correct because you already
+[2:42] learned from those things from the object oriented analysis module and ER
+[2:49] diagram from your database module. So, so far you already familiar with these
+[2:54] theories and those things. Now you are have time to create them or design these
+[3:00] diagram according to your requirements according to your systems. So, so far
+[3:05] you have to completed you have to complete these use case diagram for the
+[3:09] all the the systems and the er for the all the systems and the class diagram
+[3:14] for the all the all of your systems and activity diagrams and sequence diagrams
+[3:19] you can model through each feature or the each actions that the the users can
+[3:26] perform in your system. So according to your systems the the how many diagrams
+[3:31] you need to add for the is depends will depend. So there are
+[3:36] four diagrams and sequence diagram definitely you need to add for each
+[3:42] feature or some features. So, so these are the design diagrams you need to add
+[3:47] definitely need to add for your interim evaluation report and also it's better
+[3:52] if you can not for the presentation you don't need to add all that diagrams on
+[3:56] the sequence especially the use case diagrams is essential if you can add
+[4:01] them for the your presentation as well but for the report
+[4:07] you definitely need to add all of these diagrams. Uh then the second one is you
+[4:13] need to in this for this uh evaluation in the interim evaluation you need to
+[4:18] complete your UIUX designs especially the screens and also the flow of that
+[4:24] one and you need to in your report you need to add the screenshots and those
+[4:28] things but when you are presenting especially for your individual demo you
+[4:32] have to show the flow using uh the interactive prototype. So that's the
+[4:38] second thing and the third one definitely SRS and the user stories
+[4:43] because in this stage you already completed and you already have a good
+[4:47] idea about the requirements of your systems and
+[4:51] therefore you need to present and include very clear requirements and well
+[4:56] written us stories for your within your reports especially if you have the
+[5:02] SR if definitely you need to have the SRS documentation. So you can attach
+[5:07] this it along with your report. So so you have to attach that as well. Then uh
+[5:15] especially when you so you already learn from software engineering modules.
+[5:22] So many there there are lots of uh there are some process methodologies for the
+[5:27] software development in life cycle. So maybe agile, maybe waterfall, whatever
+[5:33] the software development process or the methodology you are using, you have to
+[5:39] add that one as well for this interval and you have to have a proper
+[5:44] justification for for the reason for why you use this thing, why you use agile
+[5:51] not waterfall or something like that. You have to present even in the
+[5:56] presentation and also in your report as well. you have to give a very good
+[6:00] justification for why you choose it, why it fits for your
+[6:06] system. Then at the as the fifth uh point uh maybe you may not fully develop
+[6:16] the system but maybe you may start at the front end or some according to your
+[6:22] the nature according to the nature of your systems it will differ but maybe
+[6:27] some people started back end first or the some people may start front doesn't
+[6:33] matter but you have maybe you have to show some kind a partial development of
+[6:39] your project and it should be a very you should start it very collaborative
+[6:44] manner because this is a group project. So you have to show the team work as
+[6:50] well and then the technologies definitely if you are developing a
+[6:55] software definitely you need to use different kind of technologies
+[6:59] for the front end back end and for the databases. So
+[7:04] again you have to uh tell the the reason for the choice as well. You need to have
+[7:11] you need to have a good reason for the for selecting those things especially
+[7:16] why you select that stack for your project and also the project management
+[7:23] plan you need to show using the G charts or if you're using a uh project
+[7:29] management tool like Gyra so it's better if you can uh add those links or the
+[7:35] screenshots from the as the evidence for your progress to show your progress
+[7:41] because normally uh in the industrial so normally they use gyra for this project
+[7:46] management. So it is better if you can follow those things as well because
+[7:50] those are the best practices when you are developing a software.
+[7:55] And eighth one because the interim they will allocate mark individually for so
+[8:01] for you. Therefore please show the clear ownership and also the enthalism for
+[8:07] these things because your contributions and what are the things you already
+[8:13] did and what are the things you are going to do. So please clearly present
+[8:18] them to the evaluators otherwise uh they also may not get the idea what you are
+[8:25] what you are planning to do. Okay. So these are the things mainly the
+[8:29] evaluation criteria for the internet evaluation. So definitely you need to
+[8:34] you need to present completed and finalized correct design diagrams and
+[8:39] completed UIUX designs and you have to attach the SRS and the methodology you
+[8:45] are using and the technologies you are using and the project plan and
+[8:50] everything you need to uh present in this interim evaluation at
+[8:57] your interim evaluation. So and partially may you may started the
+[9:02] coding. So you have to show the evidence for that as well. Uh okay. So these are
+[9:08] the eight things eight major evaluation criteria. So you have to uh mainly
+[9:16] focused on. Okay. So these are the evaluators expectations
+[9:26] uh especially the evidence of real progress. So you have to show the
+[9:31] working screens not just uh the mockups or the recording. Some people uh
+[9:37] presenting some kind of a recorded videos. So you can't do that. You have
+[9:41] to show if you are using Figma for the UIUX designs you have to share the Figma
+[9:48] your account and all those screens. And if the if the evaluator asks you to do
+[9:52] some kind of a change, you have to be able to do that change as well.
+[9:57] Therefore, make sure to show the evidence of real progress and show the
+[10:02] working screens not just recorded or the screenshots.
+[10:07] Then the clear design decision. So if you are telling something we are we are
+[10:11] using this one. So you have to tell what are you going to do and how you are
+[10:16] going to do and why you use it. as a example if you for the for the system
+[10:22] just imagine assume like you are using reacts then so you can say what okay I'm
+[10:30] going to implement my front end using reacts
+[10:35] so no yeah like that so if so how we are going to use these yeah I will use these
+[10:42] these things these are the features like that way and then you have to tell why
+[10:46] you are going to use that react what is the reason.
+[10:50] So you have to have a good proper uh reasoning according to your system
+[10:57] according to your project. So the s the reasons may vary according to your
+[11:03] project and the company things and those things. So that will differ but don't
+[11:09] just rely on because company ask us to do that. So don't give like those
+[11:15] answers because it is not good. It will provide a negative impact for your
+[11:22] impression as well because you're just saying we are rely on just because
+[11:25] company ask us to do. Don't uh give like those answers. Give some kind of a uh
+[11:32] reasonable answers. Okay. Then definitely you should demonstrate
+[11:38] the working UI demonstration and uh those things and especially the
+[11:44] individual contribution. Each member need to speak up for themselves and
+[11:49] clearly present own uh features and what are the roles uh and also
+[11:55] who are the users mainly interact with that particular modules.
+[12:01] Likewise, you have to present your own work
+[12:05] very well clearly mention about these things and how the modules uh differ
+[12:10] from each from each member. So yeah, these are the four things
+[12:17] matter most for the evaluator. So yeah
+[12:25] and this is the presentation structure. So in this year for the interim
+[12:30] evaluation we are hoping to give five pres five five minutes for the
+[12:34] presentation and 5 minutes for each member to present their own individual
+[12:41] contribution. Therefore uh
+[12:46] within 5 minutes you have to present your overall project idea and the
+[12:52] methodologies those things and when you got the time for your individual
+[12:58] contribution to showcase your individual contribution you can take your five
+[13:01] minutes for that. So within the group the the main five minutes for the
+[13:07] project idea to present the project idea you
+[13:12] will get 5%. This is for the IT uh degree program. So you're having five
+[13:17] minutes for the presentation for the ITM it may differ.
+[13:23] So please contact if so please contact uh your
+[13:31] department and ask whether the how the time duration for each thing. So for the
+[13:36] presentation 5 minutes so you have to give your in within that 5 minutes you
+[13:41] have to give the project overall idea what is the problem you're going to
+[13:44] address and what is the aim what are the objectives who are the main users
+[13:50] likewise you have to give if there's any existing systems like the system we are
+[13:56] going to develop you have to tell you have to
+[14:01] compare and contrast those systems as well it's better If you can do within
+[14:06] that five minutes uh basically you need to give a very good understand about
+[14:13] your project the reason and all. So why what why this kind of project is needed.
+[14:19] So you have to give that idea to your evaluators. Obviously they will refer
+[14:24] you all the presentation and the reports. Therefore they will have some
+[14:28] kind of idea. But it's better if you can present this project overview as very
+[14:36] clear manner starting from the scratch. So this is
+[14:40] the problem. This is how we going to to solve it and this is the aim. This is
+[14:46] the these are the objectives and these are the main uses. Likewise clearly
+[14:51] present your project and also you need to add your process model especially the
+[14:58] methodology whether it is agile this waterfall or any other things and what
+[15:04] are the technologies you are going to use and the justification for them and
+[15:09] also the use case diagram class diagram er for your system so especially I want
+[15:15] to tell you when you're adding er and the class diagrams those when When
+[15:19] you're adding screenshots, they may be not very clear. Therefore, it's better
+[15:24] if you can add uh the link for those er then use case and the class diagrams.
+[15:30] Then especially in your report when you adding the diagrams and the class
+[15:34] diagrams, please add the working link and especially make sure when you are
+[15:39] adding a link make sure to make it public because otherwise evaluators
+[15:44] can't access that one. So they won't ask access later. So therefore, make sure
+[15:49] when you're adding any kind of a link, make sure to make it public
+[15:54] otherwise they can't access it. Okay. Then the last uh you have to show the
+[16:00] team contribution. So who are the ownerships and what are the modules the
+[16:06] each member will are responsible for and you have to present your
+[16:11] responsibilities then your demonstrations about UI. If you already
+[16:17] uh completed some kind of implementation like front end or the back end then you
+[16:22] have to um show that one as well. Overall what are things you have done so
+[16:27] far you have to present it to the evaluators within your five minutes for
+[16:31] that individual category especially make sure to uh present that
+[16:39] ev present things with evidence. So then uh evaluators will get the idea that you
+[16:45] have did you have done something then they will give you some marks for that.
+[16:52] Okay. Uh yeah let's go for the diagrams that you have to uh add specially you
+[17:00] need definitely you need to add the use case diagram activity diagrams class
+[17:04] diagram sequence diagrams and diagrams. If you are wishing to add another
+[17:09] diagrams uh if you are willing to add them you
+[17:12] can add them but these diagrams are the essential diagrams you need to add for
+[17:17] the report and it's better if you can just show the use case diagrams and
+[17:23] those diagrams in your presentation as well. So the time management is upon
+[17:27] you. So according to the five minutes how you can manage it so you can present
+[17:32] them and also make sure when you are adding those diagrams to wherever
+[17:39] those diagrams the quality should be maintained. So when you are describing
+[17:45] something you are telling this is the this is how the feature will work but
+[17:49] you but in your diagrams it is not the things you the the way you design that
+[17:56] diagrams is not the way not match with the description you already present. So
+[18:02] therefore make sure to add that uh consistency across all the diagrams and
+[18:08] you have to present what you have already what you have already designed
+[18:13] not just telling something and you design something. So there should there
+[18:18] should make sure to uh not add any kind of a contradiction between the diagrams
+[18:24] and things you describe. Especially if the UI you are telling this if you uh
+[18:30] click this button this will navigate to this screen but when you are when you're
+[18:34] showing that interactive prototype using maybe if you are using Figma you can
+[18:39] show the prototypes then when you're showing that it will navigate to some
+[18:45] may many other uh screen so then it will make some kind of complete
+[18:52] therefore don't do that those things and clearly Show the relationships and the
+[18:58] structure within your design diagrams especially if it is a class diagram make
+[19:02] sure to add correct relationships and if you're adding your er di definitely you
+[19:08] need to add diagrams in cardalities everything you have to make sure those
+[19:12] are completed and correct then do not add drafts okay you have to present and
+[19:19] you have to add finalized diagrams and those are should be
+[19:26] readable. Sometimes your screenshots may not readable. Therefore, make sure to
+[19:31] add the link as well. So, and additionally when you're
+[19:37] presenting, make sure to uh make sure to
+[19:43] keep those links and make sure to uh log into the Figma and log to the Lucid
+[19:49] chart. If you're having your use case diagrams in the Luc chart, make sure to
+[19:53] already log into that and present them. If they will ask for the for the that
+[19:58] particular diagram, you may should uh direct to that tab and you have to show
+[20:04] them. Um don't waste time. So therefore be ready be ready to have those links
+[20:12] and be ready to um share anything if they ask. Okay.
+[20:17] uh yeah um in your demonstration especially when
+[20:25] you are presenting your uh individual contribution so you have to show the
+[20:30] working system as I mentioned before not just screenshots
+[20:36] you have to show the working things if you are using Figma as the tool then you
+[20:42] have to share the Figma and you have to show the wire frames and you have to
+[20:48] show the UIUX designs. Then the prototype interactive prototypes.
+[20:54] Likewise, you have to navigate through as a real user, you have to navigate
+[20:58] through the app and you have to describe it. You have to say this is the feature
+[21:02] and this is how it will work and this is the demonstration. And if you are if you
+[21:07] already do some kind of front end or the back end part partial development then
+[21:13] to show that you have to prepare the test data right so if it is just imagine
+[21:19] if it is a user management system so to create the user you have to have the
+[21:24] username and the email those things. So, so when you are presenting you have to
+[21:30] have some kind of a sample data or the test data then you can simply copy and
+[21:34] paste them and show us this is how the process don't take time to think about
+[21:39] okay what is the name what is the uh email I should need to add likewise
+[21:45] don't waste time so you have to be prepared with the tested as well then
+[21:50] when you are showing your features make sure to show the features you
+[21:56] already implemented by yourself or the design by yourself. So,
+[22:03] so you need to clearly make sure that you are showing that the features that
+[22:08] responsible by responsible for you not from others. Uh then please explain
+[22:17] everything very clearly how it works. What happened to the data? How they
+[22:22] fetched and how they what how how what are the what are the uh data stored in
+[22:28] the database and when we when we you need to uh present them where when why
+[22:35] all the things if if the evaluators ask why then you have to give the reason for
+[22:41] that. So therefore definitely you need to have a overall idea about the system.
+[22:47] So you can't just focus on your own module.
+[22:52] You have to have a good idea how these modules connect with each other. What is
+[22:58] the relationship between those things? So therefore you have to have a good
+[23:02] idea about overall system because even though you are not responsible for the
+[23:08] user management system user management module you have to have a good idea what
+[23:13] is happening and in that module because this is a teamwork. Now therefore every
+[23:18] mo even though that module is not responsible but for you you have to have
+[23:23] the idea what is happening in there. Therefore, you have to have a good idea
+[23:28] about the systems and uh maybe sometimes you didn't do any
+[23:35] back end or the implementations. So then you have to clearly uh express your plan
+[23:40] for that as well. Then uh especially when you're speaking
+[23:46] make sure one speaker speak at a times and don't don't keep don't u
+[23:55] don't waste time especially by silence or things if you don't know the answer
+[24:00] you can say you don't know don't waste time getting more time and
+[24:06] make long silence so don't do that because you're having very limited time
+[24:11] and therefore So uh use it very effective manner.
+[24:19] Okay. Again uh you have to show that I'm responsible for this one but make sure
+[24:26] this is a team project or a group project. So the team work should be
+[24:30] visible. The coordination everything need to be visible. So we are assessing
+[24:35] that as evaluators. We are assessing that as well. So who owns which modules
+[24:40] and who can explain the code. So who fix this? Who fixed which issues? So we have
+[24:47] to evaluators need to have very clear feature ownerships and the task
+[24:53] distributions. Then the proof of the collaboration especially the the share
+[24:57] if if it is a lucid chart if it is use case diagram it need to be shared one.
+[25:03] Right? Likewise you have to show the proof of
+[25:08] collaboration as well because this is not just an individual project. This is
+[25:12] a group project. So definitely you need to show your teamwork. Okay.
+[25:18] Yeah. These are the common mistakes when it's come to uh your presentations and
+[25:25] things. Before that again I will tell you the structure of this viva. Again 5
+[25:31] minutes for the overall presentation. It mean you have to give a good idea about
+[25:36] your project the problem and aim objectives. how you going to uh address
+[25:41] that problem? What is the what is the system you are going to do going to
+[25:45] develop? Likewise, you have to give good idea within that five minutes. uh you
+[25:50] have to show the di main diagram for the systems and
+[25:57] project plan those things and each member will have five minutes to present
+[26:02] their own individual contribution to the things and then the evaluators will ask
+[26:09] questions or nearly maybe it's it's depend on the evaluators maybe more than
+[26:15] 15 minutes will take for these Q&A So likewise definitely the question time
+[26:23] will differ according to the evaluator but most of the time they will take
+[26:28] minimum 15 minutes. Okay. Therefore uh make sure to prepare very
+[26:36] well uh get good idea about your own modules and how they connect with each
+[26:44] with another module. So you have to okay then so now let's talk about these
+[26:56] common mistakes to avoid. So, so especially already even me notice lots
+[27:03] of students from your seniors as well they're reading just reading the slides.
+[27:09] So by word so even so you you need to on your camera right so we can see you the
+[27:16] evators can see you they can see your eyes clearly so they can they can see
+[27:22] you are just reading something in your screen therefore don't do that okay when
+[27:28] you're presenting something you have to use your hands even though this is
+[27:32] online one you have to you have to showcase your
+[27:37] presentation skills So when you are explaining something you
+[27:41] have to use your gestures those things and just give very natural way of
+[27:47] presenting okay then you will get some marks and when you are talking about the
+[27:52] system without showing is not you need to avoid some people are talking about
+[27:58] the systems and they're not showing it they are saying this is we can do this
+[28:02] this these things but they are not showing that then it's not good and
+[28:07] especially the unclear the incomplete diagram. So if you are presenting or if
+[28:11] you're attaching some kind of a diagram, it need to be completed and correct and
+[28:16] very need to be clear because uh very need to be not tight and then uh
+[28:24] one person needs to be okay when we ask some questions generally most of the
+[28:31] time we notice one or two person is speaking for the whole teams that's not
+[28:36] a good thing. So if so make sure everyone will talk or everyone will give
+[28:42] answers. So most probably in this interim evaluations uh the evaluators
+[28:48] will ask one by one especially everyone will get the chance to answer for the
+[28:54] questions. But if they ask some kind of a general questions then make sure that
+[28:58] everyone will uh speak for at least one question if they ask because if you feel
+[29:06] like only the one person is if the if they
+[29:10] only one person is speaking then you will think that that person is the one
+[29:14] with everything and others won't get the chance to good to take marks. Therefore,
+[29:21] make sure that not everyone is make sure that everyone needs to speak but not at
+[29:28] the same time. Okay, one person at a time but make sure that
+[29:33] whole group is answering and not prepared test data especially
+[29:39] when you're showing some kind of a back end with using the postman then you have
+[29:44] to think about adding data but when you're not prepared when you're not
+[29:50] having pre pre test data therefore make sure even make sure to add those test
+[29:56] data in your notepad or sampling then you can use them when you need it and
+[30:02] the technology the choices so you have to explain the reason why you use this
+[30:07] no you can't just say we use front end for the reactjs for the front end back
+[30:12] end we nojs and mongodb is the database you can't say like that you need to give
+[30:18] good reasoning for each technology so therefore don't please avoid these
+[30:25] common mistakes and also when your presenting. Make sure to use
+[30:33] make sure to clearly uh express your idea and make sure to uh
+[30:41] if your voice is not much clear. Make sure to uh
+[30:48] increase your volume or something maybe especially when you are not if you are
+[30:55] not a loud speaker then uh definitely you need to increase
+[31:00] your volume and increase your tone otherwise you will get the idea
+[31:08] what you're actually talking because sometimes the connection issue may
+[31:11] happens. Therefore, when you're when you're presenting, talk clearly and also
+[31:19] make sure your tone is some kind of high. Otherwise, uh if you're speaking
+[31:24] very uh how should I say? So, so you need to have a good uh volume
+[31:40] when you are presenting and especially make sure that you are mute not muted
+[31:46] when you are speaking. Therefore, sometimes people sometimes students are
+[31:51] presenting but they are muted. So therefore make sure when you are
+[31:56] presenting make sure to unmute and make sure to own your camera. So even in the
+[32:02] online eticates so you have to use your real names uh when you need to on your
+[32:08] camera you have to mute when you're not speaking sometimes two people sometimes
+[32:13] when other one is presenting other member is not muted. So we can we we
+[32:20] can't u hear that person's presentations clearly
+[32:26] because of that uh some kind of noises will come. Therefore, make sure if
+[32:30] you're not speaking, mute your mic. And also when you log into the session, make
+[32:36] sure that your environment is very quiet and it has very stable internet
+[32:41] otherwise we can't uh
+[32:46] get the clear idea about your things and also when you're sharing the screen make
+[32:53] sure you are ready for the demo. Therefore you have to open your Figma,
+[32:58] you have to go open your lucid chart. If you are showing any kind of
+[33:01] implementation, then you need to already up your services. Those things you need
+[33:07] to do. Okay. So these are the things for the online
+[33:14] when you're joining for the online vivor and especially about your attire it
+[33:18] should be very professional. So you know so far you have participated
+[33:26] lots of viv therefore make sure even though this is online you
+[33:31] have to commit you have to take it very seriously you have to uh think about
+[33:35] your attire it should be very professional very formal
+[33:39] uh damn yeah before join the viva so you have to
+[33:47] uh implement all the core features and they should be runnable and all the
+[33:52] design diagrams should be finalized and consistent and make sure when you are
+[33:57] creating your Figma Figma UIUX Figma screens make sure everyone even though
+[34:04] you are responsible for the particular module if you are using a blue color as
+[34:10] the theme so the next the second member will use theme color as red then there's
+[34:15] no any consistency so don't you don't do those kind of mistakes because if it
+[34:21] is a one systems everyone should follow the same thing right even in your the
+[34:29] font color front size everything should be same because even though you are
+[34:34] doing your job individually but this is a system when you're using
+[34:39] in the real world also when you when we use soft like Facebook or any kind of
+[34:45] Instagram those are soft and it should be consistent. The theme should be
+[34:50] consistent. Therefore, make sure to follow that consistency. And also in
+[34:55] your design diagram should be finalized and they should be uh correct. And
+[35:01] again, you have to give the the justification for your choices and
+[35:07] demo. You need to be prepared with the test data. Then each member need to
+[35:11] present because there are parts. Each member need to present own part. So if
+[35:16] you are responsible for some kind of a module then you have to show that module
+[35:19] things by yourself not from others and the project status you have to show
+[35:26] maybe if you are using a gyra then you have to show that one as well the
+[35:31] project status what are the things you have already completed what are the
+[35:34] things work in progress and what are things you need to do in future
+[35:39] so therefore so before joining the viva make sure to check all of these things
+[35:46] and be ready for the j the environment. Uh
+[35:53] yeah. So yeah, the final advice I can say keep your slide very simple but very
+[36:02] attract very simple but need to be attractive and very clear. So that when
+[36:07] the viewer see those slide they need they need to
+[36:12] have to get that idea clearly without getting any
+[36:18] distractions. Therefore keep the SL simple but need to but you need to cover
+[36:24] all the things like problem aims objective those and uh make sure know
+[36:30] your system well because you are the one developing this system. Therefore you
+[36:34] already gather the requirements. So evaluators
+[36:39] ex expect that you know your system. Therefore you have to you have to
+[36:44] present your system very clearly like you know these things. Therefore be
+[36:48] confidence because you are presenting your systems for the evaluators.
+[36:54] So therefore you know your system. Therefore be confident and clear and
+[37:00] speak everything you have done so far. Don't think oh this is not a big deal
+[37:04] therefore I don't need to mention this. No, it's not like that. If you did
+[37:08] something, you have to tell it. Otherwise, your won't
+[37:13] uh know, won't know that. Therefore, if you did something, just present it.
+[37:18] Okay, I did this part as well. Even though you think it's not a big deal,
+[37:23] it's not a big feature, but you have to show that as well. Therefore uh okay you
+[37:31] can take your five minutes for the individual contribution. Make sure what
+[37:37] are the things you are responsible for. what what is your module and then
+[37:42] present your design diagrams and the UI URX and the prototyping and also if you
+[37:47] already did some kind of implementation those things and clearly state what you
+[37:52] have done what you are going to do things and make sure when they ask
+[37:58] questions don't take unnecessary poses just tell the idea just give the answer
+[38:07] you don't need to hesitate You just tell your answer because they asking the
+[38:12] questions from your module. So you are the one already designed those things.
+[38:16] So you know that therefore if you if you don't get the the question, you can ask
+[38:21] from them again and give the idea. So yeah.
+[38:28] Uh yeah, I think uh that's what you need to
+[38:33] do for the your final or the entering evaluation. So
+[38:42] yeah, by that we came to the end. So I hope uh you got some kind of idea. So
+[38:48] how you going to prep how you need to prepare for the final evalu for the
+[38:53] interim evaluation. So again small if I summarize about this
+[38:59] session so you need to know this is 15% from your final grade will depend on
+[39:05] your inter evaluation you have 5 minutes for the overall
+[39:09] presentation and 5 minutes for each member to present their contri
+[39:14] individual contribution and the Q&A will come after that. So so far you need to
+[39:22] to show your design diagrams uh and the UIUX and also if you
+[39:30] design codings you have to present those things as well. So okay uh be confident
+[39:36] about what you have done. So clearly present what you did so far
+[39:43] and you don't need to be afraid because this is your system. So you're
+[39:47] presenting that to evaluators. So they will ask some questions to clarify what
+[39:52] are the things you describe both things. Make sure don't lie. Uh if you didn't do
+[39:59] that, don't say we did it because they will definitely ask questions. Then if
+[40:03] you show if you couldn't show the expected things then they will
+[40:11] definitely reduce your mark. So show what you have done then they will
+[40:16] evaluate accordingly. So yeah be confident and within these days uh you
+[40:22] have some two or three days of uh try your best then you can get good marks.
+[40:28] So yeah thank you for listening. Uh if you have any questions uh I will uh add
+[40:36] a discussion forum then you can add those question into that. Yeah.
+[40:41] So good luck for the evaluation. So final advice again be confident. Uh
+[40:47] don't hesitate just give your answers and just present your work because
+[40:52] you're the one did those things. So therefore you know the answers therefore
+[40:57] don't be nervous. Just give the answers then it's fine. So yeah good luck for
+[41:05] the evaluation. Thank you very much.

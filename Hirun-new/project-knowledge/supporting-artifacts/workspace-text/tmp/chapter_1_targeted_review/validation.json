@@ -1,0 +1,29 @@
+{
+  "baseline_pages": 89,
+  "review_copy_pages": 89,
+  "chapter_1_pages": 3,
+  "changed_paragraphs": 5,
+  "reviewed_unchanged_paragraphs": 10,
+  "paragraph_indices": [
+    198,
+    199,
+    201,
+    211,
+    212
+  ],
+  "other_docx_parts": "byte-identical",
+  "non_target_paragraph_xml": "canonical XML identical",
+  "formatting_of_changed_paragraphs": "identical after removing text values",
+  "unchanged_rendered_page_count": 84,
+  "changed_rendered_pages": [
+    8,
+    9,
+    11,
+    12,
+    13
+  ],
+  "figure_list_render_note": "Two figure-list pages have identical extracted text and unchanged DOCX XML, with minor pixel differences in the read-only export. Both were visually inspected; only Chapter 1 PDF is delivered.",
+  "original_files_preserved": true,
+  "chapter_2_and_later": "unchanged XML and all 76 rendered pages pixel-identical; not revised in this turn",
+  "approval_status": "Chapter 1 awaiting user review; no Chapter 2 editing authorized"
+}

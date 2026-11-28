@@ -1,0 +1,48 @@
+{
+  "id": "01a0afce-5c81-74f3-a814-9fb59b9da12a",
+  "title": "Add proposal timeline",
+  "created_utc": "2026-09-19T23:19:21+00:00",
+  "updated_utc": "2026-09-19T23:27:29+00:00",
+  "source_kind": "codex",
+  "raw_rollout_available": false,
+  "snapshot_in_progress": false,
+  "files": [
+    "stored-items.jsonl",
+    "transcript.md"
+  ],
+  "counts": {
+    "stored_items": {
+      "userMessage": 10,
+      "agentMessage": 26,
+      "commandExecution": 89,
+      "mcpToolCall": 9,
+      "internal_items_excluded": 113,
+      "webSearch": 3,
+      "imageView": 83,
+      "fileChange": 17
+    }
+  },
+  "redactions": {
+    "private-key": 0,
+    "provider-token": 0,
+    "bearer": 0,
+    "jwt": 0,
+    "access-link": 0,
+    "email": 0,
+    "student-id": 70,
+    "phone": 0,
+    "credential-url": 0
+  },
+  "omissions": {},
+  "messages_by_stream": {
+    "stored-items": 36
+  },
+  "coverage": "Stored item projection only; original rollout missing",
+  "validation_reexport": {
+    "method": "Same captured stored item IDs and same original rollout line numbers/byte cutoff; no later turns selected",
+    "checked_utc": "2026-10-28T21:30:03.749612+00:00",
+    "privacy_redactions_this_pass": {
+      "student-id": 70
+    }
+  }
+}

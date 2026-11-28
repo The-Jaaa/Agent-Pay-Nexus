@@ -1,0 +1,990 @@
+PAGES
+- AgentPay - Nexus Final EER [fJuJman5oCtdK5cVzrd6]
+
+COUNTS user_objects=108 cells=998 vertices=928 edges=68
+
+USER OBJECTS
+-  :: kagMV3HWVPUTDfC1UCpw-1679 :: x=None y=None w=None h=None
+- PARTICIPANT :: kagMV3HWVPUTDfC1UCpw-1680 :: x=100 y=80 w=330 h=214
+- USER :: kagMV3HWVPUTDfC1UCpw-1705 :: x=100 y=430 w=330 h=64
+- MERCHANT :: kagMV3HWVPUTDfC1UCpw-1743 :: x=1900 y=430 w=330 h=94
+- WALLET :: kagMV3HWVPUTDfC1UCpw-1826 :: x=100 y=750 w=330 h=154
+- MOCK_CREDENTIAL :: kagMV3HWVPUTDfC1UCpw-1843 :: x=100 y=1630 w=330 h=214
+- BANK_ACCOUNT :: kagMV3HWVPUTDfC1UCpw-1884 :: x=100 y=1120 w=330 h=274
+- PRODUCT :: kagMV3HWVPUTDfC1UCpw-1917 :: x=1900 y=900 w=330 h=274
+- INVENTORY_RECORD :: kagMV3HWVPUTDfC1UCpw-1954 :: x=2350 y=1370 w=330 h=154
+- SHOPPING_SESSION :: kagMV3HWVPUTDfC1UCpw-1975 :: x=700 y=430 w=330 h=274
+- CHECKOUT :: kagMV3HWVPUTDfC1UCpw-2025 :: x=700 y=1070 w=330 h=274
+- CHECKOUT_ITEM :: kagMV3HWVPUTDfC1UCpw-2062 :: x=1320 y=1370 w=330 h=214
+- MANDATE :: kagMV3HWVPUTDfC1UCpw-2087 :: x=700 y=1930 w=330 h=334
+- CheckoutMandate :: kagMV3HWVPUTDfC1UCpw-2161 :: x=520 y=2570 w=330 h=184
+- PAYMENT_MANDATE :: kagMV3HWVPUTDfC1UCpw-2182 :: x=1050 y=2870 w=330 h=244
+- SIGNATURE :: kagMV3HWVPUTDfC1UCpw-2215 :: x=1500 y=2100 w=330 h=214
+- PAYMENT_TRANSACTION :: kagMV3HWVPUTDfC1UCpw-2240 :: x=1050 y=3540 w=330 h=334
+- LEDGER_ENTRY :: kagMV3HWVPUTDfC1UCpw-2281 :: x=300 y=4230 w=330 h=244
+- ORDER :: kagMV3HWVPUTDfC1UCpw-2340 :: x=1700 y=4230 w=330 h=184
+- RECEIPT :: kagMV3HWVPUTDfC1UCpw-2361 :: x=1050 y=4230 w=330 h=214
+- AUDIT_EVENT :: kagMV3HWVPUTDfC1UCpw-2386 :: x=2450 y=3480 w=330 h=304
+- has user profile :: eer-relation-01 :: x=None y=None w=None h=None
+- has merchant profile :: eer-relation-02 :: x=None y=None w=None h=None
+- starts :: eer-relation-03 :: x=None y=None w=None h=None
+- owns :: eer-relation-04 :: x=None y=None w=None h=None
+- holds :: eer-relation-05 :: x=None y=None w=None h=None
+- catalogues :: eer-relation-06 :: x=None y=None w=None h=None
+- has inventory :: eer-relation-07 :: x=None y=None w=None h=None
+- produces :: eer-relation-08 :: x=None y=None w=None h=None
+- issues :: eer-relation-09 :: x=None y=None w=None h=None
+- contains :: eer-relation-10 :: x=None y=None w=None h=None
+- appears in :: eer-relation-11 :: x=None y=None w=None h=None
+- records :: eer-relation-12 :: x=None y=None w=None h=None
+- issues :: eer-relation-13 :: x=None y=None w=None h=None
+- has :: eer-relation-14 :: x=None y=None w=None h=None
+- has checkout details :: eer-relation-15 :: x=None y=None w=None h=None
+- has payment details :: eer-relation-16 :: x=None y=None w=None h=None
+- is bound by :: eer-relation-17 :: x=None y=None w=None h=None
+- uses merchant signature :: eer-relation-18 :: x=None y=None w=None h=None
+- authorizes :: eer-relation-19 :: x=None y=None w=None h=None
+- stores :: eer-relation-20 :: x=None y=None w=None h=None
+- backs :: eer-relation-21 :: x=None y=None w=None h=None
+- creates :: eer-relation-22 :: x=None y=None w=None h=None
+- selected for :: eer-relation-23 :: x=None y=None w=None h=None
+- authorizes :: eer-relation-24 :: x=None y=None w=None h=None
+- funds :: eer-relation-25 :: x=None y=None w=None h=None
+- receives result :: eer-relation-26 :: x=None y=None w=None h=None
+- records :: eer-relation-27 :: x=None y=None w=None h=None
+- creates :: eer-relation-28 :: x=None y=None w=None h=None
+- returns :: eer-relation-29 :: x=None y=None w=None h=None
+- fulfilled as :: eer-relation-30 :: x=None y=None w=None h=None
+- determines :: eer-relation-31 :: x=None y=None w=None h=None
+- traced by :: eer-relation-32 :: x=None y=None w=None h=None
+- acts in :: eer-relation-33 :: x=None y=None w=None h=None
+- emits :: eer-relation-34 :: x=None y=None w=None h=None
+- VERIFIABLE_CREDENTIAL :: ext-VC :: x=-480 y=80 w=330 h=274
+- APPROVAL_REQUEST :: ext-APPROVAL :: x=-480 y=690 w=330 h=274
+- INTENT_MANDATE :: ext-INTENT :: x=-480 y=1950 w=330 h=184
+- SPENDING_CONSTRAINT :: ext-SPEND :: x=-900 y=1950 w=330 h=184
+- EVIDENCE_CHAIN :: ext-EVID :: x=-480 y=2350 w=330 h=214
+- CHAT_MESSAGE :: ext-CHAT :: x=400 y=-380 w=330 h=244
+- AGENT_INTERACTION :: ext-AGINT :: x=1300 y=-600 w=330 h=334
+- SERVICE_AGENT :: ext-AGENT :: x=1300 y=-100 w=330 h=154
+- PRODUCT_CATEGORY :: ext-CAT :: x=2400 y=500 w=330 h=154
+- PRODUCT_CATEGORY_MAP :: ext-CATMAP :: x=2400 y=880 w=330 h=94
+- INVENTORY_RESERVATION :: ext-RES :: x=1320 y=1700 w=330 h=244
+- SIGNING_KEY :: ext-KEY :: x=2000 y=2070 w=330 h=274
+- CONTROL_CHECK :: ext-CHECK :: x=1900 y=2410 w=330 h=244
+- MANDATE_CHECK :: ext-MCHECK :: x=1500 y=2800 w=330 h=184
+- AUTHORIZATION_CHECK :: ext-ACHECK :: x=2300 y=2800 w=330 h=154
+- TXN_STATE_HISTORY :: ext-TXNHIST :: x=1500 y=3090 w=330 h=214
+- d :: ext-SPEC_P :: x=520 y=312 w=36 h=36
+- d :: ext-SPEC_M :: x=560 y=2090 w=36 h=36
+- d :: ext-SPEC_C :: x=2047 y=2705 w=36 h=36
+- role :: eer-ext-rel-01 :: x=None y=None w=None h=None
+- ⊂ :: eer-ext-rel-02 :: x=None y=None w=None h=None
+- ⊂ :: eer-ext-rel-03 :: x=None y=None w=None h=None
+- ⊂ :: eer-ext-rel-04 :: x=None y=None w=None h=None
+- mandate_type :: eer-ext-rel-05 :: x=None y=None w=None h=None
+- ⊂ :: eer-ext-rel-06 :: x=None y=None w=None h=None
+- ⊂ :: eer-ext-rel-07 :: x=None y=None w=None h=None
+- ⊂ :: eer-ext-rel-08 :: x=None y=None w=None h=None
+-  :: eer-ext-rel-09 :: x=None y=None w=None h=None
+- ⊂ :: eer-ext-rel-10 :: x=None y=None w=None h=None
+- ⊂ :: eer-ext-rel-11 :: x=None y=None w=None h=None
+- holds :: eer-ext-rel-12 :: x=None y=None w=None h=None
+- owns key :: eer-ext-rel-13 :: x=None y=None w=None h=None
+- signs with (key_ref) :: eer-ext-rel-14 :: x=None y=None w=None h=None
+- initiates (caller) :: eer-ext-rel-15 :: x=None y=None w=None h=None
+- receives (callee) :: eer-ext-rel-16 :: x=None y=None w=None h=None
+- involves :: eer-ext-rel-17 :: x=None y=None w=None h=None
+- exchanges :: eer-ext-rel-18 :: x=None y=None w=None h=None
+- reserves stock :: eer-ext-rel-19 :: x=None y=None w=None h=None
+- held against :: eer-ext-rel-20 :: x=None y=None w=None h=None
+- parent of :: eer-ext-rel-21 :: x=None y=None w=None h=None
+- classifies :: eer-ext-rel-22 :: x=None y=None w=None h=None
+- listed in :: eer-ext-rel-23 :: x=None y=None w=None h=None
+- presents :: eer-ext-rel-24 :: x=None y=None w=None h=None
+- requires approval :: eer-ext-rel-25 :: x=None y=None w=None h=None
+- delegate of :: eer-ext-rel-26 :: x=None y=None w=None h=None
+- constrained by :: eer-ext-rel-27 :: x=None y=None w=None h=None
+- justifies :: eer-ext-rel-28 :: x=None y=None w=None h=None
+- evidences :: eer-ext-rel-29 :: x=None y=None w=None h=None
+- evidences :: eer-ext-rel-30 :: x=None y=None w=None h=None
+- verifies :: eer-ext-rel-31 :: x=None y=None w=None h=None
+- is checked by :: eer-ext-rel-32 :: x=None y=None w=None h=None
+- is checked by :: eer-ext-rel-33 :: x=None y=None w=None h=None
+- moves through :: eer-ext-rel-34 :: x=None y=None w=None h=None
+
+EDGES
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=kagMV3HWVPUTDfC1UCpw-1705 label='has user profile' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=kagMV3HWVPUTDfC1UCpw-1743 label='has merchant profile' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1705 target=kagMV3HWVPUTDfC1UCpw-1975 label='starts' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1705 target=kagMV3HWVPUTDfC1UCpw-1826 label='owns' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1705 target=kagMV3HWVPUTDfC1UCpw-1884 label='holds' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1743 target=kagMV3HWVPUTDfC1UCpw-1917 label='catalogues' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1917 target=kagMV3HWVPUTDfC1UCpw-1954 label='has inventory' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERmandOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1975 target=kagMV3HWVPUTDfC1UCpw-2025 label='produces' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1743 target=kagMV3HWVPUTDfC1UCpw-2025 label='issues' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2025 target=kagMV3HWVPUTDfC1UCpw-2062 label='contains' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERoneToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1917 target=kagMV3HWVPUTDfC1UCpw-2062 label='appears in' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1975 target=kagMV3HWVPUTDfC1UCpw-2087 label='records' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=kagMV3HWVPUTDfC1UCpw-2087 label='issues' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2087 target=kagMV3HWVPUTDfC1UCpw-2215 label='has' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERoneToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2087 target=kagMV3HWVPUTDfC1UCpw-2161 label='has checkout details' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2087 target=kagMV3HWVPUTDfC1UCpw-2182 label='has payment details' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2025 target=kagMV3HWVPUTDfC1UCpw-2161 label='is bound by' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2161 target=kagMV3HWVPUTDfC1UCpw-2215 label='uses merchant signature' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERmandOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2161 target=kagMV3HWVPUTDfC1UCpw-2182 label='authorizes' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1826 target=kagMV3HWVPUTDfC1UCpw-1843 label='stores' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1884 target=kagMV3HWVPUTDfC1UCpw-1843 label='backs' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1826 target=kagMV3HWVPUTDfC1UCpw-2182 label='creates' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1843 target=kagMV3HWVPUTDfC1UCpw-2182 label='selected for' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2182 target=kagMV3HWVPUTDfC1UCpw-2240 label='authorizes' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1884 target=kagMV3HWVPUTDfC1UCpw-2240 label='funds' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1743 target=kagMV3HWVPUTDfC1UCpw-2240 label='receives result' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1884 target=kagMV3HWVPUTDfC1UCpw-2281 label='records' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2240 target=kagMV3HWVPUTDfC1UCpw-2281 label='creates' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2240 target=kagMV3HWVPUTDfC1UCpw-2361 label='returns' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2025 target=kagMV3HWVPUTDfC1UCpw-2340 label='fulfilled as' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2240 target=kagMV3HWVPUTDfC1UCpw-2340 label='determines' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1975 target=kagMV3HWVPUTDfC1UCpw-2386 label='traced by' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=kagMV3HWVPUTDfC1UCpw-2386 label='acts in' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2240 target=kagMV3HWVPUTDfC1UCpw-2386 label='emits' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=ext-SPEC_P label='role' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;'
+- id=None source=ext-SPEC_P target=kagMV3HWVPUTDfC1UCpw-1705 label='⊂' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;'
+- id=None source=ext-SPEC_P target=kagMV3HWVPUTDfC1UCpw-1743 label='⊂' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;'
+- id=None source=ext-SPEC_P target=ext-AGENT label='⊂' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2087 target=ext-SPEC_M label='mandate_type' value='' style='shape=link;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0;exitY=0.533;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;'
+- id=None source=ext-SPEC_M target=ext-INTENT label='⊂' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.859;entryDx=0;entryDy=0;'
+- id=None source=ext-SPEC_M target=kagMV3HWVPUTDfC1UCpw-2161 label='⊂' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;dashed=1;exitX=0.85;exitY=0.85;exitDx=0;exitDy=0;entryX=0.21;entryY=0;entryDx=0;entryDy=0;'
+- id=None source=ext-SPEC_M target=kagMV3HWVPUTDfC1UCpw-2182 label='⊂' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;dashed=1;exitX=0.15;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.246;entryDx=0;entryDy=0;'
+- id=None source=ext-CHECK target=ext-SPEC_C label='' value='' style='shape=link;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;'
+- id=None source=ext-SPEC_C target=ext-MCHECK label='⊂' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;'
+- id=None source=ext-SPEC_C target=ext-ACHECK label='⊂' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=ext-VC label='holds' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0;exitY=0.64;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1680 target=ext-KEY label='owns key' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.6;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;'
+- id=None source=ext-KEY target=kagMV3HWVPUTDfC1UCpw-2215 label='signs with (key_ref)' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;'
+- id=None source=ext-AGENT target=ext-AGINT label='initiates (caller)' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;'
+- id=None source=ext-AGENT target=ext-AGINT label='receives (callee)' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1975 target=ext-AGINT label='involves' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.9;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1975 target=ext-CHAT label='exchanges' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2062 target=ext-RES label='reserves stock' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1954 target=ext-RES label='held against' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;'
+- id=None source=ext-CAT target=ext-CAT label='parent of' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;'
+- id=None source=ext-CAT target=ext-CATMAP label='classifies' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1917 target=ext-CATMAP label='listed in' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=1;exitY=0.1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-1826 target=ext-APPROVAL label='presents' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2087 target=ext-APPROVAL label='requires approval' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0;exitY=0.9;exitDx=0;exitDy=0;entryX=1;entryY=0.9;entryDx=0;entryDy=0;'
+- id=None source=ext-AGENT target=ext-INTENT label='delegate of' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.36;entryDx=0;entryDy=0;'
+- id=None source=ext-INTENT target=ext-SPEND label='constrained by' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;'
+- id=None source=ext-INTENT target=ext-EVID label='justifies' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2161 target=ext-EVID label='evidences' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2182 target=ext-EVID label='evidences' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToOne;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0;exitY=0.533;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2215 target=ext-MCHECK label='verifies' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.24;entryY=0;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2087 target=ext-MCHECK label='is checked by' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.95;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.217;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2240 target=ext-ACHECK label='is checked by' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;'
+- id=None source=kagMV3HWVPUTDfC1UCpw-2240 target=ext-TXNHIST label='moves through' value='' style='edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startSize=12;endArrow=ERzeroToMany;endSize=12;strokeColor=#1c5fa8;strokeWidth=1;fontColor=#1c5fa8;fontSize=13;fontFamily=Arial;labelBackgroundColor=#ffffff;exitX=0.9;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;'
+
+ENTITY ATTRIBUTE ROWS
+- 
+- PARTICIPANT
+  * uuid | participant_id | PK
+  * string | display_name
+  * string | role
+  * string | oidc_subject | UQ
+  * string | status
+  * timestamp | created_at
+- USER
+  * uuid | participant_id | PK,FK
+- MERCHANT
+  * uuid | participant_id | PK,FK
+  * string | merchant_name
+- WALLET
+  * uuid | wallet_id | PK
+  * uuid | user_id | FK
+  * string | status
+  * timestamp | created_at
+- MOCK_CREDENTIAL
+  * uuid | credential_id | PK
+  * uuid | wallet_id | FK
+  * uuid | account_id | FK
+  * string | credential_type
+  * string | credential_ref | UQ
+  * string | status
+- BANK_ACCOUNT
+  * uuid | account_id | PK
+  * uuid | user_id | FK
+  * string | account_no | UQ
+  * decimal | balance
+  * decimal | daily_limit
+  * decimal | per_txn_limit
+  * string | currency
+  * string | status
+- PRODUCT
+  * uuid | product_id | PK
+  * uuid | merchant_id | FK
+  * string | sku | UQ
+  * string | name
+  * string | description
+  * decimal | unit_price
+  * string | currency
+  * boolean | active
+- INVENTORY_RECORD
+  * uuid | product_id | PK,FK
+  * int | quantity_on_hand
+  * int | quantity_reserved
+  * timestamp | updated_at
+- SHOPPING_SESSION
+  * uuid | session_id | PK
+  * uuid | user_id | FK
+  * string | trace_id | UQ
+  * text | original_intent
+  * jsonb | constraints
+  * timestamp | started_at
+  * timestamp | ended_at
+  * string | status
+- CHECKOUT
+  * uuid | checkout_id | PK
+  * uuid | session_id | FK
+  * uuid | merchant_id | FK
+  * decimal | total_amount
+  * string | currency
+  * string | status
+  * timestamp | created_at
+  * timestamp | expires_at
+- CHECKOUT_ITEM
+  * uuid | checkout_id | PK,FK
+  * int | line_no | PK
+  * uuid | product_id | FK
+  * int | quantity
+  * decimal | unit_price_snapshot
+  * decimal | line_total | DERIVED
+- MANDATE
+  * uuid | mandate_id | PK
+  * uuid | session_id | FK
+  * uuid | issuer_id | FK
+  * string | schema_version
+  * string | mandate_type
+  * jsonb | payload
+  * string | payload_hash
+  * timestamp | issued_at
+  * timestamp | expires_at
+  * string | status
+- CheckoutMandate
+  * uuid | mandate_id | PK,FK
+  * uuid | checkout_id | FK,UQ
+  * string | checkout_hash
+  * uuid | merchant_signature_id | FK
+  * timestamp | user_approved_at
+- PAYMENT_MANDATE
+  * uuid | mandate_id | PK,FK
+  * uuid | checkout_mandate_id | FK,UQ
+  * uuid | wallet_id | FK
+  * uuid | credential_id | FK
+  * decimal | amount
+  * string | currency
+  * timestamp | approved_at
+- SIGNATURE
+  * uuid | signature_id | PK
+  * uuid | mandate_id | FK
+  * string | key_ref
+  * string | algorithm
+  * string | signature_value
+  * timestamp | signed_at
+- PAYMENT_TRANSACTION
+  * uuid | txn_id | PK
+  * uuid | payment_mandate_id | FK,UQ
+  * uuid | account_id | FK
+  * uuid | merchant_id | FK
+  * string | idempotency_key | UQ
+  * decimal | amount
+  * string | currency
+  * string | status
+  * string | decision_reason
+  * timestamp | decided_at
+- LEDGER_ENTRY
+  * uuid | entry_id | PK
+  * uuid | account_id | FK
+  * uuid | txn_id | FK,UQ
+  * decimal | amount
+  * decimal | balance_after
+  * string | entry_type
+  * timestamp | created_at
+- ORDER
+  * uuid | order_id | PK
+  * uuid | checkout_id | FK,UQ
+  * uuid | txn_id | FK,UQ
+  * string | status
+  * timestamp | completed_at
+- RECEIPT
+  * uuid | receipt_id | PK
+  * uuid | txn_id | FK,UQ
+  * string | receipt_no | UQ
+  * decimal | total_amount
+  * timestamp | issued_at
+  * jsonb | receipt_document
+- AUDIT_EVENT
+  * uuid | event_id | PK
+  * string | trace_id
+  * uuid | transaction_id | FK
+  * uuid | session_id | FK
+  * uuid | actor_id | FK
+  * string | action
+  * timestamp | occurred_at
+  * string | outcome
+  * jsonb | details
+- VERIFIABLE_CREDENTIAL
+  * uuid | vc_id | PK
+  * uuid | subject_id | FK
+  * string | issuer_ref
+  * string | vc_type
+  * jsonb | credential_doc
+  * string | status
+  * timestamp | issued_at
+  * timestamp | expires_at
+- APPROVAL_REQUEST
+  * uuid | approval_id | PK
+  * uuid | mandate_id | FK
+  * uuid | wallet_id | FK
+  * string | channel
+  * jsonb | presented_summary
+  * string | status
+  * timestamp | requested_at
+  * timestamp | decided_at
+- INTENT_MANDATE
+  * uuid | mandate_id | PK,FK
+  * uuid | delegated_agent_id | FK
+  * string | interaction_mode
+  * text | intent_text
+  * boolean | requires_user_confirm
+- SPENDING_CONSTRAINT
+  * uuid | mandate_id | PK,FK
+  * int | constraint_no | PK
+  * string | constraint_type
+  * string | constraint_value
+  * string | currency
+- EVIDENCE_CHAIN
+  * uuid | chain_id | PK
+  * uuid | intent_mandate_id | FK
+  * uuid | checkout_mandate_id | FK,UQ
+  * uuid | payment_mandate_id | FK,UQ
+  * string | chain_status
+  * timestamp | verified_at
+- CHAT_MESSAGE
+  * uuid | message_id | PK
+  * uuid | session_id | FK
+  * string | sender_type
+  * string | message_type
+  * text | content
+  * int | seq_no
+  * timestamp | created_at
+- AGENT_INTERACTION
+  * uuid | interaction_id | PK
+  * uuid | session_id | FK
+  * string | trace_id
+  * uuid | caller_agent_id | FK
+  * uuid | callee_agent_id | FK
+  * string | protocol
+  * string | operation
+  * string | status
+  * int | latency_ms
+  * timestamp | occurred_at
+- SERVICE_AGENT
+  * uuid | participant_id | PK,FK
+  * string | agent_type
+  * string | a2a_card_url
+  * string | oidc_client_id | UQ
+- PRODUCT_CATEGORY
+  * uuid | category_id | PK
+  * uuid | parent_category_id | FK
+  * string | name
+  * string | description
+- PRODUCT_CATEGORY_MAP
+  * uuid | product_id | PK,FK
+  * uuid | category_id | PK,FK
+- INVENTORY_RESERVATION
+  * uuid | checkout_id | PK,FK
+  * int | line_no | PK,FK
+  * uuid | product_id | FK
+  * int | quantity
+  * string | status
+  * timestamp | reserved_at
+  * timestamp | expires_at
+- SIGNING_KEY
+  * uuid | key_id | PK
+  * uuid | owner_id | FK
+  * string | key_ref | UQ
+  * string | algorithm
+  * text | public_key
+  * string | status
+  * timestamp | valid_from
+  * timestamp | valid_to
+- CONTROL_CHECK
+  * uuid | check_id | PK
+  * string | check_domain
+  * string | check_type
+  * string | result
+  * string | failure_code
+  * string | trace_id
+  * timestamp | checked_at
+- MANDATE_CHECK
+  * uuid | check_id | PK,FK
+  * uuid | mandate_id | FK
+  * uuid | signature_id | FK
+  * string | expected_hash
+  * string | computed_hash
+- AUTHORIZATION_CHECK
+  * uuid | check_id | PK,FK
+  * uuid | txn_id | FK
+  * decimal | observed_value
+  * decimal | limit_value
+- TXN_STATE_HISTORY
+  * uuid | history_id | PK
+  * uuid | txn_id | FK
+  * string | from_status
+  * string | to_status
+  * string | reason
+  * timestamp | changed_at
+- d
+- d
+- d
+
+ALL NONEMPTY VALUES
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-1 :: participant_id
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-2 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-2 :: display_name
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-3 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-3 :: role
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-4 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-4 :: oidc_subject
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-4-key parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-4 :: UQ
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-5 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-5 :: status
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-6 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-1680-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-1680-row-6 :: created_at
+- eer-kagMV3HWVPUTDfC1UCpw-1705-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-1705-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1705-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-1705-row-1 :: participant_id
+- eer-kagMV3HWVPUTDfC1UCpw-1705-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-1705-row-1 :: PK,FK
+- eer-kagMV3HWVPUTDfC1UCpw-1743-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-1743-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1743-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-1743-row-1 :: participant_id
+- eer-kagMV3HWVPUTDfC1UCpw-1743-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-1743-row-1 :: PK,FK
+- eer-kagMV3HWVPUTDfC1UCpw-1743-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-1743-row-2 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1743-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-1743-row-2 :: merchant_name
+- eer-kagMV3HWVPUTDfC1UCpw-1826-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-1826-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1826-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-1826-row-1 :: wallet_id
+- eer-kagMV3HWVPUTDfC1UCpw-1826-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-1826-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-1826-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-1826-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1826-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-1826-row-2 :: user_id
+- eer-kagMV3HWVPUTDfC1UCpw-1826-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-1826-row-2 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-1826-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-1826-row-3 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1826-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-1826-row-3 :: status
+- eer-kagMV3HWVPUTDfC1UCpw-1826-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-1826-row-4 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-1826-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-1826-row-4 :: created_at
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-1 :: credential_id
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-2 :: wallet_id
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-2 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-3 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-3 :: account_id
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-3 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-4 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-4 :: credential_type
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-5 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-5 :: credential_ref
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-5-key parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-5 :: UQ
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-6 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1843-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-1843-row-6 :: status
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-1 :: account_id
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-2 :: user_id
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-2 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-3 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-3 :: account_no
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-3 :: UQ
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-4 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-4 :: balance
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-5 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-5 :: daily_limit
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-6 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-6 :: per_txn_limit
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-7-type parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-7 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-7-name parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-7 :: currency
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-8-type parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-8 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1884-row-8-name parent=eer-kagMV3HWVPUTDfC1UCpw-1884-row-8 :: status
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-1 :: product_id
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-2 :: merchant_id
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-2 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-3 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-3 :: sku
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-3 :: UQ
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-4 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-4 :: name
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-5 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-5 :: description
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-6 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-6 :: unit_price
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-7-type parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-7 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-7-name parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-7 :: currency
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-8-type parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-8 :: boolean
+- eer-kagMV3HWVPUTDfC1UCpw-1917-row-8-name parent=eer-kagMV3HWVPUTDfC1UCpw-1917-row-8 :: active
+- eer-kagMV3HWVPUTDfC1UCpw-1954-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-1954-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1954-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-1954-row-1 :: product_id
+- eer-kagMV3HWVPUTDfC1UCpw-1954-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-1954-row-1 :: PK,FK
+- eer-kagMV3HWVPUTDfC1UCpw-1954-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-1954-row-2 :: int
+- eer-kagMV3HWVPUTDfC1UCpw-1954-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-1954-row-2 :: quantity_on_hand
+- eer-kagMV3HWVPUTDfC1UCpw-1954-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-1954-row-3 :: int
+- eer-kagMV3HWVPUTDfC1UCpw-1954-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-1954-row-3 :: quantity_reserved
+- eer-kagMV3HWVPUTDfC1UCpw-1954-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-1954-row-4 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-1954-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-1954-row-4 :: updated_at
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-1 :: session_id
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-2 :: user_id
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-2 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-3 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-3 :: trace_id
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-3 :: UQ
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-4 :: text
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-4 :: original_intent
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-5 :: jsonb
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-5 :: constraints
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-6 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-6 :: started_at
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-7-type parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-7 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-7-name parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-7 :: ended_at
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-8-type parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-8 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-1975-row-8-name parent=eer-kagMV3HWVPUTDfC1UCpw-1975-row-8 :: status
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-1 :: checkout_id
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-2 :: session_id
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-2 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-3 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-3 :: merchant_id
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-3 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-4 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-4 :: total_amount
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-5 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-5 :: currency
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-6 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-6 :: status
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-7-type parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-7 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-7-name parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-7 :: created_at
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-8-type parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-8 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2025-row-8-name parent=eer-kagMV3HWVPUTDfC1UCpw-2025-row-8 :: expires_at
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-1 :: checkout_id
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-1 :: PK,FK
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-2 :: int
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-2 :: line_no
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-2 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-3 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-3 :: product_id
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-3 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-4 :: int
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-4 :: quantity
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-5 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-5 :: unit_price_snapshot
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-6 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-6 :: line_total
+- eer-kagMV3HWVPUTDfC1UCpw-2062-row-6-key parent=eer-kagMV3HWVPUTDfC1UCpw-2062-row-6 :: DERIVED
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-1 :: mandate_id
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-2 :: session_id
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-2 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-3 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-3 :: issuer_id
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-3 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-4 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-4 :: schema_version
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-5 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-5 :: mandate_type
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-6 :: jsonb
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-6 :: payload
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-7-type parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-7 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-7-name parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-7 :: payload_hash
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-8-type parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-8 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-8-name parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-8 :: issued_at
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-9-type parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-9 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-9-name parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-9 :: expires_at
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-10-type parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-10 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2087-row-10-name parent=eer-kagMV3HWVPUTDfC1UCpw-2087-row-10 :: status
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-1 :: mandate_id
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-1 :: PK,FK
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-2 :: checkout_id
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-2 :: FK,UQ
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-3 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-3 :: checkout_hash
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-4 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-4 :: merchant_signature_id
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-4-key parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-4 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-5 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2161-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-2161-row-5 :: user_approved_at
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-1 :: mandate_id
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-1 :: PK,FK
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-2 :: checkout_mandate_id
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-2 :: FK,UQ
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-3 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-3 :: wallet_id
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-3 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-4 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-4 :: credential_id
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-4-key parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-4 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-5 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-5 :: amount
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-6 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-6 :: currency
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-7-type parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-7 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2182-row-7-name parent=eer-kagMV3HWVPUTDfC1UCpw-2182-row-7 :: approved_at
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-1 :: signature_id
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-2 :: mandate_id
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-2 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-3 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-3 :: key_ref
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-4 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-4 :: algorithm
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-5 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-5 :: signature_value
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-6 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2215-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-2215-row-6 :: signed_at
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-1 :: txn_id
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-2 :: payment_mandate_id
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-2 :: FK,UQ
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-3 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-3 :: account_id
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-3 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-4 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-4 :: merchant_id
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-4-key parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-4 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-5 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-5 :: idempotency_key
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-5-key parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-5 :: UQ
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-6 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-6 :: amount
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-7-type parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-7 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-7-name parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-7 :: currency
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-8-type parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-8 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-8-name parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-8 :: status
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-9-type parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-9 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-9-name parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-9 :: decision_reason
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-10-type parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-10 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2240-row-10-name parent=eer-kagMV3HWVPUTDfC1UCpw-2240-row-10 :: decided_at
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-1 :: entry_id
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-2 :: account_id
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-2 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-3 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-3 :: txn_id
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-3 :: FK,UQ
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-4 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-4 :: amount
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-5 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-5 :: balance_after
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-6 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-6 :: entry_type
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-7-type parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-7 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2281-row-7-name parent=eer-kagMV3HWVPUTDfC1UCpw-2281-row-7 :: created_at
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-1 :: order_id
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-2 :: checkout_id
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-2 :: FK,UQ
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-3 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-3 :: txn_id
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-3 :: FK,UQ
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-4 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-4 :: status
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-5 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2340-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-2340-row-5 :: completed_at
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-1 :: receipt_id
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-2 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-2 :: txn_id
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-2-key parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-2 :: FK,UQ
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-3 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-3 :: receipt_no
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-3 :: UQ
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-4 :: decimal
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-4 :: total_amount
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-5 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-5 :: issued_at
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-6 :: jsonb
+- eer-kagMV3HWVPUTDfC1UCpw-2361-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-2361-row-6 :: receipt_document
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-1-type parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-1 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-1-name parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-1 :: event_id
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-1-key parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-1 :: PK
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-2-type parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-2 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-2-name parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-2 :: trace_id
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-3-type parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-3 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-3-name parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-3 :: transaction_id
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-3-key parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-3 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-4-type parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-4 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-4-name parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-4 :: session_id
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-4-key parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-4 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-5-type parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-5 :: uuid
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-5-name parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-5 :: actor_id
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-5-key parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-5 :: FK
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-6-type parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-6 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-6-name parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-6 :: action
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-7-type parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-7 :: timestamp
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-7-name parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-7 :: occurred_at
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-8-type parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-8 :: string
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-8-name parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-8 :: outcome
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-9-type parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-9 :: jsonb
+- eer-kagMV3HWVPUTDfC1UCpw-2386-row-9-name parent=eer-kagMV3HWVPUTDfC1UCpw-2386-row-9 :: details
+- ext-VC-row-1-type parent=ext-VC-row-1 :: uuid
+- ext-VC-row-1-name parent=ext-VC-row-1 :: vc_id
+- ext-VC-row-1-key parent=ext-VC-row-1 :: PK
+- ext-VC-row-2-type parent=ext-VC-row-2 :: uuid
+- ext-VC-row-2-name parent=ext-VC-row-2 :: subject_id
+- ext-VC-row-2-key parent=ext-VC-row-2 :: FK
+- ext-VC-row-3-type parent=ext-VC-row-3 :: string
+- ext-VC-row-3-name parent=ext-VC-row-3 :: issuer_ref
+- ext-VC-row-4-type parent=ext-VC-row-4 :: string
+- ext-VC-row-4-name parent=ext-VC-row-4 :: vc_type
+- ext-VC-row-5-type parent=ext-VC-row-5 :: jsonb
+- ext-VC-row-5-name parent=ext-VC-row-5 :: credential_doc
+- ext-VC-row-6-type parent=ext-VC-row-6 :: string
+- ext-VC-row-6-name parent=ext-VC-row-6 :: status
+- ext-VC-row-7-type parent=ext-VC-row-7 :: timestamp
+- ext-VC-row-7-name parent=ext-VC-row-7 :: issued_at
+- ext-VC-row-8-type parent=ext-VC-row-8 :: timestamp
+- ext-VC-row-8-name parent=ext-VC-row-8 :: expires_at
+- ext-APPROVAL-row-1-type parent=ext-APPROVAL-row-1 :: uuid
+- ext-APPROVAL-row-1-name parent=ext-APPROVAL-row-1 :: approval_id
+- ext-APPROVAL-row-1-key parent=ext-APPROVAL-row-1 :: PK
+- ext-APPROVAL-row-2-type parent=ext-APPROVAL-row-2 :: uuid
+- ext-APPROVAL-row-2-name parent=ext-APPROVAL-row-2 :: mandate_id
+- ext-APPROVAL-row-2-key parent=ext-APPROVAL-row-2 :: FK
+- ext-APPROVAL-row-3-type parent=ext-APPROVAL-row-3 :: uuid
+- ext-APPROVAL-row-3-name parent=ext-APPROVAL-row-3 :: wallet_id
+- ext-APPROVAL-row-3-key parent=ext-APPROVAL-row-3 :: FK
+- ext-APPROVAL-row-4-type parent=ext-APPROVAL-row-4 :: string
+- ext-APPROVAL-row-4-name parent=ext-APPROVAL-row-4 :: channel
+- ext-APPROVAL-row-5-type parent=ext-APPROVAL-row-5 :: jsonb
+- ext-APPROVAL-row-5-name parent=ext-APPROVAL-row-5 :: presented_summary
+- ext-APPROVAL-row-6-type parent=ext-APPROVAL-row-6 :: string
+- ext-APPROVAL-row-6-name parent=ext-APPROVAL-row-6 :: status
+- ext-APPROVAL-row-7-type parent=ext-APPROVAL-row-7 :: timestamp
+- ext-APPROVAL-row-7-name parent=ext-APPROVAL-row-7 :: requested_at
+- ext-APPROVAL-row-8-type parent=ext-APPROVAL-row-8 :: timestamp
+- ext-APPROVAL-row-8-name parent=ext-APPROVAL-row-8 :: decided_at
+- ext-INTENT-row-1-type parent=ext-INTENT-row-1 :: uuid
+- ext-INTENT-row-1-name parent=ext-INTENT-row-1 :: mandate_id
+- ext-INTENT-row-1-key parent=ext-INTENT-row-1 :: PK,FK
+- ext-INTENT-row-2-type parent=ext-INTENT-row-2 :: uuid
+- ext-INTENT-row-2-name parent=ext-INTENT-row-2 :: delegated_agent_id
+- ext-INTENT-row-2-key parent=ext-INTENT-row-2 :: FK
+- ext-INTENT-row-3-type parent=ext-INTENT-row-3 :: string
+- ext-INTENT-row-3-name parent=ext-INTENT-row-3 :: interaction_mode
+- ext-INTENT-row-4-type parent=ext-INTENT-row-4 :: text
+- ext-INTENT-row-4-name parent=ext-INTENT-row-4 :: intent_text
+- ext-INTENT-row-5-type parent=ext-INTENT-row-5 :: boolean
+- ext-INTENT-row-5-name parent=ext-INTENT-row-5 :: requires_user_confirm
+- ext-SPEND-row-1-type parent=ext-SPEND-row-1 :: uuid
+- ext-SPEND-row-1-name parent=ext-SPEND-row-1 :: mandate_id
+- ext-SPEND-row-1-key parent=ext-SPEND-row-1 :: PK,FK
+- ext-SPEND-row-2-type parent=ext-SPEND-row-2 :: int
+- ext-SPEND-row-2-name parent=ext-SPEND-row-2 :: constraint_no
+- ext-SPEND-row-2-key parent=ext-SPEND-row-2 :: PK
+- ext-SPEND-row-3-type parent=ext-SPEND-row-3 :: string
+- ext-SPEND-row-3-name parent=ext-SPEND-row-3 :: constraint_type
+- ext-SPEND-row-4-type parent=ext-SPEND-row-4 :: string
+- ext-SPEND-row-4-name parent=ext-SPEND-row-4 :: constraint_value
+- ext-SPEND-row-5-type parent=ext-SPEND-row-5 :: string
+- ext-SPEND-row-5-name parent=ext-SPEND-row-5 :: currency
+- ext-EVID-row-1-type parent=ext-EVID-row-1 :: uuid
+- ext-EVID-row-1-name parent=ext-EVID-row-1 :: chain_id
+- ext-EVID-row-1-key parent=ext-EVID-row-1 :: PK
+- ext-EVID-row-2-type parent=ext-EVID-row-2 :: uuid
+- ext-EVID-row-2-name parent=ext-EVID-row-2 :: intent_mandate_id
+- ext-EVID-row-2-key parent=ext-EVID-row-2 :: FK
+- ext-EVID-row-3-type parent=ext-EVID-row-3 :: uuid
+- ext-EVID-row-3-name parent=ext-EVID-row-3 :: checkout_mandate_id
+- ext-EVID-row-3-key parent=ext-EVID-row-3 :: FK,UQ
+- ext-EVID-row-4-type parent=ext-EVID-row-4 :: uuid
+- ext-EVID-row-4-name parent=ext-EVID-row-4 :: payment_mandate_id
+- ext-EVID-row-4-key parent=ext-EVID-row-4 :: FK,UQ
+- ext-EVID-row-5-type parent=ext-EVID-row-5 :: string
+- ext-EVID-row-5-name parent=ext-EVID-row-5 :: chain_status
+- ext-EVID-row-6-type parent=ext-EVID-row-6 :: timestamp
+- ext-EVID-row-6-name parent=ext-EVID-row-6 :: verified_at
+- ext-CHAT-row-1-type parent=ext-CHAT-row-1 :: uuid
+- ext-CHAT-row-1-name parent=ext-CHAT-row-1 :: message_id
+- ext-CHAT-row-1-key parent=ext-CHAT-row-1 :: PK
+- ext-CHAT-row-2-type parent=ext-CHAT-row-2 :: uuid
+- ext-CHAT-row-2-name parent=ext-CHAT-row-2 :: session_id
+- ext-CHAT-row-2-key parent=ext-CHAT-row-2 :: FK
+- ext-CHAT-row-3-type parent=ext-CHAT-row-3 :: string
+- ext-CHAT-row-3-name parent=ext-CHAT-row-3 :: sender_type
+- ext-CHAT-row-4-type parent=ext-CHAT-row-4 :: string
+- ext-CHAT-row-4-name parent=ext-CHAT-row-4 :: message_type
+- ext-CHAT-row-5-type parent=ext-CHAT-row-5 :: text
+- ext-CHAT-row-5-name parent=ext-CHAT-row-5 :: content
+- ext-CHAT-row-6-type parent=ext-CHAT-row-6 :: int
+- ext-CHAT-row-6-name parent=ext-CHAT-row-6 :: seq_no
+- ext-CHAT-row-7-type parent=ext-CHAT-row-7 :: timestamp
+- ext-CHAT-row-7-name parent=ext-CHAT-row-7 :: created_at
+- ext-AGINT-row-1-type parent=ext-AGINT-row-1 :: uuid
+- ext-AGINT-row-1-name parent=ext-AGINT-row-1 :: interaction_id
+- ext-AGINT-row-1-key parent=ext-AGINT-row-1 :: PK
+- ext-AGINT-row-2-type parent=ext-AGINT-row-2 :: uuid
+- ext-AGINT-row-2-name parent=ext-AGINT-row-2 :: session_id
+- ext-AGINT-row-2-key parent=ext-AGINT-row-2 :: FK
+- ext-AGINT-row-3-type parent=ext-AGINT-row-3 :: string
+- ext-AGINT-row-3-name parent=ext-AGINT-row-3 :: trace_id
+- ext-AGINT-row-4-type parent=ext-AGINT-row-4 :: uuid
+- ext-AGINT-row-4-name parent=ext-AGINT-row-4 :: caller_agent_id
+- ext-AGINT-row-4-key parent=ext-AGINT-row-4 :: FK
+- ext-AGINT-row-5-type parent=ext-AGINT-row-5 :: uuid
+- ext-AGINT-row-5-name parent=ext-AGINT-row-5 :: callee_agent_id
+- ext-AGINT-row-5-key parent=ext-AGINT-row-5 :: FK
+- ext-AGINT-row-6-type parent=ext-AGINT-row-6 :: string
+- ext-AGINT-row-6-name parent=ext-AGINT-row-6 :: protocol
+- ext-AGINT-row-7-type parent=ext-AGINT-row-7 :: string
+- ext-AGINT-row-7-name parent=ext-AGINT-row-7 :: operation
+- ext-AGINT-row-8-type parent=ext-AGINT-row-8 :: string
+- ext-AGINT-row-8-name parent=ext-AGINT-row-8 :: status
+- ext-AGINT-row-9-type parent=ext-AGINT-row-9 :: int
+- ext-AGINT-row-9-name parent=ext-AGINT-row-9 :: latency_ms
+- ext-AGINT-row-10-type parent=ext-AGINT-row-10 :: timestamp
+- ext-AGINT-row-10-name parent=ext-AGINT-row-10 :: occurred_at
+- ext-AGENT-row-1-type parent=ext-AGENT-row-1 :: uuid
+- ext-AGENT-row-1-name parent=ext-AGENT-row-1 :: participant_id
+- ext-AGENT-row-1-key parent=ext-AGENT-row-1 :: PK,FK
+- ext-AGENT-row-2-type parent=ext-AGENT-row-2 :: string
+- ext-AGENT-row-2-name parent=ext-AGENT-row-2 :: agent_type
+- ext-AGENT-row-3-type parent=ext-AGENT-row-3 :: string
+- ext-AGENT-row-3-name parent=ext-AGENT-row-3 :: a2a_card_url
+- ext-AGENT-row-4-type parent=ext-AGENT-row-4 :: string
+- ext-AGENT-row-4-name parent=ext-AGENT-row-4 :: oidc_client_id
+- ext-AGENT-row-4-key parent=ext-AGENT-row-4 :: UQ
+- ext-CAT-row-1-type parent=ext-CAT-row-1 :: uuid
+- ext-CAT-row-1-name parent=ext-CAT-row-1 :: category_id
+- ext-CAT-row-1-key parent=ext-CAT-row-1 :: PK
+- ext-CAT-row-2-type parent=ext-CAT-row-2 :: uuid
+- ext-CAT-row-2-name parent=ext-CAT-row-2 :: parent_category_id
+- ext-CAT-row-2-key parent=ext-CAT-row-2 :: FK
+- ext-CAT-row-3-type parent=ext-CAT-row-3 :: string
+- ext-CAT-row-3-name parent=ext-CAT-row-3 :: name
+- ext-CAT-row-4-type parent=ext-CAT-row-4 :: string
+- ext-CAT-row-4-name parent=ext-CAT-row-4 :: description
+- ext-CATMAP-row-1-type parent=ext-CATMAP-row-1 :: uuid
+- ext-CATMAP-row-1-name parent=ext-CATMAP-row-1 :: product_id
+- ext-CATMAP-row-1-key parent=ext-CATMAP-row-1 :: PK,FK
+- ext-CATMAP-row-2-type parent=ext-CATMAP-row-2 :: uuid
+- ext-CATMAP-row-2-name parent=ext-CATMAP-row-2 :: category_id
+- ext-CATMAP-row-2-key parent=ext-CATMAP-row-2 :: PK,FK
+- ext-RES-row-1-type parent=ext-RES-row-1 :: uuid
+- ext-RES-row-1-name parent=ext-RES-row-1 :: checkout_id
+- ext-RES-row-1-key parent=ext-RES-row-1 :: PK,FK
+- ext-RES-row-2-type parent=ext-RES-row-2 :: int
+- ext-RES-row-2-name parent=ext-RES-row-2 :: line_no
+- ext-RES-row-2-key parent=ext-RES-row-2 :: PK,FK
+- ext-RES-row-3-type parent=ext-RES-row-3 :: uuid
+- ext-RES-row-3-name parent=ext-RES-row-3 :: product_id
+- ext-RES-row-3-key parent=ext-RES-row-3 :: FK
+- ext-RES-row-4-type parent=ext-RES-row-4 :: int
+- ext-RES-row-4-name parent=ext-RES-row-4 :: quantity
+- ext-RES-row-5-type parent=ext-RES-row-5 :: string
+- ext-RES-row-5-name parent=ext-RES-row-5 :: status
+- ext-RES-row-6-type parent=ext-RES-row-6 :: timestamp
+- ext-RES-row-6-name parent=ext-RES-row-6 :: reserved_at
+- ext-RES-row-7-type parent=ext-RES-row-7 :: timestamp
+- ext-RES-row-7-name parent=ext-RES-row-7 :: expires_at
+- ext-KEY-row-1-type parent=ext-KEY-row-1 :: uuid
+- ext-KEY-row-1-name parent=ext-KEY-row-1 :: key_id
+- ext-KEY-row-1-key parent=ext-KEY-row-1 :: PK
+- ext-KEY-row-2-type parent=ext-KEY-row-2 :: uuid
+- ext-KEY-row-2-name parent=ext-KEY-row-2 :: owner_id
+- ext-KEY-row-2-key parent=ext-KEY-row-2 :: FK
+- ext-KEY-row-3-type parent=ext-KEY-row-3 :: string
+- ext-KEY-row-3-name parent=ext-KEY-row-3 :: key_ref
+- ext-KEY-row-3-key parent=ext-KEY-row-3 :: UQ
+- ext-KEY-row-4-type parent=ext-KEY-row-4 :: string
+- ext-KEY-row-4-name parent=ext-KEY-row-4 :: algorithm
+- ext-KEY-row-5-type parent=ext-KEY-row-5 :: text
+- ext-KEY-row-5-name parent=ext-KEY-row-5 :: public_key
+- ext-KEY-row-6-type parent=ext-KEY-row-6 :: string
+- ext-KEY-row-6-name parent=ext-KEY-row-6 :: status
+- ext-KEY-row-7-type parent=ext-KEY-row-7 :: timestamp
+- ext-KEY-row-7-name parent=ext-KEY-row-7 :: valid_from
+- ext-KEY-row-8-type parent=ext-KEY-row-8 :: timestamp
+- ext-KEY-row-8-name parent=ext-KEY-row-8 :: valid_to
+- ext-CHECK-row-1-type parent=ext-CHECK-row-1 :: uuid
+- ext-CHECK-row-1-name parent=ext-CHECK-row-1 :: check_id
+- ext-CHECK-row-1-key parent=ext-CHECK-row-1 :: PK
+- ext-CHECK-row-2-type parent=ext-CHECK-row-2 :: string
+- ext-CHECK-row-2-name parent=ext-CHECK-row-2 :: check_domain
+- ext-CHECK-row-3-type parent=ext-CHECK-row-3 :: string
+- ext-CHECK-row-3-name parent=ext-CHECK-row-3 :: check_type
+- ext-CHECK-row-4-type parent=ext-CHECK-row-4 :: string
+- ext-CHECK-row-4-name parent=ext-CHECK-row-4 :: result
+- ext-CHECK-row-5-type parent=ext-CHECK-row-5 :: string
+- ext-CHECK-row-5-name parent=ext-CHECK-row-5 :: failure_code
+- ext-CHECK-row-6-type parent=ext-CHECK-row-6 :: string
+- ext-CHECK-row-6-name parent=ext-CHECK-row-6 :: trace_id
+- ext-CHECK-row-7-type parent=ext-CHECK-row-7 :: timestamp
+- ext-CHECK-row-7-name parent=ext-CHECK-row-7 :: checked_at
+- ext-MCHECK-row-1-type parent=ext-MCHECK-row-1 :: uuid
+- ext-MCHECK-row-1-name parent=ext-MCHECK-row-1 :: check_id
+- ext-MCHECK-row-1-key parent=ext-MCHECK-row-1 :: PK,FK
+- ext-MCHECK-row-2-type parent=ext-MCHECK-row-2 :: uuid
+- ext-MCHECK-row-2-name parent=ext-MCHECK-row-2 :: mandate_id
+- ext-MCHECK-row-2-key parent=ext-MCHECK-row-2 :: FK
+- ext-MCHECK-row-3-type parent=ext-MCHECK-row-3 :: uuid
+- ext-MCHECK-row-3-name parent=ext-MCHECK-row-3 :: signature_id
+- ext-MCHECK-row-3-key parent=ext-MCHECK-row-3 :: FK
+- ext-MCHECK-row-4-type parent=ext-MCHECK-row-4 :: string
+- ext-MCHECK-row-4-name parent=ext-MCHECK-row-4 :: expected_hash
+- ext-MCHECK-row-5-type parent=ext-MCHECK-row-5 :: string
+- ext-MCHECK-row-5-name parent=ext-MCHECK-row-5 :: computed_hash
+- ext-ACHECK-row-1-type parent=ext-ACHECK-row-1 :: uuid
+- ext-ACHECK-row-1-name parent=ext-ACHECK-row-1 :: check_id
+- ext-ACHECK-row-1-key parent=ext-ACHECK-row-1 :: PK,FK
+- ext-ACHECK-row-2-type parent=ext-ACHECK-row-2 :: uuid
+- ext-ACHECK-row-2-name parent=ext-ACHECK-row-2 :: txn_id
+- ext-ACHECK-row-2-key parent=ext-ACHECK-row-2 :: FK
+- ext-ACHECK-row-3-type parent=ext-ACHECK-row-3 :: decimal
+- ext-ACHECK-row-3-name parent=ext-ACHECK-row-3 :: observed_value
+- ext-ACHECK-row-4-type parent=ext-ACHECK-row-4 :: decimal
+- ext-ACHECK-row-4-name parent=ext-ACHECK-row-4 :: limit_value
+- ext-TXNHIST-row-1-type parent=ext-TXNHIST-row-1 :: uuid
+- ext-TXNHIST-row-1-name parent=ext-TXNHIST-row-1 :: history_id
+- ext-TXNHIST-row-1-key parent=ext-TXNHIST-row-1 :: PK
+- ext-TXNHIST-row-2-type parent=ext-TXNHIST-row-2 :: uuid
+- ext-TXNHIST-row-2-name parent=ext-TXNHIST-row-2 :: txn_id
+- ext-TXNHIST-row-2-key parent=ext-TXNHIST-row-2 :: FK
+- ext-TXNHIST-row-3-type parent=ext-TXNHIST-row-3 :: string
+- ext-TXNHIST-row-3-name parent=ext-TXNHIST-row-3 :: from_status
+- ext-TXNHIST-row-4-type parent=ext-TXNHIST-row-4 :: string
+- ext-TXNHIST-row-4-name parent=ext-TXNHIST-row-4 :: to_status
+- ext-TXNHIST-row-5-type parent=ext-TXNHIST-row-5 :: string
+- ext-TXNHIST-row-5-name parent=ext-TXNHIST-row-5 :: reason
+- ext-TXNHIST-row-6-type parent=ext-TXNHIST-row-6 :: timestamp
+- ext-TXNHIST-row-6-name parent=ext-TXNHIST-row-6 :: changed_at
