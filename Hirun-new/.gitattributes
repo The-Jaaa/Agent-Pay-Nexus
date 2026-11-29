@@ -1,3 +1,0 @@
-# Preserve original source/archive bytes across Windows and other checkouts.
-# Disable automatic newline conversion; do not disable text diff detection.
-* -text

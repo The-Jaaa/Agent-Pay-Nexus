@@ -1,9 +1,0 @@
-Order State Machine
-AgentPay - Nexus | One lifecycle: Order
-Awaiting Payment Result
-Completed
-Rejected Pending
-checkoutApproved()
-paymentResultReceived(result)
-[approved] / complete(payment)
-[declined / invalid] / reject(reason) [pending]

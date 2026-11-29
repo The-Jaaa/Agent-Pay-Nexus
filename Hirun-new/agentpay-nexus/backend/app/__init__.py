@@ -1,2 +1,0 @@
-"""AgentPay Nexus backend package."""
-
