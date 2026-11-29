@@ -54,6 +54,18 @@ describe("Shopping assistant conversation", () => {
     expect(screen.getAllByText("Lowest price")).toHaveLength(1);
   });
 
+  it("exposes the conversation and the checkout summary to screen readers (NFR-08)", async () => {
+    render(<AppProvider><Assistant /></AppProvider>);
+    const log = screen.getByRole("log", { name: "Conversation with the shopping agent" });
+    expect(log).toHaveAttribute("aria-live", "polite");
+    expect(screen.getByRole("heading", { level: 2, name: "Conversation with the shopping agent" })).toBeInTheDocument();
+    expect(screen.getByRole("complementary", { name: "Checkout summary" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Shopping request")).toBeInTheDocument();
+    expect(screen.getByLabelText("Budget in USD")).toBeInTheDocument();
+    send("headphones");
+    expect((await screen.findAllByRole("heading", { level: 3, name: "Sony WH-CH720N" })).length).toBeGreaterThan(0);  // offers are h3 under the h2
+  });
+
   it("shows when the request was read by AI", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => session({ constraints: { keywords: ["headphones"], interpreter: "ai" } }) })));
     render(<AppProvider><Assistant /></AppProvider>);

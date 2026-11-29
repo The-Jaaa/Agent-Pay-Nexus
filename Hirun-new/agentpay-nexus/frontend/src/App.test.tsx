@@ -26,6 +26,17 @@ describe("AgentPay Nexus", () => {
     }
   });
 
+  it("offers a skip link and labelled landmarks for keyboard and screen-reader users (NFR-08)", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("heading", { name: "Shopper" }).closest("button")!);
+    await screen.findByRole("heading", { name: "Shopping assistant" });
+    const skip = screen.getByRole("link", { name: "Skip to main content" });
+    fireEvent.click(skip);
+    expect(document.activeElement).toBe(screen.getByRole("main"));
+    expect(screen.getAllByRole("banner").some((el) => el.classList.contains("topbar"))).toBe(true);  // the top bar is a <header>
+    expect(screen.getByRole("complementary", { name: "Sidebar" })).toBeInTheDocument();
+  });
+
   it("switches back to the identity screen", async () => {
     render(<App />);
     fireEvent.click(screen.getByRole("heading", { name: "Demo administrator" }).closest("button")!);
