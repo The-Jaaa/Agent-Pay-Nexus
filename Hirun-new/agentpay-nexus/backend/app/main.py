@@ -4,20 +4,18 @@ import os
 import re
 import time
 from contextlib import asynccontextmanager
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from decimal import Decimal
 from uuid import uuid4
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
 from sqlalchemy import delete, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .common import SCHEMA_VERSION, as_float, aware, iso, money, uid
 from .database import Base, SessionLocal, engine, get_db
-from .intent import Intent, describe, parse_followup, rank_offers
-from .llm_intent import read_request
 from .models import (
     Account,
     ApprovalRequest,
@@ -45,8 +43,6 @@ from .schemas import (
     OrderCompletion,
     PaymentAuthorization,
     RejectionDecision,
-    SessionCreate,
-    SessionRefine,
     WalletPayment,
 )
 from .security import (
@@ -58,6 +54,8 @@ from .security import (
     sign,
     verify_signature,
 )
+from .shopping_agent import Collaborators, add_progress, connect, trace_for_checkout
+from .shopping_agent import router as shopping_agent_router
 
 
 @asynccontextmanager
@@ -85,33 +83,7 @@ if os.getenv("APP_ENV", "local") != "local":
                           ("MERCHANT_SIGNING_SECRET", None), ("TRUSTED_SURFACE_SIGNING_SECRET", None)):
         if not os.getenv(name) or os.getenv(name) == default:
             logger.warning("%s is not set for APP_ENV=%s; a built-in demo value is being used", name, os.getenv("APP_ENV"))
-SCHEMA_VERSION = "ap2-demo-0.1"
 COMPONENTS = ("shopping-agent", "merchant", "secure-wallet", "mock-bank", "audit")
-
-
-def uid(prefix: str) -> str:
-    return f"{prefix}_{uuid4().hex[:12]}"
-
-
-def as_float(value) -> float:
-    return float(value or 0)
-
-
-def iso(value: datetime | None) -> str | None:
-    return value.isoformat() if value else None
-
-
-def aware(value: datetime) -> datetime:
-    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
-
-
-def money(value: Decimal) -> str:
-    return str(Decimal(value).quantize(Decimal("0.01")))
-
-
-def trace_for_checkout(db: Session, checkout: Checkout) -> str:
-    session = db.get(ShoppingSession, checkout.session_id)
-    return session.trace_id if session else "trace-unknown"
 
 
 # ---------------------------------------------------------------------------
@@ -219,277 +191,17 @@ def api_root():
 
 # ===========================================================================
 # Jayalath: Conversational Shopping Agent
+# The code lives in app/shopping_agent/ (ShoppingAgent class, router, intent, AI reading, progress, streaming).
+# It is connected to the Merchant, Wallet and Audit functions at the end of this file.
 # ===========================================================================
-def interpret_intent(query: str, constraints: dict) -> tuple[Intent, dict]:
-    """Interpretation of the request: product words, price limits, sort order and quantity. Read by Claude when
-    AGENT_LLM=anthropic (app/llm_intent.py), otherwise, or if the AI is unavailable, by the rules in app/intent.py."""
-    reading = read_request(query)
-    return reading.intent, {**constraints, **reading.intent.as_constraints(), "interpreter": reading.interpreter, "interpreter_note": reading.note}
-
-
-def agent_search(db: Session, intent: Intent, budget: Decimal) -> tuple[list[tuple[Product, list[str]]], dict | None]:
-    """Ask the Merchant catalogue (its existing search, unchanged), then the agent applies the price limits,
-    quantity, skipped offers and ranking. When nothing fits, work out the closest thing to suggest."""
-    limit = min(budget, intent.max_price) if intent.max_price is not None else budget
-    candidates = search_catalogue(db, intent.search_words, None)
-    ranked = rank_offers(candidates, intent, limit)
-    if ranked or not intent.terms:
-        return ranked, None
-    relaxed = Intent(keywords=intent.keywords, terms=intent.terms, quantity=intent.quantity, required=intent.required)
-    wider = rank_offers(candidates, relaxed, Decimal("1e12"))
-    if wider:
-        cheapest = min((product for product, _ in wider), key=lambda product: product.price)
-        return [], {"reason": "closest_match", "product_id": cheapest.id, "name": cheapest.name, "unit_price": as_float(cheapest.price),
-                    "budget_needed": as_float(cheapest.price * intent.quantity)}
-    examples = [product.name for product in search_catalogue(db, [], None)[:3]]
-    return [], {"reason": "not_sold", "examples": examples}
-
-
-def session_result(session: ShoppingSession, intent: Intent, ranked: list, suggestion: dict | None, query: str) -> dict:
-    return {
-        "id": session.id, "trace_id": session.trace_id, "status": session.status, "budget": as_float(session.budget),
-        "query": query, "constraints": json.loads(session.constraints_json), "quantity": intent.quantity,
-        "understood": describe(intent, session.budget), "total_matches": len(ranked), "suggestion": suggestion,
-        "products": [{**product_view(product), "matched": matched} for product, matched in ranked],
-    }
-
-
-def record_search(db: Session, session: ShoppingSession, intent: Intent, ranked: list, step: str, prefix: str = "") -> None:
-    session.status = "offers_ready" if ranked else "no_matches"
-    if ranked:
-        add_progress(db, session, step, f"{prefix}{len(ranked)} matching product(s) found ({describe(intent, session.budget)})")
-    else:
-        add_progress(db, session, "no_matches", f"{prefix}No catalogue item matches ({describe(intent, session.budget)}); refine the request")
-
-
-def add_progress(db: Session, session: ShoppingSession, step: str, message: str) -> None:
-    db.add(SessionProgress(id=uid("progress"), session_id=session.id, trace_id=session.trace_id, step=step, message=message))
-
-
-def product_view(row: Product) -> dict:
-    return {"id": row.id, "merchant_id": row.merchant_id, "name": row.name, "description": row.description, "price": as_float(row.price), "currency": row.currency, "stock": row.stock}
-
-
-@app.post("/api/shopping/sessions", status_code=201)
-def create_session(body: SessionCreate, db: Session = Depends(get_db)):
-    intent, interpreted = interpret_intent(body.query, body.constraints)
-    if not intent.keywords:
-        trace_id = uid("trace")
-        audit(db, "shopping-agent", "shopping.request.unclear", "rejected", trace_id, {"query": body.query}, actor_id=body.shopper_id)
-        db.commit()
-        raise HTTPException(status_code=422, detail="Please describe the product you want (for example: 'wireless headphones').")
-    session = ShoppingSession(
-        id=uid("session"), shopper_id=body.shopper_id, trace_id=uid("trace"), budget=body.budget, status="searching",
-        original_intent=body.query, constraints_json=json.dumps(interpreted, sort_keys=True),
-    )
-    db.add(session)
-    db.flush()
-    db.add(ShoppingRequest(id=uid("request"), session_id=session.id, query=body.query, constraints_json=json.dumps(interpreted, sort_keys=True)))
-    audit(db, "shopping-agent", "shopping.request.captured", "success", session.trace_id, {"budget": str(body.budget), **intent.as_constraints()}, actor_id=body.shopper_id, session_id=session.id)
-    ranked, suggestion = agent_search(db, intent, body.budget)
-    record_search(db, session, intent, ranked, "catalogue_search")
-    audit(db, "shopping-agent", "shopping.progress.updated", "success", session.trace_id, {"status": session.status, "matches": len(ranked)}, session_id=session.id)
-    db.commit()
-    return session_result(session, intent, ranked, suggestion, body.query)
-
-
-@app.post("/api/shopping/sessions/{session_id}/refine")
-def refine_session(session_id: str, body: SessionRefine, db: Session = Depends(get_db)):
-    """A follow-up in the same conversation refines the last search. Returns refined=false when the message is a
-    new request instead, so the client starts a new session."""
-    session = db.get(ShoppingSession, session_id)
-    if not session:
-        raise HTTPException(status_code=404, detail="Shopping session not found")
-    if session.status not in {"offers_ready", "no_matches"}:
-        raise HTTPException(status_code=409, detail="This request has already moved to checkout; start a new request")
-    stored = json.loads(session.constraints_json)
-    current = Intent.from_constraints(stored)
-    shown, _ = agent_search(db, current, session.budget)
-    top = (shown[0][0].id, shown[0][0].price) if shown else None
-    refined = parse_followup(body.message, current, top)
-    if refined is None:
-        return {"refined": False}
-    session.constraints_json = json.dumps({**stored, **refined.as_constraints()}, sort_keys=True)
-    db.add(ShoppingRequest(id=uid("request"), session_id=session.id, query=body.message, constraints_json=session.constraints_json))
-    ranked, suggestion = agent_search(db, refined, session.budget)
-    record_search(db, session, refined, ranked, "refined", f'Refined with "{body.message}": ')
-    audit(db, "shopping-agent", "shopping.request.refined", "success", session.trace_id, {"message": body.message, **refined.as_constraints(), "matches": len(ranked)}, actor_id=session.shopper_id, session_id=session.id)
-    db.commit()
-    return {"refined": True, **session_result(session, refined, ranked, suggestion, body.message)}
-
-
-@app.get("/api/shopping/sessions")
-def list_sessions(db: Session = Depends(get_db)):
-    rows = db.scalars(select(ShoppingSession).order_by(ShoppingSession.created_at.desc())).all()
-    return [{"id": row.id, "trace_id": row.trace_id, "status": row.status, "budget": as_float(row.budget), "original_intent": row.original_intent,
-             "constraints": json.loads(row.constraints_json or "{}"), "created_at": iso(row.created_at)} for row in rows]
-
-
-def progress_rows(db: Session, session_id: str) -> list[SessionProgress]:
-    return list(db.scalars(select(SessionProgress).where(SessionProgress.session_id == session_id).order_by(SessionProgress.created_at)).all())
-
-
-def progress_view(row: SessionProgress) -> dict:
-    return {"step": row.step, "message": row.message, "trace_id": row.trace_id, "created_at": iso(row.created_at)}
-
-
-PAYMENT_REASONS = {
-    "insufficient_funds": "insufficient funds", "payment_limit_exceeded": "over the per-payment limit",
-    "daily_limit_exceeded": "over the daily limit", "account_inactive": "the account is not active",
-}
-
-
-def payment_steps(db: Session, session_id: str) -> list[dict]:
-    """The Mock Bank's decisions on this session's checkouts, read-only, so the shopper sees payment progress too (FR-03).
-    The Bank records every approved or declined payment; evidence that fails its checks is rejected before any
-    transaction exists, and the Wallet shows that rejection to the shopper."""
-    rows = db.execute(
-        select(PaymentTransaction, Checkout.session_id).join(Checkout, PaymentTransaction.checkout_id == Checkout.id)
-        .where(Checkout.session_id == session_id).order_by(PaymentTransaction.created_at)
-    ).all()
-    session = db.get(ShoppingSession, session_id)
-    steps = []
-    for payment, _ in rows:
-        approved = payment.outcome == "approved"
-        reason = PAYMENT_REASONS.get(payment.reason or "", (payment.reason or "no reason given").replace("_", " "))
-        steps.append({
-            "step": "payment_approved" if approved else "payment_declined",
-            "message": f"Mock Bank approved the payment of {money(payment.amount)} {payment.currency}" if approved
-            else f"Mock Bank declined the payment of {money(payment.amount)} {payment.currency}: {reason}",
-            "trace_id": session.trace_id if session else None, "created_at": iso(payment.created_at),
-        })
-    return steps
-
-
-def timeline(db: Session, session_id: str) -> list[dict]:
-    """Agent progress steps plus the bank's payment decisions, oldest first."""
-    steps = [progress_view(row) for row in progress_rows(db, session_id)] + payment_steps(db, session_id)
-    return sorted(steps, key=lambda step: step["created_at"] or "")
-
-
-@app.get("/api/shopping/sessions/{session_id}/progress")
-def session_progress(session_id: str, db: Session = Depends(get_db)):
-    return timeline(db, session_id)
-
-
-# Live progress (UML ProgressStream). Server-Sent Events: one "progress" event per new step, a "status" event when
-# the session status changes, then "end" once the purchase is completed (or "timeout"). Each progress event has an
-# id, so a browser that reconnects (Last-Event-ID) only receives the steps it missed.
-STREAM_POLL_SECONDS = 0.5
-STREAM_KEEPALIVE_SECONDS = 15
-STREAM_END_STATUSES = {"completed"}
-
-
-def sse(event: str, data: dict, event_id: int | None = None) -> str:
-    head = f"id: {event_id}\n" if event_id is not None else ""
-    return f"{head}event: {event}\ndata: {json.dumps(data, separators=(',', ':'))}\n\n"
-
-
-@app.get("/api/shopping/sessions/{session_id}/events", response_class=StreamingResponse,
-         responses={200: {"content": {"text/event-stream": {}}, "description": "Server-Sent Events stream of session progress"}})
-def session_events(session_id: str, timeout: int = Query(default=300, ge=1, le=900), last_event_id: str | None = Header(default=None)):
-    with SessionLocal() as db:
-        if not db.get(ShoppingSession, session_id):
-            raise HTTPException(status_code=404, detail="Shopping session not found")
-    start = int(last_event_id) if last_event_id and last_event_id.isdigit() else 0
-
-    def stream():
-        sent, status, deadline = start, None, time.monotonic() + timeout
-        last_write = time.monotonic()
-        yield "retry: 3000\n\n"  # browsers reconnect after 3 s if the connection drops
-        while True:
-            with SessionLocal() as db:
-                session = db.get(ShoppingSession, session_id)
-                rows = timeline(db, session_id)
-            for index, row in enumerate(rows[sent:], start=sent + 1):
-                yield sse("progress", row, index)
-                last_write = time.monotonic()
-            sent = max(sent, len(rows))
-            if session is None:
-                yield sse("end", {"status": "deleted"})
-                return
-            if session.status != status:
-                status = session.status
-                yield sse("status", {"status": status, "steps": sent})
-                last_write = time.monotonic()
-            if status in STREAM_END_STATUSES:
-                yield sse("end", {"status": status})
-                return
-            if time.monotonic() >= deadline:
-                yield sse("timeout", {"status": status})
-                return
-            if time.monotonic() - last_write >= STREAM_KEEPALIVE_SECONDS:
-                yield ": keep-alive\n\n"  # comment line keeps proxies from closing an idle stream
-                last_write = time.monotonic()
-            time.sleep(STREAM_POLL_SECONDS)
-
-    return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
-
-
-def prepare_mandate_contents(db: Session, checkout: Checkout) -> list[Mandate]:
-    """Shopping Agent assembles unsigned CheckoutMandate and PaymentMandate content from the Checkout JWT."""
-    existing = db.scalars(select(Mandate).where(Mandate.checkout_id == checkout.id).order_by(Mandate.created_at)).all()
-    if existing:
-        return list(existing)
-    evidence = decode_checkout_jwt(checkout.checkout_jwt) or {}
-    expires = aware(checkout.expires_at)
-    checkout_content = {
-        "schema_version": SCHEMA_VERSION, "type": "CheckoutMandate", "checkout_id": checkout.id, "checkout_hash": checkout.checkout_hash,
-        "merchant_id": checkout.merchant_id, "items": evidence.get("items", []), "total": money(checkout.total), "currency": checkout.currency,
-        "expires_at": expires.isoformat(),
-    }
-    checkout_mandate = Mandate(id=uid("mandate"), mandate_type="CheckoutMandate", checkout_id=checkout.id, checkout_hash=checkout.checkout_hash, expires_at=expires, status="prepared", payload_json=json.dumps(checkout_content, sort_keys=True), payload_hash=digest(checkout_content))
-    payment_content = {
-        "schema_version": SCHEMA_VERSION, "type": "PaymentMandate", "checkout_id": checkout.id, "checkout_hash": checkout.checkout_hash,
-        "checkout_mandate_id": checkout_mandate.id, "merchant_id": checkout.merchant_id, "amount": money(checkout.total), "currency": checkout.currency,
-        "expires_at": expires.isoformat(),
-    }
-    payment_mandate = Mandate(id=uid("mandate"), mandate_type="PaymentMandate", checkout_id=checkout.id, checkout_hash=checkout.checkout_hash, expires_at=expires, status="prepared", payload_json=json.dumps(payment_content, sort_keys=True), payload_hash=digest(payment_content))
-    db.add_all([checkout_mandate, payment_mandate])
-    return [checkout_mandate, payment_mandate]
-
-
-@app.post("/api/shopping/checkouts/{checkout_id}/mandate-contents", status_code=201)
-def request_trusted_surface_review(checkout_id: str, db: Session = Depends(get_db)):
-    checkout = db.get(Checkout, checkout_id)
-    if not checkout:
-        raise HTTPException(status_code=404, detail="Checkout not found")
-    if checkout.status != "pending_approval":
-        raise HTTPException(status_code=409, detail=f"Checkout is {checkout.status}; mandate content can only be prepared for a pending review")
-    if not decode_checkout_jwt(checkout.checkout_jwt):
-        audit(db, "shopping-agent", "mandate.content.prepared", "failure", trace_for_checkout(db, checkout), {"reason": "invalid_checkout_jwt"})
-        db.commit()
-        raise HTTPException(status_code=409, detail="Merchant Checkout JWT is invalid")
-    mandates = prepare_mandate_contents(db, checkout)
-    session = db.get(ShoppingSession, checkout.session_id)
-    add_progress(db, session, "wallet_handoff", "Shopping Agent prepared mandate content and requested Trusted Surface review")
-    audit(db, "shopping-agent", "mandate.content.prepared", "success", session.trace_id, {"checkout_id": checkout.id})
-    db.commit()
-    return {"checkout_id": checkout.id, "mandates": [mandate_view(db, row) for row in mandates]}
-
-
-@app.post("/api/shopping/checkouts/{checkout_id}/checkout-mandate")
-def submit_checkout_mandate(checkout_id: str, db: Session = Depends(get_db)):
-    """Shopping Agent relays the user-authorized CheckoutMandate to the Merchant and reports the result to the Wallet."""
-    checkout = db.get(Checkout, checkout_id)
-    if not checkout:
-        raise HTTPException(status_code=404, detail="Checkout not found")
-    mandate = db.scalar(select(Mandate).where(Mandate.checkout_id == checkout.id, Mandate.mandate_type == "CheckoutMandate"))
-    if not mandate or mandate.status not in {"user_authorized", "merchant_verified"}:
-        raise HTTPException(status_code=409, detail="No user-authorized CheckoutMandate is available")
-    accepted, reason = verify_checkout_mandate(db, checkout, mandate)
-    session = db.get(ShoppingSession, checkout.session_id)
-    add_progress(db, session, "checkout_mandate", "Merchant accepted the CheckoutMandate" if accepted else f"Merchant rejected the CheckoutMandate: {reason}")
-    audit(db, "shopping-agent", "checkout_mandate.result.notified", "success" if accepted else "failure", session.trace_id, {"checkout_id": checkout.id, "reason": reason})
-    db.commit()
-    if not accepted:
-        raise HTTPException(status_code=409, detail=f"CheckoutMandate rejected by Merchant: {reason}; a fresh review is required")
-    return {"checkout_id": checkout.id, "checkout_mandate_id": mandate.id, "status": "accepted"}
-
 
 # ===========================================================================
 # Dahamsa: Merchant and Cart
 # ===========================================================================
+def product_view(row: Product) -> dict:
+    return {"id": row.id, "merchant_id": row.merchant_id, "name": row.name, "description": row.description, "price": as_float(row.price), "currency": row.currency, "stock": row.stock}
+
+
 def search_catalogue(db: Session, keywords: list[str], max_price: Decimal | None) -> list[Product]:
     stmt = select(Product).where(Product.active.is_(True))
     if keywords:
@@ -1049,3 +761,13 @@ def prepare_scenario(code: str, db: Session = Depends(get_db)):
     audit(db, "admin", "admin.scenario.prepared", "success", uid("trace"), {"scenario": code, "label": label}, actor_id="admin")
     db.commit()
     return {"scenario": code, "label": label, "prepared": True}
+
+
+# ===========================================================================
+# Wiring: the Shopping Agent's endpoints, connected to the other components it uses
+# ===========================================================================
+connect(Collaborators(
+    search_catalogue=search_catalogue, product_view=product_view, verify_checkout_mandate=verify_checkout_mandate,
+    mandate_view=mandate_view, audit=audit,
+))
+app.include_router(shopping_agent_router)

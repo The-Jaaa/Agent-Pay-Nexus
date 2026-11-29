@@ -395,7 +395,7 @@ def test_committed_openapi_matches_the_api():
 # Shopping Agent: request reading, follow-ups and suggestions
 # ---------------------------------------------------------------------------
 def test_agent_reads_price_words_sort_quantity_and_synonyms():
-    from app.intent import parse_request
+    from app.shopping_agent.intent import parse_request
 
     intent = parse_request("Two pairs of wireless headphones for my mum under $300")
     assert intent.keywords == ["wireless", "headphones"] and intent.max_price == 300 and intent.quantity == 2
@@ -528,14 +528,14 @@ def ai_client(reply=None, *, status: int = 200, stop_reason: str = "end_turn", r
 
 
 def with_ai(client):
-    from app import llm_intent
+    from app.shopping_agent import llm_intent
 
     llm_intent.LLM_PROVIDER = "anthropic"
     llm_intent.set_client(client)
 
 
 def without_ai():
-    from app import llm_intent
+    from app.shopping_agent import llm_intent
 
     llm_intent.LLM_PROVIDER = "off"
     llm_intent.set_client(None)
@@ -590,8 +590,8 @@ def test_ai_problems_fall_back_to_the_rules():
 
 
 def test_ai_answer_is_validated_before_use():
-    from app.intent import parse_request
-    from app.llm_intent import RequestReading, to_intent
+    from app.shopping_agent.intent import parse_request
+    from app.shopping_agent.llm_intent import RequestReading, to_intent
 
     odd = RequestReading(product_words=["Sony!!", "the", "  ", "wh-1000"], max_price=-5, min_price=500, sort="price_high", quantity=99, is_product_request=True)
     intent = to_intent(odd, parse_request("sony"))

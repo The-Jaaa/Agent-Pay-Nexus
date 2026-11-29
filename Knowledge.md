@@ -438,3 +438,45 @@ Hirun asked to check his component against the proposal's requirements (FR/NFR),
 - [ ] NFR-04 load test (25 users).
 - [ ] NFR-08 accessibility check.
 - [ ] FR-16 session ownership, after real login (FR-01).
+
+### [2026-11-29 10:33 UTC+05:30] — Shopping Agent moved into its own module (app/shopping_agent)
+
+**User:** Hirun Jayalath  
+**Agent:** Claude (Claude Code)  
+**Model:** Not recorded  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+The Shopping Agent's endpoints and helpers sat inline in the shared `app/main.py` next to the other four components. Hirun asked for a refactor so his component is clearly separate and matches the UML class diagram.
+
+**Entry:**  
+- New package `backend/app/shopping_agent/`:
+  - `service.py`: the `ShoppingAgent` class, which raises `AgentError`;
+  - `router.py`: an `APIRouter` with the 7 `/api/shopping` endpoints, same function names;
+  - `intent.py` and `llm_intent.py`: moved, with git history kept;
+  - `progress.py`, `stream.py`;
+  - `ports.py`: `Collaborators` plus `connect()`, the UML MerchantCatalogue interface.
+- `main.py` connects the module at the end with `connect(Collaborators(search_catalogue, product_view, verify_checkout_mandate, mandate_view, audit))` and `app.include_router(...)`.
+- Shared helpers moved to `app/common.py`; `product_view` moved to the Merchant section.
+- The Merchant and Wallet code import `add_progress` and `trace_for_checkout` from the module.
+
+**Files / Components Affected:**  
+- `Hirun-new/agentpay-nexus/backend/app/main.py`
+- `Hirun-new/agentpay-nexus/backend/app/common.py` (new)
+- `Hirun-new/agentpay-nexus/backend/app/shopping_agent/` (new)
+- `Hirun-new/agentpay-nexus/backend/openapi.yaml` (same content, new order)
+- `Hirun-new/agentpay-nexus/backend/tests/test_flow.py` (import paths only)
+- `Hirun-new/agentpay-nexus/backend/scripts/coverage_shopping_agent.py`
+- `Hirun-new/agentpay-nexus/docs/{SHOPPING_AGENT.md,reviews/CODE_FIXES.md,uml/01_Jayalath_Shopping_Agent.drawio}`
+
+**Decisions:**  
+- Other components are reached through `ports.Collaborators`, not direct imports. This keeps the agent independent and ready to run as a separate service later.
+
+**Action Items / Next Steps:**  
+- [x] 38 backend tests pass; the API is unchanged; coverage of the module is 95.9%.
+- [x] Browser tests pass: search, follow-ups, and a live purchase.
+- [ ] Other members could move their sections the same way (`app/merchant/`, `app/wallet/`…). That is their choice.
+
+**Notes for Other Agents:**  
+The Merchant and Wallet code still call `add_progress` to record their steps in the shopper's timeline. It now comes from `app.shopping_agent`.
