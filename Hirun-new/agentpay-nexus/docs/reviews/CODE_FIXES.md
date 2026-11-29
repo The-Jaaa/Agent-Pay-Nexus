@@ -87,6 +87,26 @@ Details: **`docs/SHOPPING_AGENT.md`**. This round changes only the Shopping Agen
   - frontend: 12 tests pass;
   - browser test: with Activity open, a declined payment (scenario B) appeared live in red; no console errors.
 
+## Round 9: Shopping Agent moved into its own module
+Moved from the shared `main.py` into **`backend/app/shopping_agent/`**:
+- `service.py`: the `ShoppingAgent` class from the UML;
+- `router.py`: the endpoints, as an `APIRouter`;
+- `intent.py`, `llm_intent.py`, `progress.py`, `stream.py`;
+- `ports.py`: `Collaborators`, the UML MerchantCatalogue interface to the Merchant, Wallet and Audit.
+
+`main.py` is about 300 lines shorter. It connects the module with `connect(Collaborators(...))` and `app.include_router(...)`.
+
+Supporting changes:
+- Shared helpers (`uid`, `as_float`, `iso`, `aware`, `money`, `SCHEMA_VERSION`) moved to `app/common.py`. `product_view` moved to the Merchant section.
+- `add_progress` and `trace_for_checkout` are now imported from the module by the Merchant and Wallet code.
+
+**No behaviour changes:** same URLs, same request and response shapes. `openapi.yaml` has identical content, only in a different order.
+
+**Verified:**
+- backend: 38 tests pass; only their import paths changed;
+- Shopping Agent coverage is 95.9% over the module;
+- browser tests: search and follow-ups, and a live purchase to a completed order. No errors.
+
 ## Verification
 - **Backend:** `python -m pytest -q` → **24 passed** (4 original + 20 new).
 - **Frontend:** TypeScript check passes, `vitest` passes (7), production build passes.

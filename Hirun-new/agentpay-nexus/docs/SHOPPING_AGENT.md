@@ -2,7 +2,25 @@
 
 This changes **only the Shopping Agent**. The Merchant's catalogue search (`search_catalogue`), carts and checkouts are used through their existing interfaces, unchanged. The Wallet, Bank and Audit are untouched, apart from the agent writing its own audit events.
 
-## 1. Understanding the request (`backend/app/intent.py`)
+## 0. Where the code is
+All Shopping Agent backend code is in its own module, `backend/app/shopping_agent/`:
+
+| File | What it holds |
+|---|---|
+| `service.py` | The **`ShoppingAgent` class** from the UML class diagram: `interpret_intent`, `search_products` (ranking), `start_session`, `refine`, `list_sessions`, `progress`, `prepare_mandate_contents`, `request_review`, `submit_checkout_mandate`. It raises `AgentError` for refusals (404, 409, 422). |
+| `router.py` | The `/api/shopping/...` endpoints (FastAPI `APIRouter`). Thin: each one calls a `ShoppingAgent` method. |
+| `intent.py` | Rule-based reading of requests and follow-ups, and offer ranking |
+| `llm_intent.py` | Optional AI reading with Claude |
+| `progress.py` | The timeline (`add_progress`, the bank's payment steps, trace lookup) |
+| `stream.py` | Live progress over Server-Sent Events |
+| `ports.py` | `Collaborators`: what the agent needs from the Merchant (`search_catalogue`, `product_view`, `verify_checkout_mandate`), the Wallet (`mandate_view`) and Audit (`audit`). This is the UML `<<interface>> MerchantCatalogue`. |
+
+**How it connects:**
+- `app/main.py` keeps the other four components. At the end it connects the agent to their functions (`connect(Collaborators(...))`) and adds its endpoints (`app.include_router(...)`).
+- The agent never imports the other components' code, so it could later run as a separate service by connecting HTTP clients instead.
+- Small shared helpers (`uid`, `money`, `iso`…) are in `app/common.py`.
+
+## 1. Understanding the request (`backend/app/shopping_agent/intent.py`)
 | The shopper writes | The agent understands |
 |---|---|
 | "wireless noise-cancelling headphones under $150" | words *wireless, noise, cancelling, headphones*; at most **$150** |
@@ -90,7 +108,7 @@ Live progress streaming is implemented (`ProgressStream (SSE)` on the Class page
 The Bank's code is unchanged. Evidence that fails the Bank's checks is rejected before any payment is recorded; the Wallet shows that rejection.
 
 ## 5c. AI request reading (optional, Claude)
-`backend/app/llm_intent.py` lets **Claude** read the request instead of the rules. It returns the **same fields**: product words, price limits, order and quantity. The rest of the agent (search, ranking, follow-ups, suggestions) doesn't change.
+`backend/app/shopping_agent/llm_intent.py` lets **Claude** read the request instead of the rules. It returns the **same fields**: product words, price limits, order and quantity. The rest of the agent (search, ranking, follow-ups, suggestions) doesn't change.
 
 | | |
 |---|---|
@@ -146,7 +164,7 @@ The Bank's code is unchanged. Evidence that fails the Bank's checks is rejected 
 | **NFR-04** Performance (25 users, 2 s) | ❌ Not measured yet (load test) |
 | **NFR-08** Accessibility | ⚠️ Keyboard-usable buttons and labels; not formally audited |
 
-Coverage on 2026-11-29: `intent.py` 94.5%, `llm_intent.py` 90.5%, and the Shopping Agent section of `main.py` 97.7%. The lines not covered are some defensive fallbacks, the stream's 15-second keep-alive, and the "session deleted while streaming" path.
+Coverage on 2026-11-29, measured over the whole `app/shopping_agent/` module: **95.9%**. `service.py`, `router.py` and `progress.py` are at 100%, `stream.py` 91.1%, `intent.py` 94.5% and `llm_intent.py` 90.5%. The lines not covered are some defensive fallbacks, the stream's 15-second keep-alive, and the "session deleted while streaming" path.
 
 ## Limits (for the viva)
 - **Streaming:** each open stream holds one server worker thread and checks the database every 0.5 s. That's fine for a demo. A production system would use a message broker or database notifications. Behind Choreo's gateway, streaming may be buffered; the page then falls back to refreshing every 3 s.

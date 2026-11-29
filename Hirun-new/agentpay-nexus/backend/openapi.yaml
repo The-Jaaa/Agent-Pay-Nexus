@@ -13,179 +13,6 @@ paths:
           content:
             application/json:
               schema: {}
-  /shopping/sessions:
-    get:
-      summary: List Sessions
-      operationId: list_sessions_api_shopping_sessions_get
-      responses:
-        '200':
-          description: Successful Response
-          content:
-            application/json:
-              schema: {}
-    post:
-      summary: Create Session
-      operationId: create_session_api_shopping_sessions_post
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SessionCreate'
-        required: true
-      responses:
-        '201':
-          description: Successful Response
-          content:
-            application/json:
-              schema: {}
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HTTPValidationError'
-  /shopping/sessions/{session_id}/refine:
-    post:
-      summary: Refine Session
-      description: 'A follow-up in the same conversation refines the last search.
-        Returns refined=false when the message is a
-
-        new request instead, so the client starts a new session.'
-      operationId: refine_session_api_shopping_sessions__session_id__refine_post
-      parameters:
-      - name: session_id
-        in: path
-        required: true
-        schema:
-          type: string
-          title: Session Id
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SessionRefine'
-      responses:
-        '200':
-          description: Successful Response
-          content:
-            application/json:
-              schema: {}
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HTTPValidationError'
-  /shopping/sessions/{session_id}/progress:
-    get:
-      summary: Session Progress
-      operationId: session_progress_api_shopping_sessions__session_id__progress_get
-      parameters:
-      - name: session_id
-        in: path
-        required: true
-        schema:
-          type: string
-          title: Session Id
-      responses:
-        '200':
-          description: Successful Response
-          content:
-            application/json:
-              schema: {}
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HTTPValidationError'
-  /shopping/sessions/{session_id}/events:
-    get:
-      summary: Session Events
-      operationId: session_events_api_shopping_sessions__session_id__events_get
-      parameters:
-      - name: session_id
-        in: path
-        required: true
-        schema:
-          type: string
-          title: Session Id
-      - name: timeout
-        in: query
-        required: false
-        schema:
-          type: integer
-          maximum: 900
-          minimum: 1
-          default: 300
-          title: Timeout
-      - name: last-event-id
-        in: header
-        required: false
-        schema:
-          title: Last-Event-Id
-          type: string
-          nullable: true
-      responses:
-        '200':
-          description: Server-Sent Events stream of session progress
-          content:
-            text/event-stream: {}
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HTTPValidationError'
-  /shopping/checkouts/{checkout_id}/mandate-contents:
-    post:
-      summary: Request Trusted Surface Review
-      operationId: request_trusted_surface_review_api_shopping_checkouts__checkout_id__mandate_contents_post
-      parameters:
-      - name: checkout_id
-        in: path
-        required: true
-        schema:
-          type: string
-          title: Checkout Id
-      responses:
-        '201':
-          description: Successful Response
-          content:
-            application/json:
-              schema: {}
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HTTPValidationError'
-  /shopping/checkouts/{checkout_id}/checkout-mandate:
-    post:
-      summary: Submit Checkout Mandate
-      description: Shopping Agent relays the user-authorized CheckoutMandate to the
-        Merchant and reports the result to the Wallet.
-      operationId: submit_checkout_mandate_api_shopping_checkouts__checkout_id__checkout_mandate_post
-      parameters:
-      - name: checkout_id
-        in: path
-        required: true
-        schema:
-          type: string
-          title: Checkout Id
-      responses:
-        '200':
-          description: Successful Response
-          content:
-            application/json:
-              schema: {}
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HTTPValidationError'
   /products:
     get:
       summary: List Products
@@ -725,6 +552,179 @@ paths:
           title: X-Admin-Token
           type: string
           nullable: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /shopping/sessions:
+    get:
+      summary: List Sessions
+      operationId: list_sessions_api_shopping_sessions_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+    post:
+      summary: Create Session
+      operationId: create_session_api_shopping_sessions_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /shopping/sessions/{session_id}/refine:
+    post:
+      summary: Refine Session
+      description: 'A follow-up in the same conversation refines the last search.
+        Returns refined=false when the message is a
+
+        new request instead, so the client starts a new session.'
+      operationId: refine_session_api_shopping_sessions__session_id__refine_post
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Session Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionRefine'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /shopping/sessions/{session_id}/progress:
+    get:
+      summary: Session Progress
+      operationId: session_progress_api_shopping_sessions__session_id__progress_get
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Session Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /shopping/sessions/{session_id}/events:
+    get:
+      summary: Session Events
+      operationId: session_events_api_shopping_sessions__session_id__events_get
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Session Id
+      - name: timeout
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 900
+          minimum: 1
+          default: 300
+          title: Timeout
+      - name: last-event-id
+        in: header
+        required: false
+        schema:
+          title: Last-Event-Id
+          type: string
+          nullable: true
+      responses:
+        '200':
+          description: Server-Sent Events stream of session progress
+          content:
+            text/event-stream: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /shopping/checkouts/{checkout_id}/mandate-contents:
+    post:
+      summary: Request Trusted Surface Review
+      operationId: request_trusted_surface_review_api_shopping_checkouts__checkout_id__mandate_contents_post
+      parameters:
+      - name: checkout_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Checkout Id
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /shopping/checkouts/{checkout_id}/checkout-mandate:
+    post:
+      summary: Submit Checkout Mandate
+      description: Shopping Agent relays the user-authorized CheckoutMandate to the
+        Merchant and reports the result to the Wallet.
+      operationId: submit_checkout_mandate_api_shopping_checkouts__checkout_id__checkout_mandate_post
+      parameters:
+      - name: checkout_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Checkout Id
       responses:
         '200':
           description: Successful Response
