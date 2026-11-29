@@ -598,3 +598,99 @@ def test_ai_answer_is_validated_before_use():
     assert intent.keywords == ["sony", "wh"] and intent.max_price is None and intent.min_price == 500 and intent.quantity == 10
     swapped = RequestReading(product_words=["laptop"], max_price=100, min_price=200, sort="relevance", quantity=1, is_product_request=True)
     assert to_intent(swapped, parse_request("laptop")).min_price is None  # impossible range: keep the maximum only
+
+
+# ---------------------------------------------------------------------------
+# Shopping Agent: failure-safe rejections (FR-16) and listing
+# ---------------------------------------------------------------------------
+def test_agent_rejects_unknown_ids_and_wrong_states():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        assert client.post("/api/shopping/sessions/session_unknown/refine", json={"message": "cheaper"}).status_code == 404
+        assert client.post("/api/shopping/checkouts/checkout_unknown/mandate-contents").status_code == 404
+        assert client.post("/api/shopping/checkouts/checkout_unknown/checkout-mandate").status_code == 404
+        checkout = create_checkout(client, "product-jbl")
+        # No user-authorized CheckoutMandate yet: the agent refuses to relay anything to the Merchant.
+        assert client.post(f"/api/shopping/checkouts/{checkout['id']}/checkout-mandate").status_code == 409
+        first = client.post(f"/api/shopping/checkouts/{checkout['id']}/mandate-contents").json()
+        again = client.post(f"/api/shopping/checkouts/{checkout['id']}/mandate-contents").json()
+        assert [m["id"] for m in again["mandates"]] == [m["id"] for m in first["mandates"]]  # prepared once, not duplicated
+        client.post(f"/api/wallet/reviews/{checkout['id']}/approve", json={"credential_id": "credential-demo"})
+        late = client.post(f"/api/shopping/checkouts/{checkout['id']}/mandate-contents")
+        assert late.status_code == 409 and "pending review" in late.json()["detail"]  # no longer pending
+        sessions = client.get("/api/shopping/sessions").json()
+        assert sessions[0]["id"] == checkout["session_id"] and sessions[0]["constraints"]["keywords"] == ["headphones"]
+
+
+def test_agent_refuses_mandate_content_for_tampered_checkout_jwt():
+    from app.database import SessionLocal
+    from app.models import Checkout
+
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        checkout = create_checkout(client, "product-jbl")
+        with SessionLocal() as db:
+            row = db.get(Checkout, checkout["id"])
+            row.checkout_jwt = row.checkout_jwt[:-4] + ("AAAA" if not row.checkout_jwt.endswith("AAAA") else "BBBB")
+            db.commit()
+        result = client.post(f"/api/shopping/checkouts/{checkout['id']}/mandate-contents")
+        assert result.status_code == 409 and "invalid" in result.json()["detail"]
+        events = client.get("/api/audit/events", params={"trace_id": checkout_trace(client, checkout)}).json()
+        assert any(e["event_type"] == "mandate.content.prepared" and e["outcome"] == "failure" for e in events)
+
+
+def test_agent_reports_a_rejected_checkout_mandate():
+    import json
+
+    from app.database import SessionLocal
+    from app.models import Mandate
+
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        checkout_id, _ = build_approved_checkout(client, "product-jbl", verify_with_merchant=False)
+        with SessionLocal() as db:  # alter the signed CheckoutMandate after the shopper approved it
+            mandate = db.query(Mandate).filter(Mandate.checkout_id == checkout_id, Mandate.mandate_type == "CheckoutMandate").one()
+            payload = json.loads(mandate.payload_json)
+            payload["total"] = "1.00"
+            mandate.payload_json = json.dumps(payload, sort_keys=True)
+            db.commit()
+        result = client.post(f"/api/shopping/checkouts/{checkout_id}/checkout-mandate")
+        assert result.status_code == 409 and "invalid_mandate_signature" in result.json()["detail"]
+
+
+def checkout_trace(client: TestClient, checkout: dict) -> str:
+    session_id = checkout["session_id"]
+    return next(row["trace_id"] for row in client.get("/api/shopping/sessions").json() if row["id"] == session_id)
+
+
+# ---------------------------------------------------------------------------
+# Shopping Agent: payment progress in the timeline and the live stream (FR-03)
+# ---------------------------------------------------------------------------
+def session_of(client: TestClient, checkout_id: str) -> str:
+    return next(row for row in client.get("/api/merchant/checkouts").json() if row["id"] == checkout_id)["session_id"]
+
+
+def test_timeline_shows_an_approved_payment_before_the_order():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        checkout_id, mandate_id = build_approved_checkout(client, "product-jbl")
+        client.post("/api/wallet/payments", json={"payment_mandate_id": mandate_id, "idempotency_key": f"ok-{mandate_id}"})
+        steps = client.get(f"/api/shopping/sessions/{session_of(client, checkout_id)}/progress").json()
+        names = [step["step"] for step in steps]
+        assert names[-2:] == ["payment_approved", "order_completed"]
+        assert steps[-2]["message"] == "Mock Bank approved the payment of 99.00 USD"
+
+
+def test_timeline_and_stream_show_a_declined_payment():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        client.post("/api/admin/scenarios/B", headers=ADMIN)  # balance $40: the bank declines
+        checkout_id, mandate_id = build_approved_checkout(client, "product-jbl")
+        client.post("/api/wallet/payments", json={"payment_mandate_id": mandate_id, "idempotency_key": f"no-{mandate_id}"})
+        session_id = session_of(client, checkout_id)
+        steps = client.get(f"/api/shopping/sessions/{session_id}/progress").json()
+        assert steps[-1]["step"] == "payment_declined"
+        assert steps[-1]["message"] == "Mock Bank declined the payment of 99.00 USD: insufficient funds"
+        assert "order_completed" not in [step["step"] for step in steps]
+        streamed = [data["step"] for _, name, data in read_events(client, session_id) if name == "progress"]
+        assert streamed == [step["step"] for step in steps]  # the stream sends the same timeline, live

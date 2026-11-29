@@ -396,3 +396,45 @@ The later screens moved one slot right, so each page now has 13 screens. The lig
 
 **Next:**  
 None.
+
+### [2026-11-29 03:03 UTC+05:30] — Shopping Agent: payment progress (FR-03) and test coverage (NFR-09)
+
+**User:** Hirun Jayalath  
+**Agent:** Claude (Claude Code)  
+**Model:** Not recorded  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Hirun asked to check his component against the proposal's requirements (FR/NFR), not only the UML. Two gaps were picked:
+- FR-03: payment progress was not shown in the agent's timeline;
+- NFR-09: coverage had never been measured.
+
+**Entry:**  
+- `payment_steps()` and `timeline()` in the Shopping Agent section of `main.py`: `/progress` and the SSE stream now include `payment_approved` and `payment_declined` steps, read from the Bank's `PaymentTransaction` rows for the session's checkouts. The Bank's code is unchanged.
+- The Activity page shows them; a decline is shown in red.
+- 5 new backend tests:
+  - FR-16 error paths: 404s, 409 for the wrong state, a tampered Checkout JWT, a rejected CheckoutMandate, and a relay before approval;
+  - approved and declined payments appear in the timeline and the stream.
+- Coverage script `backend/scripts/coverage_shopping_agent.py` covers `intent.py`, `llm_intent.py` and the "# Jayalath" section of `main.py`. Result: **95.1%** (target 75%).
+- `coverage==7.17.5` added to `requirements.txt`; `.coverage` added to `.gitignore`.
+- `docs/SHOPPING_AGENT.md` has a requirements status table (section 7).
+
+**Files / Components Affected:**  
+- `Hirun-new/agentpay-nexus/backend/app/main.py` (Shopping Agent section)
+- `Hirun-new/agentpay-nexus/backend/tests/test_flow.py`
+- `Hirun-new/agentpay-nexus/backend/scripts/coverage_shopping_agent.py`
+- `Hirun-new/agentpay-nexus/backend/requirements.txt`
+- `Hirun-new/agentpay-nexus/.gitignore`
+- `Hirun-new/agentpay-nexus/frontend/src/pages/Shopper.tsx`
+- `Hirun-new/agentpay-nexus/docs/{SHOPPING_AGENT.md,reviews/CODE_FIXES.md}`
+
+**Decisions:**  
+- Payment progress is read from the Bank's records rather than added to the Bank's code, so other components don't change.
+
+**Action Items / Next Steps:**  
+- [x] Backend: 38 tests pass. Frontend: 12 tests pass; build passes.
+- [x] Browser test: a declined payment appeared live in Activity.
+- [ ] NFR-04 load test (25 users).
+- [ ] NFR-08 accessibility check.
+- [ ] FR-16 session ownership, after real login (FR-01).
