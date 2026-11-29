@@ -137,10 +137,10 @@
         <mxCell id="n5" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=0;fillColor=#ffffff;" parent="1" vertex="1">
           <mxGeometry x="70" y="180" width="470" height="250" as="geometry" />
         </mxCell>
-        <mxCell id="n6" value="USER [external]" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
+        <mxCell id="n6" value="USER [external · demo identity]" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
           <mxGeometry x="70" y="180" width="470" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="n7" value="PK user_id&lt;br&gt;display_name; status" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+        <mxCell id="n7" value="PK user_id (shopper_id)&lt;br&gt;display_name; role&lt;br&gt;No table in this component: the demo identity screen&lt;br&gt;(or Choreo sign-in) supplies shopper_id" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="84" y="238" width="442" height="180" as="geometry" />
         </mxCell>
         <mxCell id="n8" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fillColor=none;strokeColor=none;" parent="1" vertex="1">
@@ -149,10 +149,10 @@
         <mxCell id="n9" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=0;fillColor=#ffffff;" parent="1" vertex="1">
           <mxGeometry x="710" y="180" width="470" height="250" as="geometry" />
         </mxCell>
-        <mxCell id="n10" value="SHOPPING_SESSION" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
+        <mxCell id="n10" value="SHOPPING_SESSION · shopping_sessions" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
           <mxGeometry x="710" y="180" width="470" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="n11" value="PK session_id&lt;br&gt;FK user_id -&amp;gt; USER&lt;br&gt;UQ trace_id; original_intent&lt;br&gt;constraints; budget; status; started_at" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+        <mxCell id="n11" value="PK session_id&lt;br&gt;shopper_id -&amp;gt; USER (demo identity, no FK)&lt;br&gt;UQ trace_id; original_intent&lt;br&gt;constraints_json (current INTENT_CONSTRAINT)&lt;br&gt;budget; currency; status; created_at" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="724" y="238" width="442" height="180" as="geometry" />
         </mxCell>
         <mxCell id="n12" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fillColor=none;strokeColor=none;" parent="1" vertex="1">
@@ -161,10 +161,10 @@
         <mxCell id="n13" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=0;fillColor=#ffffff;" parent="1" vertex="1">
           <mxGeometry x="710" y="550" width="470" height="250" as="geometry" />
         </mxCell>
-        <mxCell id="n14" value="REQUEST_RECORD [proposed]" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
+        <mxCell id="n14" value="REQUEST_RECORD · shopping_requests" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
           <mxGeometry x="710" y="550" width="470" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="n15" value="PK request_id&lt;br&gt;FK session_id -&amp;gt; SHOPPING_SESSION&lt;br&gt;request_text; captured_at" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+        <mxCell id="n15" value="PK request_id&lt;br&gt;FK session_id -&amp;gt; SHOPPING_SESSION&lt;br&gt;request_text (query): the first request and each follow-up&lt;br&gt;constraints_json (INTENT_CONSTRAINT at that request)" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="724" y="608" width="442" height="180" as="geometry" />
         </mxCell>
         <mxCell id="n16" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fillColor=none;strokeColor=none;" parent="1" vertex="1">
@@ -173,10 +173,10 @@
         <mxCell id="n17" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=0;fillColor=#ffffff;" parent="1" vertex="1">
           <mxGeometry x="70" y="550" width="470" height="250" as="geometry" />
         </mxCell>
-        <mxCell id="n18" value="INTENT_CONSTRAINT [proposed]" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
+        <mxCell id="n18" value="INTENT_CONSTRAINT · embedded JSON" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
           <mxGeometry x="70" y="550" width="470" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="n19" value="PK constraint_id&lt;br&gt;FK request_id -&amp;gt; REQUEST_RECORD&lt;br&gt;constraint_name; constraint_value" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+        <mxCell id="n19" value="Not a separate table: a JSON value object stored in&lt;br&gt;SHOPPING_SESSION.constraints_json and REQUEST_RECORD.constraints_json&lt;br&gt;keywords; terms; max_price; min_price; sort; quantity&lt;br&gt;required; excluded; interpreter (ai | rules); interpreter_note" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="84" y="608" width="442" height="180" as="geometry" />
         </mxCell>
         <mxCell id="n20" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fillColor=none;strokeColor=none;" parent="1" vertex="1">
@@ -185,10 +185,10 @@
         <mxCell id="n21" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=0;fillColor=#ffffff;" parent="1" vertex="1">
           <mxGeometry x="710" y="920" width="470" height="250" as="geometry" />
         </mxCell>
-        <mxCell id="n22" value="PROGRESS_UPDATE [proposed]" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
+        <mxCell id="n22" value="PROGRESS_UPDATE · session_progress" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
           <mxGeometry x="710" y="920" width="470" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="n23" value="PK progress_id&lt;br&gt;FK session_id -&amp;gt; SHOPPING_SESSION&lt;br&gt;step (status); message; occurred_at; trace_id" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+        <mxCell id="n23" value="PK progress_id&lt;br&gt;FK session_id -&amp;gt; SHOPPING_SESSION&lt;br&gt;step; message; created_at; trace_id&lt;br&gt;(the timeline also shows the bank's payment decision,&lt;br&gt;read from Mock Bank PAYMENT_TRANSACTION)" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="724" y="978" width="442" height="180" as="geometry" />
         </mxCell>
         <mxCell id="n24" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fillColor=none;strokeColor=none;" parent="1" vertex="1">
@@ -197,10 +197,10 @@
         <mxCell id="n25" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=0;fillColor=#ffffff;" parent="1" vertex="1">
           <mxGeometry x="70" y="920" width="470" height="250" as="geometry" />
         </mxCell>
-        <mxCell id="n26" value="CHECKOUT [external]" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
+        <mxCell id="n26" value="CHECKOUT [external · Merchant]" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
           <mxGeometry x="70" y="920" width="470" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="n27" value="PK checkout_id&lt;br&gt;FK session_id -&amp;gt; SHOPPING_SESSION&lt;br&gt;status; total_amount; expires_at" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+        <mxCell id="n27" value="PK checkout_id&lt;br&gt;FK session_id -&amp;gt; SHOPPING_SESSION&lt;br&gt;status; total; currency; expires_at" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="84" y="978" width="442" height="180" as="geometry" />
         </mxCell>
         <mxCell id="n28" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fillColor=none;strokeColor=none;" parent="1" vertex="1">
@@ -244,7 +244,7 @@
             <mxPoint y="-15" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="mult37" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=13;labelBackgroundColor=#ffffff;" parent="e35" vertex="1" connectable="0">
+        <mxCell id="mult37" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=13;labelBackgroundColor=#ffffff;" parent="e35" vertex="1" connectable="0">
           <mxGeometry x="0.82" relative="1" as="geometry">
             <mxPoint y="-15" as="offset" />
           </mxGeometry>
@@ -289,10 +289,10 @@
             <mxPoint x="99" y="40" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="n44" value="Proposed decomposition: REQUEST_RECORD, INTENT_CONSTRAINT and PROGRESS_UPDATE support the assigned records/UI;&lt;br&gt;original_intent and constraints remain the established session snapshot. No intent mandate or autonomous purchase is assumed.&lt;br&gt;Notation: endpoint min..max cardinalities; PK primary key, FK foreign key, UQ unique. All schema details are design candidates." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=note;size=15;align=left;verticalAlign=middle;fillColor=#f7f9fc;fontSize=13;" parent="1" vertex="1">
-          <mxGeometry x="40" y="1230" width="1340" height="82" as="geometry" />
+        <mxCell id="n44" value="Implemented: REQUEST_RECORD = table shopping_requests (one row per request and follow-up); PROGRESS_UPDATE = table session_progress (streamed live over SSE).&lt;br&gt;INTENT_CONSTRAINT is embedded JSON (constraints_json): the current constraints in the session and a snapshot in each request; not its own table.&lt;br&gt;Owned by other components: USER (demo identity / Choreo sign-in), CHECKOUT (Merchant), PAYMENT_TRANSACTION (Mock Bank, read-only). No intent mandate or autonomous purchase is assumed.&lt;br&gt;Notation: endpoint min..max cardinalities; PK primary key, FK foreign key, UQ unique." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=note;size=15;align=left;verticalAlign=middle;fillColor=#f7f9fc;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1230" width="1340" height="110" as="geometry" />
         </mxCell>
-      <mxCell id="sv-mvp-comparison" value="MVP comparison — implemented: deterministic keyword interpretation (unclear requests ask for clarification), catalogue search, Agent-prepared mandate content and Agent relay of the CheckoutMandate. Live progress streams over Server-Sent Events (polling fallback). AI request reading with Claude is optional (AGENT_LLM=anthropic) and falls back to the rules on any problem." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1"><mxGeometry x="36" y="1382" width="1348" height="64" as="geometry" /></mxCell>
+      <mxCell id="sv-mvp-comparison" value="MVP comparison — implemented tables: shopping_sessions, shopping_requests (every request and follow-up) and session_progress (live over Server-Sent Events, with the bank's payment decision added read-only). Constraints (words, price limits, order, quantity, AI or rules) are JSON in the session and each request. Code: backend/app/models.py and backend/app/shopping_agent/." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1"><mxGeometry x="36" y="1382" width="1348" height="64" as="geometry" /></mxCell>
 </root>
     </mxGraphModel>
   </diagram>
@@ -847,10 +847,10 @@
         <mxCell id="n17" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=0;fillColor=#ffffff;" parent="1" vertex="1">
           <mxGeometry x="710" y="550" width="470" height="250" as="geometry" />
         </mxCell>
-        <mxCell id="n18" value="RequestRecord [proposed]" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
+        <mxCell id="n18" value="RequestRecord (table shopping_requests)" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
           <mxGeometry x="710" y="550" width="470" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="n19" value="- requestId: String&lt;br&gt;- requestText: String&lt;br&gt;- capturedAt: DateTime" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+        <mxCell id="n19" value="- requestId: String&lt;br&gt;- requestText: String (request or follow-up)&lt;br&gt;- constraints: Constraints (JSON snapshot)" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="724" y="604" width="442" height="79" as="geometry" />
         </mxCell>
         <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;edgeStyle=none;endArrow=none;strokeColor=#607085;" parent="1" edge="1">

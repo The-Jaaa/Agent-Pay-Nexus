@@ -74,6 +74,11 @@ After the agent shows offers, the shopper can refine **the same search**:
   - `Constraints` is now implemented (as `Intent` in the code), with its fields and `refine()`;
   - `ShoppingAgent` gains `refine()` and `rankOffers()`;
   - the MVP note is updated.
+- **ER page:** matches the tables.
+  - REQUEST_RECORD is `shopping_requests` (one row per request and follow-up), and PROGRESS_UPDATE is `session_progress`.
+  - INTENT_CONSTRAINT is shown as **embedded JSON** (`constraints_json` in the session and in each request), not its own table, so the link is 1 to 1.
+  - USER, CHECKOUT and PAYMENT_TRANSACTION are marked as owned by other components.
+  - No entity is "[proposed]" any more.
 - **Activity page:**
   - after the results, the shopper decides **"Refine the results?"**:
     - **[follow-up]:** the agent refines the constraints (cheaper, another, only X, price, quantity), records the request and audits it, then the **Merchant search runs again**;

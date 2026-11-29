@@ -560,3 +560,22 @@ NFR-08 requires the human-present flow to be clear, with keyboard-accessible con
 
 **Notes for Other Agents:**  
 The theme and app-shell changes affect every page visually (slightly darker muted text in the light theme, dark text on orange buttons). No logic changed.
+
+### [2026-11-29 11:35 UTC+05:30] — Shopping Agent ER diagram matches the tables
+**User:** Hirun Jayalath | **Agent:** Claude (Claude Code) | **Model:** Not recorded | **Type:** Update | **Status:** Completed
+
+**Update:**  
+Updated `Hirun-new/agentpay-nexus/docs/uml/01_Jayalath_Shopping_Agent.drawio`.
+- **ER page:**
+  - REQUEST_RECORD is now labelled as table `shopping_requests` (request_text plus a constraints_json snapshot; one row per request and follow-up).
+  - PROGRESS_UPDATE is now labelled as table `session_progress`.
+  - SHOPPING_SESSION shows the real columns (shopper_id, constraints_json, currency, created_at).
+  - INTENT_CONSTRAINT is shown as embedded JSON, not a table, and the "interpreted as" multiplicity changed from 0..* to 1.
+  - USER, CHECKOUT and PAYMENT_TRANSACTION are marked as owned by other components.
+  - The decomposition and MVP notes are rewritten.
+- **Class page:** `RequestRecord` is no longer "[proposed]"; capturedAt is replaced by constraints, because the table has no timestamp.
+- No "[proposed]" labels remain anywhere in the Shopping Agent diagram file.
+- Edited as XML (text values, one multiplicity and one note height); not yet opened in draw.io.
+
+**Next:**  
+Hirun opens the file in draw.io to check that the text fits.
