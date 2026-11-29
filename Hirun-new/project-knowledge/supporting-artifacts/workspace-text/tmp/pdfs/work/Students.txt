@@ -1,5 +1,0 @@
-1001|Amal|IT|[REDACTED:phone]|Colombo
-1002|Nimal|SE|[REDACTED:phone]|Kandy
-1003|Kamal|CS|[REDACTED:phone]|Galle
-1004|Saman|IT|[REDACTED:phone]|Matara
-1005|Dilani|DS|[REDACTED:phone]|Kurunegala
