@@ -40,8 +40,9 @@ def refine_session(session_id: str, body: SessionRefine, shopping_agent: Shoppin
 
 
 @router.get("/sessions")
-def list_sessions(shopping_agent: ShoppingAgent = Depends(agent)):
-    return shopping_agent.list_sessions()
+def list_sessions(limit: int = Query(default=50, ge=1, le=500), shopping_agent: ShoppingAgent = Depends(agent)):
+    """Past requests, newest first (at most `limit`)."""
+    return shopping_agent.list_sessions(limit)
 
 
 @router.get("/sessions/{session_id}/progress")

@@ -129,8 +129,9 @@ class ShoppingAgent:
         self.db.commit()
         return {"refined": True, **self._result(session, refined, ranked, suggestion, message)}
 
-    def list_sessions(self) -> list[dict]:
-        rows = self.db.scalars(select(ShoppingSession).order_by(ShoppingSession.created_at.desc())).all()
+    def list_sessions(self, limit: int = 50) -> list[dict]:
+        """The newest sessions first. Limited, so the response stays small however many sessions exist (NFR-04)."""
+        rows = self.db.scalars(select(ShoppingSession).order_by(ShoppingSession.created_at.desc()).limit(limit)).all()
         return [{"id": row.id, "trace_id": row.trace_id, "status": row.status, "budget": as_float(row.budget), "original_intent": row.original_intent,
                  "constraints": json.loads(row.constraints_json or "{}"), "created_at": iso(row.created_at)} for row in rows]
 

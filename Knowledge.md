@@ -480,3 +480,42 @@ The Shopping Agent's endpoints and helpers sat inline in the shared `app/main.py
 
 **Notes for Other Agents:**  
 The Merchant and Wallet code still call `add_progress` to record their steps in the shopper's timeline. It now comes from `app.shopping_agent`.
+
+### [2026-11-29 10:43 UTC+05:30] — Load test (NFR-04): PASS, and session list limited
+
+**User:** Hirun Jayalath  
+**Agent:** Claude (Claude Code)  
+**Model:** Not recorded  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+NFR-04 requires that, with 25 concurrent users, at least 95% of non-LLM API requests finish within 2 s. It had not been measured.
+
+**Entry:**  
+- Added `backend/scripts/load_test.py` (httpx only): 25 shoppers for 60 s.
+  - Each one searches, refines, reads the timeline and the session list, and makes a full purchase every third round, through Merchant, Wallet and Mock Bank.
+  - Each one also keeps a live SSE stream open.
+- Environment: one uvicorn process, PostgreSQL 16 (local), 4 CPUs, AI reading off.
+- First run: PASS (100% within 2 s, p95 600 ms, 68 requests/s).
+  - Finding: `GET /shopping/sessions` returned every session (1,073 rows, about 437 KB).
+- Fix: `limit` query parameter (default 50, 1–500), newest first.
+- Second run, on a larger database (2,389 sessions): PASS. 100% of 6,564 requests within 2 s, p95 426 ms, 108 requests/s, 0 errors, 147 streams.
+- Report: `docs/LOAD_TEST.md`.
+
+**Files / Components Affected:**  
+- `Hirun-new/agentpay-nexus/backend/scripts/load_test.py` (new)
+- `Hirun-new/agentpay-nexus/backend/app/shopping_agent/{service.py,router.py}`
+- `Hirun-new/agentpay-nexus/backend/openapi.yaml`
+- `Hirun-new/agentpay-nexus/backend/tests/test_flow.py`
+- `Hirun-new/agentpay-nexus/docs/{LOAD_TEST.md,SHOPPING_AGENT.md,reviews/CODE_FIXES.md}`
+
+**Decisions:**  
+- The session list is limited (default 50), so the Activity page's polling stays cheap as data grows.
+
+**Action Items / Next Steps:**  
+- [x] 39 backend tests pass. Load test PASS, measured locally.
+- [ ] Repeat against the Choreo deployment (`--base` set to the deployed API URL).
+
+**Notes for Other Agents:**  
+The load test measured the whole purchase flow, so it also covers the Merchant, Wallet and Bank endpoints. All of them stayed under 1 s.

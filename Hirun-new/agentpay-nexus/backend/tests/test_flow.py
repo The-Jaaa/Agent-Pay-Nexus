@@ -694,3 +694,12 @@ def test_timeline_and_stream_show_a_declined_payment():
         assert "order_completed" not in [step["step"] for step in steps]
         streamed = [data["step"] for _, name, data in read_events(client, session_id) if name == "progress"]
         assert streamed == [step["step"] for step in steps]  # the stream sends the same timeline, live
+
+
+def test_session_list_is_newest_first_and_limited():
+    with TestClient(app, headers=AUDITOR) as client:
+        client.post("/api/admin/reset-all", headers=ADMIN)
+        ids = [client.post("/api/shopping/sessions", json={"query": "headphones", "budget": 150}).json()["id"] for _ in range(3)]
+        assert [row["id"] for row in client.get("/api/shopping/sessions", params={"limit": 2}).json()] == ids[::-1][:2]
+        assert len(client.get("/api/shopping/sessions").json()) <= 50
+        assert client.get("/api/shopping/sessions", params={"limit": 0}).status_code == 422

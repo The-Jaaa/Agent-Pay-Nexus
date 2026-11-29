@@ -565,26 +565,43 @@ paths:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
   /shopping/sessions:
-    get:
-      summary: List Sessions
-      operationId: list_sessions_api_shopping_sessions_get
-      responses:
-        '200':
-          description: Successful Response
-          content:
-            application/json:
-              schema: {}
     post:
       summary: Create Session
       operationId: create_session_api_shopping_sessions_post
       requestBody:
+        required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/SessionCreate'
-        required: true
       responses:
         '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      summary: List Sessions
+      description: Past requests, newest first (at most `limit`).
+      operationId: list_sessions_api_shopping_sessions_get
+      parameters:
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 500
+          minimum: 1
+          default: 50
+          title: Limit
+      responses:
+        '200':
           description: Successful Response
           content:
             application/json:
