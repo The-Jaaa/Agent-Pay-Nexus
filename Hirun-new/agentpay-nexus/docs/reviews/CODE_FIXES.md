@@ -107,6 +107,12 @@ Supporting changes:
 - Shopping Agent coverage is 95.9% over the module;
 - browser tests: search and follow-ups, and a live purchase to a completed order. No errors.
 
+## Round 10: Load test (NFR-04)
+- **New `backend/scripts/load_test.py`:** 25 concurrent shoppers. Each one searches, refines, reads the timeline and the session list, and makes a full purchase every third round, while keeping a live stream open.
+- **Result:** PASS. 100% of requests finished within 2 s, p95 426 ms, 0 errors, 108 requests per second. Measured on PostgreSQL 16 with one `uvicorn` process. Details are in `docs/LOAD_TEST.md`.
+- **Fix found by the test:** `GET /shopping/sessions` returned every session (437 KB after one run). It now returns the newest 50 by default (`limit` 1–500). One new test; `openapi.yaml` regenerated.
+- **Verified:** backend 39 tests pass.
+
 ## Verification
 - **Backend:** `python -m pytest -q` → **24 passed** (4 original + 20 new).
 - **Frontend:** TypeScript check passes, `vitest` passes (7), production build passes.
