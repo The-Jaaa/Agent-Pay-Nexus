@@ -162,7 +162,7 @@ The Bank's code is unchanged. Evidence that fails the Bank's checks is rejected 
 | **NFR-12** Privacy | ✅ Mock data only; the API key is a secret; no secrets in logs. The shopper's text goes to Anthropic only when AI reading is on |
 | **NFR-13** Observability | ✅ A trace ID on every session, progress and audit event |
 | **NFR-04** Performance (25 users, 2 s) | ✅ **PASS**: 100% of 6,564 requests within 2 s; p95 426 ms; 0 errors, with 25 users each keeping a live stream open. See `docs/LOAD_TEST.md`. Measured locally, not yet on Choreo |
-| **NFR-08** Accessibility | ⚠️ Keyboard-usable buttons and labels; not formally audited |
+| **NFR-08** Accessibility | ✅ **PASS**: 0 axe-core violations (WCAG 2.x A/AA) across 8 screen states in both themes; a keyboard-only purchase works with visible focus; contrast, headings, landmarks, focus ring, skip link and live chat region all fixed. See `docs/ACCESSIBILITY.md`. No screen-reader user test yet |
 
 Coverage on 2026-11-29, measured over the whole `app/shopping_agent/` module: **95.9%**. `service.py`, `router.py` and `progress.py` are at 100%, `stream.py` 91.1%, `intent.py` 94.5% and `llm_intent.py` 90.5%. The lines not covered are some defensive fallbacks, the stream's 15-second keep-alive, and the "session deleted while streaming" path.
 

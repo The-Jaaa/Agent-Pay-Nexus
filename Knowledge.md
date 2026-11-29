@@ -519,3 +519,44 @@ NFR-04 requires that, with 25 concurrent users, at least 95% of non-LLM API requ
 
 **Notes for Other Agents:**  
 The load test measured the whole purchase flow, so it also covers the Merchant, Wallet and Bank endpoints. All of them stayed under 1 s.
+
+### [2026-11-29 10:56 UTC+05:30] — Accessibility check (NFR-08): PASS after fixes
+
+**User:** Hirun Jayalath  
+**Agent:** Claude (Claude Code)  
+**Model:** Not recorded  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+NFR-08 requires the human-present flow to be clear, with keyboard-accessible controls and readable errors. It had not been checked.
+
+**Entry:**  
+- Added `frontend/scripts/a11y-check.cjs`:
+  - axe-core 4.14 (WCAG 2.0/2.1/2.2 A and AA, plus best practices) on the Assistant (3 states) and Activity, in the dark and light themes;
+  - a keyboard-only purchase that checks focus is visible at every step.
+- First run: 4 rule types failing — color-contrast (serious), heading-order, landmark-unique and region. Manual checks also found no focus ring in the message box, no skip link, and unannounced chat replies.
+- Fixes:
+  - `styles.css`: theme colours raised to at least 4.5:1, a new `--accent-ink` for orange text, dark text on orange buttons, a `.composer:focus-within` ring, and a skip link;
+  - `App.tsx`: skip link, a `<header>` top bar, a labelled sidebar, and a focusable `<main>`;
+  - `Shopper.tsx`: offers and steps are `h3`, the chat is `role="log"` with `aria-live` and a screen-reader-only `h2`, and the summary panel is labelled.
+- Second run: 0 violations in all 8 states; the keyboard purchase passes.
+- Report: `docs/ACCESSIBILITY.md`.
+
+**Files / Components Affected:**  
+- `Hirun-new/agentpay-nexus/frontend/src/{styles.css,App.tsx,pages/Shopper.tsx,App.test.tsx,Assistant.test.tsx}`
+- `Hirun-new/agentpay-nexus/frontend/scripts/a11y-check.cjs`
+- `Hirun-new/agentpay-nexus/frontend/package.json` and `package-lock.json` (axe-core devDependency)
+- `Hirun-new/agentpay-nexus/docs/{ACCESSIBILITY.md,SHOPPING_AGENT.md,reviews/CODE_FIXES.md}`
+
+**Decisions:**  
+- Orange stays the brand colour for backgrounds and buttons. Orange used as text uses the darker `--accent-ink` in the light theme.
+- Buttons on orange use dark text in both themes.
+
+**Action Items / Next Steps:**  
+- [x] Frontend: 14 tests pass; type check and build pass. a11y-check: PASS.
+- [ ] Optional: a test with a real screen reader (NVDA or VoiceOver).
+- [ ] Other members could run a11y-check on their own pages.
+
+**Notes for Other Agents:**  
+The theme and app-shell changes affect every page visually (slightly darker muted text in the light theme, dark text on orange buttons). No logic changed.

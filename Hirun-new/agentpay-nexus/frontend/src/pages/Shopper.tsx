@@ -69,7 +69,7 @@ function AgentReply({ turn, isCurrent, locked, selected, onSelect, onAsk, onBudg
                     {rank === 0 && <Badge tone="accent"><Sparkles />{firstLabel}</Badge>}
                     <Badge tone={product.stock > 0 ? "ok" : "bad"} dot>{product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}</Badge>
                   </div>
-                  <h4>{product.name}</h4>
+                  <h3>{product.name}</h3>
                   <div className="cell-sub">{product.description} · {product.merchant_id}</div>
                   <Tech><div className="cell-sub mono">matched: {(product.matched ?? []).join(", ")}</div></Tech>
                 </div>
@@ -176,7 +176,8 @@ export function Assistant() {
       <div className="split">
         <div className="stack">
           <Card bodyClass="card-body">
-            <div className="chat">
+            <div className="chat" role="log" aria-live="polite" aria-label="Conversation with the shopping agent" aria-busy={busy === "search"}>
+              <h2 className="sr-only">Conversation with the shopping agent</h2>
               {turns.length === 0 && (
                 <div className="stack" style={{ alignItems: "flex-start" }}>
                   <div className="msg-agent">
@@ -216,7 +217,7 @@ export function Assistant() {
           </form>
         </div>
 
-        <aside className="sticky">
+        <aside className="sticky" aria-label="Checkout summary">
           <Card title="Checkout summary" icon={<ShieldCheck size={16} />}>
             {!current || !selected ? (
               <Empty icon={<PackageSearch />} title="Nothing selected yet">Pick a product from the agent's results.</Empty>
@@ -224,7 +225,7 @@ export function Assistant() {
               <div className="stack">
                 <div className="offer" style={{ cursor: "default", gridTemplateColumns: "56px 1fr" }}>
                   <Thumb productId={selected.id} name={selected.name} size={56} />
-                  <div><h4>{selected.name}</h4><div className="cell-sub">Qty {quantity} · {selected.merchant_id}</div></div>
+                  <div><h3>{selected.name}</h3><div className="cell-sub">Qty {quantity} · {selected.merchant_id}</div></div>
                 </div>
                 <Alert tone={withinBudget ? "success" : "error"}>
                   {withinBudget ? <>Within your {money(budgetNumber)} budget ({money(budgetNumber - total)} to spare)</> : <>Over your {money(budgetNumber)} budget</>}
@@ -311,7 +312,7 @@ export function Activity() {
                       <div key={i} className={`step ${failed ? "failed" : last && liveStatus !== "completed" ? "current" : "done"}`}>
                         <div className="node">{failed ? <TriangleAlert /> : <CircleCheck />}</div>
                         <div>
-                          <h4>{STEP_TEXT[row.step] ?? row.step}<span className="time">{time(row.created_at)}</span></h4>
+                          <h3>{STEP_TEXT[row.step] ?? row.step}<span className="time">{time(row.created_at)}</span></h3>
                           <p>{row.message}</p>
                         </div>
                       </div>

@@ -113,6 +113,20 @@ Supporting changes:
 - **Fix found by the test:** `GET /shopping/sessions` returned every session (437 KB after one run). It now returns the newest 50 by default (`limit` 1–500). One new test; `openapi.yaml` regenerated.
 - **Verified:** backend 39 tests pass.
 
+## Round 11: Accessibility check (NFR-08)
+- **New `frontend/scripts/a11y-check.cjs`:** axe-core (WCAG 2.0/2.1/2.2 A and AA, plus best practices) on the Shopping Agent screens in both themes, plus a keyboard-only purchase. `axe-core` is a devDependency.
+- **Found and fixed:**
+  - text contrast (theme colours in `styles.css`, new `--accent-ink`, dark text on orange buttons);
+  - skipped heading levels (offers and steps are now `h3`, and the chat has a screen-reader-only `h2`);
+  - unlabelled side panels;
+  - the top bar now a `<header>`;
+  - no focus ring in the message box;
+  - no skip link;
+  - chat replies not announced (now `role="log"` with `aria-live`).
+- **Result:** PASS, with 0 violations in 8 states and the keyboard purchase working. Details are in `docs/ACCESSIBILITY.md`.
+- The shared theme and app-shell fixes also apply to the other pages; their code and behaviour are unchanged.
+- **Verified:** frontend 14 tests pass (2 new), type check and build pass.
+
 ## Verification
 - **Backend:** `python -m pytest -q` → **24 passed** (4 original + 20 new).
 - **Frontend:** TypeScript check passes, `vitest` passes (7), production build passes.

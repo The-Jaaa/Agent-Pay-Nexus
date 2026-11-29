@@ -81,7 +81,8 @@ function Shell({ role, onSwitch, user }: { role: RoleId; onSwitch: () => void; u
   return (
     <NavContext.Provider value={{ page, go }}>
       <div className="shell">
-        <aside className="sidebar">
+        <a className="skip-link" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById("content")?.focus(); }}>Skip to main content</a>
+        <aside className="sidebar" aria-label="Sidebar">
           <div className="brand"><div className="brand-mark">A</div><div><strong>AgentPay Nexus</strong><small>AP2 reference demo</small></div></div>
           <nav className="nav" aria-label="Workspaces">
             {NAV.map((g) => (
@@ -103,15 +104,15 @@ function Shell({ role, onSwitch, user }: { role: RoleId; onSwitch: () => void; u
           {MANAGED_AUTH && <button className="btn ghost sm block" onClick={auth.logout}>Sign out of Choreo</button>}
         </aside>
         <div className="main">
-          <div className="topbar">
+          <header className="topbar">
             <div className="crumbs">{group?.group}<ChevronRight size={14} /><strong>{item?.label}</strong></div>
             <div className="spacer" />
             <button className={`toggle ${technical ? "on" : ""}`} onClick={() => setTechnical(!technical)} aria-pressed={technical}><span className="track" />Technical details</button>
             <span className="env-pill"><i />Local demo · mock data</span>
             <span className="env-pill"><UserRound size={13} />{identity.name}</span>
             <ThemeToggle />
-          </div>
-          <main className="content"><Page /></main>
+          </header>
+          <main className="content" id="content" tabIndex={-1}><Page /></main>
         </div>
       </div>
     </NavContext.Provider>
