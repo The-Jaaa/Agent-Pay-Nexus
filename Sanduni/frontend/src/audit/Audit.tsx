@@ -1,0 +1,12 @@
+import { useCallback, useEffect, useState } from "react";
+import { api } from "../api";
+import type { AuditEvent } from "../api";
+import { Empty, ErrorBox, Status } from "../components";
+
+export function Audit() {
+  const [events,setEvents]=useState<AuditEvent[]>([]); const [health,setHealth]=useState<Record<string,{status:string;owner:string}>>({}); const [component,setComponent]=useState(""); const [error,setError]=useState("");
+  const load=useCallback(async()=>{const [e,h]=await Promise.all([api<AuditEvent[]>(`/audit/events${component?`?component=${component}`:""}`),api<Record<string,{status:string;owner:string}>>("/health")]);setEvents(e);setHealth(h)},[component]);
+  useEffect(()=>{load().catch(e=>setError(e.message))},[load]);
+  const admin=async(action:string)=>{setError("");try{await api(action,{method:"POST",headers:{"X-Admin-Token":"agentpay-demo-admin"}});await load()}catch(e){setError((e as Error).message)}};
+  return <><ErrorBox error={error}/><div className="two-col"><section><div className="section-title"><div><h2>End-to-end audit timeline</h2><p>Components submit events; Audit validates, redacts and persists them.</p></div><select aria-label="Filter component" value={component} onChange={e=>setComponent(e.target.value)}><option value="">All components</option>{Object.keys(health).map(k=><option key={k}>{k}</option>)}</select></div><div className="card table-wrap"><table><thead><tr><th>Time</th><th>Component</th><th>Event</th><th>Outcome</th></tr></thead><tbody>{events.map(e=><tr key={e.id}><td>{new Date(e.created_at).toLocaleTimeString()}</td><td>{e.component}</td><td>{e.event_type}</td><td><Status value={e.outcome}/></td></tr>)}</tbody></table>{!events.length&&<Empty text="No matching audit events."/>}</div></section><aside><h2>Service health</h2>{Object.entries(health).map(([name,value])=><article className="card compact" key={name}><div className="row"><strong>{name}</strong><Status value={value.status}/></div><p>{value.owner}</p></article>)}<div className="card admin"><h3>Authorized demo controls</h3><p>Prepare reusable fixtures or reset all component data.</p><div className="scenario-grid">{"ABCDEF".split("").map(code=><button key={code} onClick={()=>admin(`/admin/scenarios/${code}`)}>Scenario {code}</button>)}</div><button className="danger wide" onClick={()=>admin("/admin/reset-all")}>Reset all mock data</button></div></aside></div></>;
+}

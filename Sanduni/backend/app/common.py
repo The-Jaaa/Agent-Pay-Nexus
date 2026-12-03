@@ -1,0 +1,59 @@
+import json
+from datetime import datetime
+from uuid import uuid4
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from .models import ApprovalRequest, AuditEvent, Cart, Checkout, Mandate, ShoppingSession, Signature
+
+
+def uid(prefix: str) -> str:
+    return f"{prefix}_{uuid4().hex[:12]}"
+
+
+def as_float(value) -> float:
+    return float(value or 0)
+
+
+def iso(value: datetime | None) -> str | None:
+    return value.isoformat() if value else None
+
+
+def trace_for_checkout(db: Session, checkout: Checkout) -> str:
+    cart = db.get(Cart, checkout.cart_id)
+    session = db.get(ShoppingSession, cart.session_id) if cart else None
+    return session.trace_id if session else "trace-unknown"
+
+
+def audit(
+    db: Session,
+    component: str,
+    event_type: str,
+    outcome: str,
+    trace_id: str,
+    details: dict | None = None,
+    transaction_id: str | None = None,
+) -> None:
+    clean = {key: value for key, value in (details or {}).items() if key.lower() not in {"signature", "token", "secret"}}
+    db.add(
+        AuditEvent(
+            id=uid("evt"),
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            component=component,
+            event_type=event_type,
+            outcome=outcome,
+            details_json=json.dumps(clean, sort_keys=True, default=str),
+        )
+    )
+
+
+def checkout_view(db: Session, checkout: Checkout) -> dict:
+    approval = db.scalar(select(ApprovalRequest).where(ApprovalRequest.checkout_id == checkout.id))
+    return {"id": checkout.id, "cart_id": checkout.cart_id, "merchant_id": checkout.merchant_id, "total": as_float(checkout.total), "currency": checkout.currency, "status": checkout.status, "expires_at": iso(checkout.expires_at), "checkout_hash": checkout.checkout_hash, "merchant_evidence": "Merchant-signed Checkout JWT", "approval_status": approval.status if approval else None}
+
+
+def mandate_view(db: Session, mandate: Mandate) -> dict:
+    signature = db.scalar(select(Signature).where(Signature.mandate_id == mandate.id))
+    return {"id": mandate.id, "type": mandate.mandate_type, "checkout_id": mandate.checkout_id, "status": mandate.status, "payload_hash": mandate.payload_hash, "signer_role": signature.signer_role if signature else None, "key_id": signature.key_id if signature else None}
