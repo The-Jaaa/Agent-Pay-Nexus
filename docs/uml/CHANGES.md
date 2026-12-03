@@ -26,3 +26,4 @@
 | B15 | 01_Jayalath_Shopping_Agent.drawio; 02_Dahamsa_Merchant_Cart.drawio; 03_Seneviratne_Wallet_AP2.drawio; 04_Udeshika_Audit.drawio | Class | Added ShoppingSession, Checkout, PaymentMandate and AuditEvent attributes and noted the Product stock source. |
 | B16 | 01_Jayalath_Shopping_Agent.drawio | Class | Changed the ProgressStream end to 0..1 and documented the Constraints value object. |
 | B17 | 05_Kamburawala_Mock_Bank.drawio | Class | Removed duplicate receipt generation from PaymentTransaction. |
+| C1 | 04_Udeshika_Audit.drawio | Use Case | Added the Administrator, demo data management and mock-role verification; linked service-status inspection to health monitoring and added FR-01 and FR-17. |

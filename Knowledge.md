@@ -178,3 +178,34 @@ Applied B1–B17 to the shared UML and synchronized the UML files in the Sanduni
 
 **Notes for Other Agents:**  
 The original personal project archives and application code were outside this change.
+
+### [2026-12-03 19:21 UTC+05:30] — Add administrator and demo-control use cases
+
+**User:** Hirun Jayalath  
+**Agent:** Codex  
+**Model:** GPT-6 (variant not exposed)  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Part B is merged. Part C covers the administrator role and demo controls described in requirements FR-01 and FR-17.
+
+**Entry:**  
+Added the Administrator and use cases for demo-data management, mock identity and role verification, and service-status inspection. Linked inspection to existing health monitoring. Parsed all five diagrams in both locations and verified cell IDs.
+
+**Files / Components Affected:**  
+- `docs/uml/04_Udeshika_Audit.drawio`
+- `docs/uml/CHANGES.md`
+- `Sanduni/docs/uml/`
+- `Knowledge.md`
+
+**Decisions:**  
+- Reuse the existing health use cases for administrator inspection.
+
+**Action Items / Next Steps:**  
+- [x] Apply and verify C1.
+- [ ] Review the diagram in draw.io.
+- [ ] Start Part D after Part C merges.
+
+**Notes for Other Agents:**  
+The updated Audit UML is also in the Sanduni project copy. No application behavior changed.

@@ -1,6 +1,6 @@
 <mxfile host="drawio-plugin" modified="2026-10-19T17:30:53.392Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" version="22.1.22" etag="xr4PzcESJ85lsGQyMCSs" type="embed" pages="5">
   <diagram name="Use Case" id="0">
-    <mxGraphModel dx="1500" dy="833" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1580" pageHeight="1186" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="1500" dy="833" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1580" pageHeight="1441" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -14,12 +14,12 @@
           <mxGeometry x="40" y="102" width="1500" height="25" as="geometry" />
         </mxCell>
         <mxCell id="n5" value="Audit, Transaction and Monitoring" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;swimlane;startSize=40;horizontal=1;fontStyle=1;fontSize=17;fillColor=#ffffff;" parent="1" vertex="1">
-          <mxGeometry x="290" y="160" width="1000" height="730" as="geometry" />
+          <mxGeometry x="290" y="160" width="1000" height="985" as="geometry" />
         </mxCell>
         <mxCell id="n7" value="Submit audit event" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;ellipse;align=center;" parent="n5" vertex="1">
           <mxGeometry x="50" y="67.5" width="330" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="append_if_valid" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&#xa;[event valid]" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#243247;strokeWidth=1.4;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;exitX=.5;exitY=0;entryX=0.79;entryY=0.929;entryDx=0;entryDy=0;entryPerimeter=0;" parent="n5" target="n7" edge="1">
+        <mxCell id="append_if_valid" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&#10;[event valid]" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#243247;strokeWidth=1.4;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;exitX=.5;exitY=0;entryX=0.79;entryY=0.929;entryDx=0;entryDy=0;entryPerimeter=0;" parent="n5" target="n7" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="772" y="202" />
@@ -65,7 +65,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e20" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&#xa;[details requested]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="1" source="n18" target="n17" edge="1">
+        <mxCell id="e20" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&#10;[details requested]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="1" source="n18" target="n17" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="n21" value="Team member" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=5;" parent="1" vertex="1">
@@ -101,14 +101,40 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="n28" value="Source components submit events only. Audit service always validates the submitted data; append occurs only for a valid event.&lt;br&gt;Append immutable record and Return structured rejection extend submission under mutually exclusive guards. Neither is directly invoked by a source actor.&lt;br&gt;Search requires an authorized role and is read-only; trace/allocated transaction IDs are preserved; redact secrets. FR-14,15; NFR-03,12,13." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=note;size=15;align=left;verticalAlign=middle;fillColor=#f7f9fc;fontSize=13;" parent="1" vertex="1">
-          <mxGeometry x="40" y="925" width="1500" height="82" as="geometry" />
+        <mxCell id="n28" value="Source components submit events only. Audit service always validates the submitted data; append occurs only for a valid event.&lt;br&gt;Append immutable record and Return structured rejection extend submission under mutually exclusive guards. Neither is directly invoked by a source actor.&lt;br&gt;Search requires an authorized role and is read-only; trace/allocated transaction IDs are preserved; redact secrets. FR-01,14,15,17; NFR-03,12,13." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=note;size=15;align=left;verticalAlign=middle;fillColor=#f7f9fc;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1180" width="1500" height="82" as="geometry" />
         </mxCell>
-        <mxCell id="reject_if_invalid" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&#xa;[event invalid]" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#243247;strokeWidth=1.4;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;exitX=.25;exitY=0;entryX=.25;entryY=1;" parent="1" source="n12" target="n7" edge="1">
+        <mxCell id="reject_if_invalid" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&#10;[event invalid]" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#243247;strokeWidth=1.4;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;exitX=.25;exitY=0;entryX=.25;entryY=1;" parent="1" source="n12" target="n7" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-      <mxCell id="sv-mvp-comparison" value="MVP comparison — audit search exposes filters. The shared admin token protects reset, preparation, and scenario operations. A separate audit-search role is proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1"><mxGeometry x="36" y="1092" width="1508" height="64" as="geometry"/></mxCell>
-</root>
+        <mxCell id="sv-mvp-comparison" value="MVP comparison — audit search exposes filters. The shared admin token protects reset, preparation, and scenario operations. A separate audit-search role is proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1">
+          <mxGeometry x="36" y="1347" width="1508" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="fix_admin_actor" value="Administrator" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="75" y="936" width="135" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="fix_inspect_service_status" value="Inspect service status" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;ellipse;align=center;" parent="1" vertex="1">
+          <mxGeometry x="345" y="865" width="330" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fix_manage_demo_data" value="Manage demo data&lt;br&gt;(reset / prepare scenario)" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;ellipse;align=center;" parent="1" vertex="1">
+          <mxGeometry x="345" y="1020" width="330" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fix_verify_admin_role" value="Verify mock identity and admin role" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;ellipse;align=center;" parent="1" vertex="1">
+          <mxGeometry x="880" y="1020" width="350" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fix_admin_inspects_status" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;entryX=0;entryY=0.5;exitX=1;exitY=0.24;" parent="1" source="fix_admin_actor" target="fix_inspect_service_status" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fix_admin_manages_demo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;entryX=0;entryY=0.5;exitX=1;exitY=0.76;" parent="1" source="fix_admin_actor" target="fix_manage_demo_data" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fix_inspect_includes_health" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;entryX=0.5;entryY=1;exitX=0.5;exitY=0;" parent="1" source="fix_inspect_service_status" target="n22" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fix_manage_includes_admin_role" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" parent="1" source="fix_manage_demo_data" target="fix_verify_admin_role" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
     </mxGraphModel>
   </diagram>
   <diagram name="ER" id="1">
