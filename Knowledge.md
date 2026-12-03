@@ -327,3 +327,12 @@ Documented the proposed implementation baseline for Sections 4.1–4.6 and the f
 
 **Notes for Other Agents:**  
 The contract defines target behavior for subsequent implementation. Use issue #22 and the review PR to confirm team decisions. Backend and frontend tests were outside this documentation change.
+
+### [2026-12-04 01:08 UTC+05:30] — Sync API contracts into Sanduni
+**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 (variant not exposed) | **Type:** Update | **Status:** Completed
+
+**Update:**  
+Copied the merged P0.1 contract from `docs/API_CONTRACTS.md` to `Sanduni/docs/API_CONTRACTS.md` byte for byte. Verified that Sanduni's project files and UML already match their sources. PR #23 merged at Hirun's direction before the five team reviews were recorded, superseding the merge prerequisite noted in the preceding entry.
+
+**Next:**  
+Use the shared contract as the source for any later Sanduni sync. Deployment target and deadline remain deferred.
