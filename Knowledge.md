@@ -118,3 +118,33 @@ Shortened the example agent list in AGENTS.md; no rule changes.
 
 **Next:**  
 None.
+
+### [2026-12-03 19:14 UTC+05:30] — Apply UML fixes A1–A7 and copy project to Sanduni
+
+**User:** Hirun Jayalath  
+**Agent:** Codex  
+**Model:** GPT-6 (variant not exposed)  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Hirun requested the first group of UML fixes and a full project copy in `Sanduni/`, based on Sathira's tracked `agentpay-nexus` project.
+
+**Entry:**  
+Applied A1–A7 to the shared diagrams and included them in the Sanduni project copy. Parsed all five diagrams in both locations, verified diagram IDs, and checked that the other copied files match the source contents.
+
+**Files / Components Affected:**  
+- `docs/uml/`
+- `Sanduni/`
+- `Knowledge.md`
+
+**Decisions:**  
+- Use the shared UML folder as the source for the Sanduni diagram copies. Preserve existing IDs except for the two stray cells explicitly deleted by A1 and A2.
+
+**Action Items / Next Steps:**  
+- [x] Verify both sets of diagrams and the copied project.
+- [ ] Review the diagrams in draw.io.
+- [ ] Start Part B after Part A is merged.
+
+**Notes for Other Agents:**  
+The Sanduni copy contains the tracked project subtree. Visual layout has not been verified in draw.io. Parts B–D remain pending.
