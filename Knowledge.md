@@ -336,3 +336,33 @@ Copied the merged P0.1 contract from `docs/API_CONTRACTS.md` to `Sanduni/docs/AP
 
 **Next:**  
 Use the shared contract as the source for any later Sanduni sync. Deployment target and deadline remain deferred.
+
+### [2026-12-04 01:20 UTC+05:30] — Split the Sanduni app into module-owned files
+
+**User:** Hirun Jayalath  
+**Agent:** Codex  
+**Model:** GPT-6 (variant not exposed)  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Build Step 2 calls for a shared structural refactor before implementing new API behavior. The Sanduni project is the working copy.
+
+**Entry:**  
+Moved existing FastAPI handlers into five module routers and retained `app.main:app` as the entry point. Moved the five React panels into module folders and kept navigation in the app shell. Compared the 41 backend function definitions and five frontend panel bodies with the baseline. OpenAPI matched exactly across all 27 current operations. Four backend tests and one frontend test passed before and after, and both frontend builds succeeded.
+
+**Files / Components Affected:**  
+- `Sanduni/backend/app/`
+- `Sanduni/frontend/src/`
+- `Knowledge.md`
+
+**Decisions:**  
+- Keep existing routes, requests, responses, database models and the current demo flow during the split.
+- Keep shared projections and startup fixtures reusable by the new routers.
+
+**Action Items / Next Steps:**  
+- [x] Split module files and verify runtime and API parity.
+- [ ] Review this structural change before implementing the target API contracts.
+
+**Notes for Other Agents:**  
+The installed Node version produced engine warnings for some existing frontend dependencies. The frontend checks still passed. The backend test client emitted the same dependency deprecation warning before and after the refactor.
