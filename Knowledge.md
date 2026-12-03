@@ -148,3 +148,33 @@ Applied A1–A7 to the shared diagrams and included them in the Sanduni project 
 
 **Notes for Other Agents:**  
 The Sanduni copy contains the tracked project subtree. Visual layout has not been verified in draw.io. Parts B–D remain pending.
+
+### [2026-12-03 19:18 UTC+05:30] — Align UML modules with the agreed checkout and payment routes
+
+**User:** Hirun Jayalath  
+**Agent:** Codex  
+**Model:** GPT-6 (variant not exposed)  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Part A is merged. Hirun requested Part B using the agreed D1–D3 routing and checkout decisions.
+
+**Entry:**  
+Applied B1–B17 to the shared UML and synchronized the UML files in the Sanduni project copy. Parsed all five diagrams in each location, verified cell ID preservation with the plan's explicit deletions, and checked checkout, mandate and payment arrow directions and order.
+
+**Files / Components Affected:**  
+- `docs/uml/`
+- `Sanduni/docs/uml/`
+- `Knowledge.md`
+
+**Decisions:**  
+- Apply D1–D3 as agreed and mirror the shared diagram updates in Sanduni.
+
+**Action Items / Next Steps:**  
+- [x] Apply and verify B1–B17.
+- [ ] Review layout in draw.io.
+- [ ] Start Part C after Part B merges.
+
+**Notes for Other Agents:**  
+The original personal project archives and application code were outside this change.
