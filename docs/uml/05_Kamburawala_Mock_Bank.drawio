@@ -67,18 +67,8 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e25" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&#xa;[authorized]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="1" source="n23" target="n22" edge="1">
+        <mxCell id="e25" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&#10;[authorized]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="1" source="n23" target="n22" edge="1">
           <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="n26" value="Merchant" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;" parent="1" vertex="1">
-          <mxGeometry x="1950" y="1100" width="150" height="95" as="geometry" />
-        </mxCell>
-        <mxCell id="e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="n23" target="n26" edge="1">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1950" y="1145" />
-            </Array>
-          </mxGeometry>
         </mxCell>
         <mxCell id="n28" value="Evidence validation is mandatory; invalid evidence terminates with a structured rejection. After valid evidence, idempotency validation is mandatory (atomic key claim + request comparison).&lt;br&gt;Extension point: key classification. Exactly one guard holds: new key; same key/matching request; same key/conflicting request. Extensions point to this base use case.&lt;br&gt;A new key also requires an unused mandate before account checks. Replay returns the stored pending/declined/success outcome; conflict returns rejection. Neither re-executes payment or creates a ledger entry.&lt;br&gt;Authorized execution records decision/debit/ledger/receipt once; Merchant independently validates success and completes each order once. All outcomes emit audit events. One Wallet actor represents all Wallet interactions.&lt;br&gt;FR-10,11,12,14,16; NFR-02,03,05,06,12. Use cases specify responsibilities, not execution order; see the Activity and Sequence diagrams." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=note;size=15;align=left;verticalAlign=middle;fillColor=#f7f9fc;fontSize=13;" parent="1" vertex="1">
           <mxGeometry x="40" y="1300" width="2100" height="125" as="geometry" />
@@ -105,8 +95,10 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-      <mxCell id="sv-mvp-comparison" value="MVP comparison — existing-key replay or conflict is checked before fresh mandate signature and status checks. The account has one payment limit. Evidence-first validation and separate limits are proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1"><mxGeometry x="36" y="1482" width="2128" height="64" as="geometry"/></mxCell>
-</root>
+        <mxCell id="sv-mvp-comparison" value="MVP comparison — existing-key replay or conflict is checked before fresh mandate signature and status checks. The account has one payment limit. Evidence-first validation and separate limits are proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1">
+          <mxGeometry x="36" y="1482" width="2128" height="64" as="geometry" />
+        </mxCell>
+      </root>
     </mxGraphModel>
   </diagram>
   <diagram name="ER" id="1">
@@ -177,7 +169,7 @@
         <mxCell id="n22" value="PAYMENT_MANDATE [external]" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
           <mxGeometry x="70" y="920" width="470" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="n23" value="PK mandate_id&lt;br&gt;checkout_mandate_id; amount; currency&lt;br&gt;credential_ref; signature; expires_at" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+        <mxCell id="n23" value="PK mandate_id&lt;br&gt;checkout_mandate_id; amount; currency&lt;br&gt;credential_id; expires_at&lt;br&gt;signatures verified via Wallet SIGNATURE" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="84" y="978" width="442" height="180" as="geometry" />
         </mxCell>
         <mxCell id="n24" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fillColor=none;strokeColor=none;" parent="1" vertex="1">
@@ -280,8 +272,10 @@
         <mxCell id="n44" value="Conceptual single-debit ledger. Ledger.account_id must equal its transaction account; amounts/currency and receipt must match the decision.&lt;br&gt;Idempotency reference is a read-only view: atomic unique-key claim and request-hash comparison occur in transactional base storage.&lt;br&gt;One terminal transaction per mandate. After a recorded decline, a fresh authorization requires a new mandate. Replays reuse the recorded result." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=note;size=15;align=left;verticalAlign=middle;fillColor=#f7f9fc;fontSize=13;" parent="1" vertex="1">
           <mxGeometry x="40" y="1230" width="1340" height="82" as="geometry" />
         </mxCell>
-      <mxCell id="sv-mvp-comparison" value="MVP comparison — existing-key replay or conflict is checked before fresh mandate signature and status checks. The account has one payment limit. Evidence-first validation and separate limits are proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1"><mxGeometry x="36" y="1382" width="1348" height="64" as="geometry"/></mxCell>
-</root>
+        <mxCell id="sv-mvp-comparison" value="MVP comparison — existing-key replay or conflict is checked before fresh mandate signature and status checks. The account has one payment limit. Evidence-first validation and separate limits are proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1">
+          <mxGeometry x="36" y="1382" width="1348" height="64" as="geometry" />
+        </mxCell>
+      </root>
     </mxGraphModel>
   </diagram>
   <diagram name="Activity" id="2">
@@ -925,7 +919,7 @@
             <mxPoint x="1180" y="690" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="n21" value="+ authorize(): void&lt;br&gt;+ decline(reason): void&lt;br&gt;+ generateReceipt(): String" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+        <mxCell id="n21" value="+ authorize(): void&lt;br&gt;+ decline(reason): void" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="724" y="700" width="442" height="90" as="geometry" />
         </mxCell>
         <mxCell id="n22" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fillColor=none;strokeColor=none;" parent="1" vertex="1">
@@ -1072,8 +1066,10 @@
         <mxCell id="n56" value="All attributes, method signatures and helper classes are proposed design candidates; named service/domain concepts reuse the overall UML.&lt;br&gt;Solid line: association with multiplicities; dashed line: dependency. No new inheritance is assumed. Invalid evidence is rejected. New valid requests are authorized or declined deterministically." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=note;size=15;align=left;verticalAlign=middle;fillColor=#f7f9fc;fontSize=13;" parent="1" vertex="1">
           <mxGeometry x="40" y="1230" width="1340" height="82" as="geometry" />
         </mxCell>
-      <mxCell id="sv-mvp-comparison" value="MVP comparison — existing-key replay or conflict is checked before fresh mandate signature and status checks. The account has one payment limit. Evidence-first validation and separate limits are proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1"><mxGeometry x="36" y="1382" width="1348" height="64" as="geometry"/></mxCell>
-</root>
+        <mxCell id="sv-mvp-comparison" value="MVP comparison — existing-key replay or conflict is checked before fresh mandate signature and status checks. The account has one payment limit. Evidence-first validation and separate limits are proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1">
+          <mxGeometry x="36" y="1382" width="1348" height="64" as="geometry" />
+        </mxCell>
+      </root>
     </mxGraphModel>
   </diagram>
 </mxfile>

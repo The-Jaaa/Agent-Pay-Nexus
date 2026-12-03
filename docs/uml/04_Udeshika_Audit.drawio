@@ -731,7 +731,7 @@
         <mxCell id="n12" value="AuditEvent" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;fontStyle=1;fontSize=16;align=center;fillColor=#eef3f8;" parent="1" vertex="1">
           <mxGeometry x="710" y="180" width="470" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="n13" value="- eventId: String; traceId: String&lt;br&gt;- transactionId: String?; actor: String&lt;br&gt;- action: String; timestamp: DateTime&lt;br&gt;- outcome: String" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+        <mxCell id="n13" value="- eventId: String; traceId: String&lt;br&gt;- transactionId: String?; actor: String&lt;br&gt;- action: String; timestamp: DateTime&lt;br&gt;- outcome: String&lt;br&gt;- sessionId: String" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="724" y="234" width="442" height="79" as="geometry" />
         </mxCell>
         <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;edgeStyle=none;endArrow=none;strokeColor=#607085;" parent="1" edge="1">
@@ -907,8 +907,10 @@
         <mxCell id="n56" value="All attributes, method signatures and helper classes are proposed design candidates; named service/domain concepts reuse the overall UML.&lt;br&gt;Solid line: association with multiplicities; dashed line: dependency. No new inheritance is assumed. Search results are read-only. There is no audit update/delete use case. Invalid events return a structured rejection." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=note;size=15;align=left;verticalAlign=middle;fillColor=#f7f9fc;fontSize=13;" parent="1" vertex="1">
           <mxGeometry x="40" y="1230" width="1340" height="82" as="geometry" />
         </mxCell>
-      <mxCell id="sv-mvp-comparison" value="MVP comparison — audit search exposes filters. The shared admin token protects reset, preparation, and scenario operations. A separate audit-search role is proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1"><mxGeometry x="36" y="1382" width="1348" height="64" as="geometry"/></mxCell>
-</root>
+        <mxCell id="sv-mvp-comparison" value="MVP comparison — audit search exposes filters. The shared admin token protects reset, preparation, and scenario operations. A separate audit-search role is proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1">
+          <mxGeometry x="36" y="1382" width="1348" height="64" as="geometry" />
+        </mxCell>
+      </root>
     </mxGraphModel>
   </diagram>
 </mxfile>
