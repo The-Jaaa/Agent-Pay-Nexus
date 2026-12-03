@@ -267,3 +267,32 @@ Rendered all 25 pages locally with draw.io. Adjusted the Shopping Agent use-case
 
 **Notes for Other Agents:**  
 Codex performed the draw.io review at Hirun's request. A separate human sign-off is not recorded.
+
+### [2026-12-03 19:55 UTC+05:30] — Record formal UML human sign-off
+
+**User:** Hirun Jayalath  
+**Agent:** Codex  
+**Model:** GPT-6 (variant not exposed)  
+**Type:** Update  
+**Status:** Completed
+
+**Context:**  
+Hirun confirmed that he reviewed and approved the UML fix plan and instructed Codex to record his message as formal human sign-off.
+
+**Entry:**  
+Recorded Hirun's approval in both UML changelogs and closed the human review item in Section 4 of the plan. The approved implementation is on `main` through `00afc2c`, covering Parts A–D and the rendered layout follow-up. Rechecked XML parsing across all 25 pages, all 185 applicable connectors, all 39 changelog items, and byte-for-byte parity between the shared and Sanduni diagrams.
+
+**Files / Components Affected:**  
+- `docs/uml/CHANGES.md`
+- `Sanduni/docs/uml/CHANGES.md`
+- `Knowledge.md`
+
+**Decisions:**  
+- Treat Hirun's approval in the project conversation as the formal human sign-off for the completed UML plan.
+
+**Action Items / Next Steps:**  
+- [x] Record formal human approval.
+- [x] Verify the approved implementation and its Sanduni mirror on `main`.
+
+**Notes for Other Agents:**  
+This entry supersedes earlier notes that listed human sign-off as pending.

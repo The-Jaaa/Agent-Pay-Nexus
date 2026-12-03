@@ -47,3 +47,9 @@
 - 01 / Use Case and Activity: Kept the checkout use case and rejection final node inside their diagram boundaries.
 - 01 / Sequence and Class: Used a call arrow for mandate submission and moved the Constraints note clear of the dependency connector.
 - 03 / Sequence: Extended the combined fragments and separators to enclose the Shopping Agent lifeline and used a call arrow for its Wallet notification.
+
+## Human sign-off
+
+Hirun Jayalath provided formal human sign-off in the project conversation on 2026-12-03 19:55 UTC+05:30. The approval closes the human review item in Section 4 of the UML fix plan.
+
+The approved implementation covers Parts A–D and the rendered layout follow-up, through commit `00afc2c`. The five shared UML diagrams and their Sanduni copies match.
