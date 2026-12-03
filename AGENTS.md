@@ -31,7 +31,7 @@ Use the actual entry time converted to Asia/Colombo, not a copied example timest
 Every entry, including short entries and handoffs, must identify:
 
 - **User:** the requesting human's known account, name, or role. Use a stable identifier to distinguish the participating accounts; write `Unknown` if not supplied.
-- **Agent:** the actual platform or agent, such as ChatGPT, Gemini, Claude, or Codex.
+- **Agent:** the actual platform or agent, such as ChatGPT, Gemini, or Codex.
 - **Model:** the model name when known; otherwise write `Unknown / not exposed`. Do not infer a model from another agent's entry.
 - **Type:** `Decision | Update | Discovery | Implementation | Bug | Handoff | Question | Plan | Correction`.
 - **Status:** `Completed | In Progress | Blocked | Pending | Informational`, reflecting the actual state.
@@ -44,7 +44,7 @@ Copy and fill in this template. Use `None` or `N/A` where appropriate instead of
 ### [YYYY-MM-DD HH:MM UTC+05:30] — Short Entry Title
 
 **User:** `<person/account/role>`  
-**Agent:** `<ChatGPT / Gemini / Claude / Codex / other>`  
+**Agent:** `<ChatGPT / Gemini / Codex / other>`  
 **Model:** `<model name if known>`  
 **Type:** `<Decision | Update | Discovery | Implementation | Bug | Handoff | Question | Plan | Correction>`  
 **Status:** `<Completed | In Progress | Blocked | Pending | Informational>`
