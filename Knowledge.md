@@ -109,3 +109,12 @@ Copied all 931 tracked files and installed the five corrected Draw.io files from
 
 **Notes for Other Agents:**  
 The diagram corrections describe the proposed design. Application tests were not run for this copy.
+
+### [2026-12-03 18:32 UTC+05:30] — Shorten the agent examples
+**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 (variant not exposed) | **Type:** Update | **Status:** Completed
+
+**Update:**  
+Shortened the example agent list in AGENTS.md; no rule changes.
+
+**Next:**  
+None.
