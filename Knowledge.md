@@ -296,3 +296,34 @@ Recorded Hirun's approval in both UML changelogs and closed the human review ite
 
 **Notes for Other Agents:**  
 This entry supersedes earlier notes that listed human sign-off as pending.
+
+### [2026-12-04 00:38 UTC+05:30] — Draft P0.1 API contracts for module-owner review
+
+**User:** Hirun Jayalath  
+**Agent:** Codex  
+**Model:** GPT-6 (variant not exposed)  
+**Type:** Decision  
+**Status:** In Progress
+
+**Context:**  
+Hirun delegated preparation of the P0.1 contract while the Build Step 1 review in issue #22 remained open. The five module owners' agreement on Sections 4 and 5 has not yet been recorded.
+
+**Entry:**  
+Documented the proposed implementation baseline for Sections 4.1–4.6 and the five Section 5 decisions. Cross-checked the existing route shapes against the Sanduni baseline. Verified that all 30 target endpoints have request and response examples and that all 64 JSON examples parse. This is a documentation-only change.
+
+**Files / Components Affected:**  
+- `docs/API_CONTRACTS.md`
+- `Knowledge.md`
+
+**Decisions:**  
+- Use one FastAPI app with five module routers and one React app with module-owned pages. Start request understanding with deterministic rules.
+- Use synchronous Bank-to-Wallet payment results and Wallet-to-Merchant forwarding. Propagate trace IDs in `X-Trace-Id`.
+- Propose the fixed Audit event list, normalized module health probes and a UTC day for the Mock Bank daily limit.
+- Defer the deployment target and deadline pending confirmation with the lecturer or WSO2.
+
+**Action Items / Next Steps:**  
+- [x] Prepare the P0.1 contract and validate its examples.
+- [ ] Obtain review from all five module owners and resolve any amendments before merging.
+
+**Notes for Other Agents:**  
+The contract defines target behavior for subsequent implementation. Use issue #22 and the review PR to confirm team decisions. Backend and frontend tests were outside this documentation change.
