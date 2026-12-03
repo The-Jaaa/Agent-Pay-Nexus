@@ -27,3 +27,17 @@
 | B16 | 01_Jayalath_Shopping_Agent.drawio | Class | Changed the ProgressStream end to 0..1 and documented the Constraints value object. |
 | B17 | 05_Kamburawala_Mock_Bank.drawio | Class | Removed duplicate receipt generation from PaymentTransaction. |
 | C1 | 04_Udeshika_Audit.drawio | Use Case | Added the Administrator, demo data management and mock-role verification; linked service-status inspection to health monitoring and added FR-01 and FR-17. |
+| D1 | 02_Dahamsa_Merchant_Cart.drawio | Activity | Attached `e15` from `n13` to `n14` and removed detached endpoint coordinates. |
+| D2 | 02_Dahamsa_Merchant_Cart.drawio | Activity | Attached `e26` from `n24` to `n25` and removed detached endpoint coordinates. |
+| D3 | 02_Dahamsa_Merchant_Cart.drawio | Activity | Attached `fix_terms_valid_bad` from `fix_terms_valid` to `fix_terms_valid_fail` and removed detached endpoint coordinates. |
+| D4 | 03_Seneviratne_Wallet_AP2.drawio | ER | Attached `subtype_checkout` from `shared_mandate_fields` to `n15` and removed detached endpoint coordinates. |
+| D5 | 03_Seneviratne_Wallet_AP2.drawio | Activity | Attached `e32` from `n24` to `n31` and removed detached endpoint coordinates. |
+| D6 | 03_Seneviratne_Wallet_AP2.drawio | Activity | Attached `e15` from `n13` to `n14` and removed detached endpoint coordinates. |
+| D7 | 03_Seneviratne_Wallet_AP2.drawio | Activity | Attached `fix_verify_approved_bad` from `fix_verify_approved` to `fix_verify_approved_fail` and removed detached endpoint coordinates. |
+| D8 | 04_Udeshika_Audit.drawio | Use Case | Attached `append_if_valid` from `n13` to `n7` and removed detached endpoint coordinates. |
+| D9 | 04_Udeshika_Audit.drawio | Use Case | Attached `e19` from `n16` to `n17` and removed detached endpoint coordinates. |
+| D10 | 04_Udeshika_Audit.drawio | Use Case | Attached `e24` from `n21` to `n22` and removed detached endpoint coordinates. |
+| D11 | 04_Udeshika_Audit.drawio | Use Case | Attached `e27` from `n23` to `n26` and removed detached endpoint coordinates. |
+| D12 | 04_Udeshika_Audit.drawio | Activity | Attached `e15` from `n13` to `n14` and removed detached endpoint coordinates. |
+| D13 | 05_Kamburawala_Mock_Bank.drawio | Activity | Attached `e24` from `n22` to `n23` and removed detached endpoint coordinates. |
+| D14 | 05_Kamburawala_Mock_Bank.drawio | Activity | Attached `e33` from `n31` to `n32` and removed detached endpoint coordinates. |
