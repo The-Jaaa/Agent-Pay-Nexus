@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from decimal import Decimal
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Numeric, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Numeric, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -137,6 +137,7 @@ class Account(Base):
     masked_number: Mapped[str] = mapped_column(String(40))
     balance: Mapped[Decimal] = mapped_column(Numeric(12, 2))
     payment_limit: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    daily_limit: Mapped[Decimal] = mapped_column(Numeric(12, 2), server_default="500.00")
     currency: Mapped[str] = mapped_column(String(3), default="USD")
     status: Mapped[str] = mapped_column(String(32), default="active")
 
@@ -185,4 +186,73 @@ class AuditEvent(Base):
     event_type: Mapped[str] = mapped_column(String(100), index=True)
     outcome: Mapped[str] = mapped_column(String(32), index=True)
     details_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now_utc, index=True)
+
+
+class CheckoutSnapshot(Base):
+    __tablename__ = "checkout_snapshots"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    cart_id: Mapped[str] = mapped_column(ForeignKey("carts.id"), index=True)
+    trace_id: Mapped[str] = mapped_column(String(40))
+    merchant_id: Mapped[str] = mapped_column(String(40))
+    items: Mapped[list] = mapped_column(JSON)
+    total: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    currency: Mapped[str] = mapped_column(String(3), default="USD")
+    status: Mapped[str] = mapped_column(String(32), default="pending_approval")
+    checkout_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    checkout_jwt: Mapped[str] = mapped_column(Text)
+    verified_mandate_id: Mapped[str | None] = mapped_column(String(40))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now_utc)
+
+
+class MerchantSettlement(Base):
+    __tablename__ = "merchant_settlements"
+    transaction_id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    checkout_id: Mapped[str] = mapped_column(ForeignKey("checkout_snapshots.id"), index=True)
+    evidence_hash: Mapped[str] = mapped_column(String(64))
+    order_id: Mapped[str | None] = mapped_column(String(40), unique=True)
+    status: Mapped[str] = mapped_column(String(32))
+    reason: Mapped[str | None] = mapped_column(String(120))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now_utc)
+
+
+class WalletReview(Base):
+    __tablename__ = "wallet_reviews"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    checkout_id: Mapped[str] = mapped_column(String(40), unique=True)
+    cart_id: Mapped[str | None] = mapped_column(String(40))
+    session_id: Mapped[str] = mapped_column(String(40), index=True)
+    trace_id: Mapped[str] = mapped_column(String(40), index=True)
+    checkout_jwt: Mapped[str] = mapped_column(Text)
+    checkout_hash: Mapped[str] = mapped_column(String(64))
+    mandate_content: Mapped[dict] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(String(32), default="pending")
+    credential_id: Mapped[str | None] = mapped_column(String(40))
+    signed_mandates: Mapped[list] = mapped_column(JSON, default=list)
+    mandate_verification: Mapped[str | None] = mapped_column(String(32))
+    payment_result: Mapped[dict | None] = mapped_column(JSON)
+    merchant_result: Mapped[dict | None] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now_utc)
+
+
+class BankAuthorization(Base):
+    __tablename__ = "bank_authorizations"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    checkout_id: Mapped[str] = mapped_column(String(40), index=True)
+    checkout_hash: Mapped[str] = mapped_column(String(64))
+    mandate_id: Mapped[str] = mapped_column(String(40), index=True)
+    approved_checkout_id: Mapped[str | None] = mapped_column(String(40), unique=True)
+    approved_mandate_id: Mapped[str | None] = mapped_column(String(40), unique=True)
+    account_id: Mapped[str] = mapped_column(ForeignKey("accounts.id"), index=True)
+    trace_id: Mapped[str] = mapped_column(String(40))
+    idempotency_key: Mapped[str] = mapped_column(String(120), unique=True)
+    request_hash: Mapped[str] = mapped_column(String(64))
+    amount: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    currency: Mapped[str] = mapped_column(String(3))
+    outcome: Mapped[str] = mapped_column(String(32))
+    reason: Mapped[str | None] = mapped_column(String(120))
+    receipt_reference: Mapped[str | None] = mapped_column(String(80), unique=True)
+    ledger_id: Mapped[str | None] = mapped_column(String(40), unique=True)
+    balance_after: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now_utc, index=True)

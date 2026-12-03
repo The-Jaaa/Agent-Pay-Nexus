@@ -1,12 +1,50 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../api";
-import type { Mandate, Payment } from "../api";
+import type { Payment } from "../api";
 import { Empty, ErrorBox, Metric, money, Status } from "../components";
 
-export function Bank({ inspector, onMerchant }: { inspector: boolean; onMerchant: () => void }) {
-  const [account, setAccount] = useState<{id:string;masked_number:string;balance:number;limit:number;status:string}|null>(null); const [mandates, setMandates] = useState<Mandate[]>([]); const [payments, setPayments] = useState<Payment[]>([]); const [ledger, setLedger] = useState<{id:string;transaction_id:string;amount:number;balance_after:number}[]>([]); const [key, setKey] = useState(() => `pay-${crypto.randomUUID()}`); const [error,setError]=useState("");
-  const load = useCallback(async () => { const [a,m,p,l] = await Promise.all([api<any[]>("/bank/accounts"),api<Mandate[]>("/bank/pending-mandates"),api<Payment[]>("/bank/transactions"),api<any[]>("/bank/ledger")]); setAccount(a[0]);setMandates(m);setPayments(p);setLedger(l); },[]);
-  useEffect(()=>{load().catch(e=>setError(e.message));},[load]);
-  const authorize=async(m:Mandate)=>{setError("");try{const result=await api<Payment>("/bank/authorize",{method:"POST",body:JSON.stringify({payment_mandate_id:m.id,account_id:"account-demo",idempotency_key:key})});await load();if(result.outcome==="approved")onMerchant();}catch(e){setError((e as Error).message)}};
-  return <><ErrorBox error={error}/><div className="metric-row"><Metric label="Available balance" value={account?money(account.balance):"—"}/><Metric label="Payment limit" value={account?money(account.limit):"—"}/><Metric label="Ledger debits" value={ledger.length}/></div><div className="two-col"><section><h2>Authorization queue</h2>{mandates.map(m=><article className="card review" key={m.id}><div className="row"><h3>Payment request</h3><Status value={m.status}/></div><p>User-authorized mandate for checkout {m.checkout_id.slice(-8)}.</p><label>Idempotency key<input value={key} onChange={e=>setKey(e.target.value)}/></label><button className="primary" onClick={()=>authorize(m)}>Run deterministic checks</button>{inspector&&<div className="inspector-data"><span>Mandate {m.id}</span><span>Signer role {m.signer_role}</span></div>}</article>)}{!mandates.length&&<Empty text="No approved payment mandate is waiting."/>}</section><section><h2>Transactions and receipts</h2>{payments.map(p=><article className="card compact" key={p.id}><div className="row"><strong>{money(p.amount)}</strong><Status value={p.outcome}/></div><p>{p.receipt_reference||p.reason||"No receipt for unsuccessful outcome"}</p>{p.replayed&&<span className="status warn">previous result returned</span>}</article>)}{!payments.length&&<Empty text="No payment decision has been recorded."/>}</section></div></>;
+type Account = { balance: string; limit: string; daily_limit: string };
+type Debit = { id: string; transaction_id: string; amount: string; balance_after: string };
+
+export function Bank({ inspector }: { inspector: boolean }) {
+  const [account, setAccount] = useState<Account>();
+  const [payments, setPayments] = useState<Payment[]>([]);
+  const [ledger, setLedger] = useState<Debit[]>([]);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    Promise.all([api<Account[]>("/bank/accounts"), api<Payment[]>("/bank/transactions"),
+      api<Debit[]>("/bank/ledger")]).then(([accounts, transactions, debits]) => {
+      setAccount(accounts[0]);
+      setPayments(transactions);
+      setLedger(debits);
+    }).catch(cause => setError(cause.message));
+  }, []);
+
+  return <>
+    <ErrorBox error={error} />
+    <div className="metric-row">
+      <Metric label="Available balance" value={account ? money(account.balance) : "—"} />
+      <Metric label="Payment limit" value={account ? money(account.limit) : "—"} />
+      <Metric label="Daily limit" value={account ? money(account.daily_limit) : "—"} />
+    </div>
+    <div className="two-col">
+      <section>
+        <h2>Transactions and receipts</h2>
+        {payments.map(row => <article className="card compact" key={row.id}>
+          <div className="row"><strong>{money(row.amount)}</strong><Status value={row.outcome} /></div>
+          <p>{row.receipt_reference ?? row.reason?.replaceAll("_", " ")}</p>
+          {inspector && <p>{row.id} · {row.checkout_id}</p>}
+        </article>)}
+        {!payments.length && <Empty text="No payment decision has been recorded." />}
+      </section>
+      <section>
+        <h2>Ledger debits</h2>
+        {ledger.map(row => <article className="card compact" key={row.id}>
+          <strong>{money(row.amount)}</strong><p>Balance after debit: {money(row.balance_after)}</p>
+          {inspector && <p>{row.transaction_id}</p>}
+        </article>)}
+        {!ledger.length && <Empty text="No account debits have been recorded." />}
+      </section>
+    </div>
+  </>;
 }

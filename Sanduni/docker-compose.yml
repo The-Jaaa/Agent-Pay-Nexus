@@ -18,8 +18,15 @@ services:
       DATABASE_URL: postgresql+psycopg://agentpay:agentpay@db:5432/agentpay
       ADMIN_TOKEN: ${ADMIN_TOKEN:-agentpay-demo-admin}
       MERCHANT_SIGNING_SECRET: ${MERCHANT_SIGNING_SECRET:-local-merchant-demo-secret}
+      MERCHANT_KEY_ID: ${MERCHANT_KEY_ID:-merchant-demo-key}
       TRUSTED_SURFACE_SIGNING_SECRET: ${TRUSTED_SURFACE_SIGNING_SECRET:-local-trusted-surface-demo-secret}
       TRUSTED_SURFACE_KEY_ID: ${TRUSTED_SURFACE_KEY_ID:-trusted-surface-demo-key}
+      DEMO_WALLET_ACCOUNT_ID: ${DEMO_WALLET_ACCOUNT_ID:-account-demo}
+      SHOPPING_SERVICE_TOKEN: ${SHOPPING_SERVICE_TOKEN:-}
+      MERCHANT_SERVICE_TOKEN: ${MERCHANT_SERVICE_TOKEN:-}
+      WALLET_SERVICE_TOKEN: ${WALLET_SERVICE_TOKEN:-}
+      BANK_SERVICE_TOKEN: ${BANK_SERVICE_TOKEN:-}
+      AUDIT_SERVICE_TOKEN: ${AUDIT_SERVICE_TOKEN:-}
     ports: ["8000:8000"]
     depends_on:
       db:

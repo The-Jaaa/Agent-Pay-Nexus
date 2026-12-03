@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App";
 
@@ -10,5 +10,36 @@ describe("AgentPay Nexus shell", () => {
     for (const label of ["Shopper", "Secure Wallet", "Merchant", "Mock Bank", "Audit Console"]) {
       expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
     }
+  });
+
+  it("carries the session trace through shopping and confirms the order in Wallet", async () => {
+    cleanup();
+    const trace = "trace_demo";
+    const calls: Array<{ path: string; trace: string | null }> = [];
+    const payloads: Record<string, unknown> = {
+      "/shopping/sessions": { id: "session_demo", trace_id: trace, status: "offers_ready", understood: { quantity: 1 } },
+      "/shopping/sessions/session_demo/offers": [{ product_id: "product_demo", name: "Headphones", price: "128.00", currency: "USD", stock: 4 }],
+      "/shopping/sessions/session_demo/progress": [],
+      "/shopping/sessions/session_demo/select": { checkout_id: "checkout_demo" },
+      "/wallet/reviews": [{ id: "checkout_demo", review_id: "review_demo", trace_id: trace, approval_status: "pending",
+        merchant_id: "merchant-demo", merchant_evidence: "Verified checkout", expires_at: "2030-01-15T10:10:00Z", total: "128.00" }],
+      "/wallet/mandates": [],
+      "/wallet/reviews/review_demo/approve": { payment_outcome: "approved", order: { status: "completed", order_id: "order_demo" } },
+    };
+    vi.stubGlobal("fetch", vi.fn(async (url: string, options: RequestInit) => {
+      const path = new URL(url).pathname.slice(4);
+      calls.push({ path, trace: new Headers(options.headers).get("X-Trace-Id") });
+      if (!(path in payloads)) throw new Error(`Unexpected request to ${path}`);
+      return { ok: true, json: async () => payloads[path] };
+    }));
+
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Find matching products" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Review in Secure Wallet" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Approve exact terms" }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Order confirmed: order_demo");
+    expect(calls.filter(call => call.path.includes("session_demo") || call.path.endsWith("/approve"))
+      .every(call => call.trace === trace)).toBe(true);
+    expect(calls.some(call => call.path.startsWith("/bank/"))).toBe(false);
   });
 });

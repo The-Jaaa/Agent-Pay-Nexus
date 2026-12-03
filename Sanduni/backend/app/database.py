@@ -1,6 +1,7 @@
 import os
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 
@@ -20,4 +21,30 @@ def get_db():
         yield db
     finally:
         db.close()
+
+
+def initialize_database():
+    Base.metadata.create_all(engine)
+    with engine.begin() as connection:
+        if "daily_limit" not in {col["name"] for col in inspect(connection).get_columns("accounts")}:
+            guard = "IF NOT EXISTS " if connection.dialect.name == "postgresql" else ""
+            connection.execute(text(f"ALTER TABLE accounts ADD COLUMN {guard}daily_limit NUMERIC(12,2) NOT NULL DEFAULT 500.00"))
+
+
+def write_db():
+    with SessionLocal() as db:
+        # SQLite ignores FOR UPDATE. Reserve its write lock before reading workflow state.
+        if db.bind.dialect.name == "sqlite":
+            db.execute(text("BEGIN IMMEDIATE"))
+        try:
+            yield db
+            db.commit()
+        except IntegrityError as exc:
+            from .transport import fail
+
+            db.rollback()
+            fail(409, "concurrent_conflict", "A concurrent update conflicted with this request")
+        except Exception:
+            db.rollback()
+            raise
 

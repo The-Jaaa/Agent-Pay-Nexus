@@ -1,4 +1,17 @@
-# Implementation validation — 22 October 2026
+# Implementation validation
+
+## Approved API contract — 4 December 2026
+
+| Check | Result |
+| --- | --- |
+| Backend | 20 pytest tests passed, including 30-route coverage, approval through order completion, concurrent replay, binding and authorization failures, UTC daily limits, audit filtering and redaction, health timeouts and migration of an existing SQLite account. |
+| Frontend | 2 Vitest tests passed. The test flow carries the session trace through offers, selection and approval and shows the order in Wallet without calling Bank from the browser. |
+| Builds and syntax | TypeScript and Vite production build passed. Python source and tests compiled. Docker Compose YAML parsed. |
+| Live HTTP smoke test | Uvicorn with a fresh SQLite database passed CORS, catalogue search, checkout, Wallet approval, replay, one debit, one order and trace-correlated audit lookup. |
+
+The backend suite emitted the existing Starlette test-client deprecation warning. Docker was unavailable on the validation host, so the PostgreSQL Compose runtime and Choreo deployment were outside these checks.
+
+## Original MVP baseline — 22 October 2026
 
 ## Completed checks
 

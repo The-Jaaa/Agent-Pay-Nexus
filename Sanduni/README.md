@@ -1,27 +1,27 @@
 # AgentPay Nexus — local full-stack MVP
 
-This repository turns the approved work distribution into a runnable integration baseline. It uses the proposed React/TypeScript frontend, FastAPI backend and PostgreSQL-compatible SQLAlchemy model. SQLite is the default local store so the project can run without a database installation; Docker Compose switches it to PostgreSQL.
+The Sanduni project implements the [approved API contract](docs/API_CONTRACTS.md) in one React app and one FastAPI app with five module routers. SQLite is the default local store. Docker Compose configures PostgreSQL.
 
-The application uses simulated products, accounts, credentials and funds. It is not a real payment system and does not claim full AP2 conformance. The concrete production credential and signing-key ownership remains a team/WSO2 decision. The current implementation labels the signing party `TrustedSurface(UserAuthorized)` and makes the key reference configurable.
+All products, accounts, credentials and funds in the demo are simulated. Production credential and key ownership remains a team and WSO2 decision. Demo signatures identify the signing party as `TrustedSurface(UserAuthorized)`.
 
 ## Implemented connected flow
 
-1. The Shopper creates a session and searches seeded Merchant products within a budget.
-2. Merchant validates stock and price, creates a cart, and produces a Merchant-signed Checkout JWT.
-3. Secure Wallet displays the exact checkout terms. Approval creates user-authorized CheckoutMandate and PaymentMandate records; rejection creates neither.
-4. Mock Bank verifies the PaymentMandate, account, balance and limit. It records approved, declined and rejected outcomes.
-5. A successful authorization creates exactly one ledger debit and receipt. The same idempotency key and matching request returns the prior result; a conflicting request is rejected.
-6. Merchant completes an order once for a validated approved transaction and reduces stock once.
-7. Every critical success and failure produces an Audit event with an outcome.
+1. The Shopper submits a request. The Agent parses keywords, budget and quantity, then searches Merchant. An unclear request returns a clarification.
+2. Selecting an offer updates the cart, creates a signed checkout snapshot and opens the Secure Wallet review. Wallet verifies the Checkout JWT and displays the exact terms.
+3. The user approves or rejects in Wallet. On approval, Wallet sends the CheckoutMandate to the Agent, which obtains Merchant verification. Expired or changed terms require a fresh review.
+4. After Merchant accepts, Wallet submits the PaymentMandate to Mock Bank. Bank checks the signature, binding, balance, per-payment limit and UTC daily limit. Approval records one debit and receipt. A replay returns the previous result.
+5. Bank responds synchronously. Wallet forwards the result to Merchant, which completes an order and reduces stock once for a bound approved payment. Wallet displays the order result without a separate Bank or Merchant button.
+6. Audit records the workflow with one trace ID. The Audit Console displays redacted events and measured component health.
 
 ## Run locally
 
-Use Python 3.12 and Node.js 22 or newer.
+Use Python 3.12 or 3.13 and a Node.js version supported by the frontend lockfile, such as Node.js 24 LTS.
 
 ```powershell
 cd backend
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
+$env:ADMIN_TOKEN = "<your local demo admin token>"
 .venv\Scripts\python -m uvicorn app.main:app --reload
 ```
 
@@ -29,32 +29,37 @@ In a second terminal:
 
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`. API documentation is available at `http://localhost:8000/docs`.
+Open `http://localhost:5173` and start with **Shopper**. Use the token you configured in the backend to open **Audit Console** and run protected demo controls. Scenario G demonstrates the daily limit. The API exposes OpenAPI documentation at `http://localhost:8000/docs`.
 
-For the PostgreSQL configuration, copy `.env.example` to `.env`, replace the demo secrets, and run `docker compose up --build` on a machine with Docker.
+For PostgreSQL, copy `.env.example` to `.env`, set the demo keys and admin token, and run `docker compose up --build` on a machine with Docker. Startup creates the contract tables and adds the daily-limit field to existing account tables while retaining prior rows.
+
+### Module calls and compatibility
+
+- The five routers share typed service functions inside the app. A Wallet approval uses a single database transaction across the Agent, Merchant, Bank and audit operations.
+- For direct HTTP calls to module-only endpoints, set the corresponding server-side service token and send `X-AgentPay-Caller`, `X-Service-Token` and `X-Trace-Id`. Caller values are `shopping-agent`, `merchant`, `secure-wallet`, `mock-bank` and `audit`. The frontend never needs service tokens.
+- UI reads and writes carry `X-Trace-Id`. Wallet reviews include their workflow trace so the UI can propagate it on approval or rejection. Responses echo the trace header, and errors use `{detail, code}`.
+- The frontend uses the approved routes. Legacy cart, checkout and order routes remain available for previously created demo records. The authorization API only accepts calls authenticated as Secure Wallet, including authenticated legacy requests. New purchases use signed mandate envelopes and decimal-string money.
 
 ## Validate
 
 ```powershell
 cd backend
-python -m pytest -q
+.venv\Scripts\python -m pytest -q
 cd ..\frontend
 npm test
 npm run build
 ```
 
-The backend tests cover the complete connected flow, same-request replay, conflicting idempotency keys, declined-payment audit handling, one ledger debit, one order completion and protected administration.
+The backend tests check the 30 approved routes, the complete checkout workflow, concurrent retries, changed terms, UTC daily limits, migration of existing accounts, audit redaction and health timeouts. The frontend tests exercise workspace navigation and trace propagation through Shopper and Wallet.
 
 ## Current limits
 
-- Checkout JWT and mandate signatures use HMAC demo keys. They establish deterministic local behavior but are not production credentials.
-- The Shopping Agent uses deterministic catalogue filtering; no LLM provider is claimed as connected.
-- The app is one deployable backend with five bounded component APIs. It can be split into separately deployed services after the team finalizes service boundaries and Choreo access.
-- Docker/Choreo deployment was not validated on the machine that created this baseline because Docker was unavailable.
+- Checkout JWT and mandate signatures use HMAC demo keys. The Shopping Agent uses deterministic rules.
+- The target and deadline for deployment, including any Choreo requirement, remain deferred.
 - Git authorship evidence must come from each member's own subsequent commits or pull requests.
 
 See [WORK_DISTRIBUTION.md](WORK_DISTRIBUTION.md) for ownership and evidence mapping.

@@ -366,3 +366,38 @@ Moved existing FastAPI handlers into five module routers and retained `app.main:
 
 **Notes for Other Agents:**  
 The installed Node version produced engine warnings for some existing frontend dependencies. The frontend checks still passed. The backend test client emitted the same dependency deprecation warning before and after the refactor.
+
+### [2026-12-04 02:53 UTC+05:30] — Implement approved API contracts in Sanduni
+
+**User:** Hirun Jayalath  
+**Agent:** Codex  
+**Model:** GPT-6 (variant not exposed)  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Hirun confirmed all five module owners approved the P0.1 contract on PR #23 and requested implementation in the Sanduni project.
+
+**Entry:**  
+Implemented the 30 contract operations and connected the Shopper and Wallet UI. The Agent parses shopping intent and creates a Merchant cart and signed checkout. Wallet verifies the evidence, gets Merchant verification through the Agent, authorizes with Mock Bank and forwards the result for one-time order completion. Added UTC daily limits, trace correlation, authorized and redacted audit events, measured health probes and scenario G.
+
+**Files / Components Affected:**  
+- `Sanduni/backend/`
+- `Sanduni/frontend/src/`
+- `Sanduni/.env.example`
+- `Sanduni/docker-compose.yml`
+- `Sanduni/README.md`, `Sanduni/WORK_DISTRIBUTION.md`, and `Sanduni/IMPLEMENTATION_VALIDATION.md`
+- `Knowledge.md`
+
+**Decisions:**  
+- Keep module calls in one FastAPI process and complete the new approval flow in one database transaction.
+- Maintain existing demo records and authenticated compatibility paths while the workflow uses checkout snapshots and typed contracts.
+- Configure credentials for external module HTTP calls on the server. The Audit Console uses the configured administrator token.
+
+**Action Items / Next Steps:**  
+- [x] Implement and verify the approved behavior across all five Sanduni modules.
+- [x] Run the 20 backend tests, two frontend tests, production build and live SQLite HTTP smoke check.
+- [ ] Confirm the deployment target and validate the PostgreSQL Compose runtime when deployment is scheduled.
+
+**Notes for Other Agents:**  
+The backend retained its existing test-client dependency warning. Docker was unavailable on the validation host. The deployment decision remains deferred.
