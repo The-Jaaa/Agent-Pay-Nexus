@@ -238,3 +238,32 @@ Attached the fourteen planned Use Case, ER and Activity edges and removed their 
 
 **Notes for Other Agents:**  
 The human visual review listed in Section 4 is pending.
+
+### [2026-12-03 19:35 UTC+05:30] — Adjust UML layout after draw.io rendering
+
+**User:** Hirun Jayalath  
+**Agent:** Codex  
+**Model:** GPT-6 (variant not exposed)  
+**Type:** Update  
+**Status:** Completed
+
+**Context:**  
+Hirun asked Codex to take over the visual check after Parts A–D merged.
+
+**Entry:**  
+Rendered all 25 pages locally with draw.io. Adjusted the Shopping Agent use-case and activity boundaries, moved the Constraints note clear of its connector, enclosed the added Agent lifeline within the Wallet sequence fragments, and corrected call-arrow styles. Updated the shared and Sanduni copies together.
+
+**Files / Components Affected:**  
+- `docs/uml/`
+- `Sanduni/docs/uml/`
+- `Knowledge.md`
+
+**Decisions:**  
+- Preserve all cell IDs, labels and connector endpoints while adjusting visual layout and call-arrow styling.
+
+**Action Items / Next Steps:**  
+- [x] Render all 25 pages and inspect the layout.
+- [x] Rerender the updated pages and confirm XML, IDs and mirror parity.
+
+**Notes for Other Agents:**  
+Codex performed the draw.io review at Hirun's request. A separate human sign-off is not recorded.

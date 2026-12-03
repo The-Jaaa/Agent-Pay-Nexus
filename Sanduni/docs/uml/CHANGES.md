@@ -41,3 +41,9 @@
 | D12 | 04_Udeshika_Audit.drawio | Activity | Attached `e15` from `n13` to `n14` and removed detached endpoint coordinates. |
 | D13 | 05_Kamburawala_Mock_Bank.drawio | Activity | Attached `e24` from `n22` to `n23` and removed detached endpoint coordinates. |
 | D14 | 05_Kamburawala_Mock_Bank.drawio | Activity | Attached `e33` from `n31` to `n32` and removed detached endpoint coordinates. |
+
+## Rendered layout follow-up
+
+- 01 / Use Case and Activity: Kept the checkout use case and rejection final node inside their diagram boundaries.
+- 01 / Sequence and Class: Used a call arrow for mandate submission and moved the Constraints note clear of the dependency connector.
+- 03 / Sequence: Extended the combined fragments and separators to enclose the Shopping Agent lifeline and used a call arrow for its Wallet notification.
