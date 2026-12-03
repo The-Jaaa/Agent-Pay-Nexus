@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="drawio-plugin" modified="2026-10-19T17:51:28.858Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" etag="WpJx2p1hnmKblhxyo4gG" version="22.1.22" type="embed" pages="5">
   <diagram name="Use Case" id="0">
-    <mxGraphModel dx="1050" dy="583" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1580" pageHeight="1186" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="1050" dy="583" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1580" pageHeight="1226" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -15,7 +15,7 @@
           <mxGeometry x="40" y="102" width="1500" height="25" as="geometry" />
         </mxCell>
         <mxCell id="n5" value="Conversational Shopping Agent" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;swimlane;startSize=40;horizontal=1;fontStyle=1;fontSize=17;fillColor=#ffffff;" parent="1" vertex="1">
-          <mxGeometry x="290" y="160" width="1000" height="730" as="geometry" />
+          <mxGeometry x="290" y="160" width="1000" height="770" as="geometry" />
         </mxCell>
         <mxCell id="n6" value="Shopper" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=5;" parent="1" vertex="1">
           <mxGeometry x="75" y="225" width="135" height="95" as="geometry" />
@@ -96,7 +96,7 @@
         <mxCell id="e26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="n23" target="fix_select_product" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="142" y="870" />
+              <mxPoint x="142" y="886" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -114,15 +114,15 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="n30" value="Shopping Agent records intent, queries Merchant, receives the merchant-signed Checkout JWT, assembles Checkout and Payment Mandate content, and passes it to Wallet.&lt;br&gt;Wallet acts as the Trusted Surface: it displays the exact terms and obtains user-authorized signatures. The Agent does not approve the purchase or own the user signing credential.&lt;br&gt;Repeated actor symbols denote the same actor. FR-02,03,04,07,08,09,14,16; NFR-02,03,08,11,12,13" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=note;size=15;align=left;verticalAlign=middle;fillColor=#f7f9fc;fontSize=13;" parent="1" vertex="1">
-          <mxGeometry x="40" y="925" width="1500" height="82" as="geometry" />
+          <mxGeometry x="40" y="965" width="1500" height="82" as="geometry" />
         </mxCell>
         <mxCell id="sv-mvp-comparison" value="MVP comparison — deterministic catalogue filtering, stored progress fetched through the API, and Wallet-side mandate payload creation. The LLM adapter and progress streaming are proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1">
-          <mxGeometry x="36" y="1092" width="1508" height="64" as="geometry" />
+          <mxGeometry x="36" y="1132" width="1508" height="64" as="geometry" />
         </mxCell>
         <mxCell id="fix_select_product" value="Select product and request checkout" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;ellipse;align=center;" parent="1" vertex="1">
-          <mxGeometry x="230" y="838" width="280" height="65" as="geometry" />
+          <mxGeometry x="345" y="853" width="330" height="65" as="geometry" />
         </mxCell>
-        <mxCell id="fix_select_includes_prepare" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="fix_select_product" target="n24" edge="1">
+        <mxCell id="fix_select_includes_prepare" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;entryX=0.5;entryY=1;exitX=0.5;exitY=0;" parent="1" source="fix_select_product" target="n24" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
@@ -307,7 +307,7 @@
     </mxGraphModel>
   </diagram>
   <diagram name="Activity" id="2">
-    <mxGraphModel dx="1909" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1639" pageHeight="2271" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="1909" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1639" pageHeight="2321" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -321,13 +321,13 @@
           <mxGeometry x="40" y="102" width="1560" height="25" as="geometry" />
         </mxCell>
         <mxCell id="n5" value="Shopper" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;swimlane;horizontal=1;startSize=45;fillColor=#ffffff;fontStyle=1;fontSize=16;" parent="1" vertex="1">
-          <mxGeometry x="40" y="155" width="520" height="1865" as="geometry" />
+          <mxGeometry x="40" y="155" width="520" height="1915" as="geometry" />
         </mxCell>
         <mxCell id="n8" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;ellipse;fillColor=#243247;strokeColor=#243247;" parent="n5" vertex="1">
           <mxGeometry x="153" y="65" width="24" height="24" as="geometry" />
         </mxCell>
         <mxCell id="n6" value="Shopping Agent" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;swimlane;horizontal=1;startSize=45;fillColor=#ffffff;fontStyle=1;fontSize=16;" parent="1" vertex="1">
-          <mxGeometry x="560" y="155" width="520" height="1865" as="geometry" />
+          <mxGeometry x="560" y="155" width="520" height="1915" as="geometry" />
         </mxCell>
         <mxCell id="n16" value="Ask shopper to clarify; await new request" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=1;arcSize=16;align=center;fontSize=12;spacing=7;" parent="n6" vertex="1">
           <mxGeometry x="350" y="545" width="155" height="80" as="geometry" />
@@ -348,7 +348,7 @@
           <mxGeometry x="419.5" y="1031" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="n7" value="Merchant / Wallet (Trusted Surface)" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;swimlane;horizontal=1;startSize=45;fillColor=#ffffff;fontStyle=1;fontSize=16;" parent="1" vertex="1">
-          <mxGeometry x="1080" y="155" width="520" height="1865" as="geometry" />
+          <mxGeometry x="1080" y="155" width="520" height="1915" as="geometry" />
         </mxCell>
         <mxCell id="n9" value="Submit natural-language purchase request" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=1;arcSize=16;align=center;" parent="1" vertex="1">
           <mxGeometry x="75" y="285" width="260" height="70" as="geometry" />
@@ -465,7 +465,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="n44" value="Unclear constraints request clarification; no matches returns a searchable outcome. A revised request starts another attempt.&lt;br&gt;Merchant supplies a signed Checkout JWT. Shopping Agent prepares both mandate contents; Wallet owns review, explicit approval and obtaining user-authorized signatures.&lt;br&gt;The signing credential/key remains a team or WSO2 decision. Critical progress/outcome events carry trace and allocated transaction IDs." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=note;size=15;align=left;verticalAlign=middle;fillColor=#f7f9fc;fontSize=13;" parent="1" vertex="1">
-          <mxGeometry x="40" y="2055" width="1560" height="82" as="geometry" />
+          <mxGeometry x="40" y="2105" width="1560" height="82" as="geometry" />
         </mxCell>
         <mxCell id="IYZj88hcgynhRWJSQHS2-2" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n8" target="n9">
           <mxGeometry width="50" height="50" relative="1" as="geometry">
@@ -491,7 +491,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="sv-mvp-comparison" value="MVP comparison — deterministic catalogue filtering, stored progress fetched through the API, and Wallet-side mandate payload creation. The LLM adapter and progress streaming are proposed." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=15;fillColor=#eef3f8;strokeColor=#607085;fontColor=#243247;" parent="1" vertex="1">
-          <mxGeometry x="36" y="2177" width="1567" height="64" as="geometry" />
+          <mxGeometry x="36" y="2227" width="1567" height="64" as="geometry" />
         </mxCell>
         <mxCell id="fix_mandates_approved" value="User approved and mandates signed?" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rhombus;align=center;fontSize=13;spacing=5;" parent="1" vertex="1">
           <mxGeometry x="1140" y="1780" width="210" height="105" as="geometry" />
@@ -777,7 +777,7 @@
         <mxCell id="fix_agent_update_cart_label" value="updateCart(productId, qty)" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;text;strokeColor=none;fillColor=none;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="518" y="832" width="324" height="38" />
         </mxCell>
-        <mxCell id="fix_agent_submit_checkout" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;edgeStyle=none;dashed=1;endArrow=open;" parent="1" edge="1">
+        <mxCell id="fix_agent_submit_checkout" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;edgeStyle=none;endArrow=block;endFill=1;" parent="1" edge="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="510" y="1225" as="sourcePoint" />
             <mxPoint x="850" y="1225" as="targetPoint" />
@@ -1028,7 +1028,7 @@
           <mxGeometry x="36" y="1382" width="1348" height="64" as="geometry" />
         </mxCell>
         <mxCell id="fix_constraints_note" parent="1" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;shape=note;size=15;align=left;verticalAlign=middle;fillColor=#f7f9fc;fontSize=13;" value="Constraints is a value object holding the INTENT_CONSTRAINT rows of one request.">
-          <mxGeometry as="geometry" x="40" y="1184" width="1340" height="36" />
+          <mxGeometry as="geometry" x="40" y="1328" width="1340" height="36" />
         </mxCell>
       </root>
     </mxGraphModel>
