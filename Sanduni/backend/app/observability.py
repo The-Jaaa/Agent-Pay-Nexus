@@ -1,0 +1,74 @@
+import os
+import re
+from time import perf_counter
+
+from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
+
+from .database import SessionLocal
+from .models import Account, AuditEvent, Product, ShoppingSession, WalletReview
+
+
+EVENTS = {
+    "shopping-agent": {"shopping.session.created", "shopping.request.clarification_requested", "shopping.catalogue.searched"},
+    "merchant": {
+        "cart.created", "cart.updated", "cart.item.rejected", "checkout.creation",
+        "checkout.jwt.created", "checkout.mandate.verified", "order.completion", "order.completed",
+    },
+    "secure-wallet": {
+        "checkout.review.requested", "checkout.approval", "checkout.approved",
+        "checkout.rejected", "payment.result.forwarded",
+    },
+    "mock-bank": {"payment.authorization", "payment.idempotency_conflict", "payment.result.replayed"},
+    "audit": {"admin.reset", "admin.prepare", "admin.scenario.prepared", "demo.fixture.prepared"},
+}
+OUTCOMES = {"success", "failure", "approved", "declined", "rejected", "pending"}
+
+MODULE_PROBES = {
+    "shopping-agent": (ShoppingSession, "Jayalath J.H.P.H.K."),
+    "merchant": (Product, "Dahamsa WKMS"),
+    "secure-wallet": (WalletReview, "Seneviratne MVTP"),
+    "mock-bank": (Account, "Kamburawala K.K.D.S.V."),
+    "audit": (AuditEvent, "Udeshika P S"),
+}
+PROBE_TIMEOUT = 0.5
+JWT = re.compile(r"eyJ[\w-]+\.[\w-]+\.[\w-]+", re.ASCII)
+SECRET_SETTINGS = (
+    "ADMIN_TOKEN", "MERCHANT_SIGNING_SECRET", "TRUSTED_SURFACE_SIGNING_SECRET",
+    "SHOPPING_SERVICE_TOKEN", "MERCHANT_SERVICE_TOKEN", "WALLET_SERVICE_TOKEN", "BANK_SERVICE_TOKEN", "AUDIT_SERVICE_TOKEN",
+)
+
+
+def probe(component: str) -> dict:
+    model, _owner = MODULE_PROBES[component]
+    started = perf_counter()
+    try:
+        with SessionLocal() as db:
+            db.scalar(select(model.id).limit(1))
+        status = "healthy"
+    except SQLAlchemyError:
+        status = "degraded"
+    return {"status": status, "response_time_ms": round((perf_counter() - started) * 1000)}
+
+
+def component_status(component: str) -> dict:
+    return {"component": component, "status": probe(component)["status"]}
+
+
+def redact(value):
+    if isinstance(value, dict):
+        private = ("secret", "password", "signature", "token", "credential", "jwt", "privatekey", "signedmandate")
+        return {
+            key: redact(item)
+            for key, item in value.items()
+            if not any(part in key.lower().replace("_", "").replace("-", "") for part in private)
+            and key.lower() not in {"payment_mandate", "checkout_mandate", "payload"}
+        }
+    if isinstance(value, list):
+        return [redact(item) for item in value]
+    if isinstance(value, str):
+        value = JWT.sub("[redacted]", value)
+        for setting in SECRET_SETTINGS:
+            if secret := os.getenv(setting):
+                value = value.replace(secret, "[redacted]")
+    return value

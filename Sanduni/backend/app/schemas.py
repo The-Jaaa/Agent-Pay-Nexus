@@ -4,9 +4,9 @@ from pydantic import BaseModel, Field
 
 
 class SessionCreate(BaseModel):
-    shopper_id: str = "shopper-demo"
+    shopper_id: str = Field(default="shopper-demo", min_length=1, max_length=80)
     query: str = Field(min_length=3, max_length=500)
-    budget: Decimal = Field(gt=0)
+    budget: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
     constraints: dict = {}
 
 
@@ -35,9 +35,9 @@ class OrderCompletion(BaseModel):
 
 
 class AuditSubmission(BaseModel):
-    trace_id: str
-    transaction_id: str | None = None
-    component: str
-    event_type: str
-    outcome: str
+    trace_id: str = Field(min_length=1, max_length=40)
+    transaction_id: str | None = Field(default=None, max_length=40)
+    component: str = Field(max_length=60)
+    event_type: str = Field(max_length=100)
+    outcome: str = Field(max_length=32)
     details: dict = {}

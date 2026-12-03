@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .models import ApprovalRequest, AuditEvent, Cart, Checkout, Mandate, ShoppingSession, Signature
+from .observability import EVENTS, OUTCOMES, redact
 
 
 def uid(prefix: str) -> str:
@@ -35,7 +36,9 @@ def audit(
     details: dict | None = None,
     transaction_id: str | None = None,
 ) -> None:
-    clean = {key: value for key, value in (details or {}).items() if key.lower() not in {"signature", "token", "secret"}}
+    if event_type not in EVENTS.get(component, set()) or outcome not in OUTCOMES:
+        raise ValueError("Unrecognized audit event")
+    clean = redact(details or {})
     db.add(
         AuditEvent(
             id=uid("evt"),

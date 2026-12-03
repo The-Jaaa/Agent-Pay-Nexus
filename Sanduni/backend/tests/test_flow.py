@@ -1,15 +1,10 @@
-import os
-from pathlib import Path
+from fastapi.testclient import TestClient
 
-TEST_DB = Path(__file__).with_name("test_agentpay.db")
-if TEST_DB.exists():
-    TEST_DB.unlink()
-os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DB.as_posix()}"
-os.environ["ADMIN_TOKEN"] = "test-admin"
+from app.main import app
 
-from fastapi.testclient import TestClient  # noqa: E402
 
-from app.main import app  # noqa: E402
+WALLET = {"X-AgentPay-Caller": "secure-wallet", "X-Service-Token": "test-wallet"}
+ADMIN = {"X-Admin-Token": "test-admin"}
 
 
 def build_approved_checkout(client: TestClient, product_id: str = "product-sony") -> tuple[str, str]:
@@ -28,8 +23,8 @@ def test_connected_flow_is_idempotent_and_completes_order_once():
         client.post("/api/admin/reset-all", headers={"X-Admin-Token": "test-admin"})
         checkout_id, mandate_id = build_approved_checkout(client)
         request = {"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "same-request-0001"}
-        first = client.post("/api/bank/authorize", json=request)
-        replay = client.post("/api/bank/authorize", json=request)
+        first = client.post("/api/bank/authorize", json=request, headers=WALLET)
+        replay = client.post("/api/bank/authorize", json=request, headers=WALLET)
         assert first.status_code == 200
         assert first.json()["outcome"] == "approved"
         assert replay.json()["replayed"] is True
@@ -42,7 +37,7 @@ def test_connected_flow_is_idempotent_and_completes_order_once():
         assert len(client.get("/api/merchant/orders").json()) == 1
         assert client.get("/api/merchant/checkouts").json()[0]["id"] == checkout_id
 
-        events = client.get("/api/audit/events").json()
+        events = client.get("/api/audit/events", headers=ADMIN).json()
         assert any(event["event_type"] == "payment.result.replayed" for event in events)
         assert all(event["outcome"] for event in events)
 
@@ -51,12 +46,12 @@ def test_conflicting_request_with_same_idempotency_key_is_rejected_and_audited()
     with TestClient(app) as client:
         client.post("/api/admin/reset-all", headers={"X-Admin-Token": "test-admin"})
         _, first_mandate = build_approved_checkout(client, "product-jbl")
-        first = client.post("/api/bank/authorize", json={"payment_mandate_id": first_mandate, "account_id": "account-demo", "idempotency_key": "conflicting-key-001"})
+        first = client.post("/api/bank/authorize", headers=WALLET, json={"payment_mandate_id": first_mandate, "account_id": "account-demo", "idempotency_key": "conflicting-key-001"})
         assert first.status_code == 200
         _, second_mandate = build_approved_checkout(client, "product-keyboard")
-        conflict = client.post("/api/bank/authorize", json={"payment_mandate_id": second_mandate, "account_id": "account-demo", "idempotency_key": "conflicting-key-001"})
+        conflict = client.post("/api/bank/authorize", headers=WALLET, json={"payment_mandate_id": second_mandate, "account_id": "account-demo", "idempotency_key": "conflicting-key-001"})
         assert conflict.status_code == 409
-        events = client.get("/api/audit/events?component=mock-bank&outcome=failure").json()
+        events = client.get("/api/audit/events?component=mock-bank&outcome=failure", headers=ADMIN).json()
         assert any(event["event_type"] == "payment.idempotency_conflict" for event in events)
 
 
@@ -65,11 +60,11 @@ def test_declined_payment_has_no_ledger_entry_but_has_result_and_audit():
         client.post("/api/admin/reset-all", headers={"X-Admin-Token": "test-admin"})
         client.post("/api/admin/scenarios/B", headers={"X-Admin-Token": "test-admin"})
         _, mandate_id = build_approved_checkout(client)
-        result = client.post("/api/bank/authorize", json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "declined-request-1"})
+        result = client.post("/api/bank/authorize", headers=WALLET, json={"payment_mandate_id": mandate_id, "account_id": "account-demo", "idempotency_key": "declined-request-1"})
         assert result.json()["outcome"] == "declined"
         assert result.json()["reason"] == "insufficient_funds"
         assert client.get("/api/bank/ledger").json() == []
-        events = client.get("/api/audit/events?component=mock-bank&outcome=declined").json()
+        events = client.get("/api/audit/events?component=mock-bank&outcome=declined", headers=ADMIN).json()
         assert any(event["transaction_id"] == result.json()["id"] for event in events)
 
 

@@ -4,11 +4,11 @@ This file maps implementation evidence to the distribution requested by the lect
 
 | Member | Frontend evidence | Backend evidence | Database/query evidence |
 |---|---|---|---|
-| Jayalath J.H.P.H.K. — 244082X | Shopper request, results and progress views in `frontend/src/App.tsx` | `/api/shopping/*` session, constraint and progress endpoints | `ShoppingSession`, `ShoppingRequest`, `SessionProgress` and trace/session queries |
-| Dahamsa WKMS — 244039A | Merchant inventory, checkout and order views | `/api/merchant/*` catalogue, cart, Checkout JWT and one-time completion logic | `Product`, `Cart`, `CartItem`, `Checkout`, `Order`; transactional stock update |
-| Seneviratne MVTP — 244195V | Trusted review, approve/reject and mandate vault views | `/api/wallet/*` approval and Trusted Surface signing flow | `ApprovalRequest`, `Mandate`, `Signature`, `MockCredential`; checkout/mandate lookups |
-| Udeshika P S — 244211U | Audit timeline, health and protected administration views | `/api/audit/*`, health aggregation, redaction and scenario/reset controls | Append-only `AuditEvent`; trace, transaction, component and outcome filters |
-| Kamburawala K.K.D.S.V. — 244098C | Account, authorization, transaction, ledger and receipt views | `/api/bank/*` deterministic verification, decline and idempotency logic | `Account`, `PaymentTransaction`, `LedgerEntry`, `Receipt`; unique idempotency key and one-ledger-entry constraints |
+| Jayalath J.H.P.H.K. — 244082X | `frontend/src/shopper/` request, offers and progress | `/api/shopping/*` session parsing, catalogue search, checkout handoff and mandate decisions | `ShoppingSession`, `ShoppingRequest`, `SessionProgress` and trace correlation |
+| Dahamsa WKMS — 244039A | `frontend/src/merchant/` inventory, checkout and order views | `/api/merchant/*` catalogue, cart, JWT, mandate verification and payment results | `Product`, `Cart`, `CartItem`, `CheckoutSnapshot`, `MerchantSettlement` and transactional stock updates |
+| Seneviratne MVTP — 244195V | `frontend/src/wallet/` Trusted Surface and mandate vault | `/api/wallet/*` signed checkout verification, consent, mandate issuance, Bank authorization and result forwarding | `WalletReview` and `MockCredential` |
+| Udeshika P S — 244211U | `frontend/src/audit/` event timeline, health and protected demo controls | `/api/audit/*` event allowlist, redaction and probes, plus `/api/admin/*` scenario controls | Append-only `AuditEvent` with trace, transaction, component and outcome filters |
+| Kamburawala K.K.D.S.V. — 244098C | `frontend/src/bank/` accounts, transactions, ledger and receipts | `/api/bank/*` signed mandate verification, idempotency and UTC daily limit | `Account` and `BankAuthorization` with atomic debit and receipt evidence |
 
 ## Shared rule
 

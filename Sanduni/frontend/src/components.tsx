@@ -1,4 +1,4 @@
-export function money(value: number) { return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value); }
+export function money(value: number | string) { return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value)); }
 
 export function Status({ value }: { value: string }) { const tone = /success|approved|healthy|completed|active|authorized|consumed/.test(value) ? "ok" : /fail|reject|declin|error/.test(value) ? "bad" : "warn"; return <span className={`status ${tone}`}>{value.replaceAll("_", " ")}</span>; }
 
