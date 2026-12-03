@@ -209,3 +209,32 @@ Added the Administrator and use cases for demo-data management, mock identity an
 
 **Notes for Other Agents:**  
 The updated Audit UML is also in the Sanduni project copy. No application behavior changed.
+
+### [2026-12-03 19:23 UTC+05:30] — Attach loose UML connectors
+
+**User:** Hirun Jayalath  
+**Agent:** Codex  
+**Model:** GPT-6 (variant not exposed)  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Parts A–C are merged. Hirun requested Part D to attach the remaining loose arrows in the shared diagrams and keep the Sanduni copy current.
+
+**Entry:**  
+Attached the fourteen planned Use Case, ER and Activity edges and removed their detached endpoint points. Preserved all IDs and verified that Sequence and Class pages are byte-identical to their Part C versions. The automated acceptance checks passed in the shared UML and the Sanduni diagrams are synchronized.
+
+**Files / Components Affected:**  
+- `docs/uml/`
+- `Sanduni/docs/uml/`
+- `Knowledge.md`
+
+**Decisions:**  
+- Use exactly the source and target IDs specified for D1–D14.
+
+**Action Items / Next Steps:**  
+- [x] Attach the fourteen connectors and complete automated acceptance checks.
+- [ ] Open all five diagrams in draw.io and confirm that shapes and text fit.
+
+**Notes for Other Agents:**  
+The human visual review listed in Section 4 is pending.

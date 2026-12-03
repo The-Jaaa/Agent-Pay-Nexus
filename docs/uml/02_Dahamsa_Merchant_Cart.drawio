@@ -370,9 +370,8 @@
         <mxCell id="n14" value="Reject checkout; return updated terms" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=1;arcSize=16;align=center;fontSize=12;spacing=7;" parent="1" vertex="1">
           <mxGeometry x="910" y="595" width="155" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="e15" value="[invalid]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;" parent="1" source="n13" edge="1">
+        <mxCell id="e15" value="[invalid]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;" parent="1" edge="1" source="n13" target="n14">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="910" y="640" as="targetPoint" />
             <Array as="points">
               <mxPoint x="910" y="640" />
             </Array>
@@ -407,9 +406,8 @@
         <mxCell id="n25" value="Return rejection; no payment execution" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=1;arcSize=16;align=center;fontSize=12;spacing=7;" parent="1" vertex="1">
           <mxGeometry x="1430" y="1060" width="155" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="e26" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;" parent="1" source="n24" edge="1">
+        <mxCell id="e26" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#243247;fontColor=#243247;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;" parent="1" edge="1" source="n24" target="n25">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1430" y="1105" as="targetPoint" />
             <Array as="points">
               <mxPoint x="1430" y="1105" />
             </Array>
@@ -509,9 +507,8 @@
         <mxCell id="fix_terms_valid_fail" value="Block payment submission; request fresh review" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#243247;strokeColor=#607085;fillColor=#ffffff;spacing=8;rounded=1;arcSize=16;align=center;fontSize=12;spacing=7;" parent="1" vertex="1">
           <mxGeometry x="910" y="1215" width="155" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="fix_terms_valid_bad" value="[invalid]" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#243247;strokeWidth=1.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;" parent="1" source="fix_terms_valid" edge="1">
+        <mxCell id="fix_terms_valid_bad" value="[invalid]" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#243247;strokeWidth=1.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;" parent="1" edge="1" source="fix_terms_valid" target="fix_terms_valid_fail">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="910" y="1260" as="targetPoint" />
             <Array as="points">
               <mxPoint x="910" y="1260" />
             </Array>
