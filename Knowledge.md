@@ -401,3 +401,34 @@ Implemented the 30 contract operations and connected the Shopper and Wallet UI. 
 
 **Notes for Other Agents:**  
 The backend retained its existing test-client dependency warning. Docker was unavailable on the validation host. The deployment decision remains deferred.
+
+### [2026-12-05 20:11 UTC+05:30] — J1 request understanding
+
+**User:** Hirun Jayalath  
+**Agent:** Codex  
+**Model:** GPT-6 (variant not exposed)  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+The Build Step 2 template left the task ID blank. Codex selected J1 as the single task based on the earlier recommendation and the existing Shopping Agent implementation.
+
+**Entry:**  
+Extended the deterministic parser to recognize common quantity introductions, decimal and grouped budgets, multiple caps and alphanumeric product terms. Verified that the session stores the same parsed constraints it returns. Logged request validation and session creation failures through the shared audit helper using the existing event allowlist and trace ID.
+
+**Files / Components Affected:**  
+- `Sanduni/backend/app/routers/shopping.py`
+- `Sanduni/backend/tests/shopping/test_request_understanding.py`
+- `Knowledge.md`
+
+**Decisions:**  
+- Use the lowest stated budget and preserve explicit shopper constraints within the approved response shape.
+- Audit failed session requests with the error code and trace while omitting the request body.
+
+**Action Items / Next Steps:**  
+- [x] Verify eight sentence examples and session persistence and audit behavior.
+- [x] Compare the generated OpenAPI and run all backend and frontend tests.
+- [ ] Obtain a module-owner review before merging.
+
+**Notes for Other Agents:**  
+OpenAPI matched the baseline exactly. Pytest reported 32 passes and the existing test-client deprecation warning. Vitest reported two passes. The connected GitHub account will open the PR for review.

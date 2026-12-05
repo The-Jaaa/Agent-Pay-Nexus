@@ -3,15 +3,18 @@ import re
 from decimal import Decimal, InvalidOperation, ROUND_DOWN
 
 from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.routing import APIRoute
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
 from ..common import audit, uid
 from ..contracts import CartSelection, CheckoutVerification, ReviewCreation, WalletDecision, money, timestamp
-from ..database import get_db, write_db
+from ..database import SessionLocal, get_db, write_db
 from ..models import SessionProgress, ShoppingRequest, ShoppingSession
 from ..schemas import SessionCreate
-from ..transport import bind_trace, fail, service_access, trace_id
+from ..transport import bind_trace, error_payload, fail, service_access, trace_id
 from .merchant import (
     catalogue,
     create_snapshot,
@@ -31,19 +34,29 @@ STOP_WORDS = {
 }
 NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
            "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
-BUDGET = re.compile(r"(?:up to|under|below|budget(?: of)?|max(?:imum)?)\s*\$?([0-9]+(?:\.[0-9]{1,2})?)")
-QUANTITY = re.compile(r"^(?:i\s+(?:want|need|would like)\s+|(?:buy|find)\s+)?(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b")
+BUDGET = re.compile(
+    r"\b(?:up\s+to|under|below|(?:budget|max(?:imum)?)(?:\s+of)?)"
+    r"\s*:?\s*(?:usd\s+|\$\s*)?"
+    r"([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)"
+    r"(?![a-z0-9]|[.,][0-9])"
+)
+QUANTITY = re.compile(
+    r"^\s*(?:please\s+)?"
+    r"(?:(?:i\s+(?:want|need|would\s+like)(?:\s+to\s+buy)?|(?:buy|find)(?:\s+me)?)\s+)?"
+    r"([0-9]+|one|two|three|four|five|six|seven|eight|nine|ten)(?:\s*x)?\b"
+)
 
 
 def interpret(body: SessionCreate) -> dict:
     text = body.query.casefold()
-    match = BUDGET.search(text)
-    max_price = min(body.budget, Decimal(match[1])) if match else body.budget
+    amounts = (Decimal(match[1].replace(",", "")) for match in BUDGET.finditer(text))
+    max_price = min([body.budget, *amounts])
     quantity_match = QUANTITY.match(text)
     quantity = 1
     if quantity_match:
         word = quantity_match[1]
         quantity = int(word) if word.isdecimal() else NUMBERS[word]
+        text = text[quantity_match.end():]
     explicit = body.constraints.get("quantity")
     if type(explicit) is int:
         quantity = explicit
@@ -56,8 +69,10 @@ def interpret(body: SessionCreate) -> dict:
             max_price = min(max_price, value)
         except InvalidOperation:
             fail(422, "invalid_budget", "The explicit maximum price must be positive")
-    words = re.findall(r"[a-z][a-z0-9]*", BUDGET.sub("", text))
-    keywords = list(dict.fromkeys(word for word in words if word not in STOP_WORDS and word not in NUMBERS))
+    words = re.findall(r"[a-z0-9]+", BUDGET.sub(" ", text))
+    keywords = list(dict.fromkeys(
+        word for word in words if not word.isdecimal() and word not in STOP_WORDS and word not in NUMBERS
+    ))
     extra = body.constraints.get("keywords")
     if isinstance(extra, list) and all(isinstance(word, str) for word in extra):
         keywords = list(dict.fromkeys([*keywords, *(word.casefold().strip() for word in extra if word.strip())]))
@@ -83,7 +98,27 @@ def progress(db: Session, session: ShoppingSession, step: str, message: str):
     db.add(SessionProgress(id=uid("progress"), session_id=session.id, step=step, message=message))
 
 
-@router.post("/api/shopping/sessions", status_code=201)
+def audit_session_failure(trace: str, code: str) -> None:
+    with SessionLocal.begin() as db:
+        audit(db, "shopping-agent", "shopping.session.created", "failure", trace, {"reason": code})
+
+
+class SessionCreationRoute(APIRoute):
+    def get_route_handler(self):
+        handle = super().get_route_handler()
+
+        async def audited(request: Request):
+            try:
+                return await handle(request)
+            except (HTTPException, RequestValidationError) as exc:
+                # Request validation and rolled-back session writes stay auditable without recording the body.
+                code = "invalid_input" if isinstance(exc, RequestValidationError) else error_payload(exc)["code"]
+                await run_in_threadpool(audit_session_failure, trace_id(request), code)
+                raise
+
+        return audited
+
+
 def create_session(body: SessionCreate, request: Request, db: Session = Depends(write_db)):
     trace = trace_id(request)
     if db.scalar(select(ShoppingSession.id).where(ShoppingSession.trace_id == trace)):
@@ -106,6 +141,12 @@ def create_session(body: SessionCreate, request: Request, db: Session = Depends(
         audit(db, "shopping-agent", "shopping.request.clarification_requested", "pending", trace,
               {"session_id": session.id})
     return response
+
+
+router.add_api_route(
+    "/api/shopping/sessions", create_session, methods=["POST"], status_code=201,
+    route_class_override=SessionCreationRoute,
+)
 
 
 @router.get("/api/shopping/sessions")
