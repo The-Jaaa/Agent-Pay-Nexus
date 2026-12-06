@@ -32,6 +32,15 @@ STOP_WORDS = {
     "to", "of", "pair", "pairs", "for", "with", "some", "something", "cheap", "affordable",
     "usd", "dollars", "dollar", "budget", "under", "and", "maximum", "max", "at", "up", "units", "unit",
 }
+# Greetings and conversational filler. They never name a product, and because every keyword must match
+# the catalogue, leaving them in would turn "hello there" or "can you get me headphones" into a failed search.
+CONVERSATIONAL = {
+    "hello", "hi", "hey", "hiya", "howdy", "greetings", "there", "good", "morning", "afternoon", "evening",
+    "thanks", "thank", "you", "cheers", "ok", "okay", "yes", "no", "so", "just", "how", "are", "is", "it",
+    "what", "do", "does", "have", "has", "can", "could", "will", "get", "show", "looking", "look", "help",
+    "anything", "any", "your", "we", "us", "our", "in", "on", "am",
+    "m", "s", "d", "ll", "re", "ve",  # left over from contractions such as "I'm" and "I'd"
+}
 NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
            "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 BUDGET = re.compile(
@@ -71,7 +80,8 @@ def interpret(body: SessionCreate) -> dict:
             fail(422, "invalid_budget", "The explicit maximum price must be positive")
     words = re.findall(r"[a-z0-9]+", BUDGET.sub(" ", text))
     keywords = list(dict.fromkeys(
-        word for word in words if not word.isdecimal() and word not in STOP_WORDS and word not in NUMBERS
+        word for word in words
+        if not word.isdecimal() and word not in STOP_WORDS and word not in CONVERSATIONAL and word not in NUMBERS
     ))
     extra = body.constraints.get("keywords")
     if isinstance(extra, list) and all(isinstance(word, str) for word in extra):

@@ -472,3 +472,12 @@ Rebuilt the Shopper workspace as two views. The Assistant shows each request as 
 
 **Notes for Other Agents:**  
 The request parser treats unknown words such as "hello there" as product keywords, so such a request returns no offers instead of a clarification. That is parser behaviour from J1 and was left unchanged. Progress rows do not carry the bank's decline reason, so the Activity view reports a payment rejection without the reason.
+
+### [2026-12-06 21:36 UTC+05:30] — Shopping Agent ignores greetings and conversational filler
+**User:** Hirun Jayalath (Shopping Agent owner) | **Agent:** Claude | **Model:** Unknown / not exposed | **Type:** Bug | **Status:** Completed
+
+**Update:**  
+A request such as "hello there" was read as the product keywords `hello`, `there`, so the agent searched the catalogue and reported "No match" instead of asking for clarification. Because every keyword must match a product, filler such as "can you get me headphones" also made real searches fail. `interpret()` in `Sanduni/backend/app/routers/shopping.py` now drops a `CONVERSATIONAL` word set (greetings, polite filler, contraction leftovers such as the `m` in "I'm"), so greeting-only requests have no keywords and return `clarification_required`, while product words such as "garden hose" are kept. Added four parser cases and an API test in `Sanduni/backend/tests/shopping/test_request_understanding.py`. Validation: backend pytest 37 passed; frontend vitest 10 passed. No API or contract change.
+
+**Next:**  
+None.
