@@ -1,30 +1,33 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
-import type { Checkout, Mandate } from "../api";
-import { Empty, ErrorBox, money, Status } from "../components";
+import type { Mandate } from "../api";
+import { ErrorBox } from "../components";
+import { MandateVault } from "./MandateVault";
+import { Review } from "./Review";
+import type { Approval, WalletReview } from "./model";
+import "./wallet.css";
 
-type Approval = {
-  mandate_verification: string;
-  payment_outcome: string;
-  order?: { order_id?: string; status: string; reason?: string };
-};
+type View = "Review & approve" | "Mandate vault";
 
 export function Wallet({ inspector, checkoutId }: { inspector: boolean; checkoutId?: string }) {
-  const [reviews, setReviews] = useState<Checkout[]>([]);
+  const [view, setView] = useState<View>("Review & approve");
+  const [reviews, setReviews] = useState<WalletReview[]>([]);
   const [mandates, setMandates] = useState<Mandate[]>([]);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [results, setResults] = useState<Record<string, Approval>>({});
   const [busy, setBusy] = useState(false);
+
   const load = useCallback(async () => {
     const [nextReviews, nextMandates] = await Promise.all([
-      api<Checkout[]>("/wallet/reviews"), api<Mandate[]>("/wallet/mandates"),
+      api<WalletReview[]>("/wallet/reviews"), api<Mandate[]>("/wallet/mandates"),
     ]);
     setReviews(nextReviews);
     setMandates(nextMandates);
   }, []);
-  useEffect(() => { load().catch(error => setError(error.message)); }, [load]);
+  useEffect(() => { load().catch(cause => setError(cause.message)); }, [load]);
 
-  async function decide(row: Checkout, approval: boolean) {
+  async function decide(row: WalletReview, approval: boolean) {
     setError("");
     setMessage("");
     setBusy(true);
@@ -33,6 +36,7 @@ export function Wallet({ inspector, checkoutId }: { inspector: boolean; checkout
         method: "POST",
         body: JSON.stringify(approval ? {} : { reason: "User rejected the exact terms" }),
       }, row.trace_id);
+      setResults(previous => ({ ...previous, [row.id]: { ...result, decision: approval ? "approved" : "rejected" } }));
       if (!approval) {
         setMessage("Checkout rejected. No payment was submitted.");
       } else if (result.order?.status === "completed") {
@@ -52,37 +56,15 @@ export function Wallet({ inspector, checkoutId }: { inspector: boolean; checkout
     }
   }
 
-  const shownReviews = checkoutId ? reviews.filter(row => row.id === checkoutId) : reviews;
-  return <>
-    <div className="notice">Review the merchant, total and expiry before approving.</div>
+  return <div className="wallet-module">
+    <nav className="wallet-views" aria-label="Secure Wallet views">
+      {(["Review & approve", "Mandate vault"] as View[]).map(name => <button key={name} type="button"
+        className={view === name ? "active" : ""} aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}
+    </nav>
     <ErrorBox error={error} />
-    {message && <p className="notice" role="status">{message}</p>}
-    <div className="two-col">
-      <section>
-        <h2>Purchase reviews</h2>
-        {shownReviews.map(row => <article className="card review" key={row.id}>
-          <div className="row"><h3>Checkout {row.id.slice(-6)}</h3><Status value={row.approval_status ?? row.status} /></div>
-          <dl>
-            <div><dt>Merchant</dt><dd>{row.merchant_id ?? row.merchant_evidence}</dd></div>
-            <div><dt>Total</dt><dd>{money(row.total)}</dd></div>
-            <div><dt>Expires</dt><dd>{row.expires_at ? new Date(row.expires_at).toLocaleTimeString() : "Unavailable"}</dd></div>
-          </dl>
-          {row.approval_status === "pending" && <div className="actions">
-            <button className="primary" disabled={busy} onClick={() => decide(row, true)}>Approve exact terms</button>
-            <button className="danger" disabled={busy} onClick={() => decide(row, false)}>Reject</button>
-          </div>}
-        </article>)}
-        {!shownReviews.length && <Empty text="No checkout is waiting for review." />}
-      </section>
-      <section>
-        <h2>Mandate vault</h2>
-        {mandates.map(row => <article className="card compact" key={row.id}>
-          <div className="row"><strong>{row.type}</strong><Status value={row.status} /></div>
-          <p>Checkout {row.checkout_id.slice(-8)}</p>
-          {inspector && <div className="inspector-data"><span>Signer role: {row.signer_role}</span><span>Key reference: {row.key_id}</span></div>}
-        </article>)}
-        {!mandates.length && <Empty text="Approved mandates will appear here." />}
-      </section>
-    </div>
-  </>;
+    {view === "Review & approve"
+      ? <Review reviews={reviews} checkoutId={checkoutId} results={results} busy={busy} inspector={inspector}
+          message={message} onDecide={decide} />
+      : <MandateVault reviews={reviews} mandates={mandates} inspector={inspector} />}
+  </div>;
 }

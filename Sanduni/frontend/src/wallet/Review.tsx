@@ -1,0 +1,131 @@
+import { useEffect, useState } from "react";
+import { Empty, money } from "../components";
+import { Check, Chip, countdown, minutesLeft, reviewStatus, short } from "./model";
+import type { Approval, Tone, WalletReview } from "./model";
+
+type Props = {
+  reviews: WalletReview[];
+  checkoutId?: string;
+  results: Record<string, Approval>;
+  busy: boolean;
+  inspector: boolean;
+  message: string;
+  onDecide: (row: WalletReview, approval: boolean) => void;
+};
+
+type Step = { title: string; detail: string; state: "done" | "current" | "failed" | "todo" };
+
+function steps(row: WalletReview, result?: Approval): Step[] {
+  // The decision just made counts straight away, before the review list reloads.
+  const status = result?.decision ?? row.approval_status ?? row.status;
+  const decided = status !== "pending";
+  const approved = status === "approved";
+  const verified = result?.mandate_verification;
+  const payment = result?.payment_outcome;
+  const order = result?.order;
+  const after = (done: boolean, failed: boolean, known: boolean): Step["state"] =>
+    failed ? "failed" : done ? "done" : known ? "current" : "todo";
+  return [
+    { title: "Review exact terms", detail: "Merchant-signed checkout shown here", state: decided ? "done" : "current" },
+    { title: "Approve & sign", detail: approved ? "You signed the checkout and payment mandates" : status === "rejected" ? "You rejected the purchase. Nothing was signed." : "Your approval signs the checkout and payment mandates",
+      state: status === "rejected" ? "failed" : approved ? "done" : "todo" },
+    { title: "Merchant verifies", detail: verified ? `Checkout mandate ${verified}` : "Shopping Agent relays the checkout mandate",
+      state: approved ? after(verified === "accepted", verified === "rejected", Boolean(result)) : "todo" },
+    { title: "Bank authorizes", detail: payment && payment !== "not_submitted" ? `Payment ${payment}` : "Deterministic checks, one debit only",
+      state: verified === "accepted" ? after(payment === "approved", payment === "declined" || payment === "rejected", true) : "todo" },
+    { title: "Order completed", detail: order?.order_id ? `Order ${order.order_id}` : order?.reason ? `Not completed: ${order.reason.replaceAll("_", " ")}` : "Wallet forwards the bank result to the merchant",
+      state: payment ? after(order?.status === "completed", Boolean(order && order.status !== "completed"), true) : "todo" },
+  ];
+}
+
+export function Review({ reviews, checkoutId, results, busy, inspector, message, onDecide }: Props) {
+  const [selectedId, setSelectedId] = useState<string>();
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const pending = reviews.filter(row => row.approval_status === "pending");
+  const selected = reviews.find(row => row.id === (selectedId ?? checkoutId)) ?? pending[0] ?? reviews[0];
+
+  if (!selected) {
+    return <section className="card"><h2>Review & approve purchase</h2>
+      <Empty text="No checkout is waiting for review. Start a purchase in the Shopper workspace." /></section>;
+  }
+
+  const left = minutesLeft(selected.expires_at, now);
+  const expired = left !== null && left <= 0;
+  const isPending = selected.approval_status === "pending" && !results[selected.id];
+  const status = reviewStatus(selected);
+  const checks = [
+    { ok: Boolean(selected.merchant_evidence), label: "Merchant signature present", value: selected.merchant_id ?? "merchant" },
+    { ok: Boolean(selected.checkout_hash), label: "Terms bound to checkout", value: selected.checkout_hash ? `${selected.checkout_hash.slice(0, 10)}…` : "missing" },
+    { ok: !expired, label: "Offer still valid", value: left === null ? "no expiry" : expired ? "expired" : `${countdown(left)} left` },
+  ];
+  const others = reviews.filter(row => row.id !== selected.id);
+
+  return <div className="wallet-review">
+    <div className="wallet-main">
+      <section className="card">
+        <div className="row">
+          <h2>Review & approve purchase</h2>
+          {isPending && left !== null && <Chip tone={expired ? "bad" : "warn"} label={expired ? "Offer expired" : `Offer expires in ${countdown(left)}`} />}
+        </div>
+        <p className="helper">This is the trusted surface. Check the exact terms below; only your approval creates signed payment evidence.</p>
+        <div className="wallet-verified">✓ {selected.merchant_evidence} from {selected.merchant_id ?? "the merchant"}. The terms below are exactly what the merchant signed.</div>
+        <div className="wallet-offer">
+          <div className="row"><span className="helper">Merchant offer</span><Chip {...status} /></div>
+          <strong className="wallet-total">{money(selected.total)} <small>{selected.currency ?? "USD"}</small></strong>
+          <dl>
+            <div><dt>Payee</dt><dd>{selected.merchant_id ?? "—"}</dd></div>
+            <div><dt>Checkout</dt><dd>{short(selected.id)}</dd></div>
+            <div><dt>Price held until</dt><dd>{selected.expires_at ? new Date(selected.expires_at).toLocaleTimeString() : "Unavailable"}</dd></div>
+          </dl>
+        </div>
+        {message && <p className="notice" role="status">{message}</p>}
+        {isPending && <div className="wallet-actions">
+          <button className="primary wide" disabled={busy || expired} onClick={() => onDecide(selected, true)}>Approve exact terms</button>
+          <button className="wallet-reject" disabled={busy} onClick={() => onDecide(selected, false)}>Reject purchase</button>
+        </div>}
+        {inspector && <div className="inspector-data">
+          <span>Review: {selected.review_id ?? "—"}</span><span>Checkout: {selected.id}</span>
+          <span>Trace: {selected.trace_id ?? "—"}</span><span>Checkout hash: {selected.checkout_hash ?? "—"}</span>
+        </div>}
+      </section>
+      {others.length > 0 && <section className="card">
+        <h2>Other checkouts</h2>
+        <ul className="wallet-list">
+          {others.map(row => <li key={row.id}>
+            <button type="button" className="wallet-pick" onClick={() => setSelectedId(row.id)}>
+              <span>{short(row.id)} · {row.merchant_id ?? "merchant"}</span><strong>{money(row.total)}</strong><Chip {...reviewStatus(row)} />
+            </button>
+          </li>)}
+        </ul>
+      </section>}
+    </div>
+    <aside className="wallet-side">
+      <section className="card">
+        <div className="row"><h2>Security checks</h2><Chip tone={checks.every(check => check.ok) ? "ok" : "bad"} label={`${checks.filter(check => check.ok).length}/${checks.length} passed`} /></div>
+        <ul className="wallet-checks">{checks.map(check => <Check key={check.label} {...check} />)}</ul>
+      </section>
+      <section className="card">
+        <h2>Progress</h2>
+        <ol className="wallet-steps" aria-label="Payment progress">
+          {steps(selected, results[selected.id]).map(step => <li key={step.title} className={step.state}>
+            <span aria-hidden="true" /><div><strong>{step.title}</strong><p>{step.detail}</p></div>
+          </li>)}
+        </ol>
+      </section>
+      <section className="card">
+        <div className="row"><h2>Payment mandate</h2><Chip {...(isPending ? { label: "Awaiting approval", tone: "warn" as Tone } : status)} /></div>
+        <dl>
+          <div><dt>Amount</dt><dd>{money(selected.total)}</dd></div>
+          <div><dt>Payee</dt><dd>{selected.merchant_id ?? "—"}</dd></div>
+          <div><dt>Signed by</dt><dd>{selected.approval_status === "approved" ? "You, on the trusted surface" : "Not yet signed"}</dd></div>
+          <div><dt>Bound to checkout</dt><dd>{short(selected.id)}</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>;
+}
