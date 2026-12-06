@@ -528,3 +528,12 @@ When a payment failed, the Shopping Agent recorded only "Payment or order reject
 
 **Next:**  
 None.
+
+### [2026-12-06 22:34 UTC+05:30] — Figma UI designs added to the repository
+**User:** Hirun Jayalath (Shopping Agent owner) | **Agent:** Claude | **Model:** Unknown / not exposed | **Type:** Update | **Status:** Completed
+
+**Update:**  
+The Figma screens were not in the repository: they were added earlier in PRs #2 and #8, but PR #14 restored the repository to `1d52d23` and removed them. Added `docs/figma/`, next to `docs/uml/`, with PNG exports of the 13 dark-theme screens (00–11 and 01b, 1440 px wide, exported from the current Figma file on 2026-12-06) and `docs/figma/README.md`, which links the Figma file and maps each screen to its owner and frontend folder. The README states that `docs/API_CONTRACTS.md` and the UML take priority where a design shows data the API does not provide. Documentation only; no code changed.
+
+**Next:**  
+Merchant, Wallet, Bank and Audit owners build their screens (tasks M6, S6, K5, U5) against `docs/figma/`. The Figma file owner shares view access with the team if members need the live file.
