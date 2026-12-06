@@ -481,3 +481,42 @@ A request such as "hello there" was read as the product keywords `hello`, `there
 
 **Next:**  
 None.
+
+### [2026-12-06 22:13 UTC+05:30] — Component ownership in the Sanduni implementation
+
+**User:** `Hirun Jayalath (Shopping Agent owner)`  
+**Agent:** `Claude`  
+**Model:** `Unknown / not exposed`  
+**Type:** `Decision`  
+**Status:** `Informational`
+
+**Context:**  
+The team agreed that each member pushes and merges their own component from their own GitHub account, so contributions are visible per member. The Git history does not yet show this: commits `8b67037` ("Split Sanduni backend and frontend by module") and `bcdf208` ("Implement the approved AgentPay Nexus API contracts in Sanduni") created all five modules under one account, and J1 (`eaf9d93`, PR #27) was committed under that account although it is a Shopping Agent task.
+
+**Entry:**  
+Component ownership, matching the approved proposal allocation and the UML folders:
+
+| Component | Owner | Backend | Frontend | UML |
+|---|---|---|---|---|
+| Conversational Shopping Agent | Hirun Jayalath (Jayalath J.H.P.H.K.) | `Sanduni/backend/app/routers/shopping.py`, `Sanduni/backend/tests/shopping/` | `Sanduni/frontend/src/shopper/` | `01_Conversational_Shopping_Agent` |
+| Merchant and Cart | Dahamsa (Dahamsa WKMS) | `Sanduni/backend/app/routers/merchant.py` | `Sanduni/frontend/src/merchant/` | `02_Merchant_and_Cart` |
+| Secure Wallet and AP2 | Thejaka Seneviratne | `Sanduni/backend/app/routers/wallet.py` | `Sanduni/frontend/src/wallet/` | `03_Secure_Wallet_and_AP2_Mandates` |
+| Audit, Transaction and Monitoring | Sanduni Udeshika | `Sanduni/backend/app/routers/audit.py` | `Sanduni/frontend/src/audit/` | `04_Audit_Transaction_and_Monitoring` |
+| Mock Bank and Payment | Sathira Kamburawala (Kamburawala K.K.D.S.V.) | `Sanduni/backend/app/routers/bank.py` | `Sanduni/frontend/src/bank/` | `05_Mock_Bank_and_Payment` |
+
+Commits `8b67037` and `bcdf208` are a shared starting implementation of the agreed API contracts. They do not change the ownership above. Shopping Agent task J1 (`eaf9d93`) belongs to the Shopping Agent owner; J6 (`ea40403`) and the conversational-word fix (`02690dc`) were authored by the Shopping Agent owner.
+
+**Files / Components Affected:**  
+- `Knowledge.md`
+
+**Decisions:**  
+- Each owner makes changes to their own component on their own branch, and pushes, opens and merges the pull request from their own GitHub account.
+- Changes to another member's component are made by, or agreed with, that component's owner.
+- Shared files (`main.py`, `contracts.py`, `models.py`, `transport.py`, `App.tsx`, `api.ts`, `components.tsx`) are changed with the agreement of the affected owners.
+
+**Action Items / Next Steps:**  
+- [ ] Each owner links their commit email to their GitHub account so their commits are credited.
+- [ ] Merchant, Wallet, Bank and Audit owners make their next module changes from their own accounts.
+
+**Notes for Other Agents:**  
+Work only on the component owned by the user you are helping. Commit with that owner's identity. Do not open or merge pull requests for other members' components.
