@@ -54,7 +54,7 @@ npm test
 npm run build
 ```
 
-The backend tests check the 30 approved routes, the complete checkout workflow, concurrent retries, changed terms, UTC daily limits, migration of existing accounts, audit redaction and health timeouts. The frontend tests exercise workspace navigation and trace propagation through Shopper and Wallet.
+The backend tests check the 30 approved routes, the complete checkout workflow, concurrent retries, changed terms, UTC daily limits, migration of existing accounts, audit redaction and health timeouts. The frontend tests exercise workspace navigation and trace propagation through Shopper and Wallet. The Shopper tests cover the Assistant (understood request, offer selection, stock and budget checks, clarification, no-match and error messages, the hand-off to the Wallet) and the Activity view (rejected, pending, completed and no-match outcomes, and past requests kept for the browser session).
 
 ## Current limits
 

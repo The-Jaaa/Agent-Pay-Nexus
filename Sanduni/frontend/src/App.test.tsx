@@ -1,10 +1,12 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
 vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => [] })));
 
 describe("AgentPay Nexus shell", () => {
+  beforeEach(() => sessionStorage.clear());
+
   it("shows all five owned workspaces", () => {
     render(<App />);
     for (const label of ["Shopper", "Secure Wallet", "Merchant", "Mock Bank", "Audit Console"]) {
@@ -17,7 +19,8 @@ describe("AgentPay Nexus shell", () => {
     const trace = "trace_demo";
     const calls: Array<{ path: string; trace: string | null }> = [];
     const payloads: Record<string, unknown> = {
-      "/shopping/sessions": { id: "session_demo", trace_id: trace, status: "offers_ready", understood: { quantity: 1 } },
+      "/shopping/sessions": { id: "session_demo", trace_id: trace, status: "offers_ready", query: "headphones", budget: "150.00",
+        currency: "USD", understood: { keywords: ["headphones"], max_price: "150.00", quantity: 1 } },
       "/shopping/sessions/session_demo/offers": [{ product_id: "product_demo", name: "Headphones", price: "128.00", currency: "USD", stock: 4 }],
       "/shopping/sessions/session_demo/progress": [],
       "/shopping/sessions/session_demo/select": { checkout_id: "checkout_demo" },
@@ -35,7 +38,8 @@ describe("AgentPay Nexus shell", () => {
 
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "Find matching products" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Review in Secure Wallet" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Select Headphones" }));
+    fireEvent.click(screen.getByRole("button", { name: "Review & pay in Secure Wallet" }));
     fireEvent.click(await screen.findByRole("button", { name: "Approve exact terms" }));
     expect(await screen.findByRole("status")).toHaveTextContent("Order confirmed: order_demo");
     expect(calls.filter(call => call.path.includes("session_demo") || call.path.endsWith("/approve"))
