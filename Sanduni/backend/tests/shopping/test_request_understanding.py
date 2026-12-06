@@ -27,6 +27,10 @@ from app.schemas import SessionCreate
         ("One Sony Sony speaker under 125 dollars", "180.00",
          {"quantity": 3, "max_price": "112.50", "keywords": [" BLUETOOTH ", "sony"]},
          ["sony", "speaker", "bluetooth"], "112.50", 3),
+        ("hello there", "150.00", {}, [], "150.00", 1),
+        ("Hi! Good morning, can you help?", "150.00", {}, [], "150.00", 1),
+        ("Hey, I'm looking for headphones under $120", "150.00", {}, ["headphones"], "120.00", 1),
+        ("Could you get me a garden hose", "150.00", {}, ["garden", "hose"], "150.00", 1),
     ],
 )
 def test_interpret_request(query, budget, constraints, keywords, max_price, quantity):
@@ -66,6 +70,18 @@ def test_session_returns_and_persists_understood_request(client):
     assert [(event["event_type"], event["outcome"]) for event in events] == [
         ("shopping.session.created", "success"),
     ]
+
+
+def test_greeting_asks_for_clarification_instead_of_searching(client):
+    response = client.post("/api/shopping/sessions", json={"query": "hello there", "budget": "150.00"})
+    assert response.status_code == 201
+    session = response.json()
+    assert session["status"] == "clarification_required"
+    assert session["understood"]["keywords"] == []
+    assert session["clarification"].startswith("Specify a product")
+    offers = client.get(f"/api/shopping/sessions/{session['id']}/offers",
+                        headers={"X-Trace-Id": session["trace_id"]})
+    assert offers.status_code == 200 and offers.json() == []
 
 
 @pytest.mark.parametrize(
