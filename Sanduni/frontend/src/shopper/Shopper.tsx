@@ -1,44 +1,72 @@
-import { useState } from "react";
-import type { FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../api";
-import type { Product } from "../api";
-import { Empty, ErrorBox, money, Status } from "../components";
+import { ErrorBox } from "../components";
+import { Activity } from "./Activity";
+import { Assistant } from "./Assistant";
+import { loadState, saveState, settledStatus, statusFromProgress } from "./model";
+import type { Offer, Progress, RequestRecord, ShopperState, ShoppingSession } from "./model";
+import "./shopper.css";
 
-type ShoppingSession = {
-  id: string;
-  trace_id: string;
-  status: string;
-  understood: { quantity: number };
-  clarification?: string;
-};
-type Offer = Pick<Product, "name" | "price" | "currency" | "stock"> & { product_id: string };
-type Progress = { step: string; message: string; created_at: string };
+type View = "Assistant" | "Activity";
 
-export function Shopper({ onWallet }: { onWallet: (id: string) => void }) {
-  const [query, setQuery] = useState("wireless noise cancelling headphones");
-  const [budget, setBudget] = useState("150");
-  const [offers, setOffers] = useState<Offer[]>([]);
-  const [session, setSession] = useState<ShoppingSession>();
+export function Shopper({ onWallet }: { onWallet: (checkoutId: string) => void }) {
+  const [state, setState] = useState<ShopperState>(loadState);
+  const latest = useRef(state);
+  latest.current = state;
+  const [view, setView] = useState<View>(() => loadState().currentId ? "Activity" : "Assistant");
   const [progress, setProgress] = useState<Progress[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  async function search(event: FormEvent) {
-    event.preventDefault();
-    setError("");
-    setOffers([]);
+  const current = state.requests.find(row => row.session.id === state.currentId);
+
+  // Saved synchronously: choosing "Review & pay" switches workspace and unmounts this component at once.
+  const apply = useCallback((change: (previous: ShopperState) => ShopperState) => {
+    const next = change(latest.current);
+    latest.current = next;
+    saveState(next);
+    setState(next);
+  }, []);
+
+  const update = useCallback((id: string, change: (row: RequestRecord) => RequestRecord) => {
+    apply(previous => ({
+      ...previous,
+      requests: previous.requests.map(row => row.session.id === id ? change(row) : row),
+    }));
+  }, [apply]);
+
+  const refresh = useCallback(async (record?: RequestRecord) => {
+    if (!record) return;
+    const { id, trace_id } = record.session;
+    try {
+      const rows = await api<Progress[]>(`/shopping/sessions/${id}/progress`, undefined, trace_id);
+      setProgress(rows);
+      update(id, row => ({ ...row, status: settledStatus(row, statusFromProgress(row.status, rows)) }));
+    } catch (cause) {
+      setError((cause as Error).message);
+    }
+  }, [update]);
+
+  const currentId = current?.session.id;
+  useEffect(() => {
     setProgress([]);
-    setSession(undefined);
+    if (current) void refresh(current);
+    // Only reload when a different request becomes current.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentId]);
+
+  async function submit(query: string, budget: string) {
+    setError("");
     setBusy(true);
     try {
-      const next = await api<ShoppingSession>("/shopping/sessions", {
+      const session = await api<ShoppingSession>("/shopping/sessions", {
         method: "POST", body: JSON.stringify({ query, budget: Number(budget).toFixed(2) }),
       });
-      setSession(next);
-      if (!next.clarification) {
-        setOffers(await api<Offer[]>(`/shopping/sessions/${next.id}/offers`, undefined, next.trace_id));
-      }
-      setProgress(await api<Progress[]>(`/shopping/sessions/${next.id}/progress`, undefined, next.trace_id));
+      const offers = session.clarification ? [] : await api<Offer[]>(
+        `/shopping/sessions/${session.id}/offers`, undefined, session.trace_id);
+      const record: RequestRecord = { session, offers, status: session.status, createdAt: new Date().toISOString() };
+      record.status = settledStatus(record, session.status);
+      apply(previous => ({ requests: [record, ...previous.requests], currentId: session.id }));
     } catch (cause) {
       setError((cause as Error).message);
     } finally {
@@ -46,15 +74,20 @@ export function Shopper({ onWallet }: { onWallet: (id: string) => void }) {
     }
   }
 
-  async function select(offer: Offer) {
-    if (!session) return;
+  function choose(offer: Offer) {
+    if (current) update(current.session.id, row => ({ ...row, selected: offer }));
+  }
+
+  async function checkout() {
+    if (!current?.selected) return;
+    const { session, selected } = current;
     setError("");
     setBusy(true);
     try {
       const result = await api<{ checkout_id: string }>(`/shopping/sessions/${session.id}/select`, {
-        method: "POST",
-        body: JSON.stringify({ product_id: offer.product_id, quantity: session.understood.quantity }),
+        method: "POST", body: JSON.stringify({ product_id: selected.product_id, quantity: session.understood.quantity }),
       }, session.trace_id);
+      update(session.id, row => ({ ...row, checkoutId: result.checkout_id, status: "awaiting_wallet_approval" }));
       onWallet(result.checkout_id);
     } catch (cause) {
       setError((cause as Error).message);
@@ -63,38 +96,21 @@ export function Shopper({ onWallet }: { onWallet: (id: string) => void }) {
     }
   }
 
+  function open(id: string) {
+    apply(previous => ({ ...previous, currentId: id }));
+  }
+
   return <>
-    <section className="hero-grid">
-      <form className="card intent-card" onSubmit={search}>
-        <span className="icon">✦</span><h2>What would you like to buy?</h2>
-        <label>Purchase request<textarea required value={query} onChange={event => setQuery(event.target.value)} /></label>
-        <label>Maximum budget (USD)<input required type="number" min="0.01" step="0.01" value={budget} onChange={event => setBudget(event.target.value)} /></label>
-        <button className="primary" disabled={busy}>Find matching products</button>
-        {session?.clarification && <p role="status">{session.clarification}</p>}
-      </form>
-      <section className="card">
-        <h2>Shopping activity</h2>
-        {session ? <>
-          <div className="trace">Trace {session.trace_id}</div>
-          {progress.map((row, index) => <div className="timeline" key={`${row.created_at}-${index}`}>
-            <span /><div><strong>{row.step.replaceAll("_", " ")}</strong><p>{row.message}</p></div>
-          </div>)}
-        </> : <Empty text="Start a request to see its progress." />}
-      </section>
-    </section>
+    <nav className="shopper-views" aria-label="Shopping Agent views">
+      {(["Assistant", "Activity"] as View[]).map(name => <button key={name} type="button"
+        className={view === name ? "active" : ""} aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}
+    </nav>
     <ErrorBox error={error} />
-    <section>
-      <h2>Matched products</h2>
-      <div className="cards">
-        {offers.map(offer => <article className="card product" key={offer.product_id}>
-          <div className="product-art">{offer.name.slice(0, 2).toUpperCase()}</div>
-          <Status value={offer.stock ? "in stock" : "out of stock"} />
-          <h3>{offer.name}</h3><strong className="price">{money(offer.price)}</strong>
-          <button className="primary" disabled={busy || offer.stock < (session?.understood.quantity ?? 1)}
-            onClick={() => select(offer)}>Review in Secure Wallet</button>
-        </article>)}
-        {!offers.length && <Empty text={session && !session.clarification ? "No products matched this request." : "No search results yet."} />}
-      </div>
-    </section>
+    {view === "Assistant"
+      ? <Assistant requests={state.requests} current={current} busy={busy} onSubmit={submit} onChoose={choose}
+          onCheckout={checkout} onWallet={onWallet} onActivity={() => setView("Activity")} />
+      : <Activity requests={state.requests} current={current} progress={progress}
+          onRefresh={() => refresh(current)} onOpen={open} onWallet={onWallet}
+          onAssistant={() => setView("Assistant")} />}
   </>;
 }

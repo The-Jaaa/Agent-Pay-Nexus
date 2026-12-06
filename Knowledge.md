@@ -432,3 +432,43 @@ Extended the deterministic parser to recognize common quantity introductions, de
 
 **Notes for Other Agents:**  
 OpenAPI matched the baseline exactly. Pytest reported 32 passes and the existing test-client deprecation warning. Vitest reported two passes. The connected GitHub account will open the PR for review.
+
+### [2026-12-06 21:29 UTC+05:30] — J6 Shopping Agent workspace (Assistant and Activity)
+
+**User:** Hirun Jayalath  
+**Agent:** Claude  
+**Model:** Unknown / not exposed  
+**Type:** Implementation  
+**Status:** Completed
+
+**Context:**  
+Build Step 2 task J6 replaces the basic Shopper form with the Assistant and Activity views from Figma screens 01 and 02, and shows the rejected, pending and completed outcomes required by UML fix A7. Tasks J1 to J5 and J7 were already merged.
+
+**Entry:**  
+Rebuilt the Shopper workspace as two views. The Assistant shows each request as a conversation turn with the agent's understood keywords, price limit and quantity, the matching offers with stock checks, and a checkout summary that totals the selected offer against the limit before calling `select` and opening the Secure Wallet. Clarification, no-match and API error messages are shown in place. The Activity view shows the current request, the progress timeline with friendly step labels, an outcome banner for completed, approved, pending, rejected, payment-rejected, clarification and no-match states, and a table of past requests from this browser session. Activity refreshes every four seconds while a decision is pending. Request history is kept in `sessionStorage` and saved synchronously, because opening the Wallet unmounts the Shopper workspace. The views use only the approved API contract, so no backend or contract change was needed.
+
+**Files / Components Affected:**  
+- `Sanduni/frontend/src/shopper/Shopper.tsx`
+- `Sanduni/frontend/src/shopper/Assistant.tsx`
+- `Sanduni/frontend/src/shopper/Activity.tsx`
+- `Sanduni/frontend/src/shopper/StatusChip.tsx`
+- `Sanduni/frontend/src/shopper/model.ts`
+- `Sanduni/frontend/src/shopper/shopper.css`
+- `Sanduni/frontend/src/shopper/Shopper.test.tsx`
+- `Sanduni/frontend/src/App.test.tsx`
+- `Sanduni/README.md`
+- `Knowledge.md`
+
+**Decisions:**  
+- Session status in the UI is derived from the latest recognised progress step, so the Shopper does not need a new endpoint.
+- A search that returns no offers is shown as "No match" rather than "Offers ready".
+- Follow-up refinements ("cheaper", "show another one") from the earlier Figma screens remain out of scope, as recorded in `FIGMA_vs_UML.md` F6.
+
+**Action Items / Next Steps:**  
+- [x] Add Shopper tests and update the shared App test for the select-then-review flow.
+- [x] Run Vitest (10 passed), the TypeScript build and the production build.
+- [x] Run the live app (SQLite) in a browser: completed purchase, clarification, no match, rejection, and a daily-limit decline; no console errors.
+- [ ] Module-owner review before merging.
+
+**Notes for Other Agents:**  
+The request parser treats unknown words such as "hello there" as product keywords, so such a request returns no offers instead of a clarification. That is parser behaviour from J1 and was left unchanged. Progress rows do not carry the bank's decline reason, so the Activity view reports a payment rejection without the reason.

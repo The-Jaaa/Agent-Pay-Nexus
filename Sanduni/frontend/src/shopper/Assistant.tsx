@@ -1,0 +1,131 @@
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { Empty, money } from "../components";
+import { describeUnderstood, lineTotal, statusTone } from "./model";
+import { StatusChip, StockChip } from "./StatusChip";
+import type { Offer, RequestRecord } from "./model";
+
+type Props = {
+  requests: RequestRecord[];
+  current?: RequestRecord;
+  busy: boolean;
+  onSubmit: (query: string, budget: string) => void;
+  onChoose: (offer: Offer) => void;
+  onCheckout: () => void;
+  onWallet: (checkoutId: string) => void;
+  onActivity: () => void;
+};
+
+function agentReply(record: RequestRecord) {
+  const { session, offers } = record;
+  if (session.clarification) return session.clarification;
+  const keywords = session.understood.keywords.join(", ");
+  if (!offers.length) {
+    return `No product in the Merchant catalogue matches ${keywords} within ${money(session.understood.max_price)}. `
+      + "Try different words or a higher budget.";
+  }
+  return `I found ${offers.length} matching ${offers.length === 1 ? "item" : "items"}. Choose one to review the checkout.`;
+}
+
+function Turn({ record, active, busy, onChoose }: { record: RequestRecord; active: boolean; busy: boolean; onChoose: (offer: Offer) => void }) {
+  const { session, offers, selected } = record;
+  const quantity = session.understood.quantity;
+  return <li className="turn">
+    <div className="bubble user">
+      <span className="speaker">You · budget {money(session.budget)}</span>
+      <p>{session.query}</p>
+    </div>
+    <div className="bubble agent">
+      <span className="speaker">Shopping Agent</span>
+      {!session.clarification && <p className="understood">{describeUnderstood(session.understood, money)}</p>}
+      <p role={active ? "status" : undefined}>{agentReply(record)}</p>
+      {offers.length > 0 && <ul className="offers" aria-label={`Offers for ${session.query}`}>
+        {offers.map(offer => {
+          const short = offer.stock < quantity;
+          const chosen = selected?.product_id === offer.product_id;
+          return <li key={offer.product_id} className={`offer${chosen ? " chosen" : ""}`}>
+            <div className="offer-art" aria-hidden="true">{offer.name.slice(0, 2).toUpperCase()}</div>
+            <div className="offer-body">
+              <strong>{offer.name}</strong>
+              <span>{money(offer.price)}{quantity > 1 ? ` × ${quantity} = ${money(lineTotal(offer, quantity))}` : ""}</span>
+              <StockChip stock={offer.stock} quantity={quantity} />
+            </div>
+            {active && <button type="button" className={chosen ? "secondary" : "primary"} disabled={busy || short || chosen}
+              onClick={() => onChoose(offer)} aria-label={`Select ${offer.name}`}>{chosen ? "Selected" : "Select"}</button>}
+          </li>;
+        })}
+      </ul>}
+    </div>
+  </li>;
+}
+
+function Summary({ record, busy, onCheckout, onWallet, onActivity }: { record?: RequestRecord; busy: boolean; onCheckout: () => void; onWallet: (id: string) => void; onActivity: () => void }) {
+  if (!record?.selected) {
+    return <aside className="card summary" aria-label="Checkout summary">
+      <h2>Checkout summary</h2>
+      <Empty text="Select an offer to see its total before you review it in the Secure Wallet." />
+    </aside>;
+  }
+  const { session, selected, checkoutId, status } = record;
+  const quantity = session.understood.quantity;
+  const total = lineTotal(selected, quantity);
+  const limit = Number(session.understood.max_price);
+  const within = total <= limit;
+  const handedOff = Boolean(checkoutId) && status !== "offers_ready";
+  return <aside className="card summary" aria-label="Checkout summary">
+    <div className="row"><h2>Checkout summary</h2><StatusChip status={status} /></div>
+    <dl>
+      <div><dt>Item</dt><dd>{selected.name}</dd></div>
+      <div><dt>Unit price</dt><dd>{money(selected.price)}</dd></div>
+      <div><dt>Quantity</dt><dd>{quantity}</dd></div>
+      <div className="total"><dt>Total</dt><dd>{money(total)}</dd></div>
+    </dl>
+    <p className={`budget-check ${within ? "ok" : "bad"}`}>
+      {within
+        ? `Within your ${money(limit)} limit (${money(limit - total)} to spare)`
+        : `Over your ${money(limit)} limit by ${money(total - limit)}`}
+    </p>
+    {handedOff && checkoutId
+      ? <>
+        <button type="button" className="primary wide" onClick={() => onWallet(checkoutId)}
+          disabled={statusTone(status) !== "warn"}>Open Secure Wallet</button>
+        <button type="button" className="link" onClick={onActivity}>Track progress in Activity</button>
+      </>
+      : <button type="button" className="primary wide" disabled={busy || !within} onClick={onCheckout}>
+        Review &amp; pay in Secure Wallet</button>}
+    <p className="helper">The Merchant holds this price for 10 minutes. Nothing is paid until you approve the exact terms in the Secure Wallet.</p>
+  </aside>;
+}
+
+export function Assistant({ requests, current, busy, onSubmit, onChoose, onCheckout, onWallet, onActivity }: Props) {
+  const [query, setQuery] = useState("wireless noise cancelling headphones");
+  const [budget, setBudget] = useState("150");
+  const thread = [...requests].reverse();
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    onSubmit(query, budget);
+  }
+
+  return <section className="assistant">
+    <div className="card conversation">
+      <h2>Shopping assistant</h2>
+      <p className="helper">Describe what you need, for example “2 headphones under $200”. The agent finds offers but cannot pay. Only you can approve a purchase, in the Secure Wallet.</p>
+      {thread.length
+        ? <ol className="thread" aria-label="Conversation">
+          {thread.map(record => <Turn key={record.session.id} record={record} busy={busy} onChoose={onChoose}
+            active={record.session.id === current?.session.id && !record.checkoutId} />)}
+        </ol>
+        : <Empty text="Your conversation with the Shopping Agent appears here." />}
+      <form className="composer" onSubmit={submit}>
+        <label>Purchase request<textarea required value={query} onChange={event => setQuery(event.target.value)} /></label>
+        <div className="composer-row">
+          <label>Budget (USD)<input required type="number" min="0.01" step="0.01" value={budget}
+            onChange={event => setBudget(event.target.value)} /></label>
+          <button className="primary" disabled={busy}>{busy ? "Working…" : "Find matching products"}</button>
+        </div>
+      </form>
+    </div>
+    <Summary record={current} busy={busy} onCheckout={onCheckout} onWallet={onWallet} onActivity={onActivity} />
+  </section>;
+}
