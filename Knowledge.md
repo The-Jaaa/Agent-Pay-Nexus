@@ -528,3 +528,13 @@ When a payment failed, the Shopping Agent recorded only "Payment or order reject
 
 **Next:**  
 None.
+
+### [2026-12-06 22:46 UTC+05:30] — Figma screens built for Wallet, Merchant, Bank and Audit
+**User:** Hirun Jayalath (Shopping Agent owner) | **Agent:** Claude | **Model:** Unknown / not exposed | **Type:** Implementation | **Status:** Completed
+
+**Update:**  
+At the Shopping Agent owner's request, built the remaining Figma screens in the other components' frontend folders, one commit per component: Secure Wallet 03–04 (`Sanduni/frontend/src/wallet/`), Merchant 05–06 (`src/merchant/`), Mock Bank 07–08 (`src/bank/`) and Audit Console 09–11 (`src/audit/`). Each folder has its own components, stylesheet and tests; no shared file (`App.tsx`, `api.ts`, `components.tsx`, `styles.css`) and no backend code changed, and the screens use only data the existing API returns. This does not change component ownership recorded in "[2026-12-06 22:13 UTC+05:30] — Component ownership in the Sanduni implementation"; each owner should review the screens in their folder and continue them. Validation: frontend vitest 23 passed (12 new), build OK, backend pytest 44 passed; every screen was checked in a browser against the real backend with a completed order, a Wallet rejection, a bank decline, an unclear request and an open checkout, with no console errors.
+
+**Next:**  
+- Backend gap found while testing: the Merchant is not told about Wallet rejections, so `/api/merchant/checkouts` reports a rejected checkout as `pending_approval` until it expires (Wallet and Merchant owners).
+- `/api/wallet/reviews` does not return the product name or the shopper's budget, so the Wallet review cannot show them.
