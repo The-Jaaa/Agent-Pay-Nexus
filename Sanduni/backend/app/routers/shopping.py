@@ -259,11 +259,32 @@ def handle_mandates(db: Session, session: ShoppingSession, body: WalletDecision)
     return {"accepted": outcome == "accepted", **response}
 
 
+# Plain-language explanations for the reason codes the Bank and Merchant return with an unsuccessful payment.
+REJECTION_REASONS = {
+    "insufficient_funds": "The bank declined the payment: there are not enough funds in the account.",
+    "daily_limit_exceeded": "The bank declined the payment: it would exceed the account's daily spending limit.",
+    "payment_limit_exceeded": "The bank declined the payment: it is over the account's single-payment limit.",
+    "account_inactive": "The bank declined the payment: the account is not active.",
+    "invalid_mandate": "The bank rejected the payment because the payment mandate was not valid.",
+    "mandate_expired": "The bank rejected the payment because the payment mandate had expired.",
+    "mandate_already_used": "The bank rejected the payment because the payment mandate had already been used.",
+    "checkout_not_payable": "The Merchant could no longer accept payment for this checkout.",
+    "checkout_terms_changed": "The Merchant rejected the order because the checkout terms changed.",
+}
+
+
+def rejection_message(reason: str | None) -> str:
+    if reason in REJECTION_REASONS:
+        return REJECTION_REASONS[reason]
+    return f"Payment or order rejected (reason: {reason})." if reason else "Payment or order rejected."
+
+
 def payment_outcome(db: Session, session: ShoppingSession, result: dict):
     next_status = "completed" if result["status"] == "completed" else "payment_rejected"
     if session.status != next_status:
         session.status = next_status
-        progress(db, session, next_status, "Order completed" if next_status == "completed" else "Payment or order rejected")
+        message = "Order completed" if next_status == "completed" else rejection_message(result.get("reason"))
+        progress(db, session, next_status, message)
 
 
 @router.post("/api/shopping/sessions/{id}/mandates", dependencies=[service_access("secure-wallet")])

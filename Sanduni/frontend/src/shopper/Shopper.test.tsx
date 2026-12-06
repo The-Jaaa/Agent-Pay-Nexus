@@ -128,6 +128,18 @@ describe("Shopping Agent activity", () => {
     expect(within(screen.getByRole("table")).getByText("Rejected")).toBeInTheDocument();
   });
 
+  it("explains why the bank declined the payment", async () => {
+    seed("approved_for_payment");
+    const reason = "The bank declined the payment: it would exceed the account's daily spending limit.";
+    mockApi({ "/shopping/sessions/session_shop/progress": [
+      { step: "checkout_accepted", message: "Checkout decision: accepted", created_at: "2030-01-01T00:00:03Z" },
+      { step: "payment_rejected", message: reason, created_at: "2030-01-01T00:00:04Z" },
+    ] });
+    render(<Shopper onWallet={vi.fn()} />);
+    expect(await screen.findByText(`${reason} No order was created.`)).toBeInTheDocument();
+    expect(within(screen.getByRole("list", { name: "Agent activity" })).getByText(reason)).toBeInTheDocument();
+  });
+
   it("offers to reopen the Wallet while approval is pending and confirms a completed order", async () => {
     seed("awaiting_wallet_approval");
     mockApi({ "/shopping/sessions/session_shop/progress": [
