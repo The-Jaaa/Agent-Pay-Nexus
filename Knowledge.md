@@ -520,3 +520,11 @@ Commits `8b67037` and `bcdf208` are a shared starting implementation of the agre
 
 **Notes for Other Agents:**  
 Work only on the component owned by the user you are helping. Commit with that owner's identity. Do not open or merge pull requests for other members' components.
+### [2026-12-06 22:22 UTC+05:30] — Shopping Agent shows why a payment was declined
+**User:** Hirun Jayalath (Shopping Agent owner) | **Agent:** Claude | **Model:** Unknown / not exposed | **Type:** Implementation | **Status:** Completed
+
+**Update:**  
+When a payment failed, the Shopping Agent recorded only "Payment or order rejected", although the Merchant settlement result passed to `payment_outcome()` already carries the Bank or Merchant reason code. `payment_outcome()` in `Sanduni/backend/app/routers/shopping.py` now records a plain-language message for each known code (`insufficient_funds`, `daily_limit_exceeded`, `payment_limit_exceeded`, `account_inactive`, `invalid_mandate`, `mandate_expired`, `mandate_already_used`, `checkout_not_payable`, `checkout_terms_changed`), and falls back to the code itself for unknown reasons. The Activity view (`Sanduni/frontend/src/shopper/Activity.tsx`) shows that message in the payment-rejected banner. Only Shopping Agent files changed; no API, contract, Wallet, Merchant or Bank change. Tests: new `Sanduni/backend/tests/shopping/test_payment_outcome.py` and one Activity test. Validation: backend pytest 44 passed; frontend vitest 11 passed; build OK; scripted end-to-end run through Shopping → Wallet approve → Bank for admin scenarios A, B, C and G recorded "Order completed" and the three expected decline messages.
+
+**Next:**  
+None.

@@ -21,7 +21,13 @@ function time(value: string) {
   return Number.isNaN(date.getTime()) ? "" : date.toLocaleTimeString();
 }
 
-function Outcome({ record, onWallet }: { record: RequestRecord; onWallet: (id: string) => void }) {
+// The agent records why a payment failed on its "payment_rejected" step.
+function rejectionReason(progress: Progress[]) {
+  const row = [...progress].reverse().find(item => item.step === "payment_rejected");
+  return row?.message.trim().replace(/\.?$/, ".") ?? "The payment was declined or the Merchant rejected the order.";
+}
+
+function Outcome({ record, progress, onWallet }: { record: RequestRecord; progress: Progress[]; onWallet: (id: string) => void }) {
   const { status, checkoutId } = record;
   if (status === "completed") {
     return <div className="outcome ok" role="status">Order completed. The bank approved the payment and the Merchant confirmed the order.</div>;
@@ -30,7 +36,7 @@ function Outcome({ record, onWallet }: { record: RequestRecord; onWallet: (id: s
     return <div className="outcome bad" role="status">You rejected this checkout in the Secure Wallet. Nothing was paid.</div>;
   }
   if (status === "payment_rejected") {
-    return <div className="outcome bad" role="status">The payment was declined or the Merchant rejected the order. No order was created.</div>;
+    return <div className="outcome bad" role="status">{rejectionReason(progress)} No order was created.</div>;
   }
   if (status === "no_offers") {
     return <div className="outcome warn" role="status">No offer matched this request. Start a new request in the Assistant.</div>;
@@ -89,7 +95,7 @@ export function Activity({ requests, current, progress, onRefresh, onOpen, onWal
           <button type="button" className="secondary" onClick={onRefresh}>Refresh</button>
         </div>
         <p className="helper">{live ? "Updates every few seconds while a decision is pending." : "Every step the agent recorded for this request."}</p>
-        <Outcome record={current} onWallet={onWallet} />
+        <Outcome record={current} progress={progress} onWallet={onWallet} />
         {progress.length
           ? <ol className="steps" aria-label="Agent activity">
             {progress.map((row, index) => <li key={`${row.created_at}-${index}`} className={`step ${row.step}`}>
