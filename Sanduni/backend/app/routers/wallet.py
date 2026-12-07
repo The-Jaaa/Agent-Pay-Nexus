@@ -26,7 +26,7 @@ from ..schemas import ApprovalDecision, RejectionDecision
 from ..security import TRUSTED_SURFACE_KEY_ID, TRUSTED_SURFACE_SIGNING_SECRET, digest, require_checkout_claims, sign, signed_mandate
 from ..transport import bind_trace, error_payload, fail, service_access, trace_id
 from .bank import authorize
-from .merchant import locked_snapshot, review_terms_current, settle_payment
+from .merchant import locked_snapshot, review_terms_current, settle_payment, withdraw_checkout
 from .shopping import get_session, handle_mandates, payment_outcome, record_handoff
 
 
@@ -298,6 +298,7 @@ def reject_checkout(id: str, body: RejectionDecision, request: Request, db: Sess
     if review.status != "rejected":
         review.status = "rejected"
         handle_mandates(db, session, WalletDecision(checkout_id=review.checkout_id, decision="rejected"))
+        withdraw_checkout(db, review.checkout_id, review.trace_id, body.reason)
         audit(db, "secure-wallet", "checkout.rejected", "rejected", review.trace_id,
               {"checkout_id": review.checkout_id, "reason": body.reason})
     return {"checkout_id": review.checkout_id, "status": "rejected"}

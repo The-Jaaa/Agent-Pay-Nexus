@@ -567,3 +567,33 @@ Added `withdraw_checkout` to reject an unexpired pending snapshot with a matchin
 
 **Notes for Other Agents:**
 The Merchant checkout list reflects the rejection once the helper has run. The Wallet rejection path still needs the call.
+
+### [2026-12-07 21:19 UTC+05:30] — Complete Wallet rejection hand-off to Merchant
+
+**User:** Thejaka Seneviratne\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**
+This completes the rejection hand-off started in PR #33. The Secure Wallet now calls the Merchant withdrawal helper after recording the Shopping Agent decision.
+
+**Entry:**
+The Wallet forwards the checkout ID, trace and rejection reason on the first rejection. The integration test reproduced the stale Merchant status on `main` before the change. It now verifies the Merchant and Shopping Agent statuses, one audit event per component, a replay with no additional audit events, and the approval conflict after rejection.
+
+**Files / Components Affected:**
+- `Sanduni/backend/app/routers/wallet.py`
+- `Sanduni/backend/tests/test_wallet_rejection.py`
+- `Knowledge.md`
+
+**Decisions:**
+- Keep the Merchant withdrawal inside the existing first-rejection transaction. Existing rejected reviews continue to use the replay path.
+
+**Action Items / Next Steps:**
+- [x] Run `python -m pytest` with 48 tests passed and the existing Starlette deprecation warning.
+- [x] Run `npm test` with 23 tests passed and `npm run build` with a successful build.
+- [ ] Thejaka publishes the branch and opens the pull request.
+
+**Notes for Other Agents:**
+The regression test uses the current Shopping Agent selection and Wallet review endpoints.
