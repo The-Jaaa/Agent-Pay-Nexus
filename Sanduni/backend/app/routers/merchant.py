@@ -23,12 +23,14 @@ from ..models import (
     ShoppingSession,
     now_utc,
 )
+from ..observability import EVENTS
 from ..schemas import CartCreate, OrderCompletion
 from ..security import create_checkout_jwt, digest, verify_envelope
 from ..transport import bind_trace, error_payload, fail, service_access, trace_id
 
 
 router = APIRouter()
+EVENTS["merchant"].add("checkout.withdrawn")
 
 
 @router.get("/api/products", include_in_schema=False)
@@ -381,6 +383,23 @@ def verify_endpoint(body: CheckoutVerification, request: Request, db: Session = 
     if snapshot:
         bind_trace(request, snapshot.trace_id)
     return verification(db, body, trace_id(request))
+
+
+def withdraw_checkout(db: Session, checkout_id: str, trace: str, reason: str | None) -> bool:
+    try:
+        snapshot, _ = locked_snapshot(db, checkout_id)
+    except HTTPException as exc:
+        if exc.status_code == 404:
+            return False
+        raise
+    if snapshot.trace_id != trace or snapshot.status != "pending_approval" or utc(snapshot.expires_at) <= now_utc():
+        return False
+    snapshot.status = "rejected"
+    audit(db, "merchant", "checkout.withdrawn", "rejected", trace,
+          {"checkout_id": snapshot.id, "reason": reason or "shopper_rejected"})
+    # Persist the transition within this transaction before a later lock refreshes the row.
+    db.flush()
+    return True
 
 
 def settlement_view(row: MerchantSettlement, replayed: bool) -> dict:
