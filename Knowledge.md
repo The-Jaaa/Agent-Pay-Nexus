@@ -597,3 +597,34 @@ The Wallet forwards the checkout ID, trace and rejection reason on the first rej
 
 **Notes for Other Agents:**
 The regression test uses the current Shopping Agent selection and Wallet review endpoints.
+
+### [2026-12-07 21:31 UTC+05:30] — Show items and budget in Wallet review
+
+**User:** Thejaka Seneviratne\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**
+Shoppers can now see the items and budget while reviewing the Merchant offer in the Secure Wallet.
+
+**Entry:**
+The review list reads item quantities and unit prices from the Merchant checkout snapshot and resolves the item names from the catalogue. It reads the budget from the Shopping session. The Wallet shows the budget comparison and uses the first item name in the other-checkouts list when available. Reviews with missing details still render with the existing approval controls.
+
+**Files / Components Affected:**
+- `Sanduni/backend/app/routers/wallet.py`
+- `Sanduni/backend/tests/test_wallet_review_details.py`
+- `Sanduni/frontend/src/wallet/`
+- `Knowledge.md`
+
+**Decisions:**
+- Item names from the Merchant checkout and catalogue are display data. The signed terms cover only the checkout ID, merchant ID, total, currency and expiry. The terms-binding check still uses the checkout hash.
+- Treat the budget comparison as information for the shopper. The review reads without row locks and retains the existing approval and rejection paths.
+
+**Action Items / Next Steps:**
+- [x] Run `python -m pytest` with 49 tests passed and the existing Starlette deprecation warning.
+- [x] Run `npm test` with 25 tests passed and `npm run build` with a successful build.
+
+**Notes for Other Agents:**
+The new API test compares the returned total and checkout hash with the original signed checkout. The frontend tests cover within-budget, over-budget and missing details, and the shared App test still passes.

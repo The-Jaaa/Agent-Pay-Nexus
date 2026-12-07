@@ -6,6 +6,8 @@ const review = {
   id: "checkout_abc123", review_id: "review_1", trace_id: "trace_w", merchant_id: "merchant-demo", total: "128.00", currency: "USD",
   status: "pending_approval", approval_status: "pending", expires_at: "2099-01-01T00:10:00Z", merchant_evidence: "Merchant-signed Checkout JWT",
   checkout_hash: "3cfc5c23a73c7d66",
+  items: [{ product_id: "product-sony", name: "Sony WH-CH720N", quantity: 1, unit_price: "128.00" }],
+  budget: "150.00",
 };
 const mandates = [
   { id: "mandate_c1", type: "CheckoutMandate", checkout_id: "checkout_abc123", status: "user_authorized", signer_role: "TrustedSurface(UserAuthorized)", key_id: "trusted-surface-demo-key" },
@@ -33,12 +35,41 @@ describe("Secure Wallet review", () => {
     });
     render(<Wallet inspector={false} checkoutId="checkout_abc123" />);
     expect(await screen.findByText("$128.00", { selector: ".wallet-total" })).toBeInTheDocument();
+    expect(screen.getByText("Items (from the merchant's checkout)")).toBeInTheDocument();
+    expect(screen.getByText("Sony WH-CH720N × 1 — $128.00")).toBeInTheDocument();
+    expect(screen.getByText("Your budget:")).toBeInTheDocument();
+    expect(screen.getByText("$150.00")).toBeInTheDocument();
+    expect(screen.getByText("Within budget")).toHaveClass("ok");
     expect(screen.getByText("3/3 passed")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Approve exact terms" }));
     expect(await screen.findByRole("status")).toHaveTextContent("Order confirmed: order_9");
     const steps = within(screen.getByRole("list", { name: "Payment progress" })).getAllByRole("listitem");
     expect(steps.every(step => step.className === "done")).toBe(true);
     expect(calls.find(call => call.path.endsWith("/approve"))?.trace).toBe("trace_w");
+  });
+
+  it("shows an over-budget offer and uses product names for other checkouts", async () => {
+    const other = {
+      ...review, id: "checkout_def456", review_id: "review_2",
+      items: [{ product_id: "product-jbl", name: "JBL Tune Headphones", quantity: 1, unit_price: "99.00" }],
+      total: "99.00",
+    };
+    mockApi({ "/wallet/reviews": [{ ...review, budget: "100.00" }, other], "/wallet/mandates": [] });
+    render(<Wallet inspector={false} checkoutId={review.id} />);
+    expect(await screen.findByText("Over budget")).toHaveClass("bad");
+    expect(screen.getByText("3/3 passed")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Approve exact terms" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /JBL Tune Headphones/ })).toBeInTheDocument();
+  });
+
+  it("renders reviews that omit items and budget", async () => {
+    const { items: _items, budget: _budget, ...legacyReview } = review;
+    mockApi({ "/wallet/reviews": [legacyReview], "/wallet/mandates": [] });
+    render(<Wallet inspector={false} />);
+    expect(await screen.findByRole("button", { name: "Approve exact terms" })).toBeEnabled();
+    expect(screen.queryByText("Items (from the merchant's checkout)")).not.toBeInTheDocument();
+    expect(screen.queryByText("Your budget:")).not.toBeInTheDocument();
+    expect(screen.getByText("3/3 passed")).toBeInTheDocument();
   });
 
   it("marks the bank decline on the progress steps", async () => {
