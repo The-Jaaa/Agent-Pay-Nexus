@@ -1,7 +1,10 @@
 import type { Checkout, Mandate } from "../api";
 
-// The Wallet review list also returns the checkout hash the user signs over.
-export type WalletReview = Checkout & { checkout_hash?: string };
+export type WalletReview = Checkout & {
+  checkout_hash?: string;
+  items?: { product_id: string; name: string; quantity: number; unit_price: string }[];
+  budget?: string | null;
+};
 
 export type Approval = {
   decision?: "approved" | "rejected";

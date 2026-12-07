@@ -14,8 +14,10 @@ from ..models import (
     ApprovalRequest,
     Cart,
     Checkout,
+    CheckoutSnapshot,
     Mandate,
     MockCredential,
+    Product,
     SessionProgress,
     ShoppingSession,
     Signature,
@@ -35,7 +37,7 @@ router = APIRouter()
 
 @router.get("/api/wallet/reviews")
 def wallet_reviews(db: Session = Depends(get_db)):
-    reviews = [(timestamp(row.created_at), review_projection(row)) for row in db.scalars(select(WalletReview))]
+    reviews = [(timestamp(row.created_at), review_projection(db, row)) for row in db.scalars(select(WalletReview))]
     for row in db.scalars(select(Checkout).where(Checkout.status.in_(["pending_approval", "approved"]))):
         legacy = checkout_view(db, row)
         legacy.update(review_id=row.id, total=money(row.total), expires_at=timestamp(row.expires_at))
@@ -163,15 +165,28 @@ def needs_fresh_review(db: Session, checkout_id: str) -> bool:
     return bool(review and (review.status in {"rejected", "expired"} or review.mandate_verification == "rejected"))
 
 
-def review_projection(review: WalletReview) -> dict:
+def review_projection(db: Session, review: WalletReview) -> dict:
     claims = require_checkout_claims(review.checkout_jwt)
     evidence = review.mandate_content
+    snapshot = db.get(CheckoutSnapshot, review.checkout_id)
+    session = db.get(ShoppingSession, review.session_id)
+    items = []
+    for item in (snapshot.items if snapshot else []):
+        product_id = item["product_id"]
+        product = db.get(Product, product_id)
+        items.append({
+            "product_id": product_id,
+            "name": product.name if product else product_id,
+            "quantity": item["quantity"],
+            "unit_price": item["unit_price"],
+        })
     return {
         "id": review.checkout_id, "review_id": review.id, "cart_id": review.cart_id, "trace_id": review.trace_id,
         "merchant_id": evidence["payment"]["merchant_id"], "total": evidence["checkout"]["total"],
         "currency": evidence["checkout"]["currency"], "status": "pending_approval" if review.status == "pending" else review.status,
         "expires_at": claims.expires_at if claims else None, "checkout_hash": review.checkout_hash,
         "merchant_evidence": "Merchant-signed Checkout JWT", "approval_status": review.status,
+        "items": items, "budget": money(session.budget) if session else None,
     }
 
 

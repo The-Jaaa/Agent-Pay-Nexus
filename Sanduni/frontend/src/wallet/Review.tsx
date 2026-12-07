@@ -58,6 +58,8 @@ export function Review({ reviews, checkoutId, results, busy, inspector, message,
   const expired = left !== null && left <= 0;
   const isPending = selected.approval_status === "pending" && !results[selected.id];
   const status = reviewStatus(selected);
+  const { budget, items } = selected;
+  const withinBudget = budget != null && Number(selected.total) <= Number(budget);
   const checks = [
     { ok: Boolean(selected.merchant_evidence), label: "Merchant signature present", value: selected.merchant_id ?? "merchant" },
     { ok: Boolean(selected.checkout_hash), label: "Terms bound to checkout", value: selected.checkout_hash ? `${selected.checkout_hash.slice(0, 10)}…` : "missing" },
@@ -73,11 +75,22 @@ export function Review({ reviews, checkoutId, results, busy, inspector, message,
           {isPending && left !== null && <Chip tone={expired ? "bad" : "warn"} label={expired ? "Offer expired" : `Offer expires in ${countdown(left)}`} />}
         </div>
         <p className="helper">This is the trusted surface. Check the exact terms below; only your approval creates signed payment evidence.</p>
-        <div className="wallet-verified">✓ {selected.merchant_evidence} from {selected.merchant_id ?? "the merchant"}. The terms below are exactly what the merchant signed.</div>
+        <div className="wallet-verified">✓ {selected.merchant_evidence} from {selected.merchant_id ?? "the merchant"}. The signature covers the checkout ID, payee, total, currency and expiry.</div>
         <div className="wallet-offer">
           <div className="row"><span className="helper">Merchant offer</span><Chip {...status} /></div>
           <strong className="wallet-total">{money(selected.total)} <small>{selected.currency ?? "USD"}</small></strong>
+          {items && items.length > 0 && <div className="wallet-offer-items">
+            <span className="helper">Items (from the merchant's checkout)</span>
+            <ul>{items.map(item => <li key={item.product_id}>{item.name} × {item.quantity} — {money(item.unit_price)}</li>)}</ul>
+          </div>}
           <dl>
+            {budget != null && <div>
+              <dt>Your budget:</dt>
+              <dd className="wallet-budget">
+                <span>{money(budget)}</span>
+                <Chip label={withinBudget ? "Within budget" : "Over budget"} tone={withinBudget ? "ok" : "bad"} />
+              </dd>
+            </div>}
             <div><dt>Payee</dt><dd>{selected.merchant_id ?? "—"}</dd></div>
             <div><dt>Checkout</dt><dd>{short(selected.id)}</dd></div>
             <div><dt>Price held until</dt><dd>{selected.expires_at ? new Date(selected.expires_at).toLocaleTimeString() : "Unavailable"}</dd></div>
@@ -98,7 +111,7 @@ export function Review({ reviews, checkoutId, results, busy, inspector, message,
         <ul className="wallet-list">
           {others.map(row => <li key={row.id}>
             <button type="button" className="wallet-pick" onClick={() => setSelectedId(row.id)}>
-              <span>{short(row.id)} · {row.merchant_id ?? "merchant"}</span><strong>{money(row.total)}</strong><Chip {...reviewStatus(row)} />
+              <span>{row.items?.[0]?.name ?? short(row.id)} · {row.merchant_id ?? "merchant"}</span><strong>{money(row.total)}</strong><Chip {...reviewStatus(row)} />
             </button>
           </li>)}
         </ul>
