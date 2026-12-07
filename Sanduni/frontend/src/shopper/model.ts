@@ -1,4 +1,11 @@
-export type Understood = { keywords: string[]; max_price: string; quantity: number };
+type InterpretationSource = "gemini" | "rules";
+
+export type Understood = {
+  keywords: string[];
+  max_price: string;
+  quantity: number;
+  interpreted_by?: InterpretationSource;
+};
 
 export type ShoppingSession = {
   id: string;
@@ -8,6 +15,7 @@ export type ShoppingSession = {
   budget: string;
   currency: string;
   understood: Understood;
+  interpreted_by?: InterpretationSource;
   clarification?: string;
 };
 
@@ -109,6 +117,13 @@ export function lineTotal(offer: Offer, quantity: number) {
 export function describeUnderstood(understood: Understood, money: (value: number | string) => string) {
   const words = understood.keywords.length ? understood.keywords.join(", ") : "no product words";
   return `I understood: ${words} · total up to ${money(understood.max_price)} · quantity ${understood.quantity}`;
+}
+
+export function interpretationLabel(session: ShoppingSession) {
+  const source = session.understood.interpreted_by ?? session.interpreted_by;
+  if (source === "gemini") return "Read by Gemini";
+  if (source === "rules") return "Read by rules";
+  return undefined;
 }
 
 /** A search that returned nothing stays "no match" rather than "offers ready". */

@@ -671,3 +671,37 @@ The final two can appear in either order:
 
 **Notes for Other Agents:**
 The `AGENTPAY_E2E_URL` and `AGENTPAY_E2E_ADMIN_TOKEN` environment variables select the live HTTP mode for D3.
+
+### [2026-12-07 22:16 UTC+05:30] — Add optional Gemini request understanding for J8
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**
+Task J8 adds optional Gemini extraction to the Shopping Agent. The rules remain the validator and fallback for all requests.
+
+**Entry:**
+The provider receives the shopper's query and numeric budget. The Shopping Agent validates model suggestions, applies explicit constraints and retains the lowest applicable price limit. Gemini is off by default. The Shopper shows which method read the request and the existing session-created audit event records the method and any short fallback code.
+
+**Files / Components Affected:**
+- `Sanduni/backend/app/shopping_gemini.py`
+- `Sanduni/backend/app/routers/shopping.py`
+- `Sanduni/backend/tests/shopping/test_gemini_understanding.py`
+- `Sanduni/frontend/src/shopper/`
+- `Sanduni/README.md`
+- `Knowledge.md`
+
+**Decisions:**
+- Keep the three existing `understood` fields in the response and persisted constraints. Put `interpreted_by` and any `fallback_reason` alongside `understood` in the session response so the existing API and persistence assertions still pass.
+- Resolve extraction before opening the session write transaction. Document optional settings in `Sanduni/README.md` within the approved file scope.
+
+**Action Items / Next Steps:**
+- [x] Run all 69 backend tests and rerun the unchanged I1 end-to-end test. Existing Starlette warning remains.
+- [x] Run all 27 frontend tests and the production frontend build.
+- [x] Compare the generated OpenAPI schema with `main`. Both schemas match.
+
+**Notes for Other Agents:**
+The Gemini transport was mocked in all tests. A live provider check requires a configured backend key.

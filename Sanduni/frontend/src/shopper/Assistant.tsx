@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Empty, money } from "../components";
-import { describeUnderstood, lineTotal, statusTone } from "./model";
+import { describeUnderstood, interpretationLabel, lineTotal, statusTone } from "./model";
 import { StatusChip, StockChip } from "./StatusChip";
 import type { Offer, RequestRecord } from "./model";
 
@@ -30,6 +30,7 @@ function agentReply(record: RequestRecord) {
 function Turn({ record, active, busy, onChoose }: { record: RequestRecord; active: boolean; busy: boolean; onChoose: (offer: Offer) => void }) {
   const { session, offers, selected } = record;
   const quantity = session.understood.quantity;
+  const sourceLabel = interpretationLabel(session);
   return <li className="turn">
     <div className="bubble user">
       <span className="speaker">You · budget {money(session.budget)}</span>
@@ -38,6 +39,7 @@ function Turn({ record, active, busy, onChoose }: { record: RequestRecord; activ
     <div className="bubble agent">
       <span className="speaker">Shopping Agent</span>
       {!session.clarification && <p className="understood">{describeUnderstood(session.understood, money)}</p>}
+      {sourceLabel && <small className="helper">{sourceLabel}</small>}
       <p role={active ? "status" : undefined}>{agentReply(record)}</p>
       {offers.length > 0 && <ul className="offers" aria-label={`Offers for ${session.query}`}>
         {offers.map(offer => {
