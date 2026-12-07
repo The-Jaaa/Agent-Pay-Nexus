@@ -628,3 +628,46 @@ The review list reads item quantities and unit prices from the Merchant checkout
 
 **Notes for Other Agents:**
 The new API test compares the returned total and checkout hash with the original signed checkout. The frontend tests cover within-budget, over-budget and missing details, and the shared App test still passes.
+
+### [2026-12-07 21:49 UTC+05:30] — Verify the I1 purchase and audit trace over HTTP
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Discovery\
+**Status:** Completed
+
+**Context:**
+Task I1, shared with Sanduni Udeshika, verifies checkout through payment and order completion using only HTTP endpoints. The test also verifies that replaying approval preserves the original order, debit and audit events.
+
+**Entry:**
+`GET /api/audit/events` sorts only by `created_at`. The Merchant completion and Wallet forwarding events share a transaction and can appear in either order when their timestamps tie. The test checks exactly ten events. The first eight, oldest first, are:
+
+1. `shopping-agent` · `shopping.session.created` · `success`
+2. `shopping-agent` · `shopping.catalogue.searched` · `success`
+3. `merchant` · `cart.created` · `success`
+4. `merchant` · `checkout.jwt.created` · `success`
+5. `secure-wallet` · `checkout.review.requested` · `pending`
+6. `secure-wallet` · `checkout.approved` · `success`
+7. `merchant` · `checkout.mandate.verified` · `success`
+8. `mock-bank` · `payment.authorization` · `approved`
+
+The final two can appear in either order:
+
+- `merchant` · `order.completed` · `success`
+- `secure-wallet` · `payment.result.forwarded` · `success`
+
+**Files / Components Affected:**
+- `Sanduni/backend/tests/test_end_to_end.py`
+- `Knowledge.md`
+
+**Decisions:**
+- Validate the final two events as a set. All ten must share the purchase trace and the final three must share the Bank transaction ID.
+
+**Action Items / Next Steps:**
+- [x] Full backend suite passed with 50 tests and the existing Starlette deprecation warning.
+- [x] The focused I1 test passed in both TestClient and live HTTP modes. The live run used an isolated SQLite database and a local API on port 18080.
+- [ ] Sanduni Udeshika can evaluate adding a stable tiebreaker, such as a sequence column, as a separate Audit change.
+
+**Notes for Other Agents:**
+The `AGENTPAY_E2E_URL` and `AGENTPAY_E2E_ADMIN_TOKEN` environment variables select the live HTTP mode for D3.
