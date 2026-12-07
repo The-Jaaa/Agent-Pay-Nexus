@@ -105,11 +105,13 @@ def validated_gemini_terms(result: dict) -> tuple[list[str], Decimal | None, int
         if not isinstance(term, str):
             return None
         term = term.strip().casefold()
-        if GEMINI_KEYWORD.fullmatch(term) is None or not any(char.isalnum() for char in term):
+        if GEMINI_KEYWORD.fullmatch(term) is None:
             return None
-        cleaned = " ".join(word for word in term.split() if word not in STOP_WORDS and word not in CONVERSATIONAL)
-        if cleaned and cleaned not in keywords:
-            keywords.append(cleaned)
+        for word in term.split():
+            if not any(char.isalnum() for char in word):
+                return None
+            if word not in STOP_WORDS and word not in CONVERSATIONAL and word not in NUMBERS and word not in keywords:
+                keywords.append(word)
     if not keywords:
         return None
 
@@ -126,7 +128,7 @@ def validated_gemini_terms(result: dict) -> tuple[list[str], Decimal | None, int
         ceiling = Decimal(str(ceiling))
         if not ceiling.is_finite() or ceiling <= 0:
             return None
-    return keywords, ceiling, quantity
+    return keywords[:3], ceiling, quantity
 
 
 def understand(body: SessionCreate) -> dict:
@@ -208,8 +210,11 @@ def create_session(
                               budget=body.budget, status="clarification_required" if unclear else "offers_ready")
     db.add(session)
     db.flush()
+    settings = {"input": body.constraints, "understood": understood}
+    if source["interpreted_by"] == "gemini":
+        settings["interpreted_by"] = "gemini"
     db.add(ShoppingRequest(id=uid("request"), session_id=session.id, query=body.query,
-                           constraints_json=json.dumps({"input": body.constraints, "understood": understood})))
+                           constraints_json=json.dumps(settings)))
     audit(db, "shopping-agent", "shopping.session.created", "success", trace, {"session_id": session.id, **source})
     response = {"id": session.id, "trace_id": trace, "status": session.status, "query": body.query,
                 "budget": money(body.budget), "currency": "USD", "understood": understood, **source}
@@ -261,13 +266,25 @@ def offers(id: str, request: Request, db: Session = Depends(write_db)):
     if session.status == "clarification_required":
         return []
     row = session_request(db, session)
-    understood = understood_request(json.loads(row.constraints_json), row, session)
+    settings = json.loads(row.constraints_json)
+    understood = understood_request(settings, row, session)
     if not understood["keywords"] or not 1 <= understood["quantity"] <= 10:
         return []
     cap = Decimal(understood["max_price"]) / understood["quantity"]
     matches = catalogue(db, understood["keywords"], cap)
+    audit_details = {"session_id": id}
+    if settings.get("interpreted_by") == "gemini":
+        audit_details["keyword_source"] = "gemini"
+        if not matches:
+            rules = interpret(SessionCreate(shopper_id=session.shopper_id, query=row.query,
+                                          budget=session.budget, constraints=settings["input"]))
+            if rules["keywords"]:
+                rule_matches = catalogue(db, rules["keywords"], cap)
+                if rule_matches:
+                    matches = rule_matches
+                    audit_details["keyword_source"] = "rules_fallback"
     audit(db, "shopping-agent", "shopping.catalogue.searched", "success", session.trace_id,
-          {"session_id": id, "offers": len(matches)})
+          {**audit_details, "offers": len(matches)})
     progress(db, session, "catalogue_search", f"Merchant catalogue returned {len(matches)} matching offers")
     return [{"product_id": row["id"], **{field: row[field] for field in ("name", "price", "currency", "stock")}}
             for row in matches]

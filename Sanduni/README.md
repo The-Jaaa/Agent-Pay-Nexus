@@ -43,6 +43,8 @@ The Shopping Agent uses local rules by default. To enable Gemini, set `AGENTPAY_
 
 The shopper data sent to Google consists of the query text and numeric budget. Keep `GEMINI_API_KEY` server-side and out of version control. The rules validate the extracted terms, enforce the shopper's price limit and handle requests when Gemini is disabled, unavailable or returns invalid data. The session response reports `interpreted_by` and any `fallback_reason` alongside `understood`.
 
+If a Gemini keyword search returns no offers, the Shopping Agent retries once with the rule-based keywords under the same price cap.
+
 ### Module calls and compatibility
 
 - The five routers share typed service functions inside the app. A Wallet approval uses a single database transaction across the Agent, Merchant, Bank and audit operations.

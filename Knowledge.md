@@ -705,3 +705,12 @@ The provider receives the shopper's query and numeric budget. The Shopping Agent
 
 **Notes for Other Agents:**
 The Gemini transport was mocked in all tests. A live provider check requires a configured backend key.
+
+### [2026-12-07 22:41 UTC+05:30] — Keep J8 catalogue keywords short and retry empty searches
+**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 | **Type:** Update | **Status:** Completed
+
+**Update:**
+The Shopping Agent splits Gemini terms into single words, removes filler and number words, and keeps the first three distinct keywords. New Gemini sessions store their source beside `understood`. An empty Gemini search retries once with usable rule keywords and the same price cap. Gemini searches record the result source in the existing catalogue audit event. Rules-only sessions retain their existing stored fields and audit details. Updated the provider prompt, Shopping Agent router, tests and README. The 76 backend tests, unchanged I1 end-to-end test, 27 frontend tests and production build passed.
+
+**Next:**
+None.

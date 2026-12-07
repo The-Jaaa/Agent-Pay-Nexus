@@ -26,6 +26,7 @@ def client(monkeypatch):
 
     monkeypatch.setattr(httpx, "post", no_network)
     with TestClient(app) as api:
+        assert api.post("/api/admin/reset-all", headers={"X-Admin-Token": os.environ["ADMIN_TOKEN"]}).status_code == 200
         yield api
 
 
@@ -59,6 +60,20 @@ def creation_event(client, session):
     event, = response.json()
     assert event["event_type"] == "shopping.session.created"
     return event
+
+
+def search_catalogue(client, session):
+    response = client.get(f"/api/shopping/sessions/{session['id']}/offers", headers={"X-Trace-Id": session["trace_id"]})
+    assert response.status_code == 200, response.json()
+    offer_ids = [row["product_id"] for row in response.json()]
+    audit = client.get("/api/audit/events", params={"trace_id": session["trace_id"], "component": "shopping-agent"},
+                       headers={"X-Admin-Token": os.environ["ADMIN_TOKEN"]})
+    assert audit.status_code == 200, audit.json()
+    search, creation = audit.json()
+    assert [creation["event_type"], search["event_type"]] == ["shopping.session.created", "shopping.catalogue.searched"]
+    assert search["outcome"] == "success"
+    assert search["details"]["offers"] == len(offer_ids)
+    return offer_ids, search["details"]
 
 
 @pytest.mark.parametrize("partial_config", [None, "provider", "key"])
@@ -113,6 +128,46 @@ def test_applies_explicit_constraints_and_recognized_price_caps(client, monkeypa
     assert session["understood"] == {"keywords": ["headphones", "sony"], "max_price": "110.25", "quantity": 3}
     session = create_session(client, "find headphones under $120")
     assert session["understood"]["max_price"] == "120.00"
+
+
+@pytest.mark.parametrize("terms", [
+    ["noise cancelling", "headphones", "comfortable", "men"],
+    ["please noise cancelling", "two headphones", "NOISE comfortable", "men"],
+])
+def test_gemini_keywords_are_at_most_three_distinct_words(client, monkeypatch, terms):
+    mock_result(monkeypatch, json.dumps({"keywords": terms, "max_price": None, "quantity": 1}))
+    session = create_session(client)
+    assert session["interpreted_by"] == "gemini"
+    assert session["understood"]["keywords"] == ["noise", "cancelling", "headphones"]
+
+
+@pytest.mark.parametrize(("price_limit", "expected_ids", "source"), [
+    (None, ["product-jbl", "product-sony"], "rules_fallback"),
+    (100, ["product-jbl"], "rules_fallback"),
+    (75, [], "gemini"),
+])
+def test_empty_gemini_search_retries_rules_with_the_same_cap(client, monkeypatch, price_limit, expected_ids, source):
+    mock_result(monkeypatch, json.dumps({"keywords": ["sneakers"], "max_price": price_limit, "quantity": 1}))
+    session = create_session(client, "headphones")
+    assert session["understood"]["keywords"] == ["sneakers"]
+    offer_ids, details = search_catalogue(client, session)
+    assert offer_ids == expected_ids
+    assert details["keyword_source"] == source
+
+
+def test_matching_gemini_search_keeps_its_results(client, monkeypatch):
+    mock_result(monkeypatch, '{"keywords":["sony"],"max_price":null,"quantity":1}')
+    session = create_session(client, "Sony headphones")
+    offer_ids, details = search_catalogue(client, session)
+    assert offer_ids == ["product-sony"]
+    assert details["keyword_source"] == "gemini"
+
+
+def test_rules_only_search_retains_existing_audit_details(client):
+    session = create_session(client, "headphones")
+    offer_ids, details = search_catalogue(client, session)
+    assert offer_ids == ["product-jbl", "product-sony"]
+    assert details == {"session_id": session["id"], "offers": 2}
 
 
 @pytest.mark.parametrize("text", [
