@@ -538,3 +538,32 @@ At the Shopping Agent owner's request, built the remaining Figma screens in the 
 **Next:**  
 - Backend gap found while testing: the Merchant is not told about Wallet rejections, so `/api/merchant/checkouts` reports a rejected checkout as `pending_approval` until it expires (Wallet and Merchant owners).
 - `/api/wallet/reviews` does not return the product name or the shopper's budget, so the Wallet review cannot show them.
+
+### [2026-12-07 21:06 UTC+05:30] — Handle Merchant checkout withdrawal
+
+**User:** Dahamsa\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**
+A Wallet rejection leaves the Merchant checkout pending until the Wallet rejection flow invokes Merchant withdrawal.
+
+**Entry:**
+Added `withdraw_checkout` to reject an unexpired pending snapshot with a matching trace. It uses the existing cart and snapshot locks, records one `checkout.withdrawn` event in the same transaction, and preserves stock. The Merchant registers the event with the shared audit allowlist. `python -m pytest` passed all 47 backend tests with the existing Starlette deprecation warning. The new tests cover repeat calls, trace mismatch, terminal and expired snapshots, and a replacement checkout on the same cart.
+
+**Files / Components Affected:**
+- `Sanduni/backend/app/routers/merchant.py`
+- `Sanduni/backend/tests/test_merchant_withdraw.py`
+- `Knowledge.md`
+
+**Decisions:**
+- Keep the withdrawal and its audit event in the caller's transaction. An absent, expired, non-pending or mismatched snapshot returns `False`.
+
+**Action Items / Next Steps:**
+- [x] Implement and validate Merchant withdrawal.
+- [ ] Connect the Wallet rejection flow to `withdraw_checkout` in a separate change with the Wallet owner.
+
+**Notes for Other Agents:**
+The Merchant checkout list reflects the rejection once the helper has run. The Wallet rejection path still needs the call.
