@@ -14,6 +14,7 @@ from ..contracts import CartSelection, CheckoutVerification, ReviewCreation, Wal
 from ..database import SessionLocal, get_db, write_db
 from ..models import SessionProgress, ShoppingRequest, ShoppingSession
 from ..schemas import SessionCreate
+from ..shopping_gemini import gemini_interpret
 from ..transport import bind_trace, error_payload, fail, service_access, trace_id
 from .merchant import (
     catalogue,
@@ -54,6 +55,13 @@ QUANTITY = re.compile(
     r"(?:(?:i\s+(?:want|need|would\s+like)(?:\s+to\s+buy)?|(?:buy|find)(?:\s+me)?)\s+)?"
     r"([0-9]+|one|two|three|four|five|six|seven|eight|nine|ten)(?:\s*x)?\b"
 )
+GEMINI_KEYWORD = re.compile(r"[a-z0-9 -]{1,40}")
+
+
+def include_explicit_keywords(keywords: list[str], extra: object) -> list[str]:
+    if isinstance(extra, list) and all(isinstance(word, str) for word in extra):
+        return list(dict.fromkeys([*keywords, *(word.casefold().strip() for word in extra if word.strip())]))
+    return keywords
 
 
 def interpret(body: SessionCreate) -> dict:
@@ -83,11 +91,71 @@ def interpret(body: SessionCreate) -> dict:
         word for word in words
         if not word.isdecimal() and word not in STOP_WORDS and word not in CONVERSATIONAL and word not in NUMBERS
     ))
-    extra = body.constraints.get("keywords")
-    if isinstance(extra, list) and all(isinstance(word, str) for word in extra):
-        keywords = list(dict.fromkeys([*keywords, *(word.casefold().strip() for word in extra if word.strip())]))
+    keywords = include_explicit_keywords(keywords, body.constraints.get("keywords"))
     return {"keywords": keywords, "max_price": money(max_price.quantize(Decimal("0.01"), rounding=ROUND_DOWN)),
             "quantity": quantity}
+
+
+def validated_gemini_terms(result: dict) -> tuple[list[str], Decimal | None, int] | None:
+    terms = result.get("keywords")
+    if not isinstance(terms, list) or not 1 <= len(terms) <= 8:
+        return None
+    keywords = []
+    for term in terms:
+        if not isinstance(term, str):
+            return None
+        term = term.strip().casefold()
+        if GEMINI_KEYWORD.fullmatch(term) is None:
+            return None
+        for word in term.split():
+            if not any(char.isalnum() for char in word):
+                return None
+            if word not in STOP_WORDS and word not in CONVERSATIONAL and word not in NUMBERS and word not in keywords:
+                keywords.append(word)
+    if not keywords:
+        return None
+
+    quantity = result.get("quantity")
+    if quantity is None:
+        quantity = 1
+    if type(quantity) is not int or not 1 <= quantity <= 10:
+        return None
+
+    ceiling = result.get("max_price")
+    if ceiling is not None:
+        if type(ceiling) not in (int, float, Decimal):
+            return None
+        ceiling = Decimal(str(ceiling))
+        if not ceiling.is_finite() or ceiling <= 0:
+            return None
+    return keywords[:3], ceiling, quantity
+
+
+def understand(body: SessionCreate) -> dict:
+    rules = interpret(body)
+    failures: list[str] = []
+    result = gemini_interpret(body.query, body.budget, on_failure=failures.append)
+    if result is not None:
+        terms = validated_gemini_terms(result)
+        if terms is not None:
+            keywords, ceiling, quantity = terms
+            max_price = Decimal(rules["max_price"])
+            if ceiling is not None:
+                max_price = min(max_price, ceiling)
+            explicit_quantity = body.constraints.get("quantity")
+            if type(explicit_quantity) is int:
+                quantity = explicit_quantity
+            return {
+                "keywords": include_explicit_keywords(keywords, body.constraints.get("keywords")),
+                "max_price": money(max_price.quantize(Decimal("0.01"), rounding=ROUND_DOWN)),
+                "quantity": quantity,
+                "interpreted_by": "gemini",
+            }
+        failures.append("gemini_invalid")
+    understood = {**rules, "interpreted_by": "rules"}
+    if failures:
+        understood["fallback_reason"] = failures[0]
+    return understood
 
 
 def get_session(db: Session, session_id: str, lock: bool = False) -> ShoppingSession:
@@ -129,21 +197,27 @@ class SessionCreationRoute(APIRoute):
         return audited
 
 
-def create_session(body: SessionCreate, request: Request, db: Session = Depends(write_db)):
+def create_session(
+    body: SessionCreate, request: Request, understanding: dict = Depends(understand), db: Session = Depends(write_db),
+):
     trace = trace_id(request)
     if db.scalar(select(ShoppingSession.id).where(ShoppingSession.trace_id == trace)):
         fail(409, "trace_in_use", "This trace already belongs to a shopping session")
-    understood = interpret(body)
+    understood = {field: understanding[field] for field in ("keywords", "max_price", "quantity")}
+    source = {field: understanding[field] for field in ("interpreted_by", "fallback_reason") if field in understanding}
     unclear = not understood["keywords"] or not 1 <= understood["quantity"] <= 10 or Decimal(understood["max_price"]) <= 0
     session = ShoppingSession(id=uid("session"), shopper_id=body.shopper_id, trace_id=trace,
                               budget=body.budget, status="clarification_required" if unclear else "offers_ready")
     db.add(session)
     db.flush()
+    settings = {"input": body.constraints, "understood": understood}
+    if source["interpreted_by"] == "gemini":
+        settings["interpreted_by"] = "gemini"
     db.add(ShoppingRequest(id=uid("request"), session_id=session.id, query=body.query,
-                           constraints_json=json.dumps({"input": body.constraints, "understood": understood})))
-    audit(db, "shopping-agent", "shopping.session.created", "success", trace, {"session_id": session.id})
+                           constraints_json=json.dumps(settings)))
+    audit(db, "shopping-agent", "shopping.session.created", "success", trace, {"session_id": session.id, **source})
     response = {"id": session.id, "trace_id": trace, "status": session.status, "query": body.query,
-                "budget": money(body.budget), "currency": "USD", "understood": understood}
+                "budget": money(body.budget), "currency": "USD", "understood": understood, **source}
     if unclear:
         clarification = "Specify a product, a positive budget, and a quantity from 1 to 10."
         response["clarification"] = clarification
@@ -192,13 +266,25 @@ def offers(id: str, request: Request, db: Session = Depends(write_db)):
     if session.status == "clarification_required":
         return []
     row = session_request(db, session)
-    understood = understood_request(json.loads(row.constraints_json), row, session)
+    settings = json.loads(row.constraints_json)
+    understood = understood_request(settings, row, session)
     if not understood["keywords"] or not 1 <= understood["quantity"] <= 10:
         return []
     cap = Decimal(understood["max_price"]) / understood["quantity"]
     matches = catalogue(db, understood["keywords"], cap)
+    audit_details = {"session_id": id}
+    if settings.get("interpreted_by") == "gemini":
+        audit_details["keyword_source"] = "gemini"
+        if not matches:
+            rules = interpret(SessionCreate(shopper_id=session.shopper_id, query=row.query,
+                                          budget=session.budget, constraints=settings["input"]))
+            if rules["keywords"]:
+                rule_matches = catalogue(db, rules["keywords"], cap)
+                if rule_matches:
+                    matches = rule_matches
+                    audit_details["keyword_source"] = "rules_fallback"
     audit(db, "shopping-agent", "shopping.catalogue.searched", "success", session.trace_id,
-          {"session_id": id, "offers": len(matches)})
+          {**audit_details, "offers": len(matches)})
     progress(db, session, "catalogue_search", f"Merchant catalogue returned {len(matches)} matching offers")
     return [{"product_id": row["id"], **{field: row[field] for field in ("name", "price", "currency", "stock")}}
             for row in matches]

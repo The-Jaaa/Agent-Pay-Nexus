@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Empty, money } from "../components";
-import { stepLabel, TERMINAL } from "./model";
+import { interpretationLabel, stepLabel, TERMINAL } from "./model";
 import { StatusChip } from "./StatusChip";
 import type { Progress, RequestRecord } from "./model";
 
@@ -74,11 +74,13 @@ export function Activity({ requests, current, progress, onRefresh, onOpen, onWal
   }
 
   const { session, selected, checkoutId, status } = current;
+  const sourceLabel = interpretationLabel(session);
   return <>
     <section className="activity">
       <div className="card request-card">
         <div className="row"><h2>Current request</h2><StatusChip status={status} /></div>
         <blockquote>“{session.query}”</blockquote>
+        {sourceLabel && <small className="helper">{sourceLabel}</small>}
         <dl>
           <div><dt>Understood as</dt><dd>{session.understood.keywords.join(", ") || "—"}</dd></div>
           <div><dt>Price limit</dt><dd>{money(session.understood.max_price)}</dd></div>

@@ -37,6 +37,14 @@ Open `http://localhost:5173` and start with **Shopper**. Use the token you confi
 
 For PostgreSQL, copy `.env.example` to `.env`, set the demo keys and admin token, and run `docker compose up --build` on a machine with Docker. Startup creates the contract tables and adds the daily-limit field to existing account tables while retaining prior rows.
 
+### Optional Gemini request understanding
+
+The Shopping Agent uses local rules by default. To enable Gemini, set `AGENTPAY_LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in the backend environment. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite` and `GEMINI_TIMEOUT_SECONDS` defaults to `4`.
+
+The shopper data sent to Google consists of the query text and numeric budget. Keep `GEMINI_API_KEY` server-side and out of version control. The rules validate the extracted terms, enforce the shopper's price limit and handle requests when Gemini is disabled, unavailable or returns invalid data. The session response reports `interpreted_by` and any `fallback_reason` alongside `understood`.
+
+If a Gemini keyword search returns no offers, the Shopping Agent retries once with the rule-based keywords under the same price cap.
+
 ### Module calls and compatibility
 
 - The five routers share typed service functions inside the app. A Wallet approval uses a single database transaction across the Agent, Merchant, Bank and audit operations.
@@ -58,7 +66,7 @@ The backend tests check the 30 approved routes, the complete checkout workflow, 
 
 ## Current limits
 
-- Checkout JWT and mandate signatures use HMAC demo keys. The Shopping Agent uses deterministic rules.
+- Checkout JWT and mandate signatures use HMAC demo keys.
 - The target and deadline for deployment, including any Choreo requirement, remain deferred.
 - Git authorship evidence must come from each member's own subsequent commits or pull requests.
 

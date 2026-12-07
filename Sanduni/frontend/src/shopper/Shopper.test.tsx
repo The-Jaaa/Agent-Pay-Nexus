@@ -47,6 +47,7 @@ describe("Shopping Agent assistant", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Find matching products" }));
     expect(await screen.findByText(/I understood: headphones · total up to \$200.00 · quantity 2/)).toBeInTheDocument();
+    expect(screen.queryByText(/^Read by /)).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("I found 2 matching items");
 
     // Sony has 1 unit in stock but the request needs 2.
@@ -68,6 +69,22 @@ describe("Shopping Agent assistant", () => {
     expect(select?.body).toEqual({ product_id: "product_jbl", quantity: 2 });
     expect(calls.filter(call => call.path.includes("session_shop")).every(call => call.trace === trace)).toBe(true);
   });
+
+  it.each([["gemini", "Read by Gemini"], ["rules", "Read by rules"]])(
+    "shows the %s interpretation source in the Assistant and Activity",
+    async (source, label) => {
+      mockApi({
+        "/shopping/sessions": { ...session, interpreted_by: source },
+        "/shopping/sessions/session_shop/offers": offers,
+        "/shopping/sessions/session_shop/progress": [],
+      });
+      render(<Shopper onWallet={vi.fn()} />);
+      fireEvent.click(screen.getByRole("button", { name: "Find matching products" }));
+      expect(await screen.findByText(label)).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Activity" }));
+      expect(screen.getByText(label)).toBeInTheDocument();
+    },
+  );
 
   it("asks for clarification instead of searching when the request is unclear", async () => {
     const calls = mockApi({
