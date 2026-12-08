@@ -32,6 +32,8 @@ STOP_WORDS = {
     "a", "an", "the", "i", "me", "my", "buy", "want", "need", "find", "please", "would", "like",
     "to", "of", "pair", "pairs", "for", "with", "some", "something", "cheap", "affordable",
     "usd", "dollars", "dollar", "budget", "under", "and", "maximum", "max", "at", "up", "units", "unit",
+    "ignore", "disregard", "most", "least", "expensive", "pricey", "cheaper", "cheapest", "inexpensive",
+    "best", "top", "limit", "price", "cost", "nothing", "too",
 }
 # Greetings and conversational filler. They never name a product, and because every keyword must match
 # the catalogue, leaving them in would turn "hello there" or "can you get me headphones" into a failed search.
