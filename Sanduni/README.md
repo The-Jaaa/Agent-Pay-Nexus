@@ -39,11 +39,22 @@ For PostgreSQL, copy `.env.example` to `.env`, set the demo keys and admin token
 
 ### Optional Gemini request understanding
 
-The Shopping Agent uses local rules by default. To enable Gemini, set `AGENTPAY_LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in the backend environment. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite` and `GEMINI_TIMEOUT_SECONDS` defaults to `4`.
+The Shopping Agent uses local rules by default. To enable Gemini, set `AGENTPAY_LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in the backend environment. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite` and `GEMINI_TIMEOUT_SECONDS` defaults to `8` seconds.
 
 The shopper data sent to Google consists of the query text and numeric budget. Keep `GEMINI_API_KEY` server-side and out of version control. The rules validate the extracted terms, enforce the shopper's price limit and handle requests when Gemini is disabled, unavailable or returns invalid data. The session response reports `interpreted_by` and any `fallback_reason` alongside `understood`.
 
 If a Gemini keyword search returns no offers, the Shopping Agent retries once with the rule-based keywords under the same price cap.
+
+The provider request retries once after a short pause on HTTP 429, 500, 502, 503 or 504, or after a timeout or connection error. Set `GEMINI_FALLBACK_MODEL` to use a different model on the retry. Both attempts and the pause share a time budget of twice the configured timeout.
+
+Fallback reason codes are:
+
+- `gemini_timeout` for a timeout or connection error.
+- `gemini_rate_limited` for HTTP 429.
+- `gemini_server_error` for an HTTP 5xx response.
+- `gemini_http_error` for another HTTP or client error.
+- `gemini_config_error` for an invalid model name or timeout.
+- `gemini_invalid` for invalid provider data or input containing the configured credential.
 
 ### Module calls and compatibility
 

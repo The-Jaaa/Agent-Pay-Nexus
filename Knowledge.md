@@ -714,3 +714,35 @@ The Shopping Agent splits Gemini terms into single words, removes filler and num
 
 **Next:**
 None.
+
+### [2026-12-08 11:21 UTC+05:30] — J9 limits Gemini retries and cleans rule keywords
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**
+Task J9 addresses temporary Gemini failures and instruction or ranking words that can prevent a rules-based catalogue search from finding relevant items.
+
+**Entry:**
+Gemini retries eligible failures once under a shared deadline and can use `GEMINI_FALLBACK_MODEL` on the second attempt. It reports a specific fallback code. The Shopping Agent drops instruction and price-ranking filler from both rule and Gemini keywords. The existing budget cap, numeric price parsing and audit event sequence are preserved.
+
+**Files / Components Affected:**
+- `Sanduni/backend/app/shopping_gemini.py`
+- `Sanduni/backend/app/routers/shopping.py`
+- `Sanduni/backend/tests/shopping/test_gemini_understanding.py`
+- `Sanduni/README.md`
+- `Knowledge.md`
+
+**Decisions:**
+- Use one deadline for both requests and the retry pause. The default per-attempt timeout is eight seconds.
+- The requested pull needed renewed GitHub authorization. This local commit uses the previously fetched J8 tip `20cee9b` as its base. Check the base against current `main` once access is restored.
+
+**Action Items / Next Steps:**
+- [x] Run all 96 backend tests and the unchanged I1 end-to-end test. Existing Starlette warning remains.
+- [x] Run all 27 frontend tests and the production frontend build.
+
+**Notes for Other Agents:**
+The Gemini tests use a mocked transport. Existing keyword expectations remain the same. The former generic failure test now checks the specified codes and retry behavior.
