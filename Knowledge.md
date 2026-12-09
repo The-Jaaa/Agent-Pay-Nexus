@@ -780,3 +780,34 @@ Nginx serves the SPA and forwards same-origin `/api` requests to FastAPI. Compos
 
 **Notes for Other Agents:**\
 The host smoke test verifies the PostgreSQL application flow and persistence. The container build, Compose DNS, service health and named volume still need an end-to-end Docker check. No application source or test changed.
+
+### [2026-12-09 18:49 UTC+05:30] — G1 agentic governance evidence and WSO2 proposals
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** Unknown / not exposed\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+Task G1 documents the Shopping Agent controls at `main` commit `aa31e40` for the WSO2 agentic governance discussion. The task covers documentation only.
+
+**Entry:**\
+Recorded the Shopping Agent capability boundary, Wallet approval and rejection, signed checkout and mandate checks, shopping and bank limits, replay protection, caller access, the I1 audit trace and Gemini input and output handling. Added proposed gateway, identity and signing-key integration points and the unresolved hosting questions. Checked all 87 Python symbol citations, including 28 test references, the ten-event audit sequence, deployment paths and README link. `python -m pytest` passed all 96 backend tests with the existing Starlette deprecation warning.
+
+**Files / Components Affected:**
+- `Sanduni/docs/AGENTIC_GOVERNANCE.md`
+- `Sanduni/README.md`
+- `Knowledge.md`
+
+**Decisions:**
+- The normal purchase flow starts payment at Wallet approval. A Wallet-authenticated Bank endpoint and a legacy authorization path also exist, so the approval route is not the exclusive payment entry point.
+- The demo has a mock shopper credential, shared access settings and shared HMAC secrets. Real shopper authentication, independent signing-key custody, tamper-resistant retention and any configured WSO2 integration could not be confirmed in source. The Gemini provider guard stops a call containing the exact configured credential while the Shopping Agent still stores and echoes the query. Broader prompt-injection resistance and external logging were not verified.
+- The code handles signer metadata, inactive accounts, per-payment limits and absent configured service credentials. Dedicated tests for those branches, the direct Merchant cap distinction and a pasted provider credential were not found.
+
+**Action Items / Next Steps:**
+- [x] Validate governance evidence and run the complete backend suite.
+- [ ] Confirm the WSO2 product, demo expectations, signing-key owner and hosting target with WSO2.
+
+**Notes for Other Agents:**\
+The gateway, identity and Choreo sections are proposals. No application, test, infrastructure or UML files changed.

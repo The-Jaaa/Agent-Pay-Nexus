@@ -60,6 +60,7 @@ Fallback reason codes are:
 - For direct HTTP calls to module-only endpoints, set the corresponding server-side service token and send `X-AgentPay-Caller`, `X-Service-Token` and `X-Trace-Id`. Caller values are `shopping-agent`, `merchant`, `secure-wallet`, `mock-bank` and `audit`. The frontend never needs service tokens.
 - UI reads and writes carry `X-Trace-Id`. Wallet reviews include their workflow trace so the UI can propagate it on approval or rejection. Responses echo the trace header, and errors use `{detail, code}`.
 - The frontend uses the approved routes. Legacy cart, checkout and order routes remain available for previously created demo records. The authorization API only accepts calls authenticated as Secure Wallet, including authenticated legacy requests. New purchases use signed mandate envelopes and decimal-string money.
+- See [Agentic governance](docs/AGENTIC_GOVERNANCE.md) for the controls enforced in the demo, their test evidence, and proposed WSO2 integration points.
 
 ## Deploy with Docker
 
