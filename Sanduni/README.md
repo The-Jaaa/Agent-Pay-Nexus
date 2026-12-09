@@ -35,8 +35,6 @@ npm run dev
 
 Open `http://localhost:5173` and start with **Shopper**. Use the token you configured in the backend to open **Audit Console** and run protected demo controls. Scenario G demonstrates the daily limit. The API exposes OpenAPI documentation at `http://localhost:8000/docs`.
 
-For PostgreSQL, copy `.env.example` to `.env`, set the demo keys and admin token, and run `docker compose up --build` on a machine with Docker. Startup creates the contract tables and adds the daily-limit field to existing account tables while retaining prior rows.
-
 ### Optional Gemini request understanding
 
 The Shopping Agent uses local rules by default. To enable Gemini, set `AGENTPAY_LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in the backend environment. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite` and `GEMINI_TIMEOUT_SECONDS` defaults to `8` seconds.
@@ -62,6 +60,50 @@ Fallback reason codes are:
 - For direct HTTP calls to module-only endpoints, set the corresponding server-side service token and send `X-AgentPay-Caller`, `X-Service-Token` and `X-Trace-Id`. Caller values are `shopping-agent`, `merchant`, `secure-wallet`, `mock-bank` and `audit`. The frontend never needs service tokens.
 - UI reads and writes carry `X-Trace-Id`. Wallet reviews include their workflow trace so the UI can propagate it on approval or rejection. Responses echo the trace header, and errors use `{detail, code}`.
 - The frontend uses the approved routes. Legacy cart, checkout and order routes remain available for previously created demo records. The authorization API only accepts calls authenticated as Secure Wallet, including authenticated legacy requests. New purchases use signed mandate envelopes and decimal-string money.
+
+## Deploy with Docker
+
+Install Docker Desktop, or Docker Engine and the Compose plugin, and have Python 3 available to generate local credentials. Run these commands from `Sanduni/`.
+
+```sh
+python scripts/generate-env.py
+docker compose up -d --build --wait
+```
+
+Open `http://localhost:8080`. Nginx serves the app and forwards `/api` to FastAPI on the same origin. Use `WEB_PORT` in `.env` to change the browser port. The API debug port is bound to `127.0.0.1:8000`. If the default Compose subnet overlaps a local network, set `COMPOSE_SUBNET` to an unused private subnet before starting the stack.
+
+The generated `.env` holds the database password and server-side credentials. Keep it out of version control and use its `ADMIN_TOKEN` for the Audit Console. Keep `POSTGRES_PASSWORD` URL-safe because Compose inserts it in the API's connection URL. To enable Gemini, set `AGENTPAY_LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in `.env`. Set `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL` and `GEMINI_TIMEOUT_SECONDS` there as needed, then run `docker compose up -d --wait` to apply the changes.
+
+### Verify the running stack
+
+Use a disposable demo database for I1. The test resets demo data, completes a purchase through nginx and verifies the audit trace and replay. With the backend test dependencies installed, run from `Sanduni/` in a POSIX shell.
+
+```sh
+(
+  export AGENTPAY_E2E_URL=http://localhost:8080
+  export AGENTPAY_E2E_ADMIN_TOKEN="$(sed -n 's/^ADMIN_TOKEN=//p' .env)"
+  cd backend && python -m pytest tests/test_end_to_end.py -v
+)
+docker compose exec db psql -U agentpay -d agentpay -c '\dt'
+```
+
+Use the configured web port in `AGENTPAY_E2E_URL` if it differs. The token command reads the value from the generated file without displaying it.
+
+### Back up or reset PostgreSQL
+
+The named volume preserves records across restarts and `docker compose down`. The API creates missing tables and seeds demo data on startup. To save a backup while the stack is running, run:
+
+```sh
+docker compose exec db pg_dump -U agentpay -d agentpay -Fc -f /tmp/agentpay-backup.dump
+docker compose cp db:/tmp/agentpay-backup.dump ./agentpay-backup.dump
+docker compose exec db rm /tmp/agentpay-backup.dump
+```
+
+Keep the dump outside version control. To start with a fresh demo database, back up anything you want to keep, run `docker compose down --volumes` to delete the PostgreSQL volume, then run `docker compose up -d --build --wait`. If you have a PostgreSQL volume from an earlier setup, retain its current password in `.env` until you rotate the database role password or restore a backup into a fresh database. Changing `POSTGRES_PASSWORD` alone only configures new volumes.
+
+### Moving to Choreo
+
+Build the backend and frontend images separately and connect FastAPI to a managed PostgreSQL instance using `DATABASE_URL`. Supply all credentials through Choreo configuration. Preserve the single origin by routing `/api` to FastAPI at ingress or adapting the nginx upstream and DNS resolver to the platform. The hosting target and deployment remain pending under D1.
 
 ## Validate
 

@@ -746,3 +746,37 @@ Gemini retries eligible failures once under a shared deadline and can use `GEMIN
 
 **Notes for Other Agents:**
 The Gemini tests use a mocked transport. Existing keyword expectations remain the same. The former generic failure test now checks the specified codes and retry behavior.
+
+### [2026-12-09 17:10 UTC+05:30] — D2/D3 shared Docker deployment
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** Unknown / not exposed\
+**Type:** Implementation\
+**Status:** In Progress
+
+**Context:**\
+D2 prepares the shared Sanduni Docker deployment. D3 verifies the I1 purchase and persistence with PostgreSQL. The branch starts at `main` commit `473a91e`. The D1 hosting target remains pending.
+
+**Entry:**\
+Nginx serves the SPA and forwards same-origin `/api` requests to FastAPI. Compose requires the database password, admin token and signing secrets. An exclusive-create helper generates private local credentials. Compose keeps PostgreSQL on a named volume, publishes the API only on loopback, and starts the API as a non-root user. The existing `.gitignore` already covers `.env`.
+
+**Files / Components Affected:**
+- `Sanduni/docker-compose.yml`, `Sanduni/.env.example`, `Sanduni/scripts/generate-env.py`
+- `Sanduni/backend/Dockerfile`, `Sanduni/backend/.dockerignore`
+- `Sanduni/frontend/Dockerfile`, `Sanduni/frontend/.dockerignore`, `Sanduni/frontend/nginx.conf`
+- `Sanduni/README.md`, `Knowledge.md`
+
+**Decisions:**
+- Use a relative `/api` URL in the browser and the Compose network CIDR for trusted proxy headers. The web port and subnet are configurable.
+- Use a URL-safe password for both PostgreSQL initialization and the API connection URL. Generate credentials in an untracked `.env`.
+
+**Action Items / Next Steps:**
+- [x] (a) Run the SQLite backend suite. 96 passed with the existing Starlette deprecation warning.
+- [x] (b) Run `npm test` and `npm run build`. 27 passed. The production build and the `/api` build succeeded.
+- [x] (c) Validate `docker compose config --quiet`. Each of the four required variables failed with its own message when empty. The helper generated nine distinct credentials, set mode `0600` on Linux, and refused to overwrite the existing file.
+- [x] Run I1 through host nginx and PostgreSQL 17.12. The test passed, PostgreSQL had 21 tables, and the completed order survived restarts of PostgreSQL, FastAPI and nginx. The nginx smoke test used loopback upstream and alternate ports on the host.
+- [ ] (d) Repeat the full Compose startup, health, I1, table and named-volume restart checks on a host with more Docker storage. `docker compose up -d --build` was attempted and stopped while extracting `postgres:17-alpine` with `no space left on device`. No Compose services started, so the Compose shutdown and volume checks did not run.
+
+**Notes for Other Agents:**\
+The host smoke test verifies the PostgreSQL application flow and persistence. The container build, Compose DNS, service health and named volume still need an end-to-end Docker check. No application source or test changed.
