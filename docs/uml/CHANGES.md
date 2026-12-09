@@ -41,6 +41,11 @@
 | D12 | 04_Udeshika_Audit.drawio | Activity | Attached `e15` from `n13` to `n14` and removed detached endpoint coordinates. |
 | D13 | 05_Kamburawala_Mock_Bank.drawio | Activity | Attached `e24` from `n22` to `n23` and removed detached endpoint coordinates. |
 | D14 | 05_Kamburawala_Mock_Bank.drawio | Activity | Attached `e33` from `n31` to `n32` and removed detached endpoint coordinates. |
+| J10 | 01_Jayalath_Shopping_Agent.drawio | Use Case | Added the included request-interpretation use case and the optional external Gemini API actor. |
+| J10 | 01_Jayalath_Shopping_Agent.drawio | Activity | Added validated Gemini and rules paths, response and audit metadata, and the same-cap catalogue retry. |
+| J10 | 01_Jayalath_Shopping_Agent.drawio | Sequence | Added the optional Gemini lifeline, retry and fallback rules, and session audit metadata. Attached the repositioned messages to their endpoints. |
+| J10 | 01_Jayalath_Shopping_Agent.drawio | Class | Added the optional GeminiAdapter association and documented Constraints as a value object represented by dictionaries. |
+| J10 | 01_Jayalath_Shopping_Agent.drawio | ER | Documented Gemini-only interpreted_by in the linked request's constraints_json and the stored progress model. |
 
 ## Rendered layout follow-up
 
