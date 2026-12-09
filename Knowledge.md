@@ -811,3 +811,33 @@ Recorded the Shopping Agent capability boundary, Wallet approval and rejection, 
 
 **Notes for Other Agents:**\
 The gateway, identity and Choreo sections are proposals. No application, test, infrastructure or UML files changed.
+
+### [2026-12-09 19:09 UTC+05:30] — J10 Shopping Agent UML for optional Gemini
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** Unknown / not exposed\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+Task J10 aligns the Shopping Agent UML with the implemented J8 and J9 request understanding flow on `main` at `3a45dc2`.
+
+**Entry:**\
+Updated the Use Case, Activity, Sequence, Class and ER pages with Gemini enablement, validation, price cap, retry and fallback behavior, catalogue retry, audit metadata and persistence. The diagrams preserve the Wallet approval and Bank payment boundary. All five pages explain that the UI polls stored progress and streaming remains proposed.
+
+**Files / Components Affected:**
+- `Sanduni/docs/uml/01_Jayalath_Shopping_Agent.drawio`, `docs/uml/01_Jayalath_Shopping_Agent.drawio`
+- `Sanduni/docs/uml/CHANGES.md`, `docs/uml/CHANGES.md`
+- `Knowledge.md`
+
+**Decisions:**
+- Keep Constraints as a conceptual value object represented by dictionaries. The ER page shows `interpreted_by` as a logical session constraint stored in the linked request's `constraints_json` for Gemini sessions. `fallback_reason` remains response and audit metadata.
+- Show the default eight-second attempt timeout, shared deadline, exact retryable HTTP statuses, timeout and network errors, and the optional fallback model.
+
+**Action Items / Next Steps:**
+- [x] Validate XML, original page and cell IDs, page bounds and all 63 new or changed edges. Check that both diagram and changelog pairs match byte for byte.
+- [x] Export and visually inspect all five PNG pages with draw.io CLI 32.8.0. Adjust actor and association label spacing and review the final exports.
+
+**Notes for Other Agents:**\
+This is a UML-only change. The rendered PNGs and scripts used for verification were temporary. Application tests were outside this change.
