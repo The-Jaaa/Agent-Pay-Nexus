@@ -46,6 +46,9 @@
 | J10 | 01_Jayalath_Shopping_Agent.drawio | Sequence | Added the optional Gemini lifeline, retry and fallback rules, and session audit metadata. Attached the repositioned messages to their endpoints. |
 | J10 | 01_Jayalath_Shopping_Agent.drawio | Class | Added the optional GeminiAdapter association and documented Constraints as a value object represented by dictionaries. |
 | J10 | 01_Jayalath_Shopping_Agent.drawio | ER | Documented Gemini-only interpreted_by in the linked request's constraints_json and the stored progress model. |
+| W4 | 01_Jayalath_Shopping_Agent.drawio | Use Case | Added the WSO2 Agent Manager actor for optional trace export and labelled the optional WSO2 AI Gateway path to Gemini. |
+| W4 | 01_Jayalath_Shopping_Agent.drawio | Sequence | Added the gateway and direct Gemini paths, the HTTP 401/403 rules fallback, and optional asynchronous OTLP export after the session response. |
+| W4 | 01_Jayalath_Shopping_Agent.drawio | Class | Added GatewayRoute and llm_route to GeminiAdapter and an AgentTelemetry dependency from ShoppingAgent. |
 
 ## Rendered layout follow-up
 
