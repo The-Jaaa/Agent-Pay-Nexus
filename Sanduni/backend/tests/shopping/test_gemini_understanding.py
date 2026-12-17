@@ -108,7 +108,9 @@ def test_uses_valid_gemini_terms_and_sends_only_query_and_budget(client, monkeyp
     session = create_session(client, "something for jogging", shopper_id="internal-shopper")
     assert session["understood"] == {"keywords": ["wireless", "earbuds"], "max_price": "109.75", "quantity": 2}
     assert session["interpreted_by"] == "gemini" and "fallback_reason" not in session
-    assert creation_event(client, session)["details"] == {"session_id": session["id"], "interpreted_by": "gemini"}
+    assert creation_event(client, session)["details"] == {
+        "session_id": session["id"], "interpreted_by": "gemini", "llm_route": "direct",
+    }
 
     (url, request), = calls
     assert url == "https://generativelanguage.googleapis.com/v1beta/models/gemini-selected-flash:generateContent"

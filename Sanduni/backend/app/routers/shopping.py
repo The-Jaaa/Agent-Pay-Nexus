@@ -14,7 +14,7 @@ from ..contracts import CartSelection, CheckoutVerification, ReviewCreation, Wal
 from ..database import SessionLocal, get_db, write_db
 from ..models import SessionProgress, ShoppingRequest, ShoppingSession
 from ..schemas import SessionCreate
-from ..shopping_gemini import gemini_interpret
+from ..shopping_gemini import configured_gemini_keys, gemini_interpret
 from ..transport import bind_trace, error_payload, fail, service_access, trace_id
 from .merchant import (
     catalogue,
@@ -135,8 +135,18 @@ def validated_gemini_terms(result: dict) -> tuple[list[str], Decimal | None, int
 
 def understand(body: SessionCreate) -> dict:
     rules = interpret(body)
+    query = body.query
+    for key in sorted(configured_gemini_keys(), key=len, reverse=True):
+        query = re.sub(re.escape(key), " ", query, flags=re.IGNORECASE)
+    metadata = {}
+    if query != body.query:
+        metadata["redacted_query"] = query.strip()
+        rules["keywords"] = interpret(body.model_copy(update={"query": query}))["keywords"]
     failures: list[str] = []
-    result = gemini_interpret(body.query, body.budget, on_failure=failures.append)
+    routes: list[str] = []
+    result = gemini_interpret(body.query, body.budget, on_failure=failures.append, on_route=routes.append)
+    if routes:
+        metadata["llm_route"] = routes[0]
     if result is not None:
         terms = validated_gemini_terms(result)
         if terms is not None:
@@ -152,9 +162,10 @@ def understand(body: SessionCreate) -> dict:
                 "max_price": money(max_price.quantize(Decimal("0.01"), rounding=ROUND_DOWN)),
                 "quantity": quantity,
                 "interpreted_by": "gemini",
+                **metadata,
             }
         failures.append("gemini_invalid")
-    understood = {**rules, "interpreted_by": "rules"}
+    understood = {**rules, "interpreted_by": "rules", **metadata}
     if failures:
         understood["fallback_reason"] = failures[0]
     return understood
@@ -206,7 +217,11 @@ def create_session(
     if db.scalar(select(ShoppingSession.id).where(ShoppingSession.trace_id == trace)):
         fail(409, "trace_in_use", "This trace already belongs to a shopping session")
     understood = {field: understanding[field] for field in ("keywords", "max_price", "quantity")}
-    source = {field: understanding[field] for field in ("interpreted_by", "fallback_reason") if field in understanding}
+    source = {
+        field: understanding[field] for field in ("interpreted_by", "fallback_reason", "llm_route")
+        if field in understanding
+    }
+    query = understanding.get("redacted_query", body.query)
     unclear = not understood["keywords"] or not 1 <= understood["quantity"] <= 10 or Decimal(understood["max_price"]) <= 0
     session = ShoppingSession(id=uid("session"), shopper_id=body.shopper_id, trace_id=trace,
                               budget=body.budget, status="clarification_required" if unclear else "offers_ready")
@@ -215,10 +230,10 @@ def create_session(
     settings = {"input": body.constraints, "understood": understood}
     if source["interpreted_by"] == "gemini":
         settings["interpreted_by"] = "gemini"
-    db.add(ShoppingRequest(id=uid("request"), session_id=session.id, query=body.query,
+    db.add(ShoppingRequest(id=uid("request"), session_id=session.id, query=query,
                            constraints_json=json.dumps(settings)))
     audit(db, "shopping-agent", "shopping.session.created", "success", trace, {"session_id": session.id, **source})
-    response = {"id": session.id, "trace_id": trace, "status": session.status, "query": body.query,
+    response = {"id": session.id, "trace_id": trace, "status": session.status, "query": query,
                 "budget": money(body.budget), "currency": "USD", "understood": understood, **source}
     if unclear:
         clarification = "Specify a product, a positive budget, and a quantity from 1 to 10."
