@@ -58,7 +58,7 @@ Set `AGENTPAY_LLM_PROVIDER=gemini` and these variables in the backend PowerShell
 
 Set the URL, key and header together. A complete gateway configuration takes precedence over direct Gemini, and a partial gateway configuration falls back to local rules. The session response and audit event include `llm_route`. The Shopper shows **Read by Gemini via WSO2 AI Gateway** when Gemini successfully interprets the request through the gateway.
 
-Leave all four gateway variables empty to use the existing direct Gemini or rules setup. WSO2 gateway settings for Docker Compose are planned for a later step.
+Leave all four gateway variables empty to use the existing direct Gemini or rules setup.
 
 The provider request retries once after a short pause on HTTP 429, 500, 502, 503 or 504, or after a timeout or connection error. Set `GEMINI_FALLBACK_MODEL` to use a different model on the retry. Both attempts and the pause share a time budget of twice the configured timeout.
 
@@ -68,8 +68,36 @@ Fallback reason codes are:
 - `gemini_rate_limited` for HTTP 429.
 - `gemini_server_error` for an HTTP 5xx response.
 - `gemini_http_error` for another HTTP or client error.
+- `gemini_gateway_denied` when the gateway returns HTTP 401 or 403.
 - `gemini_config_error` for an invalid model name or timeout.
 - `gemini_invalid` for invalid provider data or input containing the configured credential.
+
+##### Run with WSO2 Agent Manager in Docker
+
+Use Docker Desktop with Compose, a running local WSO2 Agent Manager v1.0.0 installation with an active AI Gateway, and a Google Gemini credential.
+
+1. In the organization's **LLM Service Providers**, add a provider using the **Gemini** template. Set the context path to `/gemini` and enter the Google credential in the provider configuration. [Agent Manager console](http://console.amp.localhost:8080)
+2. In the provider's **Security** tab, verify inbound API-key authentication uses the `X-API-Key` header.
+3. In **Overview**, select the active gateway, then use **Generate API Key**. Use the displayed invoke URL and gateway key for AgentPay. [WSO2 provider guide](https://wso2.com/agent-platform/docs/v1.0.0/guides/register-llm-service-provider/)
+
+Generate `Sanduni/.env` as described in [Deploy with Docker](#deploy-with-docker), or retain your existing file. Set these values in that private file.
+
+| Setting | Local Agent Manager value |
+| --- | --- |
+| `AGENTPAY_LLM_PROVIDER` | `gemini` |
+| `GEMINI_GATEWAY_URL` | `http://default-default.gateway.localhost:19080/gemini` |
+| `GEMINI_GATEWAY_API_KEY` | The gateway-issued key. |
+| `GEMINI_GATEWAY_KEY_HEADER` | `X-API-Key` |
+| `WSO2_GATEWAY_HOST` | `default-default.gateway.localhost` |
+| `WEB_PORT` | `8090` to avoid the Agent Manager console on port 8080. |
+| `GEMINI_API_KEY` | Leave empty. Agent Manager supplies the upstream credential. |
+
+`WSO2_GATEWAY_HOST` must match the hostname in `GEMINI_GATEWAY_URL`. Compose uses `extra_hosts` to map that name and `host.docker.internal` to the Docker host. Keep the gateway hostname in the URL so the gateway receives the expected HTTP Host header. With the WSO2 settings empty, Compose uses the placeholder alias `wso2-gateway.invalid` and the existing direct Gemini or rules configuration. Compose omits `GEMINI_GATEWAY_CA_FILE` because this local gateway uses plain HTTP. [Docker Compose networking](https://docs.docker.com/compose/how-tos/networking/#custom-dns-with-extra_hosts)
+
+From `Sanduni/`, run `docker compose config -q`, then `docker compose up -d --build --wait`. Open [Shopper](http://localhost:8090), submit a request such as “Find headphones under $150”, and look for **Read by Gemini via WSO2 AI Gateway**. The shopping session response should report `interpreted_by=gemini` and `llm_route=gateway`.
+
+- The local Agent Manager secret store runs in development mode. A Docker or PC restart can lose the upstream provider key. Re-enter it in the provider settings in the console if that happens.
+- If Chrome hangs on `*.localhost` over IPv6 on Windows, launch it with `--host-resolver-rules="MAP *.localhost 127.0.0.1"` and reopen the Agent Manager console.
 
 ### Module calls and compatibility
 

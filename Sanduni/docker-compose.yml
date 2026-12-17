@@ -44,7 +44,13 @@ services:
       GEMINI_MODEL: ${GEMINI_MODEL:-}
       GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-}
       GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-}
+      GEMINI_GATEWAY_URL: ${GEMINI_GATEWAY_URL:-}
+      GEMINI_GATEWAY_API_KEY: ${GEMINI_GATEWAY_API_KEY:-}
+      GEMINI_GATEWAY_KEY_HEADER: ${GEMINI_GATEWAY_KEY_HEADER:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "${WSO2_GATEWAY_HOST:-wso2-gateway.invalid}:host-gateway"
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
       db:
