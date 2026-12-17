@@ -9,6 +9,8 @@ from decimal import Decimal, InvalidOperation
 
 import httpx
 
+from .agent_telemetry import llm_span, mark_llm_failure, record_llm_usage
+
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_TIMEOUT_SECONDS = 8
@@ -54,38 +56,77 @@ def configured_gemini_keys() -> tuple[str, ...]:
     return tuple(key for key in (direct_key, gateway_key) if key)
 
 
+def _interpret_response(response, keys, span):
+    try:
+        document = response.json()
+        if span is not None and isinstance(document, dict):
+            usage = document.get("usageMetadata")
+            if not isinstance(usage, dict):
+                usage = {}
+            model = document.get("modelVersion")
+            record_llm_usage(
+                span,
+                model if isinstance(model, str) and MODEL_NAME.fullmatch(model) else None,
+                usage.get("promptTokenCount"),
+                usage.get("candidatesTokenCount"),
+            )
+        parts = document["candidates"][0]["content"]["parts"]
+        text = "".join(part["text"] for part in parts if "text" in part and not part.get("thought"))
+        value = json.loads(text, parse_float=Decimal)
+        if _matches_schema(value) and all(
+            key.casefold() not in word.casefold() for key in keys for word in value["keywords"]
+        ):
+            return value
+    except (ValueError, InvalidOperation, KeyError, IndexError, TypeError, AttributeError):
+        pass
+    return None
+
+
 async def _generate_content(
     models: tuple[str, str], base_url: str, headers: dict[str, str],
-    payload: dict, timeout: float, *, use_gateway: bool, tls_context: ssl.SSLContext | None,
-) -> tuple[httpx.Response | None, str | None]:
+    payload: dict, timeout: float, *, use_gateway: bool, tls_context: ssl.SSLContext | None, keys: tuple[str, ...],
+) -> tuple[dict | None, str | None]:
     client_options = {"verify": tls_context} if tls_context is not None else {}
     # Start the deadline after client setup. It bounds both attempts, backoff, and body reads.
     async with httpx.AsyncClient(**client_options) as client, asyncio.timeout(2 * timeout):
         for attempt, model in enumerate(models):
-            try:
-                async with asyncio.timeout(timeout):
-                    response = await client.post(
-                        f"{base_url}/v1beta/models/{model}:generateContent",
-                        headers=headers,
-                        json=payload,
-                        timeout=timeout,
-                    )
-            except (TimeoutError, httpx.TimeoutException, httpx.NetworkError):
-                failure = "gemini_timeout"
-            else:
-                status = response.status_code
-                if status == 200:
-                    return response, None
-                if use_gateway and status in (401, 403):
-                    return None, "gemini_gateway_denied"
-                if status == 429:
-                    failure = "gemini_rate_limited"
-                elif 500 <= status < 600:
-                    failure = "gemini_server_error"
+            with llm_span(model, "gateway" if use_gateway else "direct") as span:
+                try:
+                    async with asyncio.timeout(timeout):
+                        response = await client.post(
+                            f"{base_url}/v1beta/models/{model}:generateContent",
+                            headers=headers,
+                            json=payload,
+                            timeout=timeout,
+                        )
+                except (TimeoutError, httpx.TimeoutException, httpx.NetworkError):
+                    failure = "gemini_timeout"
+                    mark_llm_failure(span, failure)
+                except asyncio.CancelledError:
+                    mark_llm_failure(span, "gemini_timeout")
+                    raise
+                except Exception:
+                    mark_llm_failure(span, "gemini_http_error")
+                    raise
                 else:
-                    failure = "gemini_http_error"
-                if status not in RETRYABLE_STATUSES:
-                    return None, failure
+                    status = response.status_code
+                    if status == 200:
+                        result = _interpret_response(response, keys, span)
+                        if result is None:
+                            mark_llm_failure(span, "gemini_invalid")
+                            return None, "gemini_invalid"
+                        return result, None
+                    if use_gateway and status in (401, 403):
+                        failure = "gemini_gateway_denied"
+                    elif status == 429:
+                        failure = "gemini_rate_limited"
+                    elif 500 <= status < 600:
+                        failure = "gemini_server_error"
+                    else:
+                        failure = "gemini_http_error"
+                    mark_llm_failure(span, failure)
+                    if status not in RETRYABLE_STATUSES:
+                        return None, failure
 
             if attempt == 0:
                 await asyncio.sleep(min(RETRY_DELAY_SECONDS, timeout / 2))
@@ -153,7 +194,7 @@ def gemini_interpret(
         return report_failure("gemini_invalid")
 
     try:
-        response, failure = asyncio.run(_generate_content(
+        result, failure = asyncio.run(_generate_content(
             (model, fallback_model),
             base_url,
             headers,
@@ -165,22 +206,12 @@ def gemini_interpret(
             timeout,
             use_gateway=use_gateway,
             tls_context=tls_context,
+            keys=keys,
         ))
     except TimeoutError:
         return report_failure("gemini_timeout")
     except Exception:
         return report_failure("gemini_http_error")
-    if response is None:
+    if result is None:
         return report_failure(failure or "gemini_http_error")
-
-    try:
-        parts = response.json()["candidates"][0]["content"]["parts"]
-        text = "".join(part["text"] for part in parts if "text" in part and not part.get("thought"))
-        value = json.loads(text, parse_float=Decimal)
-        if _matches_schema(value) and all(
-            key.casefold() not in word.casefold() for key in keys for word in value["keywords"]
-        ):
-            return value
-    except (ValueError, InvalidOperation, KeyError, IndexError, TypeError, AttributeError):
-        pass
-    return report_failure("gemini_invalid")
+    return result

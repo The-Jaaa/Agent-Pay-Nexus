@@ -972,3 +972,35 @@ The API receives the three optional gateway settings. The Docker host aliases in
 
 **Notes for Other Agents:**\
 The live API container had no direct Gemini key. The wrong-key check used a process-scoped Compose override and left the saved local configuration intact. Agent Manager remained running throughout. The frontend recheck passed with one Vitest worker after parallel workers ran out of memory.
+
+### [2026-12-18 01:54 UTC+05:30] — W2 sends Shopping Agent traces to Agent Manager
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+W2 adds Shopping Agent tracing to the local WSO2 Agent Manager v1.0.0 setup on top of G2.
+
+**Entry:**\
+Shopping Agent requests carry the shopping session ID and existing audit trace ID. Request interpretation, catalogue search, checkout creation, and mandate submission appear as tool spans. Each Gemini attempt has its own LLM span with the model, route, token counts, and fallback code when applicable.
+
+**Files / Components Affected:**
+- `Sanduni/backend/app/agent_telemetry.py`, `main.py`, `observability.py`, `shopping_gemini.py`, and `routers/shopping.py`
+- `Sanduni/backend/requirements.txt` and `Sanduni/backend/tests/test_agent_telemetry.py`
+- `Sanduni/docker-compose.yml`, `Sanduni/.env.example`, `Sanduni/README.md`, and `Knowledge.md`
+
+**Decisions:**
+- Enable export only when both ingestion settings are present. A private tracer provider exports batches over OTLP/HTTP without changing the app's audit or response contracts.
+- Record only trace metadata. Keep queries, prompts, response text, credentials, and payment details out of spans.
+
+**Action Items / Next Steps:**
+- [x] Install the OpenTelemetry 1.46.2 pins on Python 3.12 and 3.13. Pass 133 backend tests and all 29 frontend tests, and build the frontend.
+- [x] Back up the local configuration, validate and rebuild Compose, and confirm all three services are healthy.
+- [x] Receive HTTP 200 for an empty OTLP request from the API container and complete a purchase with the Gemini gateway active.
+- [x] Check the API logs for exporter errors and credential values. Leave AgentPay running with the gateway and tracing enabled.
+
+**Notes for Other Agents:**\
+The live smoke check used the existing demo database and left Agent Manager running. The Agent Manager trace list was outside that check.

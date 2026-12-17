@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from . import agent_telemetry
 from .database import SessionLocal, initialize_database
 from .demo_data import seed
 from .routers import audit, bank, merchant, shopping, wallet
@@ -16,7 +17,11 @@ async def lifespan(_: FastAPI):
     with SessionLocal() as db:
         seed(db)
         db.commit()
-    yield
+    agent_telemetry.configure()
+    try:
+        yield
+    finally:
+        agent_telemetry.shutdown()
 
 
 app = FastAPI(title="AgentPay Nexus API", version="0.1.0", lifespan=lifespan)
