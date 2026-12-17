@@ -283,7 +283,7 @@ def test_invalid_gemini_configuration_does_not_send_a_request(client, monkeypatc
 
 def test_slow_responses_share_a_deadline_with_the_retry_pause(client, monkeypatch):
     enable_gemini(monkeypatch)
-    monkeypatch.setenv("GEMINI_TIMEOUT_SECONDS", "0.1")
+    monkeypatch.setenv("GEMINI_TIMEOUT_SECONDS", "0.3")
     calls = []
 
     async def slow_response(_client, url, **_kwargs):
