@@ -1035,3 +1035,12 @@ The governance brief records the AI Gateway and Agent Manager controls, their so
 
 **Notes for Other Agents:**\
 The Agent Manager trace and gateway-denial evidence in the governance brief is from 18 December 2026. This documentation update did not rerun the live demo.
+
+### [2026-12-18 02:31 UTC+05:30] — W4 correction to the shared UML copy
+
+**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 | **Type:** Correction | **Status:** Completed
+
+**Update:**\
+In the 02:22 W4 entry, the shared copy is `docs/uml/01_Jayalath_Shopping_Agent.drawio`. It matches `Sanduni/docs/uml/01_Jayalath_Shopping_Agent.drawio` byte for byte. The archive was restored to its `origin/main` version. Both shared files parsed as XML, and the backend and frontend suites passed 133 and 29 tests respectively.
+
+**Next:** None.
