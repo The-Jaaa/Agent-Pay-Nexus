@@ -878,6 +878,39 @@ After the gateway checker returned HTTP 200 with `gateway ok` and HTTP 401 witho
 **Notes for Other Agents:**\
 Windows Python 3.12.1 reported 116 passes and two failures in the provider deadline test and I1 audit-event ordering. Both failures reproduced on an unchanged export of `main` and both passed in the complete Linux run. A concurrent recheck hit the deadline assertion on Linux and several frontend timeouts. The frontend passed again with two Vitest workers. Backend commit `6182a76` and Shopper commit `b4401be` use Sathira's verified GitHub identity. The feature branch stays local for review.
 
+### [2026-12-17 20:01 UTC+05:30] — A1 hardens Audit redaction and event ordering
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+Sanduni Udeshika owns the Audit component. With the team's agreement, this change was made from Hirun Jayalath's account on `hirun/A1-audit-hardening`, based on `main` at `e16d7a3`.
+
+**Entry:**\
+Audit details now redact both Gemini credential values case-insensitively, drop keys whose normalized names contain `apikey`, and skip configured values shorter than eight characters. Reviewed all 40 `audit()` call sites, including assembled Shopping details, and scanned 455 literal key occurrences in `Sanduni/backend/app`. No existing literal key normalized to a name containing `apikey`.
+
+Audit writes now advance the UTC timestamp by at least one microsecond when the session clock would repeat or go backward. The list endpoint sorts by timestamp descending and then by ID descending. The Trace View orders whole and fractional UTC seconds correctly. The I1 test verifies Merchant `order.completed` before Wallet `payment.result.forwarded`, refining the tie noted in the 2026-12-07 I1 entry.
+
+**Files / Components Affected:**
+- `Sanduni/backend/app/observability.py`, `Sanduni/backend/app/common.py`, `Sanduni/backend/app/routers/audit.py`
+- `Sanduni/backend/tests/test_audit_redaction.py`, `Sanduni/backend/tests/test_audit_order.py`, `Sanduni/backend/tests/test_end_to_end.py`
+- `Sanduni/frontend/src/audit/TraceView.tsx`, `Sanduni/frontend/src/audit/Audit.test.tsx`
+- `Knowledge.md`
+
+**Decisions:**
+- Keep the last audit timestamp in the SQLAlchemy session and use the event ID for ties between sessions. The schema and API response shape stay the same.
+
+**Action Items / Next Steps:**
+- [x] Pass 122 backend tests before the redaction commit and 124 after the ordering fix on Windows with Python 3.13.
+- [x] Run `tests/test_end_to_end.py` ten times on Windows with Python 3.13. All ten passed.
+- [x] Pass all 29 frontend tests and the production frontend build.
+
+**Notes for Other Agents:**\
+An earlier Windows Python 3.12 run before the ordering fix reproduced the Shopping deadline and I1 timing failures recorded in W1. After the ordering fix, a Windows Python 3.13 run passed every test except the same Shopping deadline test. The sequential rerun passed all 124 tests with the existing Starlette deprecation warning. Verification used SQLite and skipped Docker. Both commits stay local.
+
 ### [2026-12-17 20:17 UTC+05:30] — T1 keeps the Gemini deadline test reliable on Windows
 
 **User:** Hirun Jayalath\

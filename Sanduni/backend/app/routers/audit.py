@@ -43,7 +43,7 @@ def list_audit_events(trace_id: str | None = None, transaction_id: str | None = 
         stmt = stmt.where(AuditEvent.component == component)
     if outcome:
         stmt = stmt.where(AuditEvent.outcome == outcome)
-    rows = db.scalars(stmt.order_by(AuditEvent.created_at.desc()).limit(limit)).all()
+    rows = db.scalars(stmt.order_by(AuditEvent.created_at.desc(), AuditEvent.id.desc()).limit(limit)).all()
     return [{"id": row.id, "trace_id": row.trace_id, "transaction_id": row.transaction_id, "component": row.component, "event_type": row.event_type, "outcome": row.outcome, "details": json.loads(row.details_json), "created_at": timestamp(row.created_at)} for row in rows]
 
 

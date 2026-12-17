@@ -1,11 +1,11 @@
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from uuid import uuid4
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .models import ApprovalRequest, AuditEvent, Cart, Checkout, Mandate, ShoppingSession, Signature
+from .models import ApprovalRequest, AuditEvent, Cart, Checkout, Mandate, ShoppingSession, Signature, now_utc
 from .observability import EVENTS, OUTCOMES, redact
 
 
@@ -39,6 +39,11 @@ def audit(
     if event_type not in EVENTS.get(component, set()) or outcome not in OUTCOMES:
         raise ValueError("Unrecognized audit event")
     clean = redact(details or {})
+    created_at = now_utc()
+    # Preserve write order even if the clock repeats or moves backwards.
+    last_audit_at = db.info.get("last_audit_at")
+    if last_audit_at is not None:
+        created_at = max(created_at, last_audit_at + timedelta(microseconds=1))
     db.add(
         AuditEvent(
             id=uid("evt"),
@@ -48,8 +53,10 @@ def audit(
             event_type=event_type,
             outcome=outcome,
             details_json=json.dumps(clean, sort_keys=True, default=str),
+            created_at=created_at,
         )
     )
+    db.info["last_audit_at"] = created_at
 
 
 def checkout_view(db: Session, checkout: Checkout) -> dict:

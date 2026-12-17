@@ -115,11 +115,10 @@ def test_full_purchase_flow_is_traced_end_to_end(purchase_client):
     assert len(events) == 10, "Audit trace expected ten purchase events"
     steps = [(row["component"], row["event_type"], row["outcome"]) for row in events]
     assert steps[:8] == EXPECTED_ORDERED_EVENTS, "Audit trace has an unexpected purchase sequence"
-    # These events share a transaction and their created_at timestamps can tie.
-    assert set(steps[8:]) == {
+    assert steps[8:] == [
         ("merchant", "order.completed", "success"),
         ("secure-wallet", "payment.result.forwarded", "success"),
-    }, "Audit trace must end with Merchant completion and Wallet forwarding"
+    ], "Audit trace must end with Merchant completion and Wallet forwarding"
     assert all(row["trace_id"] == trace_id for row in events), "Audit trace contains an event from another purchase"
     assert all(row["transaction_id"] == transaction_id for row in events[-3:]), (
         "Audit payment, Merchant completion and Wallet forwarding must share the Bank transaction ID"

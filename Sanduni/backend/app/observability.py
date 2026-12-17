@@ -36,6 +36,7 @@ JWT = re.compile(r"eyJ[\w-]+\.[\w-]+\.[\w-]+", re.ASCII)
 SECRET_SETTINGS = (
     "ADMIN_TOKEN", "MERCHANT_SIGNING_SECRET", "TRUSTED_SURFACE_SIGNING_SECRET",
     "SHOPPING_SERVICE_TOKEN", "MERCHANT_SERVICE_TOKEN", "WALLET_SERVICE_TOKEN", "BANK_SERVICE_TOKEN", "AUDIT_SERVICE_TOKEN",
+    "GEMINI_API_KEY", "GEMINI_GATEWAY_API_KEY",
 )
 
 
@@ -57,7 +58,7 @@ def component_status(component: str) -> dict:
 
 def redact(value):
     if isinstance(value, dict):
-        private = ("secret", "password", "signature", "token", "credential", "jwt", "privatekey", "signedmandate")
+        private = ("secret", "password", "signature", "token", "credential", "jwt", "privatekey", "signedmandate", "apikey")
         return {
             key: redact(item)
             for key, item in value.items()
@@ -68,7 +69,9 @@ def redact(value):
         return [redact(item) for item in value]
     if isinstance(value, str):
         value = JWT.sub("[redacted]", value)
-        for setting in SECRET_SETTINGS:
-            if secret := os.getenv(setting):
-                value = value.replace(secret, "[redacted]")
+        configured = (os.getenv(setting, "") for setting in SECRET_SETTINGS)
+        secrets = sorted((secret for secret in configured if len(secret) >= 8), key=len, reverse=True)
+        if secrets:
+            pattern = "|".join(re.escape(secret) for secret in secrets)
+            value = re.sub(pattern, "[redacted]", value, flags=re.IGNORECASE)
     return value
