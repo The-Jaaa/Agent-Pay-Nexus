@@ -58,9 +58,9 @@ async def _generate_content(
     models: tuple[str, str], base_url: str, headers: dict[str, str],
     payload: dict, timeout: float, *, use_gateway: bool, tls_context: ssl.SSLContext | None,
 ) -> tuple[httpx.Response | None, str | None]:
-    # An overall deadline also bounds the backoff and the response body read.
     client_options = {"verify": tls_context} if tls_context is not None else {}
-    async with asyncio.timeout(2 * timeout), httpx.AsyncClient(**client_options) as client:
+    # Start the deadline after client setup. It bounds both attempts, backoff, and body reads.
+    async with httpx.AsyncClient(**client_options) as client, asyncio.timeout(2 * timeout):
         for attempt, model in enumerate(models):
             try:
                 async with asyncio.timeout(timeout):
