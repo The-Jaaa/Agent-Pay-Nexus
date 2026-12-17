@@ -841,3 +841,39 @@ Updated the Use Case, Activity, Sequence, Class and ER pages with Gemini enablem
 
 **Notes for Other Agents:**\
 This is a UML-only change. The rendered PNGs and scripts used for verification were temporary. Application tests were outside this change.
+
+### [2026-12-17 18:18 UTC+05:30] — W1 routes Shopping Agent Gemini requests through WSO2
+
+**User:** Sathira Vikasitha Kamburawala\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+W1 adds the standalone WSO2 AI Gateway as an optional Gemini route for the local Shopping Agent. Sathira confirmed that Shopping Agent owner Hirun Jayalath approved the changes before implementation began. The feature branch `sathira/W1-wso2-ai-gateway` is based on fetched `main` at `8c24084`.
+
+**Entry:**\
+After the gateway checker returned HTTP 200 with `gateway ok` and HTTP 401 without a key, W1 added the four gateway environment settings, separate credentials for each route, validated URL and header settings, optional CA trust, and the `gemini_gateway_denied` fallback. New sessions and creation audit events report `llm_route` when Gemini is attempted. The Shopper displays **Read by Gemini via WSO2 AI Gateway** for successful gateway results. The Shopping Agent removes a configured provider credential from the stored and echoed query while preserving the rule-based price cap. This updates the credential-handling observation in the [2026-12-09 18:49 UTC+05:30] G1 governance entry.
+
+**Files / Components Affected:**
+- `Sanduni/backend/app/shopping_gemini.py`, `Sanduni/backend/app/routers/shopping.py`
+- `Sanduni/backend/tests/shopping/test_gemini_gateway.py`, `Sanduni/backend/tests/shopping/test_gemini_understanding.py`
+- `Sanduni/frontend/src/shopper/model.ts`, `Sanduni/frontend/src/shopper/Shopper.test.tsx`
+- `Sanduni/README.md`, `Sanduni/.env.example`, `Knowledge.md`
+
+**Decisions:**
+- A complete gateway configuration takes precedence over direct Gemini. Incomplete gateway configuration uses rules and reports `gemini_config_error`. Provider denial and rate limiting also use rules and report their specific failure codes.
+- Tested the actual 20-request-per-minute policy. The management GET timed out twice and the temporary 2-request test was skipped.
+- Updated one existing exact audit assertion to account for the required `llm_route=direct` field.
+
+**Action Items / Next Steps:**
+- [x] Pass all 118 backend tests in a disposable Linux Python 3.12 container, including the unchanged I1 purchase test. The existing Starlette warning remains.
+- [x] Pass all 29 frontend tests and the production build on Windows.
+- [x] Submit a live Shopping Agent request without a Google key in the backend, observe `interpreted_by=gemini` and `llm_route=gateway`, and verify the label in the running Shopper.
+- [x] Observe `gemini_gateway_denied` with an invalid gateway key. With the valid key at the configured limit, observe two gateway 429 responses in the probe burst and `gemini_rate_limited` in the app response.
+- [x] Stop the temporary AgentPay servers and verify the WSO2 controller and router still respond with HTTP 200.
+- [ ] Review the local W1 commits. Docker Compose wiring for the application is deferred to G2.
+
+**Notes for Other Agents:**\
+Windows Python 3.12.1 reported 116 passes and two failures in the provider deadline test and I1 audit-event ordering. Both failures reproduced on an unchanged export of `main` and both passed in the complete Linux run. A concurrent recheck hit the deadline assertion on Linux and several frontend timeouts. The frontend passed again with two Vitest workers. Backend commit `6182a76` and Shopper commit `b4401be` use Sathira's verified GitHub identity. The feature branch stays local for review.
