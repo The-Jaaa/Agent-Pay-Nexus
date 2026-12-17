@@ -16,6 +16,7 @@ export type ShoppingSession = {
   currency: string;
   understood: Understood;
   interpreted_by?: InterpretationSource;
+  llm_route?: "gateway" | "direct";
   clarification?: string;
 };
 
@@ -121,6 +122,7 @@ export function describeUnderstood(understood: Understood, money: (value: number
 
 export function interpretationLabel(session: ShoppingSession) {
   const source = session.understood.interpreted_by ?? session.interpreted_by;
+  if (source === "gemini" && session.llm_route === "gateway") return "Read by Gemini via WSO2 AI Gateway";
   if (source === "gemini") return "Read by Gemini";
   if (source === "rules") return "Read by rules";
   return undefined;
