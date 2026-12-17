@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
+from ..agent_telemetry import agent_span, tool_span
 from ..common import audit, uid
 from ..contracts import CartSelection, CheckoutVerification, ReviewCreation, WalletDecision, money, timestamp
 from ..database import SessionLocal, get_db, write_db
@@ -133,6 +134,7 @@ def validated_gemini_terms(result: dict) -> tuple[list[str], Decimal | None, int
     return keywords[:3], ceiling, quantity
 
 
+@tool_span("interpret_request")
 def understand(body: SessionCreate) -> dict:
     rules = interpret(body)
     query = body.query
@@ -199,13 +201,15 @@ class SessionCreationRoute(APIRoute):
         handle = super().get_route_handler()
 
         async def audited(request: Request):
-            try:
-                return await handle(request)
-            except (HTTPException, RequestValidationError) as exc:
-                # Request validation and rolled-back session writes stay auditable without recording the body.
-                code = "invalid_input" if isinstance(exc, RequestValidationError) else error_payload(exc)["code"]
-                await run_in_threadpool(audit_session_failure, trace_id(request), code)
-                raise
+            request.state.shopping_session_id = uid("session")
+            with agent_span("create_session", request.state.shopping_session_id, trace_id(request)):
+                try:
+                    return await handle(request)
+                except (HTTPException, RequestValidationError) as exc:
+                    # Request validation and rolled-back session writes stay auditable without recording the body.
+                    code = "invalid_input" if isinstance(exc, RequestValidationError) else error_payload(exc)["code"]
+                    await run_in_threadpool(audit_session_failure, trace_id(request), code)
+                    raise
 
         return audited
 
@@ -223,7 +227,7 @@ def create_session(
     }
     query = understanding.get("redacted_query", body.query)
     unclear = not understood["keywords"] or not 1 <= understood["quantity"] <= 10 or Decimal(understood["max_price"]) <= 0
-    session = ShoppingSession(id=uid("session"), shopper_id=body.shopper_id, trace_id=trace,
+    session = ShoppingSession(id=request.state.shopping_session_id, shopper_id=body.shopper_id, trace_id=trace,
                               budget=body.budget, status="clarification_required" if unclear else "offers_ready")
     db.add(session)
     db.flush()
@@ -280,31 +284,32 @@ def record_handoff(db: Session, session: ShoppingSession, checkout_id: str):
 def offers(id: str, request: Request, db: Session = Depends(write_db)):
     session = get_session(db, id, lock=True)
     bind_trace(request, session.trace_id)
-    if session.status == "clarification_required":
-        return []
-    row = session_request(db, session)
-    settings = json.loads(row.constraints_json)
-    understood = understood_request(settings, row, session)
-    if not understood["keywords"] or not 1 <= understood["quantity"] <= 10:
-        return []
-    cap = Decimal(understood["max_price"]) / understood["quantity"]
-    matches = catalogue(db, understood["keywords"], cap)
-    audit_details = {"session_id": id}
-    if settings.get("interpreted_by") == "gemini":
-        audit_details["keyword_source"] = "gemini"
-        if not matches:
-            rules = interpret(SessionCreate(shopper_id=session.shopper_id, query=row.query,
-                                          budget=session.budget, constraints=settings["input"]))
-            if rules["keywords"]:
-                rule_matches = catalogue(db, rules["keywords"], cap)
-                if rule_matches:
-                    matches = rule_matches
-                    audit_details["keyword_source"] = "rules_fallback"
-    audit(db, "shopping-agent", "shopping.catalogue.searched", "success", session.trace_id,
-          {**audit_details, "offers": len(matches)})
-    progress(db, session, "catalogue_search", f"Merchant catalogue returned {len(matches)} matching offers")
-    return [{"product_id": row["id"], **{field: row[field] for field in ("name", "price", "currency", "stock")}}
-            for row in matches]
+    with agent_span("offers", id, session.trace_id), tool_span("search_catalogue"):
+        if session.status == "clarification_required":
+            return []
+        row = session_request(db, session)
+        settings = json.loads(row.constraints_json)
+        understood = understood_request(settings, row, session)
+        if not understood["keywords"] or not 1 <= understood["quantity"] <= 10:
+            return []
+        cap = Decimal(understood["max_price"]) / understood["quantity"]
+        matches = catalogue(db, understood["keywords"], cap)
+        audit_details = {"session_id": id}
+        if settings.get("interpreted_by") == "gemini":
+            audit_details["keyword_source"] = "gemini"
+            if not matches:
+                rules = interpret(SessionCreate(shopper_id=session.shopper_id, query=row.query,
+                                              budget=session.budget, constraints=settings["input"]))
+                if rules["keywords"]:
+                    rule_matches = catalogue(db, rules["keywords"], cap)
+                    if rule_matches:
+                        matches = rule_matches
+                        audit_details["keyword_source"] = "rules_fallback"
+        audit(db, "shopping-agent", "shopping.catalogue.searched", "success", session.trace_id,
+              {**audit_details, "offers": len(matches)})
+        progress(db, session, "catalogue_search", f"Merchant catalogue returned {len(matches)} matching offers")
+        return [{"product_id": row["id"], **{field: row[field] for field in ("name", "price", "currency", "stock")}}
+                for row in matches]
 
 
 @router.post("/api/shopping/sessions/{id}/select")
@@ -313,53 +318,55 @@ def select_offer(id: str, body: CartSelection, request: Request, db: Session = D
 
     session = get_session(db, id, lock=True)
     bind_trace(request, session.trace_id)
-    if session.status == "clarification_required":
-        fail(409, "clarification_required", "Clarify the shopping request before creating a checkout")
-    row = session_request(db, session)
-    settings = json.loads(row.constraints_json)
-    understood = understood_request(settings, row, session)
-    prior = settings.get("checkout_id")
-    fresh = bool(prior and needs_fresh_review(db, prior))
-    cart = None
-    try:
-        with db.begin_nested():
-            cart = update_cart(db, id, body, session.trace_id, Decimal(understood["max_price"]))
-            snapshot, _created = create_snapshot(db, cart["cart_id"], session.trace_id, fresh=fresh)
-    except HTTPException as exc:
-        if cart is None:
-            return failed_cart_attempt(db, exc, session.trace_id, body.product_id)
-        return failed_checkout_attempt(db, exc, session.trace_id, cart["cart_id"])
-    terms = snapshot_payload(snapshot)
-    evidence = {"checkout_id": snapshot.id, "checkout_hash": snapshot.checkout_hash, "currency": terms["currency"]}
-    create_review(db, ReviewCreation(
-        checkout_id=snapshot.id, checkout_jwt=snapshot.checkout_jwt, session_id=id,
-        mandate_content={
-            "checkout": {**evidence, "total": terms["total"]},
-            "payment": {**evidence, "merchant_id": snapshot.merchant_id, "amount": terms["total"]},
-        },
-    ), session.trace_id, cart["cart_id"])
-    record_handoff(db, session, snapshot.id)
-    return {"cart_id": cart["cart_id"], **{field: terms[field] for field in ("checkout_id", "checkout_jwt", "expires_at")}}
+    with agent_span("select_offer", id, session.trace_id), tool_span("create_checkout"):
+        if session.status == "clarification_required":
+            fail(409, "clarification_required", "Clarify the shopping request before creating a checkout")
+        row = session_request(db, session)
+        settings = json.loads(row.constraints_json)
+        understood = understood_request(settings, row, session)
+        prior = settings.get("checkout_id")
+        fresh = bool(prior and needs_fresh_review(db, prior))
+        cart = None
+        try:
+            with db.begin_nested():
+                cart = update_cart(db, id, body, session.trace_id, Decimal(understood["max_price"]))
+                snapshot, _created = create_snapshot(db, cart["cart_id"], session.trace_id, fresh=fresh)
+        except HTTPException as exc:
+            if cart is None:
+                return failed_cart_attempt(db, exc, session.trace_id, body.product_id)
+            return failed_checkout_attempt(db, exc, session.trace_id, cart["cart_id"])
+        terms = snapshot_payload(snapshot)
+        evidence = {"checkout_id": snapshot.id, "checkout_hash": snapshot.checkout_hash, "currency": terms["currency"]}
+        create_review(db, ReviewCreation(
+            checkout_id=snapshot.id, checkout_jwt=snapshot.checkout_jwt, session_id=id,
+            mandate_content={
+                "checkout": {**evidence, "total": terms["total"]},
+                "payment": {**evidence, "merchant_id": snapshot.merchant_id, "amount": terms["total"]},
+            },
+        ), session.trace_id, cart["cart_id"])
+        record_handoff(db, session, snapshot.id)
+        return {"cart_id": cart["cart_id"], **{field: terms[field] for field in ("checkout_id", "checkout_jwt", "expires_at")}}
 
 
 def handle_mandates(db: Session, session: ShoppingSession, body: WalletDecision) -> dict:
-    row = session_request(db, session)
-    if json.loads(row.constraints_json).get("checkout_id") != body.checkout_id:
-        return {"accepted": False, "result": "rejected", "reason": "checkout_not_current"}
-    if body.decision == "approved":
-        response = verification(db, CheckoutVerification(
-            checkout_id=body.checkout_id, checkout_mandate=body.checkout_mandate,
-        ), session.trace_id)
-    else:
-        response = {"result": body.decision}
-    outcome = response["result"]
-    if session.status != "completed":
-        next_status = {"accepted": "approved_for_payment", "pending": "awaiting_wallet_approval",
-                       "rejected": "checkout_rejected"}[outcome]
-        if session.status != next_status:
-            session.status = next_status
-            progress(db, session, f"checkout_{outcome}", f"Checkout decision: {outcome}")
-    return {"accepted": outcome == "accepted", **response}
+    with agent_span("mandates", session.id, session.trace_id), tool_span("submit_mandates"):
+        row = session_request(db, session)
+        if json.loads(row.constraints_json).get("checkout_id") != body.checkout_id:
+            return {"accepted": False, "result": "rejected", "reason": "checkout_not_current"}
+        if body.decision == "approved":
+            response = verification(db, CheckoutVerification(
+                checkout_id=body.checkout_id, checkout_mandate=body.checkout_mandate,
+            ), session.trace_id)
+        else:
+            response = {"result": body.decision}
+        outcome = response["result"]
+        if session.status != "completed":
+            next_status = {"accepted": "approved_for_payment", "pending": "awaiting_wallet_approval",
+                           "rejected": "checkout_rejected"}[outcome]
+            if session.status != next_status:
+                session.status = next_status
+                progress(db, session, f"checkout_{outcome}", f"Checkout decision: {outcome}")
+        return {"accepted": outcome == "accepted", **response}
 
 
 # Plain-language explanations for the reason codes the Bank and Merchant return with an unsuccessful payment.
