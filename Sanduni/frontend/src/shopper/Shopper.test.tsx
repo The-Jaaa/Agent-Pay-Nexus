@@ -70,11 +70,16 @@ describe("Shopping Agent assistant", () => {
     expect(calls.filter(call => call.path.includes("session_shop")).every(call => call.trace === trace)).toBe(true);
   });
 
-  it.each([["gemini", "Read by Gemini"], ["rules", "Read by rules"]])(
-    "shows the %s interpretation source in the Assistant and Activity",
-    async (source, label) => {
+  it.each([
+    { source: "gemini", route: "gateway", label: "Read by Gemini via WSO2 AI Gateway" },
+    { source: "gemini", route: "direct", label: "Read by Gemini" },
+    { source: "gemini", route: undefined, label: "Read by Gemini" },
+    { source: "rules", route: "gateway", label: "Read by rules" },
+  ])(
+    "shows $label in the Assistant and Activity ($route)",
+    async ({ source, route, label }) => {
       mockApi({
-        "/shopping/sessions": { ...session, interpreted_by: source },
+        "/shopping/sessions": { ...session, interpreted_by: source, llm_route: route },
         "/shopping/sessions/session_shop/offers": offers,
         "/shopping/sessions/session_shop/progress": [],
       });

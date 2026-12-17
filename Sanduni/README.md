@@ -43,6 +43,23 @@ The shopper data sent to Google consists of the query text and numeric budget. K
 
 If a Gemini keyword search returns no offers, the Shopping Agent retries once with the rule-based keywords under the same price cap.
 
+#### Gemini through the WSO2 AI Gateway
+
+Start a local WSO2 AI Gateway with a Gemini provider, an API key, and a route for Gemini's `generateContent` operation. The gateway holds the Google Gemini credential and applies its authentication and rate-limit policies. The Shopping Agent uses the separate gateway key.
+
+Set `AGENTPAY_LLM_PROVIDER=gemini` and these variables in the backend PowerShell session before starting Uvicorn using the local steps above.
+
+| Setting | Value |
+| --- | --- |
+| `GEMINI_GATEWAY_URL` | The gateway base URL including the provider context, for example `http://localhost:8080/gemini`. |
+| `GEMINI_GATEWAY_API_KEY` | The gateway-issued key. Load it into the backend environment from a private local store. |
+| `GEMINI_GATEWAY_KEY_HEADER` | The header the gateway's API-key policy expects, for example `x-goog-api-key`. |
+| `GEMINI_GATEWAY_CA_FILE` | The optional CA certificate file for an HTTPS gateway using a local CA. TLS certificate verification stays enabled. |
+
+Set the URL, key and header together. A complete gateway configuration takes precedence over direct Gemini, and a partial gateway configuration falls back to local rules. The session response and audit event include `llm_route`. The Shopper shows **Read by Gemini via WSO2 AI Gateway** when Gemini successfully interprets the request through the gateway.
+
+Leave all four gateway variables empty to use the existing direct Gemini or rules setup. WSO2 gateway settings for Docker Compose are planned for a later step.
+
 The provider request retries once after a short pause on HTTP 429, 500, 502, 503 or 504, or after a timeout or connection error. Set `GEMINI_FALLBACK_MODEL` to use a different model on the retry. Both attempts and the pause share a time budget of twice the configured timeout.
 
 Fallback reason codes are:
