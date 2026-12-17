@@ -910,3 +910,34 @@ Audit writes now advance the UTC timestamp by at least one microsecond when the 
 
 **Notes for Other Agents:**\
 An earlier Windows Python 3.12 run before the ordering fix reproduced the Shopping deadline and I1 timing failures recorded in W1. After the ordering fix, a Windows Python 3.13 run passed every test except the same Shopping deadline test. The sequential rerun passed all 124 tests with the existing Starlette deprecation warning. Verification used SQLite and skipped Docker. Both commits stay local.
+
+### [2026-12-17 20:17 UTC+05:30] — T1 keeps the Gemini deadline test reliable on Windows
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+On Windows with Python 3.13, the slow-response test on `main` at `e16d7a3` passed 0 of 5 runs. Each run made one mocked Gemini call instead of two.
+
+**Entry:**\
+An isolated benchmark of 20 `httpx.AsyncClient()` constructions without network requests measured 149.89 ms for the first construction, with a 12.99 ms median and an 11.90–149.89 ms range. The first construction exceeded the 50 ms available for setup before the original test needed to start its second attempt. Local client setup, including TLS context loading, ran inside the 200 ms shared deadline.
+
+`_generate_content` now opens the client before entering the shared deadline. The deadline still covers both attempts, the retry pause, and response body reads. The per-attempt timeout, retry rules, and failure codes remain the same. The slow-response test uses a 0.3-second per-attempt timeout and retains its call-count, fallback, and under-one-second assertions.
+
+**Files / Components Affected:**
+- `Sanduni/backend/app/shopping_gemini.py`
+- `Sanduni/backend/tests/shopping/test_gemini_understanding.py`
+- `Knowledge.md`
+
+**Decisions:**
+- Keep T1 on its own branch from `main`.
+
+**Action Items / Next Steps:**
+- [x] Pass the focused test 20 of 20 consecutive times on Windows.
+- [x] Pass all 118 backend tests and all 29 frontend tests.
+
+**Notes for Other Agents:**\
+The benchmark used HTTPX 0.28.1 and did not send requests. The backend suite still emits the existing Starlette deprecation warning.
