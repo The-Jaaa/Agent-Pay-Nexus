@@ -99,6 +99,21 @@ From `Sanduni/`, run `docker compose config -q`, then `docker compose up -d --bu
 - The local Agent Manager secret store runs in development mode. A Docker or PC restart can lose the upstream provider key. Re-enter it in the provider settings in the console if that happens.
 - If Chrome hangs on `*.localhost` over IPv6 on Windows, launch it with `--host-resolver-rules="MAP *.localhost 127.0.0.1"` and reopen the Agent Manager console.
 
+###### Traces in WSO2 Agent Manager
+
+Tracing is off by default. Set both `AMP_OTEL_ENDPOINT` and `AMP_AGENT_API_KEY` in the private `.env` file to enable it. Use the OTLP base URL, such as `http://default-default.gateway.localhost:19080/otel`. The API appends `/v1/traces` and sends OTLP/HTTP protobuf. Set `WSO2_GATEWAY_HOST` to the hostname in that URL so the API container can resolve it.
+
+| Setting | Purpose |
+| --- | --- |
+| `AMP_OTEL_ENDPOINT` | OTLP base URL for the Agent Manager traces endpoint. |
+| `AMP_AGENT_API_KEY` | Agent Manager key for trace ingestion. |
+| `AMP_AGENT_NAME` | Optional service name. Defaults to `agentpay-shopping-agent`. |
+| `AMP_AGENT_VERSION` | Optional version to associate with the exported spans. |
+
+Open **Agents → agentpay-shopping-agent → Traces** after submitting a shopping request. Look for `invoke_agent agentpay-shopping-agent`, `chat <model>` for each Gemini attempt, and `execute_tool <tool_name>` for `interpret_request`, `search_catalogue`, `create_checkout`, and `submit_mandates`. The session ID is the conversation ID, and the spans carry the existing AgentPay audit trace ID.
+
+The spans contain identifiers, model and route names, token counts, and status or fallback codes. Prompts, shopper queries, Gemini response text, credentials, headers, card data, and payment data are never recorded. The API sends batches in the background and continues shopping if trace export fails.
+
 ### Module calls and compatibility
 
 - The five routers share typed service functions inside the app. A Wallet approval uses a single database transaction across the Agent, Merchant, Bank and audit operations.
