@@ -941,3 +941,34 @@ An isolated benchmark of 20 `httpx.AsyncClient()` constructions without network 
 
 **Notes for Other Agents:**\
 The benchmark used HTTPX 0.28.1 and did not send requests. The backend suite still emits the existing Starlette deprecation warning.
+
+### [2026-12-18 01:28 UTC+05:30] — G2 connects Docker Compose to the Agent Manager AI Gateway
+
+**User:** Sathira Vikasitha Kamburawala\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+G2 enables the W1 Gemini route for the Sanduni Docker Compose stack on Windows with WSO2 Agent Manager v1.0.0.
+
+**Entry:**\
+The API receives the three optional gateway settings. The Docker host aliases include the configured gateway hostname so the HTTP Host header matches the route. With the gateway settings empty, the direct Gemini and rules paths retain their existing behavior. The README covers the local setup, provider-key recovery after a restart, and the Chrome IPv6 issue with `*.localhost`.
+
+**Files / Components Affected:**
+- `Sanduni/docker-compose.yml` and `Sanduni/.env.example`
+- `Sanduni/README.md` and `Knowledge.md`
+
+**Decisions:**
+- Run the web service on port 8090 locally to avoid the Agent Manager console on port 8080. Keep the Compose default unchanged.
+- The local gateway uses HTTP, so Compose omits `GEMINI_GATEWAY_CA_FILE`.
+
+**Action Items / Next Steps:**
+- [x] Pass 124 backend tests and 29 frontend tests, and build the frontend.
+- [x] Validate Compose with both empty and populated gateway settings. Confirm all three services are healthy.
+- [x] Resolve and invoke the gateway from the API container. Observe HTTP 200, the live gateway route, and the Shopper label. Check that API logs contain no gateway key.
+- [x] Pass the live I1 purchase with the correct key and again with the gateway denied. Restore the correct key and leave AgentPay running in gateway mode.
+
+**Notes for Other Agents:**\
+The live API container had no direct Gemini key. The wrong-key check used a process-scoped Compose override and left the saved local configuration intact. Agent Manager remained running throughout. The frontend recheck passed with one Vitest worker after parallel workers ran out of memory.
