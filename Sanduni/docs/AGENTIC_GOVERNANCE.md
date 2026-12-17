@@ -2,7 +2,7 @@
 
 ## 1. Purpose and scope
 
-The Shopping Agent is the only component that uses an AI model, and model use is optional. It interprets a shopping request, searches the Merchant catalogue, and can build a cart and request a checkout after an offer is selected. Approval, payment authorization and order completion belong to the Secure Wallet, Mock Bank and Merchant. The demo uses simulated data and money. The evidence below is from `main` at `aa31e40`. Paths are relative to `Sanduni/`.
+The Shopping Agent is the only component that uses an AI model, and model use is optional. It interprets a shopping request, searches the Merchant catalogue, and can build a cart and request a checkout after an offer is selected. Approval, payment authorization and order completion belong to the Secure Wallet, Mock Bank and Merchant. The WSO2 evidence in Section 6 is from `origin/main` at `94e29c6`. Sections 2–5 preserve the G1 snapshot. Paths are relative to `Sanduni/`.
 
 ## 2. Agent boundary
 
@@ -112,19 +112,50 @@ Evidence and limit: `backend/tests/shopping/test_gemini_understanding.py::test_u
 - **Audit retention.** Audit records are database rows that the authorized demo reset can delete. The HTTP list does not resolve timestamp ties. The evidence does not establish tamper-resistant retention. Review: `backend/app/routers/audit.py::reset_component`, `backend/app/routers/audit.py::list_audit_events`.
 - **Model-data handling and test coverage.** The demo persists shopper queries. The outbound provider check is narrow and the automated Gemini tests mock the network. Dedicated coverage gaps for signer metadata, inactive-account and per-payment-limit declines, absent service settings and a credential pasted into model input are noted above.
 
-## 6. Proposed WSO2 integration
+## 6. WSO2 integration
 
-WSO2 has requested agentic governance. Product selection, deployment requirements and ownership are awaiting confirmation. The following are proposals. No WSO2 integration has been configured or tested. The D2 nginx configuration already routes the browser's same-origin `/api` requests to FastAPI. That gives an on-premises deployment one HTTP insertion point. Source: `frontend/nginx.conf`, `docker-compose.yml`.
+### 6.1 Implemented — AI Gateway (W1, G2)
 
-| Proposal | Changes in AgentPay Nexus | Behavior to preserve |
-| --- | --- | --- |
-| API gateway in front of `/api` on the on-premises Docker deployment | Route the nginx API location through the gateway. Define rate limits, per-agent API credentials or OAuth scopes, and request logging with credential and payload redaction. Preserve the trace header and restrict direct access that could bypass the gateway. Add or adapt caller validation in `backend/app/transport.py::permitted_caller` for gateway-verified identities. In-process calls would still require separate policy hooks if they must be governed independently. | Keep the same-origin browser API and existing business rules, checkout checks and audit event semantics. |
-| Identity provider and managed signing-key custody | Authenticate the agent and users, map principals to shopper and module roles, and enforce shopper ownership on Wallet reads and decisions. Replace the shared HTTP access checks with verified identities. Use a designated signing service or key store with an agreed owner and rotation plan. Adapt `backend/app/transport.py::service_access`, `backend/app/transport.py::admin_access`, `backend/app/routers/wallet.py::approve_review`, `backend/app/security.py::signed_mandate` and `backend/app/security.py::verify_envelope` to the selected identity and signing scheme. | Preserve the explicit Wallet decision and binding of the exact checkout terms to payment evidence, with Merchant and Bank verification and idempotency. |
-| Optional move to Choreo Cloud under D1 | Build the existing web and API images separately, configure managed PostgreSQL and deployment credentials, and map `/api` through the selected ingress or proxy. Adapt Compose-specific upstream discovery in `frontend/nginx.conf` and provide the database connection through deployment settings. | Keep the React and FastAPI components, database model, checkout decisions and audit correlation. |
+W1 (PR #42) adds the optional gateway route. A complete `GEMINI_GATEWAY_URL`, `GEMINI_GATEWAY_API_KEY` and `GEMINI_GATEWAY_KEY_HEADER` configuration takes precedence over direct Gemini. For an HTTPS gateway, `GEMINI_GATEWAY_CA_FILE` can supply a local CA while retaining certificate and hostname verification. The gateway authenticates the client with its own key and holds the upstream Gemini credential. A gateway HTTP 401 or 403 falls back to local rules with `gemini_gateway_denied` without retrying. Where Gemini is attempted, the session response and creation audit event carry `llm_route=gateway` or `llm_route=direct`. The Shopper displays **Read by Gemini via WSO2 AI Gateway** on gateway success.
+
+G2 (PR #45) passes the three gateway settings to the API in Compose. Its `extra_hosts` entry maps `WSO2_GATEWAY_HOST` to the Docker host and preserves the gateway hostname in the HTTP request. The local stack uses `WEB_PORT=8090` so Agent Manager keeps port 8080.
+
+Enforcement and display paths include `backend/app/shopping_gemini.py::gemini_interpret`, `backend/app/shopping_gemini.py::_generate_content`, `backend/app/routers/shopping.py::understand`, `backend/app/routers/shopping.py::create_session`, `frontend/src/shopper/model.ts` and `docker-compose.yml`. W1 also redacts configured Gemini credentials from stored and echoed queries, and A1 includes both Gemini keys in audit redaction. This updates the G1 observations in Section 3.I. The relevant paths are `backend/app/routers/shopping.py::understand` and `backend/app/observability.py::SECRET_SETTINGS`.
+
+Evidence includes `backend/tests/shopping/test_gemini_gateway.py::test_gateway_uses_only_gateway_credentials`, `backend/tests/shopping/test_gemini_gateway.py::test_invalid_gateway_config_does_not_try_direct`, `backend/tests/shopping/test_gemini_gateway.py::test_gateway_ca_keeps_certificate_and_hostname_verification`, `backend/tests/shopping/test_gemini_gateway.py::test_gateway_status_falls_back_to_rules` and `backend/tests/shopping/test_gemini_gateway.py::test_credentials_in_the_query_never_reach_transport_or_session`. On 18 December 2026, a wrong gateway key returned `gemini_gateway_denied` and the live purchase still completed with rules.
+
+### 6.2 Implemented — Agent Manager observability (W2)
+
+W2 (PR #46) enables OpenTelemetry export only when both `AMP_OTEL_ENDPOINT` and `AMP_AGENT_API_KEY` are set. `AMP_AGENT_NAME` supplies `service.name` and defaults to `agentpay-shopping-agent`. `AMP_AGENT_VERSION` supplies the optional Agent Manager version attribute. Batches go to the Agent Manager OTLP/HTTP traces endpoint in the background. Export failures leave the purchase workflow running.
+
+| Span | Attributes and placement |
+| --- | --- |
+| `invoke_agent agentpay-shopping-agent` | Agent span with `traceloop.span.kind=agent`, `gen_ai.operation.name=invoke_agent`, the agent name, conversation ID from the shopping session, and the AgentPay audit trace ID and operation. |
+| `execute_tool <tool_name>` | Child tool span for `interpret_request`, `search_catalogue`, `create_checkout` or `submit_mandates`. Includes the tool name and status. A checkout failure returned as an error response, such as out of stock, can appear as a successful tool span. |
+| `chat <model>` | Child of `interpret_request`, one per Gemini HTTP attempt. Includes the request model, response model when available, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens` and `agentpay.llm_route`. Failed attempts include an error status and fallback code. |
+
+Telemetry excludes shopper text, prompts, Gemini response text, keys, headers and payment data. Enforcement paths include `backend/app/main.py::lifespan`, `backend/app/agent_telemetry.py::configure`, `backend/app/agent_telemetry.py::agent_span`, `backend/app/agent_telemetry.py::tool_span`, `backend/app/agent_telemetry.py::llm_span`, `backend/app/agent_telemetry.py::record_llm_usage`, `backend/app/routers/shopping.py::SessionCreationRoute` and `backend/app/shopping_gemini.py::_generate_content`.
+
+Evidence includes `backend/tests/test_agent_telemetry.py::test_tracing_requires_both_settings`, `backend/tests/test_agent_telemetry.py::test_session_and_interpretation_share_trace_and_conversation`, `backend/tests/test_agent_telemetry.py::test_purchase_records_each_shopping_tool_including_wallet_mandates`, `backend/tests/test_agent_telemetry.py::test_gemini_attempts_record_only_safe_metadata` and `backend/tests/test_agent_telemetry.py::test_exporter_exception_does_not_escape_the_request`. The Agent Manager Traces page on 18 December 2026 showed three spans for `create_session` with a duration of 6.96 s. The Gemini span reported 149 tokens (126 input and 23 output), model `gemini-3.5-flash-lite` and `agentpay.llm_route=gateway`. The separate I1 audit trace now asserts all ten events in order following A1, updating Sections 3.H and 5. Evidence is in `backend/app/routers/audit.py::list_audit_events` and `backend/tests/test_end_to_end.py::test_full_purchase_flow_is_traced_end_to_end`.
+
+### 6.3 Configured in the local console
+
+The local Agent Manager v1.0.0 instance uses `ghcr.io/wso2/amp-quick-start:v1.0.0`. It holds the following settings in its console. The repository does not provision these resources.
+
+- Agent `agentpay-shopping-agent` is registered as **Externally-Hosted** in **Default**. The agent ID is shown in the console.
+- AgentID uses OAuth 2.0 client credentials with issuer `http://default-idp.amp.localhost:8080`. The client ID is shown in the console.
+- LLM Service Provider `gemini` uses the Gemini template, context `/gemini`, upstream `generativelanguage.googleapis.com` and inbound header `X-API-Key`. It is deployed to the Default gateway at `http://default-default.gateway.localhost:19080/gemini`.
+
+### 6.4 Not yet implemented
+
+- AgentID JWT verification on AgentPay service calls.
+- Rate-limit and guardrail policies for the local Agent Manager provider used in this demo.
+- A gateway in front of AgentPay's `/api`.
+- A production secret store. The local development store can lose the upstream Gemini key on a Docker or PC restart. Re-enter the provider key in the console if that happens.
 
 ## 7. Questions for WSO2
 
-- Which governance product and setup should the team target?
-- Must that integration run in the demo, and which controls must reviewers see?
+- **Answered.** The demo uses local WSO2 Agent Manager v1.0.0 and its AI Gateway, with AgentPay running in Docker Compose.
+- **Partly answered.** The demo shows gateway routing, API-key enforcement with the tested rules fallback, and Agent Manager traces. Are there additional controls reviewers must see?
 - Who should own checkout and mandate signing keys, and who handles rotation?
-- Is the target an on-premises Docker deployment or Choreo Cloud?
+- **Answered for the demo.** Run on the local Windows PC. A later on-premises or cloud deployment target remains open.
