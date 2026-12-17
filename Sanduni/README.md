@@ -114,6 +114,10 @@ Open **Agents → agentpay-shopping-agent → Traces** after submitting a shoppi
 
 The spans contain identifiers, model and route names, token counts, and status or fallback codes. Prompts, shopper queries, Gemini response text, credentials, headers, card data, and payment data are never recorded. The API sends batches in the background and continues shopping if trace export fails.
 
+### Governance and demo
+
+See [WSO2 integration](docs/AGENTIC_GOVERNANCE.md#6-wso2-integration) for the implemented controls and the local Agent Manager configuration. The [21 December demo script](docs/DEMO_SCRIPT.md) covers the purchase walkthrough, traces, and recovery steps.
+
 ### Module calls and compatibility
 
 - The five routers share typed service functions inside the app. A Wallet approval uses a single database transaction across the Agent, Merchant, Bank and audit operations.

@@ -1004,3 +1004,34 @@ Shopping Agent requests carry the shopping session ID and existing audit trace I
 
 **Notes for Other Agents:**\
 The live smoke check used the existing demo database and left Agent Manager running. The Agent Manager trace list was outside that check.
+
+### [2026-12-18 02:22 UTC+05:30] — W4 documents WSO2 governance and prepares the demo
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Documentation\
+**Status:** Completed
+
+**Context:**\
+W4 documents the WSO2 integration on `origin/main` at `94e29c6` and prepares the 21 December 2026 demo on the 16 GB Windows PC.
+
+**Entry:**\
+The governance brief records the AI Gateway and Agent Manager controls, their source and test evidence, the local console setup, and the remaining governance work. The Shopping Agent UML shows the optional gateway and telemetry paths. The demo script covers the purchase, traces, and recovery, with presenter slots left blank.
+
+**Files / Components Affected:**
+- `Sanduni/docs/AGENTIC_GOVERNANCE.md`, `Sanduni/docs/DEMO_SCRIPT.md`, and `Sanduni/README.md`
+- Both requested copies of `01_Jayalath_Shopping_Agent.drawio` and `Sanduni/docs/uml/CHANGES.md`
+
+**Decisions:**
+- Keep `llm_route` in the UML response and audit flow. It is carried separately from the stored `constraints_json`.
+- Use the seeded Sony WH-CH720N at $128.00 for the USD catalogue walkthrough.
+
+**Action Items / Next Steps:**
+- [x] Verify the governance references and new relative documentation links.
+- [x] Pass 133 backend tests and 29 frontend tests.
+- [x] Parse both UML files, verify the committed copies match, and render the Use Case, Sequence, and Class pages locally. Preserve all 89 existing edges and attach both endpoints on all 14 new edges.
+- [ ] Capture the four demo screenshots listed in the runbook. The screenshot directory was absent.
+
+**Notes for Other Agents:**\
+The Agent Manager trace and gateway-denial evidence in the governance brief is from 18 December 2026. This documentation update did not rerun the live demo.
