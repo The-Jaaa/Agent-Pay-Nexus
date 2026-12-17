@@ -5,6 +5,12 @@ import type { Event } from "./model";
 
 type Trace = { id: string; events: Event[]; failed: boolean; latest: string };
 
+// The API omits fractional seconds at exact seconds. Removing the UTC suffix
+// keeps those timestamps before later events in the same second.
+function compareTimestamps(a: string, b: string) {
+  return a.replace(/Z$/, "").localeCompare(b.replace(/Z$/, ""));
+}
+
 function traces(events: Event[]): Trace[] {
   const groups = new Map<string, Event[]>();
   for (const row of events) groups.set(row.trace_id, [...(groups.get(row.trace_id) ?? []), row]);
@@ -12,10 +18,10 @@ function traces(events: Event[]): Trace[] {
     // Admin actions have their own trace and are shown in Demo controls instead.
     .filter(([, rows]) => rows.some(row => row.component !== "audit"))
     .map(([id, rows]) => {
-      const ordered = [...rows].sort((a, b) => a.created_at.localeCompare(b.created_at));
+      const ordered = [...rows].sort((a, b) => compareTimestamps(a.created_at, b.created_at));
       return { id, events: ordered, failed: ordered.some(row => tone(row.outcome) === "bad"), latest: ordered[ordered.length - 1].created_at };
     })
-    .sort((a, b) => b.latest.localeCompare(a.latest));
+    .sort((a, b) => compareTimestamps(b.latest, a.latest));
 }
 
 function matches(trace: Trace, query: string) {

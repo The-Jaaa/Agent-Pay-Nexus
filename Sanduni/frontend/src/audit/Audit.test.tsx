@@ -5,7 +5,7 @@ import { Audit } from "./Audit";
 const health = { "shopping-agent": { status: "healthy", owner: "Jayalath", response_time_ms: 2 }, "mock-bank": { status: "healthy", owner: "Kamburawala", response_time_ms: 3 } };
 const at = (second: number) => `2030-01-01T00:00:0${second}Z`;
 const events = [
-  { id: "e5", trace_id: "trace_b", component: "mock-bank", event_type: "payment.authorization", outcome: "declined", created_at: at(5), transaction_id: "payment_1", details: { reason: "insufficient_funds" } },
+  { id: "e5", trace_id: "trace_b", component: "mock-bank", event_type: "payment.authorization", outcome: "declined", created_at: "2030-01-01T00:00:04.000001Z", transaction_id: "payment_1", details: { reason: "insufficient_funds" } },
   { id: "e4", trace_id: "trace_b", component: "shopping-agent", event_type: "shopping.session.created", outcome: "success", created_at: at(4), details: { session_id: "session_b" } },
   { id: "e3", trace_id: "trace_c", component: "shopping-agent", event_type: "shopping.request.clarification_requested", outcome: "pending", created_at: at(3), details: { session_id: "session_c" } },
   { id: "e2", trace_id: "trace_a", component: "merchant", event_type: "order.completed", outcome: "success", created_at: at(2), details: { order_id: "order_1" } },
