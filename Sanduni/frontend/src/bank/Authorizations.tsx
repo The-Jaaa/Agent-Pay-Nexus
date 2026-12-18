@@ -23,7 +23,7 @@ export function Authorizations({ account, decisions, ledger, inspector }: Props)
             <ul className="bank-checks" aria-label="Authorization checks">
               {CHECKS.map((check, index) => { const Icon = MARK[states[index]]; return <li key={check.label} className={states[index]}>
                 <span aria-hidden="true"><Icon size={14} /></span>
-                <strong>{check.label}</strong>
+                <strong><span>{check.label}</span><span className="bank-check-status">{states[index] === "passed" ? "Passed" : states[index] === "failed" ? "Failed" : "Not checked"}</span></strong>
                 <code>{states[index] === "skipped" ? "not checked" : check.value?.(account) ?? ""}</code>
               </li>; })}
             </ul>

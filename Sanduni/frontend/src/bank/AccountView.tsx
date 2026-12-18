@@ -1,7 +1,7 @@
 import { Empty, money } from "../components";
 import { Chip, outcome, short, spentToday } from "./model";
 import type { Account, Debit, Decision } from "./model";
-import { Check } from "lucide-react";
+import { ArrowUpRight, Check, Wallet, XCircle } from "lucide-react";
 
 type Props = { account?: Account; decisions: Decision[]; ledger: Debit[]; inspector: boolean };
 
@@ -15,15 +15,15 @@ export function AccountView({ account, decisions, ledger, inspector }: Props) {
 
   return <>
     <div className="bank-metrics">
-      <div className="card">
-        <span>Available balance</span>
+      <div className="card bank-balance">
+        <span className="inline-icon"><Wallet size={18} aria-hidden="true" />Available balance</span>
         <strong>{account ? money(account.balance) : "—"} <small>{account?.currency ?? "USD"}</small></strong>
         <small>Account {account?.masked_number ?? "—"}</small>
       </div>
       <div className="card">
         <span>Daily spending</span>
         <strong>{money(spent)} <small>of {account ? money(account.daily_limit) : "—"}</small></strong>
-        <div className="bank-meter" role="meter" aria-label="Daily spending" aria-valuemin={0} aria-valuemax={daily} aria-valuenow={spent}>
+        <div className="bank-meter" role="meter" aria-label="Daily spending" aria-valuemin={0} aria-valuemax={Math.max(1, daily)} aria-valuenow={Math.min(spent, daily)} aria-valuetext={`${money(spent)} of ${money(daily)}`}>
           <span style={{ width: `${used}%` }} />
         </div>
         <small>{account ? `${money(Math.max(0, daily - spent))} left today · per payment max ${money(account.limit)}` : ""}</small>
@@ -61,7 +61,7 @@ export function AccountView({ account, decisions, ledger, inspector }: Props) {
             {decisions.map(row => {
               const state = outcome(row);
               return <li key={row.id} className={state.tone}>
-                <div className="row"><strong>{money(row.amount)} · checkout <code>{short(row.checkout_id)}</code></strong><Chip {...state} /></div>
+                <div className="row"><strong className="bank-decision-amount">{row.outcome === "approved" ? <ArrowUpRight aria-hidden="true" size={17} /> : <XCircle aria-hidden="true" size={17} />}{money(row.amount)} · checkout <code>{short(row.checkout_id)}</code></strong><Chip {...state} /></div>
                 <div className="row"><span>Transaction <code>{short(row.id)}</code></span>
                   <span>{row.outcome === "approved" ? `Ledger debit · ${row.receipt_reference}` : "No debit"}</span></div>
               </li>;
