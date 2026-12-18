@@ -1,8 +1,9 @@
 import { useState } from "react";
 import type { Checkout, Product } from "../api";
 import { Empty, money } from "../components";
+import { CataloguePaging, CatalogueSearch, CategoryChips, currentPage, useCatalogueView } from "./CatalogueControls";
 import { ago, Art, checkoutState, Chip, isOpen, LOW_STOCK, short, sku, stockState } from "./model";
-import type { Order } from "./model";
+import type { Category, MerchantProduct, Order } from "./model";
 
 type Filter = "All" | "Low stock" | "Out of stock";
 
@@ -12,13 +13,18 @@ function keep(filter: Filter, product: Product) {
   return true;
 }
 
-export function Inventory({ products, checkouts, orders }: { products: Product[]; checkouts: Checkout[]; orders: Order[] }) {
+export function Inventory({ products, categories, checkouts, orders, onError }: {
+  products: MerchantProduct[]; categories: Category[]; checkouts: Checkout[]; orders: Order[];
+  onError: (message: string) => void;
+}) {
   const [filter, setFilter] = useState<Filter>("All");
+  const view = useCatalogueView(products, onError);
   const byCheckout = new Map(checkouts.map(row => [row.id, row]));
   const open = checkouts.filter(row => isOpen(row));
   const outOfStock = products.filter(row => row.stock <= 0).length;
   const revenue = orders.reduce((sum, order) => sum + Number(byCheckout.get(order.checkout_id)?.total ?? 0), 0);
-  const shown = products.filter(row => keep(filter, row));
+  const shown = view.rows.filter(row => keep(filter, row));
+  const { page, items } = currentPage(shown, view.page);
 
   return <>
     <div className="merchant-metrics">
@@ -58,20 +64,23 @@ export function Inventory({ products, checkouts, orders }: { products: Product[]
         <h2>Inventory</h2>
         <div className="merchant-filters" role="group" aria-label="Filter inventory">
           {(["All", "Low stock", "Out of stock"] as Filter[]).map(name => <button key={name} type="button" aria-pressed={filter === name}
-            className={filter === name ? "active" : ""} onClick={() => setFilter(name)}>{name}</button>)}
+            className={filter === name ? "active" : ""} onClick={() => { setFilter(name); view.setPage(0); }}>{name}</button>)}
         </div>
       </div>
+      <CatalogueSearch view={view} />
+      <CategoryChips categories={categories} total={products.length} selected={view.category} onSelect={view.selectCategory} />
       <div className="table-wrap">
         <table>
           <thead><tr><th>Product</th><th>SKU</th><th>Unit price</th><th>On hand</th><th>Status</th></tr></thead>
-          <tbody>{shown.map(product => <tr key={product.id}>
-            <td><span className="merchant-cell"><Art name={product.name} />{product.name}</span></td>
+          <tbody>{items.map(product => <tr key={product.id}>
+            <td><span className="merchant-cell"><Art name={product.name} imageUrl={product.image_url} />{product.name}</span></td>
             <td><code>{sku(product)}</code></td><td>{money(product.price)}</td><td>{product.stock}</td>
             <td><Chip {...stockState(product.stock)} /></td>
           </tr>)}</tbody>
         </table>
         {!shown.length && <Empty text="No product matches this filter." />}
       </div>
+      <CataloguePaging total={shown.length} page={page} onChange={view.setPage} />
     </section>
     <p className="merchant-note">Stock is reduced only when an order completes after a validated payment. Open checkouts lock the price, not the stock.</p>
   </>;

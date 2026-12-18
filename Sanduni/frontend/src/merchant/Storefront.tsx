@@ -1,58 +1,40 @@
 import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
-import { api } from "../api";
-import type { Checkout, Product } from "../api";
+import type { Checkout } from "../api";
 import { Empty, money } from "../components";
+import { CataloguePaging, CatalogueSearch, CategoryChips, currentPage, useCatalogueView } from "./CatalogueControls";
 import { Art, Chip, countdown, isOpen, short, sku, stockState } from "./model";
+import type { Category, MerchantProduct } from "./model";
 
-type Props = { products: Product[]; checkouts: Checkout[]; onError: (message: string) => void };
+type Props = { products: MerchantProduct[]; categories: Category[]; checkouts: Checkout[]; onError: (message: string) => void };
 
-export function Storefront({ products, checkouts, onError }: Props) {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState<Product[]>();
+export function Storefront({ products, categories, checkouts, onError }: Props) {
+  const view = useCatalogueView(products, onError);
+  const { page, items } = currentPage(view.rows, view.page);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, []);
 
-  // Uses the same catalogue search the Shopping Agent calls.
-  async function search(event: FormEvent) {
-    event.preventDefault();
-    onError("");
-    if (!query.trim()) {
-      setResults(undefined);
-      return;
-    }
-    try {
-      setResults(await api<Product[]>(`/merchant/products?q=${encodeURIComponent(query.trim())}`));
-    } catch (cause) {
-      onError((cause as Error).message);
-    }
-  }
-
-  const shown = results ?? products;
   const open = checkouts.filter(row => isOpen(row, now));
 
   return <div className="merchant-store">
     <section>
-      <form className="merchant-search" role="search" onSubmit={search}>
-        <input aria-label="Search catalogue" placeholder="Search catalogue" value={query} onChange={event => setQuery(event.target.value)} />
-        <button className="merchant-secondary">Search</button>
-        {results && <button type="button" className="merchant-link" onClick={() => { setQuery(""); setResults(undefined); }}>Clear</button>}
-      </form>
-      <p className="merchant-label">{results ? `Results for “${query}”` : "Catalogue"} · {shown.length} {shown.length === 1 ? "product" : "products"}</p>
-      {shown.length
+      <CatalogueSearch view={view} />
+      <CategoryChips categories={categories} total={products.length} selected={view.category} onSelect={view.selectCategory} />
+      <p className="merchant-label">{view.result ? `Results for “${view.result.query}”` : "Catalogue"} · {view.rows.length} {view.rows.length === 1 ? "product" : "products"}</p>
+      {items.length
         ? <ul className="merchant-grid" aria-label="Catalogue">
-          {shown.map(product => <li key={product.id} className="card merchant-product">
-            <Art name={product.name} />
+          {items.map(product => <li key={product.id} className="card merchant-product">
+            <Art name={product.name} imageUrl={product.image_url} />
             <div className="row"><code>{sku(product)}</code><Chip {...stockState(product.stock)} /></div>
             <h3>{product.name}</h3>
             <p>{product.description}</p>
             <div className="row"><strong className="merchant-price">{money(product.price)}</strong><span className="helper">{product.currency}</span></div>
           </li>)}
         </ul>
-        : <Empty text={results ? "No product matches this search." : "The catalogue is empty."} />}
+        : <Empty text={view.result || view.category ? "No product matches this search." : "The catalogue is empty."} />}
+      <CataloguePaging total={view.rows.length} page={page} onChange={view.setPage} />
     </section>
     <aside className="card merchant-open">
       <h2>Open checkouts</h2>
