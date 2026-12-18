@@ -63,8 +63,10 @@ Request parameters as JSON
 Response JSON
 
 ```json
-[{"product_id":"product_demo","name":"Headphones","price":"128.00","currency":"USD","stock":4}]
+[{"product_id":"product_demo","name":"Headphones","price":"128.00","currency":"USD","stock":4,"category":"headphones","image_url":null}]
 ```
+
+Offers include the Merchant's nullable category slug and local image path, such as `/catalogue/product-dj-1.webp`. Existing price ordering and filtering are unchanged.
 
 ### `POST /api/shopping/sessions/{id}/select`
 

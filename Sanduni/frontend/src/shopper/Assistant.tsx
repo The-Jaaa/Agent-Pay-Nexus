@@ -27,8 +27,26 @@ function agentReply(record: RequestRecord) {
   return `I found ${offers.length} matching ${offers.length === 1 ? "item" : "items"}. Choose one to review the checkout.`;
 }
 
+const INITIAL_OFFERS = 12;
+
+function OfferPhoto({ offer }: { offer: Offer }) {
+  const [failedUrl, setFailedUrl] = useState<string>();
+  const path = offer.image_url;
+  if (typeof path === "string" && path.startsWith("/catalogue/") && path !== failedUrl) {
+    const url = new URL(path, window.location.origin);
+    if (url.origin === window.location.origin && url.pathname.startsWith("/catalogue/")) {
+      return <img className="offer-art offer-photo" src={path} alt={offer.name} loading="lazy"
+        onError={() => setFailedUrl(path)} />;
+    }
+  }
+  return <div className="offer-art" aria-hidden="true">{offer.name.slice(0, 2).toUpperCase()}</div>;
+}
+
 function Turn({ record, active, busy, onChoose }: { record: RequestRecord; active: boolean; busy: boolean; onChoose: (offer: Offer) => void }) {
   const { session, offers, selected } = record;
+  const [expanded, setExpanded] = useState(() => offers.findIndex(offer => offer.product_id === selected?.product_id) >= INITIAL_OFFERS);
+  const shownOffers = expanded ? offers : offers.slice(0, INITIAL_OFFERS);
+  const listId = `offer-list-${session.id}`;
   const quantity = session.understood.quantity;
   const sourceLabel = interpretationLabel(session);
   return <li className="turn">
@@ -41,14 +59,15 @@ function Turn({ record, active, busy, onChoose }: { record: RequestRecord; activ
       {!session.clarification && <p className="understood">{describeUnderstood(session.understood, money)}</p>}
       {sourceLabel && <small className="helper">{sourceLabel}</small>}
       <p role={active ? "status" : undefined}>{agentReply(record)}</p>
-      {offers.length > 0 && <ul className="offers" aria-label={`Offers for ${session.query}`}>
-        {offers.map(offer => {
+      {offers.length > 0 && <ul id={listId} className="offers" aria-label={`Offers for ${session.query}`}>
+        {shownOffers.map(offer => {
           const short = offer.stock < quantity;
           const chosen = selected?.product_id === offer.product_id;
           return <li key={offer.product_id} className={`offer${chosen ? " chosen" : ""}`}>
-            <div className="offer-art" aria-hidden="true">{offer.name.slice(0, 2).toUpperCase()}</div>
+            <OfferPhoto offer={offer} />
             <div className="offer-body">
               <strong>{offer.name}</strong>
+              {offer.category && <small className="offer-category">{offer.category.replaceAll("-", " ")}</small>}
               <span>{money(offer.price)}{quantity > 1 ? ` × ${quantity} = ${money(lineTotal(offer, quantity))}` : ""}</span>
               <StockChip stock={offer.stock} quantity={quantity} />
             </div>
@@ -57,6 +76,10 @@ function Turn({ record, active, busy, onChoose }: { record: RequestRecord; activ
           </li>;
         })}
       </ul>}
+      {offers.length > INITIAL_OFFERS && <button type="button" className="secondary offer-more"
+        aria-controls={listId} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {expanded ? "Show first 12 offers" : `Show all ${offers.length} offers`}
+      </button>}
     </div>
   </li>;
 }

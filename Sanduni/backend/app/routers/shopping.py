@@ -317,7 +317,7 @@ def offers(id: str, request: Request, db: Session = Depends(write_db)):
         audit(db, "shopping-agent", "shopping.catalogue.searched", "success", session.trace_id,
               {**audit_details, "offers": len(matches)})
         progress(db, session, "catalogue_search", f"Merchant catalogue returned {len(matches)} matching offers")
-        return [{"product_id": row["id"], **{field: row[field] for field in ("name", "price", "currency", "stock")}}
+        return [{"product_id": row["id"], **{field: row[field] for field in ("name", "price", "currency", "stock", "category", "image_url")}}
                 for row in matches]
 
 

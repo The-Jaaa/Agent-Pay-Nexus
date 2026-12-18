@@ -20,7 +20,15 @@ export type ShoppingSession = {
   clarification?: string;
 };
 
-export type Offer = { product_id: string; name: string; price: string; currency: string; stock: number };
+export type Offer = {
+  product_id: string;
+  name: string;
+  price: string;
+  currency: string;
+  stock: number;
+  category: string | null;
+  image_url: string | null;
+};
 
 export type Progress = { step: string; message: string; created_at: string };
 
