@@ -1120,3 +1120,38 @@ The committed snapshot contains 184 products in 22 categories and 184 WebP thumb
 
 **Notes for Other Agents:**\
 The local catalogue is in full mode with the Gemini gateway, tracing and required AgentID settings preserved. The existing PostgreSQL database was retained. A fresh full seed also categorizes the three original products, producing 24 distinct category slugs.
+
+### [2026-12-18 17:33 UTC+05:30] — J7 shows catalogue photos in Shopper offers
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+J7 builds on `origin/main` at `849ab0b`, where the full Merchant catalogue already has local product thumbnails and category metadata. The Shopping Agent's offer response did not expose the two fields.
+
+**Entry:**\
+The offers response now includes nullable `category` and `image_url` fields. Existing filtering, price ordering and offer fields are preserved. The Shopper displays 72 px lazy-loaded local photos with product-name alt text, category labels, and initials when a photo is unavailable or its loading fails. Only same-origin catalogue paths are accepted. The first 12 offers are shown initially, with a control to expand the entire ordered list.
+
+The demo script now describes how to restore scenario A through Audit Console's Reset demo data action (the reset-all endpoint), which clears earlier demo orders and audit events, re-seeds the catalogue and restores the starting balance, limits and stock. It also describes how the offer cards display photos and placeholders.
+
+**Files / Components Affected:**
+- `Sanduni/backend/app/routers/shopping.py`, `Sanduni/backend/tests/test_api_contracts.py` and `Sanduni/docs/API_CONTRACTS.md`
+- `Sanduni/frontend/src/shopper/Assistant.tsx`, `model.ts`, `shopper.css` and `Shopper.test.tsx`
+- `Sanduni/docs/DEMO_SCRIPT.md`
+
+**Decisions:**
+- Preserve the existing catalogue, service configurations and search/ranking behavior.
+- Use the full reset only as a documented demo-day preparation action. During the live check, preserve the existing scenario and database and complete a purchase of an affordable catalogue item.
+
+**Action Items / Next Steps:**
+- [x] Pass 184 backend tests and 38 frontend tests, with the production build succeeding.
+- [x] Start the previously stopped Docker Desktop with user approval. Verify both k3d containers are Up, all 54 pods are Running and ready or Completed, and the four WSO2 checks pass (HTTP 200, 401, 200, 200).
+- [x] Rebuild the AgentPay Compose stack with existing gateway, tracing, required AgentID and full-catalogue settings.
+- [x] Verify five smartphone offers under $250, with every photo loaded and category labels visible, and two headphone offers under $150, with Sony and JBL placeholders.
+- [x] Check that the live offer cards fit at 400 px and complete an affordable catalogue purchase (mandate accepted, payment approved and order completed).
+
+**Notes for Other Agents:**\
+The local live check retained the existing demo state and used a single purchase. The reset action was documented without executing it. The J7 commits remain local for review.

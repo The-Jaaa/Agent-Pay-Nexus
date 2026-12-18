@@ -32,6 +32,7 @@
 ### 30 minutes before
 
 - Recheck the pods, console, Shopper, and gateway label. Check mock headphone stock and wallet balance for the presentation purchase. Leave the correct Agent Manager trace time filter and provider Security tab ready.
+- Reset to scenario A before the warm-up purchase. Open **Audit Console**, enter the private demo administrator token off-screen, select **Open audit console → Demo controls → Reset demo data**. Equivalently, send `POST /api/admin/reset-all` with `X-Admin-Token: <admin-token>`. This clears earlier demo orders and audit events, records a new reset event, and re-seeds the full catalogue. Confirm scenario A is active with a $500 wallet balance, $250 per-payment limit, $500 daily limit and 12 Sony units. Return to Shopper and complete the warm-up purchase.
 - If the internet fails before the demo, unset `AGENTPAY_LLM_PROVIDER` in the private Compose configuration. From `Sanduni`, clear any PowerShell override and recreate the API through Compose. Keep any private settings off-screen.
 
   ```powershell
@@ -46,7 +47,7 @@
 1. **Architecture, 1 minute.** Presenter: `____`\
    On one slide, trace the five components: Shopping Agent, Merchant, Secure Wallet, Mock Bank, and Audit. The Shopping Agent prepares the AP2 Checkout and Payment Mandates, the Wallet obtains shopper approval, the Merchant accepts the checkout, and the Bank handles payment authorization. The WSO2 AI Gateway sits on the outbound Gemini path. Agent Manager receives telemetry in the background.
 2. **Shopper request, 1 minute.** Presenter: `____`\
-   Enter “Find headphones under $150”. Select one Sony WH-CH720N at $128.00 from the seeded catalogue. Show **Read by Gemini via WSO2 AI Gateway** on the interpreted request.
+   Enter “Find headphones under $150”. The offer cards now show local product photos and category labels where available, with neutral photo placeholders for the original Sony and JBL products. Select one Sony WH-CH720N at $128.00 from the seeded catalogue. Show **Read by Gemini via WSO2 AI Gateway** on the interpreted request.
 3. **Purchase and audit, 3 minutes.** Presenter: `____`\
    Review the item, quantity, and total in Secure Wallet and approve. Show the Merchant order, Mock Bank debit, and the 10 events for the same purchase in the Audit Console.
 4. **Agent Manager traces, 3 minutes.** Presenter: `____`\
