@@ -105,7 +105,7 @@ def test_search_parses_query_budget_and_quantity(client):
     url = f"/api/shopping/sessions/{session['id']}/offers"
     response = client.get(url, headers=trace(session))
     assert response.json() == [{"product_id": "product-sony", "name": "Sony WH-CH720N", "price": "128.00",
-                                "currency": "USD", "stock": 12}]
+                                "currency": "USD", "stock": 12, "category": "headphones", "image_url": None}]
     assert client.get(url, headers={"X-Trace-Id": "trace_wrong"}).json()["code"] == "trace_mismatch"
     assert select_product(client, session, quantity=3).json()["code"] == "over_budget"
     assert select_product(client, session, quantity=2).status_code == 200
@@ -114,6 +114,37 @@ def test_search_parses_query_budget_and_quantity(client):
     assert unclear["status"] == "clarification_required" and unclear["clarification"]
     assert client.get(f"/api/shopping/sessions/{unclear['id']}/offers", headers=trace(unclear)).json() == []
     assert select_product(client, unclear).status_code == 409
+
+
+def test_offers_include_catalogue_image_and_category(client, monkeypatch):
+    try:
+        with monkeypatch.context() as config:
+            config.setenv("AGENTPAY_CATALOGUE", "full")
+            config.delenv("AGENTPAY_LLM_PROVIDER", raising=False)
+            assert client.post("/api/admin/reset-all", headers=ADMIN).status_code == 200
+            session = new_session(client, "Essence mascara lash princess", "20.00")
+            response = client.get(f"/api/shopping/sessions/{session['id']}/offers", headers=trace(session))
+            assert response.status_code == 200
+            offer, = response.json()
+            assert offer["product_id"] == "product-dj-1"
+            assert offer["category"] == "beauty"
+            assert offer["image_url"].startswith("/catalogue/")
+            assert (Path(__file__).resolve().parents[2] / "frontend/public" / offer["image_url"].lstrip("/")).is_file()
+    finally:
+        # Restore the suite's basic fixture for subsequent tests.
+        assert client.post("/api/admin/reset-all", headers=ADMIN).status_code == 200
+
+
+def test_original_headphone_offers_keep_price_order_and_nullable_images(client):
+    session = new_session(client)
+    response = client.get(f"/api/shopping/sessions/{session['id']}/offers", headers=trace(session))
+    assert response.status_code == 200
+    assert response.json() == [
+        {"product_id": "product-jbl", "name": "JBL Tune 770NC", "price": "99.00", "currency": "USD",
+         "stock": 8, "category": "headphones", "image_url": None},
+        {"product_id": "product-sony", "name": "Sony WH-CH720N", "price": "128.00", "currency": "USD",
+         "stock": 12, "category": "headphones", "image_url": None},
+    ]
 
 
 def test_rejected_checkout_requires_a_new_review(client):
