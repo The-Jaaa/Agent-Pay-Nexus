@@ -1,28 +1,31 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
-import type { Checkout, Product } from "../api";
+import type { Checkout } from "../api";
 import { ErrorBox } from "../components";
 import { Inventory } from "./Inventory";
 import { Storefront } from "./Storefront";
-import type { Order } from "./model";
+import type { Category, MerchantProduct, Order } from "./model";
 import "./merchant.css";
 
 type View = "Storefront" | "Inventory & orders";
 
 export function Merchant() {
   const [view, setView] = useState<View>("Storefront");
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<MerchantProduct[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [checkouts, setCheckouts] = useState<Checkout[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
-    const [inventory, snapshots, completed] = await Promise.all([
-      api<Product[]>("/merchant/products"), api<Checkout[]>("/merchant/checkouts"), api<Order[]>("/merchant/orders"),
+    const [inventory, snapshots, completed, groups] = await Promise.all([
+      api<MerchantProduct[]>("/merchant/products"), api<Checkout[]>("/merchant/checkouts"),
+      api<Order[]>("/merchant/orders"), api<Category[]>("/merchant/categories"),
     ]);
     setProducts(inventory);
     setCheckouts(snapshots);
     setOrders(completed);
+    setCategories(groups);
   }, []);
   useEffect(() => { load().catch(cause => setError(cause.message)); }, [load]);
 
@@ -33,7 +36,7 @@ export function Merchant() {
     </nav>
     <ErrorBox error={error} />
     {view === "Storefront"
-      ? <Storefront products={products} checkouts={checkouts} onError={setError} />
-      : <Inventory products={products} checkouts={checkouts} orders={orders} />}
+      ? <Storefront products={products} categories={categories} checkouts={checkouts} onError={setError} />
+      : <Inventory products={products} categories={categories} checkouts={checkouts} orders={orders} onError={setError} />}
   </div>;
 }

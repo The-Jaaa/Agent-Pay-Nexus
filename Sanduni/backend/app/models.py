@@ -45,6 +45,8 @@ class Product(Base):
     merchant_id: Mapped[str] = mapped_column(String(40), index=True)
     name: Mapped[str] = mapped_column(String(160), index=True)
     description: Mapped[str] = mapped_column(Text)
+    category: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    image_url: Mapped[str | None] = mapped_column(String(200), nullable=True)
     price: Mapped[Decimal] = mapped_column(Numeric(12, 2))
     currency: Mapped[str] = mapped_column(String(3), default="USD")
     stock: Mapped[int] = mapped_column(default=0)

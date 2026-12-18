@@ -3,7 +3,7 @@ from decimal import Decimal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from ..common import as_float, audit, checkout_view, trace_for_checkout, uid
@@ -153,26 +153,45 @@ def complete_order(body: OrderCompletion, db: Session = Depends(get_db)):
     return {"id": order.id, "status": order.status, "replayed": False}
 
 
-def catalogue(db: Session, keywords: list[str], max_price: Decimal | None = None) -> list[dict]:
+def catalogue(db: Session, keywords: list[str], max_price: Decimal | None = None, *,
+              category: str | None = None, limit: int | None = None, offset: int = 0) -> list[dict]:
     query = select(Product).where(Product.active.is_(True))
     for word in keywords:
         query = query.where(or_(
             Product.name.icontains(word, autoescape=True),
             Product.description.icontains(word, autoescape=True),
+            Product.category.icontains(word, autoescape=True),
         ))
     if max_price is not None:
         query = query.where(Product.price <= max_price)
+    if category is not None:
+        query = query.where(Product.category == category)
+    query = query.order_by(Product.price, Product.id).offset(offset).limit(limit)
     return [
         {"id": row.id, "name": row.name, "description": row.description,
-         "price": money(row.price), "currency": row.currency, "stock": row.stock}
-        for row in db.scalars(query.order_by(Product.price, Product.id))
+         "price": money(row.price), "currency": row.currency, "stock": row.stock,
+         "category": row.category, "image_url": row.image_url}
+        for row in db.scalars(query)
     ]
 
 
 @router.get("/api/merchant/products")
 def products(q: str = Query("", max_length=500), max_price: Decimal | None = Query(None, gt=0),
+             category: str | None = Query(None, min_length=1, max_length=60),
+             limit: int | None = Query(None, ge=1, le=100), offset: int = Query(0, ge=0),
              db: Session = Depends(get_db)):
-    return catalogue(db, q.casefold().split(), max_price)
+    return catalogue(db, q.casefold().split(), max_price, category=category, limit=limit, offset=offset)
+
+
+@router.get("/api/merchant/categories")
+def categories(db: Session = Depends(get_db)):
+    rows = db.execute(select(Product.category, func.count(Product.id))
+                      .where(Product.active.is_(True), Product.category.is_not(None))
+                      .group_by(Product.category)).all()
+    return sorted(
+        ({"slug": slug, "label": slug.replace("-", " ").title(), "count": count} for slug, count in rows),
+        key=lambda category: category["label"],
+    )
 
 
 def update_cart(db: Session, session_id: str, item: CartSelection, trace: str,

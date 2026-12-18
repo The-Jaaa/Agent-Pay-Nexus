@@ -136,18 +136,32 @@ Merchant and Cart owns every endpoint in this section.
 
 **Caller** Shopping Agent or Merchant UI. **Success** `200 OK`.
 
-`q` and `max_price` are optional query parameters. Match normalized keywords against active products and cap the unit price at `max_price` when provided. The Agent maps Merchant's `id` to `product_id` in its own offer response.
+`q` and `max_price` are optional query parameters. Match normalized keywords against active product names, descriptions (including brand) and categories, and cap the unit price at `max_price` when provided. Optional `category` matches an exact category slug. Optional `limit` (1–100) and `offset` (non-negative, default 0) slice the results ordered by price and ID. Without a limit, all matching products are returned. The Agent maps Merchant's `id` to `product_id` in its own offer response.
 
 Request parameters as JSON
 
 ```json
-{"path":{},"query":{"q":"headphones","max_price":"150.00"}}
+{"path":{},"query":{"q":"headphones","max_price":"150.00","category":"headphones","limit":24,"offset":0}}
 ```
 
 Response JSON
 
 ```json
-[{"id":"product_demo","name":"Headphones","description":"Over-ear headphones","price":"128.00","currency":"USD","stock":4}]
+[{"id":"product_demo","name":"Headphones","description":"Over-ear headphones","price":"128.00","currency":"USD","stock":4,"category":"headphones","image_url":null}]
+```
+
+The `category` and `image_url` fields are nullable for older records. Local catalogue thumbnails use paths such as `/catalogue/product-dj-1.webp`.
+
+### `GET /api/merchant/categories`
+
+**Caller** Merchant UI. **Success** `200 OK`.
+
+Returns category slugs, display labels and counts of active categorized products, ordered by label. Products with no category remain visible in the unfiltered catalogue.
+
+Response JSON
+
+```json
+[{"slug":"headphones","label":"Headphones","count":2}]
 ```
 
 ### `PUT /api/merchant/carts/{session_id}/items`

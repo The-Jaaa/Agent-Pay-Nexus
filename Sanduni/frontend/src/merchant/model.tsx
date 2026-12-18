@@ -1,4 +1,8 @@
+import { useState } from "react";
 import type { Checkout, Product } from "../api";
+
+export type MerchantProduct = Product & { category?: string | null; image_url?: string | null };
+export type Category = { slug: string; label: string; count: number };
 
 export type Order = { id: string; checkout_id: string; payment_transaction_id?: string; status: string; completed_at?: string };
 export type Tone = "ok" | "warn" | "bad" | "idle";
@@ -60,6 +64,11 @@ export function Chip({ label, tone }: { label: string; tone: Tone }) {
   return <span className={`merchant-chip ${tone}`}>{label}</span>;
 }
 
-export function Art({ name }: { name: string }) {
+export function Art({ name, imageUrl }: { name: string; imageUrl?: string | null }) {
+  const [failedUrl, setFailedUrl] = useState<string>();
+  if (imageUrl && failedUrl !== imageUrl) {
+    return <img className="merchant-art merchant-thumbnail" src={imageUrl} alt={name} loading="lazy"
+      onError={() => setFailedUrl(imageUrl)} />;
+  }
   return <span className="merchant-art" aria-hidden="true">{name.slice(0, 2).toUpperCase()}</span>;
 }

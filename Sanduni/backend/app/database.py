@@ -26,9 +26,13 @@ def get_db():
 def initialize_database():
     Base.metadata.create_all(engine)
     with engine.begin() as connection:
+        guard = "IF NOT EXISTS " if connection.dialect.name == "postgresql" else ""
         if "daily_limit" not in {col["name"] for col in inspect(connection).get_columns("accounts")}:
-            guard = "IF NOT EXISTS " if connection.dialect.name == "postgresql" else ""
             connection.execute(text(f"ALTER TABLE accounts ADD COLUMN {guard}daily_limit NUMERIC(12,2) NOT NULL DEFAULT 500.00"))
+        product_columns = {col["name"] for col in inspect(connection).get_columns("products")}
+        for column, definition in (("category", "VARCHAR(60)"), ("image_url", "VARCHAR(200)")):
+            if column not in product_columns:
+                connection.execute(text(f"ALTER TABLE products ADD COLUMN {guard}{column} {definition}"))
 
 
 def write_db():

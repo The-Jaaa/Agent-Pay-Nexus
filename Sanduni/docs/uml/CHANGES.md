@@ -49,6 +49,8 @@
 | W4 | 01_Jayalath_Shopping_Agent.drawio | Use Case | Added the WSO2 Agent Manager actor for optional trace export and labelled the optional WSO2 AI Gateway path to Gemini. |
 | W4 | 01_Jayalath_Shopping_Agent.drawio | Sequence | Added the gateway and direct Gemini paths, the HTTP 401/403 rules fallback, and optional asynchronous OTLP export after the session response. |
 | W4 | 01_Jayalath_Shopping_Agent.drawio | Class | Added GatewayRoute and llm_route to GeminiAdapter and an AgentTelemetry dependency from ShoppingAgent. |
+| M7 | 02_Dahamsa_Merchant_Cart.drawio | ER | Added nullable category and image_url to PRODUCT for the demo catalogue. |
+| M7 | 02_Dahamsa_Merchant_Cart.drawio | Class | Added nullable Product category and image_url attributes and the Merchant categories endpoint. |
 
 ## Rendered layout follow-up
 
