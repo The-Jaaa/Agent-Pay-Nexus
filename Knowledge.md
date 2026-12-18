@@ -1044,3 +1044,36 @@ The Agent Manager trace and gateway-denial evidence in the governance brief is f
 In the 02:22 W4 entry, the shared copy is `docs/uml/01_Jayalath_Shopping_Agent.drawio`. It matches `Sanduni/docs/uml/01_Jayalath_Shopping_Agent.drawio` byte for byte. The archive was restored to its `origin/main` version. Both shared files parsed as XML, and the backend and frontend suites passed 133 and 29 tests respectively.
 
 **Next:** None.
+
+### [2026-12-18 12:45 UTC+05:30] — W3 verifies AgentID authentication for Shopping Agent HTTP calls
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+W3 extends the service-token boundary on `origin/main` at `fe25e47` with optional WSO2 AgentID verification. A real local token used RS256, included a signing key ID and an audience claim, matched the configured issuer, and identified the registered OAuth client through the `client_id` claim.
+
+**Entry:**\
+The verifier uses PyJWT 2.15.1, cached JWKS signing keys, an asymmetric algorithm allowlist, time and issuer verification, optional audience verification, and client binding. Required mode rejects missing or invalid Shopping Agent bearer credentials with distinct 403 codes. Optional mode preserves the service-token path when a bearer was not supplied. Admin and audit read authorization and other module service callers retain their existing checks.
+
+**Files / Components Affected:**
+- `Sanduni/backend/app/agent_identity.py`, `transport.py`, `main.py`, `observability.py`, `routers/shopping.py` and `requirements.txt`
+- `Sanduni/backend/tests/test_agent_identity.py` and `test_api_contracts.py`
+- `Sanduni/docker-compose.yml`, `Sanduni/.env.example`, `Sanduni/scripts/agentid_demo.py` and the API contract, governance, demo and README documentation
+
+**Decisions:**
+- Keep AgentID verification off by default. Refuse invalid supplied bearer credentials without falling through to the shared service token.
+- The API uses the public keys and registered client binding. The private OAuth credential remains with the token-requesting demo script. The identity response, audit event and span attribute expose only the authentication method and the documented response fields.
+
+**Action Items / Next Steps:**
+- [x] Verified PyJWT with the crypto extra on Python 3.12 and 3.13. Passed 171 backend tests and 29 frontend tests, and built the frontend.
+- [x] Backed up the private Compose environment, enabled required mode, preserved gateway and tracing settings, and completed the Compose rebuild. The API retrieved the JWKS with HTTP 200 and two keys.
+- [x] The identity demo returned 403 for missing credentials, 403 for a forged token and 200 for a real AgentID token. A complete browser purchase passed through the gateway, including Wallet approval, Bank approval and Merchant completion.
+- [x] Checked API logs without exposing credentials. The issued token, client secret and client ID were absent.
+- [ ] Recheck live trace ingestion once the observability pods recover. The trace endpoint previously returned 503 and the user requested skipping live trace-delivery verification for W3.
+
+**Notes for Other Agents:**\
+AgentPay remains running in required mode with gateway and tracing configured. The local observability cluster was left untouched. Read-only diagnostics showed failing liveness and readiness probes for the OpenTelemetry collector and Prometheus operator. No live trace-delivery check was performed for W3.

@@ -51,7 +51,9 @@
    Open **Agents → agentpay-shopping-agent → Traces** and select the newest `create_session` trace. Expand `invoke_agent agentpay-shopping-agent` → `execute_tool interpret_request` → `chat gemini-3.5-flash-lite`. Show `agentpay.llm_route=gateway` and the input and output token counts under **Attributes**. Point out that **Input** and **Output** are empty by design to protect shopper content.
 5. **Gateway protection, 2 minutes.** Presenter: `____`\
    Show **LLM Service Providers → gemini → Security** and the `X-API-Key` header. Explain that the wrong key produced HTTP 401 in testing. AgentPay records `gemini_gateway_denied` and falls back to local rules without retrying. Keep the working key in place.
-6. **Optional if time allows.** Presenter: `____`\
+6. **Optional AgentID authentication, 2 minutes.** Presenter: `____`\
+   Run `scripts/agentid_demo.py` from `Sanduni/` in required mode. In PowerShell use `$env:CONNECT_HOST = '127.0.0.1'` followed by `python scripts/agentid_demo.py --env-file C:\wso2-check\amp.env`. Show the three result lines: 403 `agent_identity_required`, 403 `agent_identity_invalid` and 200 `auth=agentid`. The script displays statuses only.
+7. **Optional if time allows.** Presenter: `____`\
    Show **Rate Limiting** and **Guardrails** as the next governance steps. Both are currently unconfigured in this demo.
 
 ## C. Likely questions
@@ -64,7 +66,7 @@
 
 **What data reaches Agent Manager?** Operational metadata includes session and trace IDs, operation and model names, route, token counts, status or fallback codes, and timing. Spans omit shopper messages, model replies, credentials, and payment data.
 
-**What remains open?** AgentID JWT verification, gateway rate limits and guardrails, gateway protection for AgentPay's `/api`, and a production secret store. See [Section 6.4](AGENTIC_GOVERNANCE.md#64-not-yet-implemented).
+**What remains open?** Gateway rate limits and guardrails, gateway protection for AgentPay's `/api`, and a production secret store. See [Section 6.4](AGENTIC_GOVERNANCE.md#64-not-yet-implemented).
 
 ## D. Recovery during the demo
 

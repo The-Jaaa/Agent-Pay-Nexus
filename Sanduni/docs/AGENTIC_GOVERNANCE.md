@@ -148,10 +148,21 @@ The local Agent Manager v1.0.0 instance uses `ghcr.io/wso2/amp-quick-start:v1.0.
 
 ### 6.4 Not yet implemented
 
-- AgentID JWT verification on AgentPay service calls.
 - Rate-limit and guardrail policies for the local Agent Manager provider used in this demo.
 - A gateway in front of AgentPay's `/api`.
 - A production secret store. The local development store can lose the upstream Gemini key on a Docker or PC restart. Re-enter the provider key in the console if that happens.
+
+### 6.5 Implemented — AgentID authentication (W3)
+
+AgentPay can authenticate the Shopping Agent using a WSO2 AgentID OAuth 2.0 client-credentials access token. `AGENTID_MODE=off` is the default and retains the existing service-token behavior. Optional mode accepts a valid bearer token or the existing Shopping Agent service token. Required mode accepts only a valid AgentID token for Shopping Agent callers. Other modules keep their existing service tokens. An invalid bearer never falls through to the service token in an enabled mode. Admin and audit read authorization retain their existing checks. These controls apply to module HTTP endpoints; the normal Shopper and Wallet UI purchase uses in-process module calls.
+
+The API accepts RS256, RS384, RS512, ES256 and PS256, retrieves public signing keys through the configured JWKS URL, and verifies the signature, issuer, expiry, issued-at and not-before timestamps with 30 seconds of leeway. Audience verification is enabled when an audience is configured. The first present client binding claim in `azp`, `client_id`, `sub` order must match the registered Shopping Agent client. The local token was inspected and uses RS256 and the `client_id` claim. Missing verifier settings fail closed for bearer tokens, with a startup warning.
+
+`GET /api/shopping/agent-identity` returns the caller, authentication method and mode. Required mode returns 403 with `agent_identity_required` for missing bearer credentials and `agent_identity_invalid` for invalid ones. Each authenticated identity check records `agent.identity.verified` with the authentication method only. The current span, when present, receives `agentpay.caller_auth`. Client credentials and access tokens are excluded from diagnostics, audit details and span attributes.
+
+Enforcement paths include `backend/app/agent_identity.py::settings`, `backend/app/agent_identity.py::verify_agentid_token`, `backend/app/agent_identity.py::bearer_token`, `backend/app/transport.py::permitted_caller`, `backend/app/transport.py::service_access`, `backend/app/routers/shopping.py::agent_identity_status`, `backend/app/observability.py::redact` and `backend/app/main.py::lifespan`. The Docker host alias in `docker-compose.yml` preserves the issuer host for JWKS retrieval.
+
+Evidence includes `backend/tests/test_agent_identity.py::test_off_ignores_bearer_and_preserves_service_auth`, `backend/tests/test_agent_identity.py::test_optional_accepts_agentid_and_service_token`, `backend/tests/test_agent_identity.py::test_required_refuses_shopping_service_token_but_keeps_wallet`, `backend/tests/test_agent_identity.py::test_required_rejects_invalid_tokens`, `backend/tests/test_agent_identity.py::test_optional_invalid_bearer_never_falls_through`, `backend/tests/test_agent_identity.py::test_required_missing_configuration_fails_closed`, `backend/tests/test_agent_identity.py::test_audience_and_client_claim_priority`, `backend/tests/test_agent_identity.py::test_required_mode_preserves_full_purchase`, `backend/tests/test_agent_identity.py::test_agentid_metadata_excludes_credentials` and `backend/tests/test_agent_identity.py::test_identity_endpoint_response_and_audit`.
 
 ## 7. Questions for WSO2
 
