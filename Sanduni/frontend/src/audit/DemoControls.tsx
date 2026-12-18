@@ -4,6 +4,7 @@ import type { Checkout, Product } from "../api";
 import { money } from "../components";
 import { action, ago, Chip, tone } from "./model";
 import type { Event } from "./model";
+import { TriangleAlert } from "lucide-react";
 
 type Account = { balance: string; limit: string; daily_limit: string };
 
@@ -75,10 +76,10 @@ export function DemoControls({ events, onAdmin }: { events: Event[]; onAdmin: (p
         </ul>
       </section>
       <div className="audit-side">
-        <section className="card">
+        <section className="card audit-reset">
           <h2>Reset</h2>
           <p className="helper">Clears products, carts, checkouts, mandates, payments and orders, then restores the starting data (scenario A). The audit log is kept.</p>
-          <button type="button" className="primary wide" disabled={busy} onClick={() => run("/admin/reset-all")}>Reset demo data</button>
+          <button type="button" className="danger wide" disabled={busy} onClick={() => run("/admin/reset-all")}><TriangleAlert size={16} aria-hidden="true" />Reset demo data</button>
         </section>
         <section className="card">
           <h2>Recent admin actions</h2>

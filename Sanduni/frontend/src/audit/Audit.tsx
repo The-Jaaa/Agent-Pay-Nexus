@@ -66,7 +66,7 @@ export function Audit({ inspector = false }: { inspector?: boolean }) {
   const open = Boolean(token) && Object.keys(health).length > 0;
   return <div className="audit-module">
     {!open && <form className="card audit-gate" onSubmit={unlock}>
-      <h2>Audit console</h2>
+      <div className="audit-gate-icon"><LockKeyhole size={24} strokeWidth={1.7} aria-hidden="true" /></div><h2>Audit console</h2>
       {inspector && <p className="helper">Enter the demo administrator token. It is kept only in this page's memory and sent with each audit request.</p>}
       <label>Demo administrator token<input type="password" required value={input} onChange={event => setInput(event.target.value)} /></label>
       <button className="primary"><LockKeyhole size={16} aria-hidden="true" />Open audit console</button>
