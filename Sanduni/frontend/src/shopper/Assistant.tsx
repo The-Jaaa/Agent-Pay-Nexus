@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Empty, money, Skeleton } from "../components";
 import { ProductArtwork } from "../components/ProductArtwork";
 import { Search, ShoppingCart } from "lucide-react";
+import { Logo } from "../components/Logo";
 import { describeUnderstood, interpretationLabel, lineTotal, statusTone } from "./model";
 import { StatusChip, StockChip } from "./StatusChip";
 import type { Offer, RequestRecord } from "./model";
@@ -52,13 +53,16 @@ function Turn({ record, active, busy, onChoose }: { record: RequestRecord; activ
   const listId = `offer-list-${session.id}`;
   const quantity = session.understood.quantity;
   const sourceLabel = interpretationLabel(session);
+  const timestamp = new Date(record.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   return <li className="turn">
     <div className="bubble user">
-      <span className="speaker">You · budget {money(session.budget)}</span>
+      <div className="message-meta"><span className="speaker">You · budget {money(session.budget)}</span><time dateTime={record.createdAt}>{timestamp}</time></div>
       <p>{session.query}</p>
     </div>
-    <div className="bubble agent">
-      <span className="speaker">Shopping Agent</span>
+    <div className="agent-message">
+      <span className="agent-avatar"><Logo size={25} /></span>
+      <div className="bubble agent">
+      <div className="message-meta"><span className="speaker">Shopping Agent</span><time dateTime={record.createdAt}>{timestamp}</time></div>
       {!session.clarification && <p className="understood">{describeUnderstood(session.understood, money)}</p>}
       {sourceLabel && <small className="helper">{sourceLabel}</small>}
       <p role={active ? "status" : undefined}>{agentReply(record)}</p>
@@ -71,7 +75,7 @@ function Turn({ record, active, busy, onChoose }: { record: RequestRecord; activ
             <div className="offer-body">
               <strong>{offer.name}</strong>
               {offer.category && <small className="offer-category">{offer.category.replaceAll("-", " ")}</small>}
-              <span>{money(offer.price)}{quantity > 1 ? ` × ${quantity} = ${money(lineTotal(offer, quantity))}` : ""}</span>
+              <span className="offer-price">{money(offer.price)}{quantity > 1 ? ` × ${quantity} = ${money(lineTotal(offer, quantity))}` : ""}</span>
               <StockChip stock={offer.stock} quantity={quantity} />
             </div>
             {active && <button type="button" className={chosen ? "secondary" : "primary"} disabled={busy || short || chosen}
@@ -83,6 +87,7 @@ function Turn({ record, active, busy, onChoose }: { record: RequestRecord; activ
         aria-controls={listId} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
         {expanded ? "Show first 12 offers" : `Show all ${offers.length} offers`}
       </button>}
+      </div>
     </div>
   </li>;
 }
@@ -129,6 +134,10 @@ export function Assistant({ requests, current, busy, inspector, onSubmit, onChoo
   const [query, setQuery] = useState("wireless noise cancelling headphones");
   const [budget, setBudget] = useState("150");
   const thread = [...requests].reverse();
+  const threadRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    if (threadRef.current) threadRef.current.scrollTop = threadRef.current.scrollHeight;
+  }, [requests.length]);
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -140,7 +149,7 @@ export function Assistant({ requests, current, busy, inspector, onSubmit, onChoo
       <h2>Shopping assistant</h2>
       {inspector && <p className="helper">Describe what you need, for example “2 headphones under $200”. The agent finds offers but cannot pay. Only you can approve a purchase, in the Secure Wallet.</p>}
       {thread.length
-        ? <ol className="thread" aria-label="Conversation">
+        ? <ol ref={threadRef} className="thread" aria-label="Conversation" tabIndex={0}>
           {thread.map(record => <Turn key={record.session.id} record={record} busy={busy} onChoose={onChoose}
             active={record.session.id === current?.session.id && !record.checkoutId} />)}
         </ol>
@@ -152,7 +161,10 @@ export function Assistant({ requests, current, busy, inspector, onSubmit, onChoo
           ].map(([example, amount]) => <button type="button" className="secondary" key={example}
             onClick={() => { setQuery(example); setBudget(amount); }}>{example}</button>)}</div>
         </div>}
-      {busy && <Skeleton rows={2} />}
+      {busy && <div className="agent-working">
+        <div className="typing-indicator" aria-hidden="true"><Logo size={24} /><span /><span /><span /></div>
+        <Skeleton rows={2} />
+      </div>}
       <form className="composer" onSubmit={submit}>
         <label>Purchase request<textarea required placeholder="e.g. 2 headphones under $200" value={query} onChange={event => setQuery(event.target.value)} /></label>
         <div className="composer-row">
