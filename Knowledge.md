@@ -1155,3 +1155,39 @@ The demo script now describes how to restore scenario A through Audit Console's 
 
 **Notes for Other Agents:**\
 The local live check retained the existing demo state and used a single purchase. The reset action was documented without executing it. The J7 commits remain local for review.
+
+### [2026-12-18 23:40 UTC+05:30] — One-click Windows start, stop and reset
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+Team members need a Windows launcher for the Sanduni Docker Compose application. This work starts from `origin/main` at `632c452`, with the existing full catalogue and local WSO2 setup.
+
+**Entry:**\
+Three batch launchers call Windows PowerShell 5.1 scripts from the Sanduni directory, pause after printing the result, and propagate the exit code. Startup checks Docker Desktop, creates private settings only when absent using nine cryptographically random URL-safe values, validates the required settings, and checks both host ports. The API host binding now uses `API_PORT` (8000 by default). Nginx and the API health check continue to use the internal port 8000. A conflicting port may be replaced by a free alternative, with all other existing settings preserved. The stop script keeps the database volume. Reset requires an explicit lowercase y before deleting the demo volume and restarting.
+
+The first real launch correctly detected a database password mismatch. After the user explicitly approved synchronizing only the PostgreSQL role password to the existing private settings, network authentication succeeded. Product, order, audit, account, payment and ledger row counts were identical before and after the role update. The real settings file remained byte-identical throughout, and the live stop/restart retained the existing volume. The gateway, tracing and AgentID configurations were retained and both k3d server containers stayed Up.
+
+**Files / Components Affected:**
+- `Sanduni/start-agentpay.bat`, `stop-agentpay.bat`, `reset-agentpay.bat` and the three corresponding PowerShell scripts under `Sanduni/scripts/`
+- `.gitattributes`, `Sanduni/docker-compose.yml`, `Sanduni/.env.example` and `Sanduni/README.md`
+
+**Decisions:**
+- Use the existing Compose project and private settings. The API host port is configurable while the container port stays fixed.
+- Preserve every existing setting except the applicable port line on a collision. Generate a new settings file only if absent.
+- The localhost port 8080 test used the actual WSO2 listener because that port was already occupied. A separate test held alternate web and API ports with exclusive TCP listeners.
+- Interactive progress uses Write-Host intentionally. First-time settings creation uses an exclusive create operation.
+
+**Action Items / Next Steps:**
+- [x] Run the settings-generation and idempotence fixtures: all nine generated values had the required length and alphabet, all non-secret template lines were preserved with free ports, LF encoding had no BOM, and no private values appeared in output. Missing required settings stopped with exit 1.
+- [x] Verify the 8080 collision selects 8090 while the real app is stopped, test separate web and API listeners including missing API_PORT, and delete the temporary test directories.
+- [x] Start the actual app with the existing port, stop while preserving the volume, restart from outside Sanduni, and verify Shopper HTTP 200. The cancellation test returned 0 with all three original containers still running.
+- [x] Pass Windows PowerShell 5.1 syntax checks and PSScriptAnalyzer (zero errors; remaining warnings concern intentional interactive output and exclusive settings-file creation).
+- [x] Pass 184 backend and 38 frontend tests and the production frontend build. No application code changed.
+
+**Notes for Other Agents:**\
+AgentPay is running at http://localhost:8090 with the existing private configuration. The real demo scenario was retained. No reset was performed, no volume was deleted and no Docker or PC restart was required.
