@@ -1077,3 +1077,12 @@ The verifier uses PyJWT 2.15.1, cached JWKS signing keys, an asymmetric algorith
 
 **Notes for Other Agents:**\
 AgentPay remains running in required mode with gateway and tracing configured. The local observability cluster was left untouched. Read-only diagnostics showed failing liveness and readiness probes for the OpenTelemetry collector and Prometheus operator. No live trace-delivery check was performed for W3.
+
+### [2026-12-18 13:04 UTC+05:30] — W3 update on Agent Manager restart recovery
+
+**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 | **Type:** Update | **Status:** Completed
+
+**Update:**\
+Following the earlier W3 entry, both observability deployments recovered after the local probe and resource-limit patches. All four WSO2 checks passed, and a subsequent browser purchase produced a matching Agent Manager trace with agent, tool and LLM spans. The demo script now records the user-supplied k3d address recovery sequence, the local deployment patch settings, and the requirement to run the four checks after restarts. The backend and frontend suites passed 171 and 29 tests; the frontend build passed.
+
+**Next:** Reapply the local deployment patches if Agent Manager is reinstalled.

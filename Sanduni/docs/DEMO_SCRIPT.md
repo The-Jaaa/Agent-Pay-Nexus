@@ -15,6 +15,8 @@
 
   If the local `kubectl` context is unavailable, run `docker exec k3d-amp-local-server-0 kubectl get pods -A`.
 
+- After any restart, run the four WSO2 checks before the demo.
+
 - Open the console in a separate Chrome profile and force IPv4 for the local Agent Manager hostnames.
 
   ```powershell
@@ -76,6 +78,8 @@
 | Chrome hangs on `*.localhost` | Reopen the dedicated demo Chrome profile using the IPv4 command in section A. |
 | Port 8080 is busy | Agent Manager uses 8080. Set `WEB_PORT=8090` for AgentPay, run `docker compose up -d --wait` from `Sanduni`, and open [Shopper](http://localhost:8090). |
 | No traces appear | In the private `.env`, check that `AMP_OTEL_ENDPOINT` and `AMP_AGENT_API_KEY` are set and that `AMP_AGENT_NAME` matches the selected agent. Confirm `WSO2_GATEWAY_HOST` matches the OTLP hostname. If a setting was corrected, run `docker compose up -d --wait api` from `Sanduni`. Send another request, wait one minute, refresh **Traces**, and select **Last 1 hour**. |
+| After a Docker/PC restart, `k3d-amp-local-server-0` keeps restarting (log: `failed to find interface with specified node ip`) | The server and load balancer swapped IP addresses. Run these commands in PowerShell one at a time:<br>`docker stop k3d-amp-local-server-0`<br>`docker stop k3d-amp-local-serverlb`<br>`docker network disconnect k3d-amp-local k3d-amp-local-server-0`<br>`docker network disconnect k3d-amp-local k3d-amp-local-serverlb`<br>`docker network connect --ip 172.18.0.3 k3d-amp-local k3d-amp-local-server-0`<br>`docker network connect --ip 172.18.0.2 k3d-amp-local k3d-amp-local-serverlb`<br>`docker start k3d-amp-local-server-0`<br>Wait one minute.<br>`docker start k3d-amp-local-serverlb`<br>On this PC, `172.18.0.3` is the original server address (from the server log line `Resetting endpoints for master service`). Both addresses are now pinned. |
+| Traces return 503; `opentelemetry-collector` or `prometheus-operator` in `CrashLoopBackOff` | The liveness probes time out under load. Patch container 0 in both deployments in namespace `openchoreo-observability-plane`, preserving the existing probe paths and resource requests.<br>**Liveness:** `initialDelaySeconds=60`, `timeoutSeconds=5`, `periodSeconds=20`, `failureThreshold=6`.<br>**Readiness:** `initialDelaySeconds=20`, `timeoutSeconds=5`, `periodSeconds=10`, `failureThreshold=6`.<br>**Limits:** collector CPU `500m`, memory `400Mi`; operator CPU `200m`, memory `128Mi`.<br>These patches are stored in the local cluster, outside the repository, and are lost on reinstall. |
 
 ## E. Screenshots to capture
 
