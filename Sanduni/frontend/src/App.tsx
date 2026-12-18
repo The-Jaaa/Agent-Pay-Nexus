@@ -6,13 +6,7 @@ import { Bank } from "./bank/Bank";
 import { Audit } from "./audit/Audit";
 
 type Workspace = "Shopper" | "Secure Wallet" | "Merchant" | "Mock Bank" | "Audit Console";
-const tabs: { name: Workspace; owner: string }[] = [
-  { name: "Shopper", owner: "Jayalath J.H.P.H.K." },
-  { name: "Secure Wallet", owner: "Seneviratne MVTP" },
-  { name: "Merchant", owner: "Dahamsa WKMS" },
-  { name: "Mock Bank", owner: "Kamburawala K.K.D.S.V." },
-  { name: "Audit Console", owner: "Udeshika P S" },
-];
+const tabs: Workspace[] = ["Shopper", "Secure Wallet", "Merchant", "Mock Bank", "Audit Console"];
 
 export default function App() {
   const [workspace, setWorkspace] = useState<Workspace>("Shopper");
@@ -21,14 +15,14 @@ export default function App() {
   return <div className="app-shell">
     <header className="topbar">
       <div className="brand"><span className="brand-mark">AP</span><div><strong>AgentPay Nexus</strong><small>Simulated AP2 reference flow</small></div></div>
-      <nav aria-label="Demo workspace switcher">{tabs.map(tab => <button key={tab.name} className={workspace === tab.name ? "active" : ""} onClick={() => {
+      <nav aria-label="Demo workspace switcher">{tabs.map(tab => <button key={tab} className={workspace === tab ? "active" : ""} onClick={() => {
         setCheckoutId(undefined);
-        setWorkspace(tab.name);
-      }}>{tab.name}</button>)}</nav>
+        setWorkspace(tab);
+      }}>{tab}</button>)}</nav>
       <button className={`inspector ${inspector ? "on" : ""}`} onClick={() => setInspector(!inspector)}>Inspector {inspector ? "On" : "Off"}</button>
     </header>
     <main>
-      <div className="page-heading"><div><p className="eyebrow">AUTHORIZED DEMO WORKSPACE</p><h1>{workspace}</h1><p>{tabs.find(t => t.name === workspace)?.owner}'s component · mock data only</p></div><span className="environment">LOCAL MVP</span></div>
+      <div className="page-heading"><div><p className="eyebrow">AUTHORIZED DEMO WORKSPACE</p><h1>{workspace}</h1></div><span className="environment">LOCAL MVP</span></div>
       {workspace === "Shopper" && <Shopper onWallet={id => {
         setCheckoutId(id);
         setWorkspace("Secure Wallet");

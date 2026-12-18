@@ -15,7 +15,7 @@ export function HealthView({ health, events, checkedAt }: { health: Health; even
       {Object.entries(health).map(([name, value]) => <section key={name} className="card">
         <div className="row"><h3>{component(name)}</h3><Chip tone={tone(value.status)} label={value.status} /></div>
         <strong>{value.response_time_ms} <small>ms</small></strong>
-        <p>{value.owner}<br />checked {time(checkedAt)}</p>
+        <p>checked {time(checkedAt)}</p>
       </section>)}
     </div>
     <section className="card">
