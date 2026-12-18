@@ -26,13 +26,13 @@ export function Authorizations({ account, decisions, ledger, inspector }: Props)
                 <code>{states[index] === "skipped" ? "not checked" : check.value?.(account) ?? ""}</code>
               </li>)}
             </ul>
-            <p className="helper">Invalid or expired evidence is rejected before the account checks run, and a declined payment never creates a debit.</p>
+            {inspector && <p className="helper">Invalid or expired evidence is rejected before the account checks run, and a declined payment never creates a debit.</p>}
           </>
           : <><h2>Latest authorization</h2><Empty text="No payment has been submitted by the Wallet yet." /></>}
       </section>
       <section className="card">
         <h2>Replay protection</h2>
-        <p className="helper">Each payment request carries an idempotency key. The same key with the same request returns the original result; the same key with a different request is rejected. Neither creates a second debit.</p>
+        {inspector && <p className="helper">Each payment request carries an idempotency key. The same key with the same request returns the original result; the same key with a different request is rejected. Neither creates a second debit.</p>}
         <div className="bank-counts">
           <div><span>Decisions</span><strong>{decisions.length}</strong></div>
           <div><span>Ledger debits</span><strong>{ledger.length}</strong></div>
@@ -56,7 +56,7 @@ export function Authorizations({ account, decisions, ledger, inspector }: Props)
     </section>
     <section className="card bank-table">
       <h2>Ledger</h2>
-      <p className="helper">Append-only · one debit per approved payment</p>
+      {inspector && <p className="helper">Append-only · one debit per approved payment</p>}
       {ledger.length
         ? <div className="table-wrap"><table>
           <thead><tr><th>Entry</th><th>Time</th><th>Transaction</th><th>Debit</th><th>Balance after</th></tr></thead>

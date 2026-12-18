@@ -13,9 +13,9 @@ function keep(filter: Filter, product: Product) {
   return true;
 }
 
-export function Inventory({ products, categories, checkouts, orders, onError }: {
+export function Inventory({ products, categories, checkouts, orders, onError, inspector }: {
   products: MerchantProduct[]; categories: Category[]; checkouts: Checkout[]; orders: Order[];
-  onError: (message: string) => void;
+  onError: (message: string) => void; inspector: boolean;
 }) {
   const [filter, setFilter] = useState<Filter>("All");
   const view = useCatalogueView(products, onError);
@@ -82,6 +82,6 @@ export function Inventory({ products, categories, checkouts, orders, onError }: 
       </div>
       <CataloguePaging total={shown.length} page={page} onChange={view.setPage} />
     </section>
-    <p className="merchant-note">Stock is reduced only when an order completes after a validated payment. Open checkouts lock the price, not the stock.</p>
+    {inspector && <p className="merchant-note">Stock is reduced only when an order completes after a validated payment. Open checkouts lock the price, not the stock.</p>}
   </>;
 }

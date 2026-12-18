@@ -6,6 +6,7 @@ import { StatusChip, StockChip } from "./StatusChip";
 import type { Offer, RequestRecord } from "./model";
 
 type Props = {
+  inspector: boolean;
   requests: RequestRecord[];
   current?: RequestRecord;
   busy: boolean;
@@ -84,7 +85,7 @@ function Turn({ record, active, busy, onChoose }: { record: RequestRecord; activ
   </li>;
 }
 
-function Summary({ record, busy, onCheckout, onWallet, onActivity }: { record?: RequestRecord; busy: boolean; onCheckout: () => void; onWallet: (id: string) => void; onActivity: () => void }) {
+function Summary({ record, busy, inspector, onCheckout, onWallet, onActivity }: { record?: RequestRecord; busy: boolean; inspector: boolean; onCheckout: () => void; onWallet: (id: string) => void; onActivity: () => void }) {
   if (!record?.selected) {
     return <aside className="card summary" aria-label="Checkout summary">
       <h2>Checkout summary</h2>
@@ -118,11 +119,11 @@ function Summary({ record, busy, onCheckout, onWallet, onActivity }: { record?: 
       </>
       : <button type="button" className="primary wide" disabled={busy || !within} onClick={onCheckout}>
         Review &amp; pay in Secure Wallet</button>}
-    <p className="helper">The Merchant holds this price for 10 minutes. Nothing is paid until you approve the exact terms in the Secure Wallet.</p>
+    {inspector && <p className="helper">The Merchant holds this price for 10 minutes. Nothing is paid until you approve the exact terms in the Secure Wallet.</p>}
   </aside>;
 }
 
-export function Assistant({ requests, current, busy, onSubmit, onChoose, onCheckout, onWallet, onActivity }: Props) {
+export function Assistant({ requests, current, busy, inspector, onSubmit, onChoose, onCheckout, onWallet, onActivity }: Props) {
   const [query, setQuery] = useState("wireless noise cancelling headphones");
   const [budget, setBudget] = useState("150");
   const thread = [...requests].reverse();
@@ -135,7 +136,7 @@ export function Assistant({ requests, current, busy, onSubmit, onChoose, onCheck
   return <section className="assistant">
     <div className="card conversation">
       <h2>Shopping assistant</h2>
-      <p className="helper">Describe what you need, for example “2 headphones under $200”. The agent finds offers but cannot pay. Only you can approve a purchase, in the Secure Wallet.</p>
+      {inspector && <p className="helper">Describe what you need, for example “2 headphones under $200”. The agent finds offers but cannot pay. Only you can approve a purchase, in the Secure Wallet.</p>}
       {thread.length
         ? <ol className="thread" aria-label="Conversation">
           {thread.map(record => <Turn key={record.session.id} record={record} busy={busy} onChoose={onChoose}
@@ -143,7 +144,7 @@ export function Assistant({ requests, current, busy, onSubmit, onChoose, onCheck
         </ol>
         : <Empty text="Your conversation with the Shopping Agent appears here." />}
       <form className="composer" onSubmit={submit}>
-        <label>Purchase request<textarea required value={query} onChange={event => setQuery(event.target.value)} /></label>
+        <label>Purchase request<textarea required placeholder="e.g. 2 headphones under $200" value={query} onChange={event => setQuery(event.target.value)} /></label>
         <div className="composer-row">
           <label>Budget (USD)<input required type="number" min="0.01" step="0.01" value={budget}
             onChange={event => setBudget(event.target.value)} /></label>
@@ -151,6 +152,6 @@ export function Assistant({ requests, current, busy, onSubmit, onChoose, onCheck
         </div>
       </form>
     </div>
-    <Summary record={current} busy={busy} onCheckout={onCheckout} onWallet={onWallet} onActivity={onActivity} />
+    <Summary record={current} busy={busy} inspector={inspector} onCheckout={onCheckout} onWallet={onWallet} onActivity={onActivity} />
   </section>;
 }

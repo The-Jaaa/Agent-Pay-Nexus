@@ -9,7 +9,7 @@ import "./merchant.css";
 
 type View = "Storefront" | "Inventory & orders";
 
-export function Merchant() {
+export function Merchant({ inspector = false }: { inspector?: boolean }) {
   const [view, setView] = useState<View>("Storefront");
   const [products, setProducts] = useState<MerchantProduct[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -36,7 +36,7 @@ export function Merchant() {
     </nav>
     <ErrorBox error={error} />
     {view === "Storefront"
-      ? <Storefront products={products} categories={categories} checkouts={checkouts} onError={setError} />
-      : <Inventory products={products} categories={categories} checkouts={checkouts} orders={orders} onError={setError} />}
+      ? <Storefront inspector={inspector} products={products} categories={categories} checkouts={checkouts} onError={setError} />
+      : <Inventory inspector={inspector} products={products} categories={categories} checkouts={checkouts} orders={orders} onError={setError} />}
   </div>;
 }

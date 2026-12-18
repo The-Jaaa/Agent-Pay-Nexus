@@ -74,8 +74,8 @@ export function Review({ reviews, checkoutId, results, busy, inspector, message,
           <h2>Review & approve purchase</h2>
           {isPending && left !== null && <Chip tone={expired ? "bad" : "warn"} label={expired ? "Offer expired" : `Offer expires in ${countdown(left)}`} />}
         </div>
-        <p className="helper">This is the trusted surface. Check the exact terms below; only your approval creates signed payment evidence.</p>
-        <div className="wallet-verified">✓ {selected.merchant_evidence} from {selected.merchant_id ?? "the merchant"}. The signature covers the checkout ID, payee, total, currency and expiry.</div>
+        {inspector && <p className="helper">This is the trusted surface. Check the exact terms below; only your approval creates signed payment evidence.</p>}
+        <div className="wallet-verified">✓ {selected.merchant_evidence} from {selected.merchant_id ?? "the merchant"}.{inspector && <> The signature covers the checkout ID, payee, total, currency and expiry.</>}</div>
         <div className="wallet-offer">
           <div className="row"><span className="helper">Merchant offer</span><Chip {...status} /></div>
           <strong className="wallet-total">{money(selected.total)} <small>{selected.currency ?? "USD"}</small></strong>

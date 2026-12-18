@@ -5,9 +5,9 @@ import { CataloguePaging, CatalogueSearch, CategoryChips, currentPage, useCatalo
 import { Art, Chip, countdown, isOpen, short, sku, stockState } from "./model";
 import type { Category, MerchantProduct } from "./model";
 
-type Props = { products: MerchantProduct[]; categories: Category[]; checkouts: Checkout[]; onError: (message: string) => void };
+type Props = { products: MerchantProduct[]; categories: Category[]; checkouts: Checkout[]; onError: (message: string) => void; inspector: boolean };
 
-export function Storefront({ products, categories, checkouts, onError }: Props) {
+export function Storefront({ products, categories, checkouts, onError, inspector }: Props) {
   const view = useCatalogueView(products, onError);
   const { page, items } = currentPage(view.rows, view.page);
   const [now, setNow] = useState(() => Date.now());
@@ -38,7 +38,7 @@ export function Storefront({ products, categories, checkouts, onError }: Props) 
     </section>
     <aside className="card merchant-open">
       <h2>Open checkouts</h2>
-      <p className="helper">Prices locked for 10 minutes, awaiting the shopper's Wallet approval.</p>
+      {inspector && <p className="helper">Prices locked for 10 minutes, awaiting the shopper's Wallet approval.</p>}
       {open.length
         ? <ul className="merchant-holds" aria-label="Open checkouts">
           {open.map(row => <li key={row.id}>
@@ -47,7 +47,7 @@ export function Storefront({ products, categories, checkouts, onError }: Props) 
           </li>)}
         </ul>
         : <Empty text="No checkout is holding a price right now." />}
-      <p className="helper">The merchant never sees card numbers, only signed mandates and bank results.</p>
+      {inspector && <p className="helper">The merchant never sees card numbers, only signed mandates and bank results.</p>}
     </aside>
   </div>;
 }

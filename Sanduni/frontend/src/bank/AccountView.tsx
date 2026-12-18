@@ -54,7 +54,7 @@ export function AccountView({ account, decisions, ledger, inspector }: Props) {
       </section>
       <section className="card">
         <h2>Recent payment decisions</h2>
-        <p className="helper">Every decision is deterministic and recorded once</p>
+        {inspector && <p className="helper">Every decision is deterministic and recorded once</p>}
         {decisions.length
           ? <ul className="bank-decisions" aria-label="Recent payment decisions">
             {decisions.map(row => {

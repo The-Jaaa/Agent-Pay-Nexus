@@ -3,7 +3,7 @@ import { Empty } from "../components";
 import { action, Chip, component, ComponentTag, download, isRejection, reasonOf, time, tone } from "./model";
 import type { Event, Health } from "./model";
 
-export function HealthView({ health, events, checkedAt }: { health: Health; events: Event[]; checkedAt: string }) {
+export function HealthView({ health, events, checkedAt, inspector }: { health: Health; events: Event[]; checkedAt: string; inspector: boolean }) {
   const [type, setType] = useState("");
   const rejections = events.filter(isRejection);
   const types = [...new Set(rejections.map(row => row.event_type))];
@@ -20,7 +20,7 @@ export function HealthView({ health, events, checkedAt }: { health: Health; even
     </div>
     <section className="card">
       <div className="row">
-        <div><h2>Rejection log</h2><p className="helper">Each request was stopped before any payment or ledger change</p></div>
+        <div><h2>Rejection log</h2>{inspector && <p className="helper">Each request was stopped before any payment or ledger change</p>}</div>
         <div className="audit-actions">
           <div className="audit-filters" role="group" aria-label="Filter rejections">
             <button type="button" aria-pressed={!type} className={!type ? "active" : ""} onClick={() => setType("")}>All types ({rejections.length})</button>

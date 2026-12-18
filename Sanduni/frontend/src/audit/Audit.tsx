@@ -10,7 +10,7 @@ import "./audit.css";
 
 type View = "Transaction trace" | "Health & rejections" | "Demo controls";
 
-export function Audit() {
+export function Audit({ inspector = false }: { inspector?: boolean }) {
   const [view, setView] = useState<View>("Transaction trace");
   const [input, setInput] = useState("");
   // Kept only in memory: the administrator types the token each time the console opens.
@@ -62,7 +62,7 @@ export function Audit() {
   return <div className="audit-module">
     {!open && <form className="card audit-gate" onSubmit={unlock}>
       <h2>Audit console</h2>
-      <p className="helper">Enter the demo administrator token. It is kept only in this page's memory and sent with each audit request.</p>
+      {inspector && <p className="helper">Enter the demo administrator token. It is kept only in this page's memory and sent with each audit request.</p>}
       <label>Demo administrator token<input type="password" required value={input} onChange={event => setInput(event.target.value)} /></label>
       <button className="primary">Open audit console</button>
     </form>}
@@ -75,8 +75,8 @@ export function Audit() {
         </nav>
         <button type="button" className="audit-secondary" onClick={refresh}>Refresh</button>
       </div>
-      {view === "Transaction trace" && <TraceView events={events} />}
-      {view === "Health & rejections" && <HealthView health={health} events={events} checkedAt={checkedAt} />}
+      {view === "Transaction trace" && <TraceView inspector={inspector} events={events} />}
+      {view === "Health & rejections" && <HealthView inspector={inspector} health={health} events={events} checkedAt={checkedAt} />}
       {view === "Demo controls" && <DemoControls events={events} onAdmin={admin} />}
     </>}
   </div>;

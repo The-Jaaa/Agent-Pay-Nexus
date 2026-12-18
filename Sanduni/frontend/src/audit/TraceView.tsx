@@ -31,7 +31,7 @@ function matches(trace: Trace, query: string) {
     [row.id, row.transaction_id ?? "", JSON.stringify(row.details ?? {})].some(value => value.toLowerCase().includes(text)));
 }
 
-export function TraceView({ events }: { events: Event[] }) {
+export function TraceView({ events, inspector }: { events: Event[]; inspector: boolean }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
   const [traceId, setTraceId] = useState<string>();
@@ -98,7 +98,7 @@ export function TraceView({ events }: { events: Event[] }) {
             <pre className="audit-json">{JSON.stringify(selected.details ?? {}, null, 2)}</pre>
           </section>}
           <button type="button" className="audit-secondary wide" onClick={() => download(`${trace.id}.json`, trace.events)}>Export trace (JSON)</button>
-          <p className="audit-note">The audit log is append-only. Resets keep history, and events cannot be edited or deleted.</p>
+          {inspector && <p className="audit-note">The audit log is append-only. Resets keep history, and events cannot be edited or deleted.</p>}
         </aside>
       </div>}
   </>;

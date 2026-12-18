@@ -22,15 +22,15 @@ export default function App() {
       <button className={`inspector ${inspector ? "on" : ""}`} onClick={() => setInspector(!inspector)}>Inspector {inspector ? "On" : "Off"}</button>
     </header>
     <main>
-      <div className="page-heading"><div><p className="eyebrow">AUTHORIZED DEMO WORKSPACE</p><h1>{workspace}</h1></div><span className="environment">LOCAL MVP</span></div>
-      {workspace === "Shopper" && <Shopper onWallet={id => {
+      <div className="page-heading"><h1>{workspace}</h1></div>
+      {workspace === "Shopper" && <Shopper inspector={inspector} onWallet={id => {
         setCheckoutId(id);
         setWorkspace("Secure Wallet");
       }} />}
       {workspace === "Secure Wallet" && <Wallet inspector={inspector} checkoutId={checkoutId} />}
-      {workspace === "Merchant" && <Merchant />}
+      {workspace === "Merchant" && <Merchant inspector={inspector} />}
       {workspace === "Mock Bank" && <Bank inspector={inspector} />}
-      {workspace === "Audit Console" && <Audit />}
+      {workspace === "Audit Console" && <Audit inspector={inspector} />}
     </main>
   </div>;
 }
