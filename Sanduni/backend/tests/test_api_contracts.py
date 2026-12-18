@@ -61,7 +61,7 @@ def test_approved_contract_routes_are_registered():
     path = Path(__file__).resolve().parents[2] / "docs" / "API_CONTRACTS.md"
     expected = re.findall(r"`(GET|POST|PUT) (/api/[^\x60]+)`", path.read_text(encoding="utf-8"))
     actual = {(method.upper(), path) for path, operations in app.openapi()["paths"].items() for method in operations}
-    assert len(set(expected)) == 31
+    assert len(set(expected)) == 32
     assert set(expected) <= actual
 
 
