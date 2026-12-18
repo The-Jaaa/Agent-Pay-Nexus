@@ -5,8 +5,10 @@ from secrets import compare_digest
 from fastapi import Depends, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from opentelemetry import trace
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from . import agent_identity
 from .common import uid
 
 
@@ -67,7 +69,7 @@ def token_matches(supplied: str | None, expected: str | None) -> bool:
     return bool(supplied and expected and compare_digest(supplied.encode(), expected.encode()))
 
 
-def permitted_caller(request: Request) -> str | None:
+def _service_token_caller(request: Request) -> str | None:
     caller = request.headers.get("X-AgentPay-Caller")
     env = CALLER_TOKENS.get(caller or "")
     if env and token_matches(request.headers.get("X-Service-Token"), os.getenv(env)):
@@ -75,11 +77,35 @@ def permitted_caller(request: Request) -> str | None:
     return None
 
 
+def _authenticated_caller(request: Request, config: agent_identity.AgentIDSettings) -> tuple[str | None, str | None]:
+    if config.mode != "off" and agent_identity.has_bearer_authorization(request):
+        if agent_identity.verify_agentid_token(agent_identity.bearer_token(request) or ""):
+            return "shopping-agent", "agentid"
+        return None, None
+    caller = _service_token_caller(request)
+    if caller == "shopping-agent" and config.mode == "required":
+        return None, None
+    return (caller, "service_token") if caller else (None, None)
+
+
+def permitted_caller(request: Request) -> str | None:
+    return _authenticated_caller(request, agent_identity.settings())[0]
+
+
 def service_access(*allowed: str):
     def authorize(request: Request):
-        caller = permitted_caller(request)
+        config = agent_identity.settings()
+        caller, auth = _authenticated_caller(request, config)
         if caller not in allowed:
+            if caller is None and config.mode == "required" and "shopping-agent" in allowed:
+                if agent_identity.has_bearer_authorization(request):
+                    fail(403, "agent_identity_invalid", "A valid AgentID bearer token is required")
+                fail(403, "agent_identity_required", "An AgentID bearer token is required")
             fail(403, "forbidden_caller", "An authorized module caller is required")
+        request.state.caller_auth = auth
+        span = trace.get_current_span()
+        if span.is_recording():
+            span.set_attribute("agentpay.caller_auth", auth)
         return caller
 
     return Depends(authorize)
@@ -91,5 +117,5 @@ def admin_access(request: Request):
 
 
 def audit_access(request: Request):
-    if permitted_caller(request) != "audit":
+    if _service_token_caller(request) != "audit":
         admin_access(request)
