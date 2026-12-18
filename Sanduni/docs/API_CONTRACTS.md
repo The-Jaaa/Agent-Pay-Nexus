@@ -16,6 +16,20 @@ P0.1 defines the implementation baseline for the five modules. The module owners
 
 The Shopping Agent owns every endpoint in this section.
 
+### `GET /api/shopping/agent-identity`
+
+**Caller** Shopping Agent service identity. **Success** `200 OK`.
+
+The configured AgentID mode controls the accepted authentication method. In `off` mode, use the existing module service token. In `optional` mode, use either a valid AgentID bearer token or the service token. Invalid bearer credentials are refused. In `required` mode, a valid AgentID bearer token is required. Missing and invalid bearer credentials return `403` with codes `agent_identity_required` and `agent_identity_invalid` respectively. Other authorization failures use `forbidden_caller`.
+
+Response JSON
+
+```json
+{"caller":"shopping-agent","auth":"agentid","mode":"required"}
+```
+
+The `auth` field is `agentid` or `service_token`. Each success records one `shopping-agent` / `agent.identity.verified` audit event with outcome `success` and details containing only the authentication method.
+
 ### `POST /api/shopping/sessions`
 
 **Caller** Shopper UI. **Success** `201 Created`.
@@ -572,7 +586,7 @@ Use only the event types listed below for this contract. Record negative outcome
 
 | Component | Event types |
 | --- | --- |
-| `shopping-agent` | `shopping.session.created`, `shopping.request.clarification_requested`, `shopping.catalogue.searched` |
+| `shopping-agent` | `shopping.session.created`, `shopping.request.clarification_requested`, `shopping.catalogue.searched`, `agent.identity.verified` |
 | `merchant` | `cart.created`, `cart.updated`, `cart.item.rejected`, `checkout.creation`, `checkout.jwt.created`, `checkout.mandate.verified`, `order.completion`, `order.completed` |
 | `secure-wallet` | `checkout.review.requested`, `checkout.approval`, `checkout.approved`, `checkout.rejected`, `payment.result.forwarded` |
 | `mock-bank` | `payment.authorization`, `payment.idempotency_conflict`, `payment.result.replayed` |

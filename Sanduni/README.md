@@ -114,6 +114,30 @@ Open **Agents → agentpay-shopping-agent → Traces** after submitting a shoppi
 
 The spans contain identifiers, model and route names, token counts, and status or fallback codes. Prompts, shopper queries, Gemini response text, credentials, headers, card data, and payment data are never recorded. The API sends batches in the background and continues shopping if trace export fails.
 
+###### WSO2 AgentID authentication
+
+AgentID is off by default. It can authenticate the Shopping Agent on module-to-module HTTP endpoints using a WSO2-signed access token. The normal Shopper and Wallet UI flow uses the existing in-process service calls.
+
+| Setting | Purpose |
+| --- | --- |
+| `AGENTID_MODE` | `off` keeps the existing service-token checks, `optional` also accepts valid AgentID bearer tokens, and `required` requires AgentID for Shopping Agent callers. |
+| `AGENTID_ISSUER` | Expected token issuer, e.g. `http://default-idp.amp.localhost:8080`. |
+| `AGENTID_JWKS_URL` | Public signing keys, e.g. `http://default-idp.amp.localhost:8080/oauth2/jwks`. |
+| `AGENTID_CLIENT_ID` | Registered Shopping Agent client ID shown in the console. |
+| `AGENTID_AUDIENCE` | Optional expected audience. |
+| `AGENTID_HOST` | Issuer/JWKS hostname for Compose, e.g. `default-idp.amp.localhost`. |
+
+Configure the issuer, JWKS URL and client ID together for either enabled mode. Other module callers retain their service credentials. The API verifies access tokens using public keys and does not need the AgentID client secret. The identity check returns the caller, authentication method and mode, and records only the authentication method in its audit details.
+
+With required mode enabled, run the following in PowerShell from `Sanduni/`. Keep the private environment file outside the repository.
+
+```powershell
+$env:CONNECT_HOST = '127.0.0.1'
+python scripts/agentid_demo.py --env-file C:\wso2-check\amp.env
+```
+
+The script obtains a token using `AGENTID_TOKEN_URL`, `AGENTID_CLIENT_ID` and `AGENTID_CLIENT_SECRET` from the private environment. It expects 403 for missing credentials, 403 for a forged token and 200 for a real AgentID token. `AGENTPAY_URL` defaults to `http://localhost:8090`.
+
 ### Governance and demo
 
 See [WSO2 integration](docs/AGENTIC_GOVERNANCE.md#6-wso2-integration) for the implemented controls and the local Agent Manager configuration. The [21 December demo script](docs/DEMO_SCRIPT.md) covers the purchase walkthrough, traces, and recovery steps.
@@ -121,7 +145,7 @@ See [WSO2 integration](docs/AGENTIC_GOVERNANCE.md#6-wso2-integration) for the im
 ### Module calls and compatibility
 
 - The five routers share typed service functions inside the app. A Wallet approval uses a single database transaction across the Agent, Merchant, Bank and audit operations.
-- For direct HTTP calls to module-only endpoints, set the corresponding server-side service token and send `X-AgentPay-Caller`, `X-Service-Token` and `X-Trace-Id`. Caller values are `shopping-agent`, `merchant`, `secure-wallet`, `mock-bank` and `audit`. The frontend never needs service tokens.
+- For direct HTTP calls to module-only endpoints, set the corresponding server-side service token and send `X-AgentPay-Caller`, `X-Service-Token` and `X-Trace-Id`. Caller values are `shopping-agent`, `merchant`, `secure-wallet`, `mock-bank` and `audit`. When AgentID is required, Shopping Agent HTTP calls use `Authorization: Bearer <access-token>` and `X-Trace-Id`. The frontend never needs service tokens.
 - UI reads and writes carry `X-Trace-Id`. Wallet reviews include their workflow trace so the UI can propagate it on approval or rejection. Responses echo the trace header, and errors use `{detail, code}`.
 - The frontend uses the approved routes. Legacy cart, checkout and order routes remain available for previously created demo records. The authorization API only accepts calls authenticated as Secure Wallet, including authenticated legacy requests. New purchases use signed mandate envelopes and decimal-string money.
 - See [Agentic governance](docs/AGENTIC_GOVERNANCE.md) for the controls enforced in the demo, their test evidence, and proposed WSO2 integration points.

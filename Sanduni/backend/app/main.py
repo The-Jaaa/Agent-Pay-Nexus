@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import agent_telemetry
+from . import agent_identity, agent_telemetry
 from .database import SessionLocal, initialize_database
 from .demo_data import seed
 from .routers import audit, bank, merchant, shopping, wallet
@@ -13,6 +13,7 @@ from .transport import install_transport
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    agent_identity.warn_if_incomplete()
     initialize_database()
     with SessionLocal() as db:
         seed(db)
