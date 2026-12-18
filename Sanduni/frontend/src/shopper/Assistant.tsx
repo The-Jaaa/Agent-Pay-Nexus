@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Empty, money } from "../components";
+import { Empty, money, Skeleton } from "../components";
+import { ProductArtwork } from "../components/ProductArtwork";
+import { Search, ShoppingCart } from "lucide-react";
 import { describeUnderstood, interpretationLabel, lineTotal, statusTone } from "./model";
 import { StatusChip, StockChip } from "./StatusChip";
 import type { Offer, RequestRecord } from "./model";
@@ -40,7 +42,7 @@ function OfferPhoto({ offer }: { offer: Offer }) {
         onError={() => setFailedUrl(path)} />;
     }
   }
-  return <div className="offer-art" aria-hidden="true">{offer.name.slice(0, 2).toUpperCase()}</div>;
+  return <div className="offer-art" aria-hidden="true"><ProductArtwork name={offer.name} category={offer.category} /></div>;
 }
 
 function Turn({ record, active, busy, onChoose }: { record: RequestRecord; active: boolean; busy: boolean; onChoose: (offer: Offer) => void }) {
@@ -118,7 +120,7 @@ function Summary({ record, busy, inspector, onCheckout, onWallet, onActivity }: 
         <button type="button" className="link" onClick={onActivity}>Track progress in Activity</button>
       </>
       : <button type="button" className="primary wide" disabled={busy || !within} onClick={onCheckout}>
-        Review &amp; pay in Secure Wallet</button>}
+        <ShoppingCart size={16} aria-hidden="true" /> Review &amp; pay in Secure Wallet</button>}
     {inspector && <p className="helper">The Merchant holds this price for 10 minutes. Nothing is paid until you approve the exact terms in the Secure Wallet.</p>}
   </aside>;
 }
@@ -142,13 +144,21 @@ export function Assistant({ requests, current, busy, inspector, onSubmit, onChoo
           {thread.map(record => <Turn key={record.session.id} record={record} busy={busy} onChoose={onChoose}
             active={record.session.id === current?.session.id && !record.checkoutId} />)}
         </ol>
-        : <Empty text="Your conversation with the Shopping Agent appears here." />}
+        : <div className="shopper-empty"><Empty text="Your conversation with the Shopping Agent appears here." />
+          <div className="example-chips">{[
+            ["Find headphones under $150", "150"],
+            ["laptop under $1500", "1500"],
+            ["2 headphones under $300", "300"],
+          ].map(([example, amount]) => <button type="button" className="secondary" key={example}
+            onClick={() => { setQuery(example); setBudget(amount); }}>{example}</button>)}</div>
+        </div>}
+      {busy && <Skeleton rows={2} />}
       <form className="composer" onSubmit={submit}>
         <label>Purchase request<textarea required placeholder="e.g. 2 headphones under $200" value={query} onChange={event => setQuery(event.target.value)} /></label>
         <div className="composer-row">
           <label>Budget (USD)<input required type="number" min="0.01" step="0.01" value={budget}
             onChange={event => setBudget(event.target.value)} /></label>
-          <button className="primary" disabled={busy}>{busy ? "Working…" : "Find matching products"}</button>
+          <button className="primary" disabled={busy}><Search size={16} aria-hidden="true" />{busy ? "Working…" : "Find matching products"}</button>
         </div>
       </form>
     </div>

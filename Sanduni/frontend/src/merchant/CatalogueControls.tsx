@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { Search } from "lucide-react";
 import { api } from "../api";
 import type { Category, MerchantProduct } from "./model";
 
@@ -51,7 +52,7 @@ export function CatalogueSearch({ view }: { view: ReturnType<typeof useCatalogue
   return <form className="merchant-search" role="search" onSubmit={view.search}>
     <input aria-label="Search catalogue" placeholder="Search catalogue" value={view.query}
       onChange={event => view.setQuery(event.target.value)} />
-    <button className="merchant-secondary" disabled={view.busy}>Search</button>
+    <button className="merchant-secondary icon-button" disabled={view.busy}><Search size={16} aria-hidden="true" />Search</button>
     {view.result && <button type="button" className="merchant-link" disabled={view.busy}
       onClick={view.clear}>Clear</button>}
   </form>;

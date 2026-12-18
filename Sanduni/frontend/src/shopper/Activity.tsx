@@ -3,6 +3,7 @@ import { Empty, money } from "../components";
 import { interpretationLabel, stepLabel, TERMINAL } from "./model";
 import { StatusChip } from "./StatusChip";
 import type { Progress, RequestRecord } from "./model";
+import { RefreshCw } from "lucide-react";
 
 type Props = {
   requests: RequestRecord[];
@@ -94,7 +95,7 @@ export function Activity({ requests, current, progress, onRefresh, onOpen, onWal
       <div className="card">
         <div className="row">
           <h2>Agent activity</h2>
-          <button type="button" className="secondary" onClick={onRefresh}>Refresh</button>
+          <button type="button" className="secondary icon-button" onClick={onRefresh}><RefreshCw size={15} aria-hidden="true" />Refresh</button>
         </div>
         <p className="helper">{live ? "Updates every few seconds while a decision is pending." : "Every step the agent recorded for this request."}</p>
         <Outcome record={current} progress={progress} onWallet={onWallet} />

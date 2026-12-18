@@ -1,10 +1,11 @@
 import { Empty, money } from "../components";
 import { CHECKS, checkStates, Chip, outcome, short } from "./model";
 import type { Account, Debit, Decision } from "./model";
+import { Check, Minus, X } from "lucide-react";
 
 type Props = { account?: Account; decisions: Decision[]; ledger: Debit[]; inspector: boolean };
 
-const MARK = { passed: "✓", failed: "✕", skipped: "–" };
+const MARK = { passed: Check, failed: X, skipped: Minus };
 
 export function Authorizations({ account, decisions, ledger, inspector }: Props) {
   const latest = decisions[0];
@@ -20,11 +21,11 @@ export function Authorizations({ account, decisions, ledger, inspector }: Props)
               <Chip {...outcome(latest)} />
             </div>
             <ul className="bank-checks" aria-label="Authorization checks">
-              {CHECKS.map((check, index) => <li key={check.label} className={states[index]}>
-                <span aria-hidden="true">{MARK[states[index]]}</span>
+              {CHECKS.map((check, index) => { const Icon = MARK[states[index]]; return <li key={check.label} className={states[index]}>
+                <span aria-hidden="true"><Icon size={14} /></span>
                 <strong>{check.label}</strong>
                 <code>{states[index] === "skipped" ? "not checked" : check.value?.(account) ?? ""}</code>
-              </li>)}
+              </li>; })}
             </ul>
             {inspector && <p className="helper">Invalid or expired evidence is rejected before the account checks run, and a declined payment never creates a debit.</p>}
           </>

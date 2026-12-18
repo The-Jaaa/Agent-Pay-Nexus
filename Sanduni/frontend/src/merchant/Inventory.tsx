@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Checkout, Product } from "../api";
-import { Empty, money } from "../components";
+import { Empty, money, Skeleton } from "../components";
 import { CataloguePaging, CatalogueSearch, CategoryChips, currentPage, useCatalogueView } from "./CatalogueControls";
 import { ago, Art, checkoutState, Chip, isOpen, LOW_STOCK, short, sku, stockState } from "./model";
 import type { Category, MerchantProduct, Order } from "./model";
@@ -69,11 +69,12 @@ export function Inventory({ products, categories, checkouts, orders, onError, in
       </div>
       <CatalogueSearch view={view} />
       <CategoryChips categories={categories} total={products.length} selected={view.category} onSelect={view.selectCategory} />
+      {view.busy && <Skeleton />}
       <div className="table-wrap">
         <table>
           <thead><tr><th>Product</th><th>SKU</th><th>Unit price</th><th>On hand</th><th>Status</th></tr></thead>
           <tbody>{items.map(product => <tr key={product.id}>
-            <td><span className="merchant-cell"><Art name={product.name} imageUrl={product.image_url} />{product.name}</span></td>
+            <td><span className="merchant-cell"><Art name={product.name} imageUrl={product.image_url} category={product.category} />{product.name}</span></td>
             <td><code>{sku(product)}</code></td><td>{money(product.price)}</td><td>{product.stock}</td>
             <td><Chip {...stockState(product.stock)} /></td>
           </tr>)}</tbody>

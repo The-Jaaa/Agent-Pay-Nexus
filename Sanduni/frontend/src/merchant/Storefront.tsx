@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Checkout } from "../api";
-import { Empty, money } from "../components";
+import { Empty, money, Skeleton } from "../components";
 import { CataloguePaging, CatalogueSearch, CategoryChips, currentPage, useCatalogueView } from "./CatalogueControls";
 import { Art, Chip, countdown, isOpen, short, sku, stockState } from "./model";
 import type { Category, MerchantProduct } from "./model";
@@ -22,11 +22,12 @@ export function Storefront({ products, categories, checkouts, onError, inspector
     <section>
       <CatalogueSearch view={view} />
       <CategoryChips categories={categories} total={products.length} selected={view.category} onSelect={view.selectCategory} />
+      {view.busy && <Skeleton />}
       <p className="merchant-label">{view.result ? `Results for “${view.result.query}”` : "Catalogue"} · {view.rows.length} {view.rows.length === 1 ? "product" : "products"}</p>
       {items.length
         ? <ul className="merchant-grid" aria-label="Catalogue">
           {items.map(product => <li key={product.id} className="card merchant-product">
-            <Art name={product.name} imageUrl={product.image_url} />
+            <Art name={product.name} imageUrl={product.image_url} category={product.category} />
             <div className="row"><code>{sku(product)}</code><Chip {...stockState(product.stock)} /></div>
             <h3>{product.name}</h3>
             <p>{product.description}</p>

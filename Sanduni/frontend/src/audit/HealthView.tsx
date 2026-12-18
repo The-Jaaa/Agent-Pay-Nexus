@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Empty } from "../components";
 import { action, Chip, component, ComponentTag, download, isRejection, reasonOf, time, tone } from "./model";
 import type { Event, Health } from "./model";
+import { Download } from "lucide-react";
 
 export function HealthView({ health, events, checkedAt, inspector }: { health: Health; events: Event[]; checkedAt: string; inspector: boolean }) {
   const [type, setType] = useState("");
@@ -27,7 +28,7 @@ export function HealthView({ health, events, checkedAt, inspector }: { health: H
             {types.map(name => <button key={name} type="button" aria-pressed={type === name} className={type === name ? "active" : ""}
               onClick={() => setType(name)}>{action(name)}</button>)}
           </div>
-          <button type="button" className="audit-secondary" disabled={!shown.length} onClick={() => download("rejections.json", shown)}>Export rejections</button>
+          <button type="button" className="audit-secondary icon-button" disabled={!shown.length} onClick={() => download("rejections.json", shown)}><Download size={15} aria-hidden="true" />Export rejections</button>
         </div>
       </div>
       {shown.length

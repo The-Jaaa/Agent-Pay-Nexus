@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Empty } from "../components";
 import { action, ago, Chip, component, COMPONENTS, ComponentTag, download, time, tone } from "./model";
 import type { Event } from "./model";
+import { Download } from "lucide-react";
 
 type Trace = { id: string; events: Event[]; failed: boolean; latest: string };
 
@@ -97,7 +98,7 @@ export function TraceView({ events, inspector }: { events: Event[]; inspector: b
             <p className="audit-label">Details (secrets redacted)</p>
             <pre className="audit-json">{JSON.stringify(selected.details ?? {}, null, 2)}</pre>
           </section>}
-          <button type="button" className="audit-secondary wide" onClick={() => download(`${trace.id}.json`, trace.events)}>Export trace (JSON)</button>
+          <button type="button" className="audit-secondary wide icon-button" onClick={() => download(`${trace.id}.json`, trace.events)}><Download size={15} aria-hidden="true" />Export trace (JSON)</button>
           {inspector && <p className="audit-note">The audit log is append-only. Resets keep history, and events cannot be edited or deleted.</p>}
         </aside>
       </div>}

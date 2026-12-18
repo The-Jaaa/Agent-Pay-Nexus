@@ -1,6 +1,7 @@
 import { Empty, money } from "../components";
 import { Chip, outcome, short, spentToday } from "./model";
 import type { Account, Debit, Decision } from "./model";
+import { Check } from "lucide-react";
 
 type Props = { account?: Account; decisions: Decision[]; ledger: Debit[]; inspector: boolean };
 
@@ -46,7 +47,7 @@ export function AccountView({ account, decisions, ledger, inspector }: Props) {
               <div><dt>Transaction</dt><dd><code>{short(receipt.id)}</code></dd></div>
               <div><dt>Balance after</dt><dd>{debit ? money(debit.balance_after) : "—"}</dd></div>
             </dl>
-            <p className="bank-note ok">✓ Result returned to the Wallet, which forwarded it to the merchant.</p>
+            <p className="bank-note ok"><Check size={16} aria-hidden="true" /> Result returned to the Wallet, which forwarded it to the merchant.</p>
             {inspector && <div className="inspector-data"><span>Transaction: {receipt.id}</span><span>Checkout: {receipt.checkout_id}</span>
               <span>Idempotency key: {receipt.idempotency_key ?? "—"}</span></div>}
           </>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Empty, money } from "../components";
 import { Check, Chip, countdown, minutesLeft, reviewStatus, short } from "./model";
 import type { Approval, Tone, WalletReview } from "./model";
+import { CheckCircle2, Clock3, ShieldCheck, XCircle } from "lucide-react";
 
 type Props = {
   reviews: WalletReview[];
@@ -72,10 +73,10 @@ export function Review({ reviews, checkoutId, results, busy, inspector, message,
       <section className="card">
         <div className="row">
           <h2>Review & approve purchase</h2>
-          {isPending && left !== null && <Chip tone={expired ? "bad" : "warn"} label={expired ? "Offer expired" : `Offer expires in ${countdown(left)}`} />}
+          {isPending && left !== null && <span className="inline-icon"><Clock3 size={15} aria-hidden="true" /><Chip tone={expired ? "bad" : "warn"} label={expired ? "Offer expired" : `Offer expires in ${countdown(left)}`} /></span>}
         </div>
         {inspector && <p className="helper">This is the trusted surface. Check the exact terms below; only your approval creates signed payment evidence.</p>}
-        <div className="wallet-verified">✓ {selected.merchant_evidence} from {selected.merchant_id ?? "the merchant"}.{inspector && <> The signature covers the checkout ID, payee, total, currency and expiry.</>}</div>
+        <div className="wallet-verified"><ShieldCheck size={17} aria-hidden="true" /> {selected.merchant_evidence} from {selected.merchant_id ?? "the merchant"}.{inspector && <> The signature covers the checkout ID, payee, total, currency and expiry.</>}</div>
         <div className="wallet-offer">
           <div className="row"><span className="helper">Merchant offer</span><Chip {...status} /></div>
           <strong className="wallet-total">{money(selected.total)} <small>{selected.currency ?? "USD"}</small></strong>
@@ -96,7 +97,8 @@ export function Review({ reviews, checkoutId, results, busy, inspector, message,
             <div><dt>Price held until</dt><dd>{selected.expires_at ? new Date(selected.expires_at).toLocaleTimeString() : "Unavailable"}</dd></div>
           </dl>
         </div>
-        {message && <p className="notice" role="status">{message}</p>}
+        {message && <p className={`notice wallet-result ${message.startsWith("Order confirmed:") ? "confirmed" : message.startsWith("Order rejected:") || message.startsWith("Checkout rejected.") ? "declined" : ""}`} role="status">
+          {message.startsWith("Order confirmed:") ? <CheckCircle2 size={21} aria-hidden="true" /> : (message.startsWith("Order rejected:") || message.startsWith("Checkout rejected.")) ? <XCircle size={21} aria-hidden="true" /> : null}{message}</p>}
         {isPending && <div className="wallet-actions">
           <button className="primary wide" disabled={busy || expired} onClick={() => onDecide(selected, true)}>Approve exact terms</button>
           <button className="wallet-reject" disabled={busy} onClick={() => onDecide(selected, false)}>Reject purchase</button>
