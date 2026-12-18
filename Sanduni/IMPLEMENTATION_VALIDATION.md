@@ -34,5 +34,6 @@ The backend suite emitted the existing Starlette test-client deprecation warning
 - PostgreSQL configuration and Docker Compose files are included, but this machine had no Docker executable, so container startup was not tested.
 - Choreo deployment and a real LLM integration were not attempted.
 - The frontend follows the supplied AgentPay design tokens and module structure. It is a working implementation baseline, not a claim that every current Figma frame was reproduced exactly.
+- The Figma file is being updated to the refreshed UI.
 - Individual authorship cannot be created retrospectively. Each member must make their own commits or pull requests while extending and presenting their assigned layer work.
 
