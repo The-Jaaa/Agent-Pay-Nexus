@@ -3,37 +3,37 @@
 .audit-views, .audit-filters { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
 .audit-views button, .audit-filters button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; }
 .audit-filters button { padding: 6px 12px; }
-.audit-views button.active, .audit-filters button.active { background: var(--raised); color: #f9fafb; }
-.audit-secondary { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; background: var(--raised); color: #e5e7eb; font-size: 13px; font-weight: 600; }
+.audit-views button.active, .audit-filters button.active { background: var(--raised); color: var(--text); }
+.audit-secondary { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; background: var(--raised); color: var(--text-secondary); font-size: 13px; font-weight: 600; }
 .audit-gate { max-width: 520px; }
 
 .audit-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .audit-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.audit-chip.ok { color: #6ee7b7; background: rgba(16, 185, 129, .12); }
-.audit-chip.warn { color: #fcd34d; background: rgba(245, 158, 11, .12); }
-.audit-chip.bad { color: #fca5a5; background: rgba(239, 68, 68, .12); }
+.audit-chip.ok { color: var(--success-text); background: rgba(var(--green-rgb), .12); }
+.audit-chip.warn { color: var(--warning-text); background: rgba(var(--amber-rgb), .12); }
+.audit-chip.bad { color: var(--danger-text); background: rgba(var(--red-rgb), .12); }
 .audit-chip.idle { color: var(--muted); background: var(--raised); }
-.audit-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--raised); color: #d1d5db; white-space: nowrap; }
-.audit-tag.shopping-agent { color: #93c5fd; background: rgba(59, 130, 246, .14); }
-.audit-tag.merchant { color: #fcd34d; background: rgba(245, 158, 11, .14); }
-.audit-tag.secure-wallet { color: #fdba74; background: rgba(255, 115, 0, .14); }
-.audit-tag.mock-bank { color: #6ee7b7; background: rgba(16, 185, 129, .14); }
+.audit-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--raised); color: var(--text-soft); white-space: nowrap; }
+.audit-tag.shopping-agent { color: var(--info-text); background: rgba(var(--blue-rgb), .14); }
+.audit-tag.merchant { color: var(--warning-text); background: rgba(var(--amber-rgb), .14); }
+.audit-tag.secure-wallet { color: var(--accent-soft); background: rgba(var(--orange-rgb), .14); }
+.audit-tag.mock-bank { color: var(--success-text); background: rgba(var(--green-rgb), .14); }
 
 .audit-search { display: flex; gap: 12px; align-items: center; margin-bottom: 22px; flex-wrap: wrap; }
 .audit-search input { flex: 1; min-width: 240px; }
 .audit-trace { display: grid; grid-template-columns: 260px minmax(0, 1fr) 340px; gap: 22px; align-items: start; }
 .audit-traces ul { list-style: none; margin: 10px -20px -20px; padding: 0; }
-.audit-traces li button { width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 12px 20px; border: 0; border-top: 1px solid var(--line); background: transparent; color: #e5e7eb; text-align: left; }
-.audit-traces li button.active { background: rgba(255, 115, 0, .1); }
+.audit-traces li button { width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 12px 20px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--text-secondary); text-align: left; }
+.audit-traces li button.active { background: rgba(var(--orange-rgb), .1); }
 .audit-traces code { font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
 .audit-traces small { color: var(--muted); }
 
 .audit-timeline { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.audit-timeline button { width: 100%; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; padding: 10px; border: 0; border-radius: 8px; background: transparent; color: #e5e7eb; text-align: left; }
+.audit-timeline button { width: 100%; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; padding: 10px; border: 0; border-radius: 8px; background: transparent; color: var(--text-secondary); text-align: left; }
 .audit-timeline button.active { background: var(--raised); }
 .audit-dot { grid-row: 1 / span 2; width: 14px; height: 14px; margin-top: 3px; border-radius: 50%; border: 2px solid var(--muted); }
-.audit-timeline .ok .audit-dot { border-color: var(--green); background: rgba(16, 185, 129, .25); }
-.audit-timeline .bad .audit-dot { border-color: var(--red); background: rgba(239, 68, 68, .25); }
+.audit-timeline .ok .audit-dot { border-color: var(--green); background: rgba(var(--green-rgb), .25); }
+.audit-timeline .bad .audit-dot { border-color: var(--red); background: rgba(var(--red-rgb), .25); }
 .audit-timeline .warn .audit-dot { border-color: var(--amber); }
 .audit-event strong { font-size: 14px; }
 .audit-timeline time { color: var(--muted); font-family: ui-monospace, monospace; font-size: 12px; }
@@ -41,13 +41,13 @@
 
 .audit-side { display: flex; flex-direction: column; gap: 16px; }
 .audit-label { margin: 16px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.audit-json { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #0b1220; color: #d1d5db; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
-.audit-note { margin: 0; padding: 12px 14px; border: 1px solid rgba(59, 130, 246, .5); border-radius: 10px; background: rgba(59, 130, 246, .06); color: #dbeafe; font-size: 14px; }
+.audit-json { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--code-bg); color: var(--text-soft); font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+.audit-note { margin: 0; padding: 12px 14px; border: 1px solid rgba(var(--blue-rgb), .5); border-radius: 10px; background: rgba(var(--blue-rgb), .06); color: var(--info-soft); font-size: 14px; }
 
 .audit-health { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
 .audit-health .card { display: flex; flex-direction: column; gap: 6px; }
 .audit-health h3 { margin: 0; font-size: 15px; }
-.audit-health strong { font-size: 24px; color: #f9fafb; }
+.audit-health strong { font-size: 24px; color: var(--text); }
 .audit-health small, .audit-health p { color: var(--muted); font-size: 13px; margin: 0; }
 .audit-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .audit-health + .card td code, .audit-trace code { color: var(--muted); }
@@ -55,7 +55,7 @@
 .audit-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
 .audit-metrics .card { display: flex; flex-direction: column; gap: 6px; }
 .audit-metrics span, .audit-metrics small { color: var(--muted); font-size: 13px; }
-.audit-metrics strong { font-size: 26px; color: #f9fafb; }
+.audit-metrics strong { font-size: 26px; color: var(--text); }
 .audit-admin { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
 .audit-scenarios { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .audit-scenarios li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); }
@@ -63,7 +63,7 @@
 .audit-scenarios p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 .audit-scenarios code { color: var(--muted); }
 .audit-recent { list-style: none; margin: 10px 0 0; padding: 0; }
-.audit-recent li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(39, 52, 73, .7); }
+.audit-recent li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(var(--line-rgb), .7); }
 .audit-recent li div { display: flex; flex-direction: column; gap: 2px; }
 .audit-recent small { color: var(--muted); }
 

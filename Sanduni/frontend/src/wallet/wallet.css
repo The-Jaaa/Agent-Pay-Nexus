@@ -3,30 +3,30 @@
 .wallet-views { margin-bottom: 22px; }
 .wallet-views button, .wallet-filters button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; }
 .wallet-filters button { padding: 6px 12px; }
-.wallet-views button.active, .wallet-filters button.active { background: var(--raised); color: #f9fafb; }
+.wallet-views button.active, .wallet-filters button.active { background: var(--raised); color: var(--text); }
 
 .wallet-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .wallet-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.wallet-chip.ok { color: #6ee7b7; background: rgba(16, 185, 129, .12); }
-.wallet-chip.warn { color: #fcd34d; background: rgba(245, 158, 11, .12); }
-.wallet-chip.bad { color: #fca5a5; background: rgba(239, 68, 68, .12); }
+.wallet-chip.ok { color: var(--success-text); background: rgba(var(--green-rgb), .12); }
+.wallet-chip.warn { color: var(--warning-text); background: rgba(var(--amber-rgb), .12); }
+.wallet-chip.bad { color: var(--danger-text); background: rgba(var(--red-rgb), .12); }
 .wallet-chip.idle { color: var(--muted); background: var(--raised); }
 
 .wallet-review, .wallet-vault { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 22px; align-items: start; margin-bottom: 22px; }
 .wallet-vault { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 .wallet-main, .wallet-side { display: flex; flex-direction: column; gap: 22px; }
 
-.wallet-verified { margin: 14px 0; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(16, 185, 129, .4); background: rgba(16, 185, 129, .08); color: #d1fae5; font-size: 14px; }
-.wallet-offer { padding: 16px; border: 1px solid var(--orange); border-radius: 12px; background: rgba(255, 115, 0, .05); }
-.wallet-total { display: block; margin: 8px 0 4px; font-size: 30px; color: #f9fafb; }
+.wallet-verified { margin: 14px 0; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(var(--green-rgb), .4); background: rgba(var(--green-rgb), .08); color: var(--success-soft); font-size: 14px; }
+.wallet-offer { padding: 16px; border: 1px solid var(--orange); border-radius: 12px; background: rgba(var(--orange-rgb), .05); }
+.wallet-total { display: block; margin: 8px 0 4px; font-size: 30px; color: var(--text); }
 .wallet-total small { font-size: 13px; color: var(--muted); font-weight: 500; }
 .wallet-offer-items { margin-top: 12px; }
 .wallet-offer-items ul { margin: 4px 0 0; padding-left: 20px; overflow-wrap: anywhere; }
 .wallet-budget { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
 .wallet-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
 .wallet-actions .primary { height: 46px; font-size: 15px; }
-.wallet-reject { border: 0; background: transparent; color: #d1d5db; font-weight: 600; padding: 10px; }
-.wallet-reject:hover:not(:disabled) { color: #fca5a5; }
+.wallet-reject { border: 0; background: transparent; color: var(--text-soft); font-weight: 600; padding: 10px; }
+.wallet-reject:hover:not(:disabled) { color: var(--danger-text); }
 
 .wallet-checks { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .wallet-check { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 8px; background: var(--raised); font-size: 14px; }
@@ -38,18 +38,18 @@
 
 .wallet-steps { list-style: none; margin: 8px 0 0; padding: 0; }
 .wallet-steps li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; padding: 9px 0; }
-.wallet-steps li > span { width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; border: 1.5px dashed #4b5563; }
-.wallet-steps li.current > span { border: 2px solid var(--orange); box-shadow: 0 0 0 4px rgba(255, 115, 0, .12); }
+.wallet-steps li > span { width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; border: 1.5px dashed var(--inactive); }
+.wallet-steps li.current > span { border: 2px solid var(--orange); box-shadow: 0 0 0 4px rgba(var(--orange-rgb), .12); }
 .wallet-steps li.done > span { border: 0; background: var(--green); }
 .wallet-steps li.failed > span { border: 0; background: var(--red); }
 .wallet-steps strong { font-size: 14px; }
-.wallet-steps li.todo strong { color: #d1d5db; }
+.wallet-steps li.todo strong { color: var(--text-soft); }
 .wallet-steps p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 
 .wallet-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.wallet-pick { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 12px; text-align: left; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: #e5e7eb; }
-.wallet-pick span:first-child { color: #d1d5db; font-size: 13px; }
-.wallet-link { border: 0; background: none; padding: 0; color: #93c5fd; font-family: ui-monospace, monospace; font-size: 13px; }
+.wallet-pick { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 12px; text-align: left; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--text-secondary); }
+.wallet-pick span:first-child { color: var(--text-soft); font-size: 13px; }
+.wallet-link { border: 0; background: none; padding: 0; color: var(--info-text); font-family: ui-monospace, monospace; font-size: 13px; }
 .wallet-select { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 12px; }
 
 .wallet-chain { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 26px; }
@@ -57,7 +57,7 @@
 .wallet-chain li + li::before { content: "↓"; position: absolute; top: -22px; left: 50%; color: var(--muted); font-size: 13px; }
 .wallet-chain li.final { border-color: var(--orange); }
 .wallet-chain .wallet-step { grid-column: 1; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.wallet-chain strong { grid-column: 1; margin-top: 4px; color: #f9fafb; }
+.wallet-chain strong { grid-column: 1; margin-top: 4px; color: var(--text); }
 .wallet-chain p { grid-column: 1; margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 .wallet-chain .wallet-chip { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 
