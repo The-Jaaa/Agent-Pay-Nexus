@@ -1,0 +1,1658 @@
+[
+  {
+    "id": "product-dj-1",
+    "name": "Essence Mascara Lash Princess",
+    "description": "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula. Brand: Essence. Category: Beauty.",
+    "category": "beauty",
+    "price": "9.99",
+    "stock": 99,
+    "image_url": "/catalogue/product-dj-1.webp"
+  },
+  {
+    "id": "product-dj-2",
+    "name": "Eyeshadow Palette with Mirror",
+    "description": "The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application. Brand: Glamour Beauty. Category: Beauty.",
+    "category": "beauty",
+    "price": "19.99",
+    "stock": 34,
+    "image_url": "/catalogue/product-dj-2.webp"
+  },
+  {
+    "id": "product-dj-3",
+    "name": "Powder Canister",
+    "description": "The Powder Canister is a finely milled setting powder designed to set makeup and control shine. With a lightweight and translucent formula, it provides a smooth and matte finish. Brand: Velvet Touch. Category: Beauty.",
+    "category": "beauty",
+    "price": "14.99",
+    "stock": 89,
+    "image_url": "/catalogue/product-dj-3.webp"
+  },
+  {
+    "id": "product-dj-4",
+    "name": "Red Lipstick",
+    "description": "The Red Lipstick is a classic and bold choice for adding a pop of color to your lips. With a creamy and pigmented formula, it provides a vibrant and long-lasting finish. Brand: Chic Cosmetics. Category: Beauty.",
+    "category": "beauty",
+    "price": "12.99",
+    "stock": 91,
+    "image_url": "/catalogue/product-dj-4.webp"
+  },
+  {
+    "id": "product-dj-5",
+    "name": "Red Nail Polish",
+    "description": "The Red Nail Polish offers a rich and glossy red hue for vibrant and polished nails. With a quick-drying formula, it provides a salon-quality finish at home. Brand: Nail Couture. Category: Beauty.",
+    "category": "beauty",
+    "price": "8.99",
+    "stock": 79,
+    "image_url": "/catalogue/product-dj-5.webp"
+  },
+  {
+    "id": "product-dj-6",
+    "name": "Calvin Klein CK One",
+    "description": "CK One by Calvin Klein is a classic unisex fragrance, known for its fresh and clean scent. It's a versatile fragrance suitable for everyday wear. Brand: Calvin Klein. Category: Fragrances.",
+    "category": "fragrances",
+    "price": "49.99",
+    "stock": 29,
+    "image_url": "/catalogue/product-dj-6.webp"
+  },
+  {
+    "id": "product-dj-7",
+    "name": "Chanel Coco Noir Eau De",
+    "description": "Coco Noir by Chanel is an elegant and mysterious fragrance, featuring notes of grapefruit, rose, and sandalwood. Perfect for evening occasions. Brand: Chanel. Category: Fragrances.",
+    "category": "fragrances",
+    "price": "129.99",
+    "stock": 58,
+    "image_url": "/catalogue/product-dj-7.webp"
+  },
+  {
+    "id": "product-dj-8",
+    "name": "Dior J'adore",
+    "description": "J'adore by Dior is a luxurious and floral fragrance, known for its blend of ylang-ylang, rose, and jasmine. It embodies femininity and sophistication. Brand: Dior. Category: Fragrances.",
+    "category": "fragrances",
+    "price": "89.99",
+    "stock": 98,
+    "image_url": "/catalogue/product-dj-8.webp"
+  },
+  {
+    "id": "product-dj-9",
+    "name": "Dolce Shine Eau de",
+    "description": "Dolce Shine by Dolce & Gabbana is a vibrant and fruity fragrance, featuring notes of mango, jasmine, and blonde woods. It's a joyful and youthful scent. Brand: Dolce & Gabbana. Category: Fragrances.",
+    "category": "fragrances",
+    "price": "69.99",
+    "stock": 4,
+    "image_url": "/catalogue/product-dj-9.webp"
+  },
+  {
+    "id": "product-dj-10",
+    "name": "Gucci Bloom Eau de",
+    "description": "Gucci Bloom by Gucci is a floral and captivating fragrance, with notes of tuberose, jasmine, and Rangoon creeper. It's a modern and romantic scent. Brand: Gucci. Category: Fragrances.",
+    "category": "fragrances",
+    "price": "79.99",
+    "stock": 91,
+    "image_url": "/catalogue/product-dj-10.webp"
+  },
+  {
+    "id": "product-dj-11",
+    "name": "Annibale Colombo Bed",
+    "description": "The Annibale Colombo Bed is a luxurious and elegant bed frame, crafted with high-quality materials for a comfortable and stylish bedroom. Brand: Annibale Colombo. Category: Furniture.",
+    "category": "furniture",
+    "price": "1899.99",
+    "stock": 88,
+    "image_url": "/catalogue/product-dj-11.webp"
+  },
+  {
+    "id": "product-dj-12",
+    "name": "Annibale Colombo Sofa",
+    "description": "The Annibale Colombo Sofa is a sophisticated and comfortable seating option, featuring exquisite design and premium upholstery for your living room. Brand: Annibale Colombo. Category: Furniture.",
+    "category": "furniture",
+    "price": "2499.99",
+    "stock": 60,
+    "image_url": "/catalogue/product-dj-12.webp"
+  },
+  {
+    "id": "product-dj-13",
+    "name": "Bedside Table African Cherry",
+    "description": "The Bedside Table in African Cherry is a stylish and functional addition to your bedroom, providing convenient storage space and a touch of elegance. Brand: Furniture Co.. Category: Furniture.",
+    "category": "furniture",
+    "price": "299.99",
+    "stock": 64,
+    "image_url": "/catalogue/product-dj-13.webp"
+  },
+  {
+    "id": "product-dj-14",
+    "name": "Knoll Saarinen Executive Conference Chair",
+    "description": "The Knoll Saarinen Executive Conference Chair is a modern and ergonomic chair, perfect for your office or conference room with its timeless design. Brand: Knoll. Category: Furniture.",
+    "category": "furniture",
+    "price": "499.99",
+    "stock": 26,
+    "image_url": "/catalogue/product-dj-14.webp"
+  },
+  {
+    "id": "product-dj-15",
+    "name": "Wooden Bathroom Sink With Mirror",
+    "description": "The Wooden Bathroom Sink with Mirror is a unique and stylish addition to your bathroom, featuring a wooden sink countertop and a matching mirror. Brand: Bath Trends. Category: Furniture.",
+    "category": "furniture",
+    "price": "799.99",
+    "stock": 7,
+    "image_url": "/catalogue/product-dj-15.webp"
+  },
+  {
+    "id": "product-dj-16",
+    "name": "Apple",
+    "description": "Fresh and crisp apples, perfect for snacking or incorporating into various recipes. Category: Groceries.",
+    "category": "groceries",
+    "price": "1.99",
+    "stock": 8,
+    "image_url": "/catalogue/product-dj-16.webp"
+  },
+  {
+    "id": "product-dj-17",
+    "name": "Beef Steak",
+    "description": "High-quality beef steak, great for grilling or cooking to your preferred level of doneness. Category: Groceries.",
+    "category": "groceries",
+    "price": "12.99",
+    "stock": 86,
+    "image_url": "/catalogue/product-dj-17.webp"
+  },
+  {
+    "id": "product-dj-18",
+    "name": "Cat Food",
+    "description": "Nutritious cat food formulated to meet the dietary needs of your feline friend. Category: Groceries.",
+    "category": "groceries",
+    "price": "8.99",
+    "stock": 46,
+    "image_url": "/catalogue/product-dj-18.webp"
+  },
+  {
+    "id": "product-dj-19",
+    "name": "Chicken Meat",
+    "description": "Fresh and tender chicken meat, suitable for various culinary preparations. Category: Groceries.",
+    "category": "groceries",
+    "price": "9.99",
+    "stock": 97,
+    "image_url": "/catalogue/product-dj-19.webp"
+  },
+  {
+    "id": "product-dj-20",
+    "name": "Cooking Oil",
+    "description": "Versatile cooking oil suitable for frying, sautéing, and various culinary applications. Category: Groceries.",
+    "category": "groceries",
+    "price": "4.99",
+    "stock": 10,
+    "image_url": "/catalogue/product-dj-20.webp"
+  },
+  {
+    "id": "product-dj-21",
+    "name": "Cucumber",
+    "description": "Crisp and hydrating cucumbers, ideal for salads, snacks, or as a refreshing side. Category: Groceries.",
+    "category": "groceries",
+    "price": "1.49",
+    "stock": 84,
+    "image_url": "/catalogue/product-dj-21.webp"
+  },
+  {
+    "id": "product-dj-22",
+    "name": "Dog Food",
+    "description": "Specially formulated dog food designed to provide essential nutrients for your canine companion. Category: Groceries.",
+    "category": "groceries",
+    "price": "10.99",
+    "stock": 71,
+    "image_url": "/catalogue/product-dj-22.webp"
+  },
+  {
+    "id": "product-dj-23",
+    "name": "Eggs",
+    "description": "Fresh eggs, a versatile ingredient for baking, cooking, or breakfast. Category: Groceries.",
+    "category": "groceries",
+    "price": "2.99",
+    "stock": 9,
+    "image_url": "/catalogue/product-dj-23.webp"
+  },
+  {
+    "id": "product-dj-24",
+    "name": "Fish Steak",
+    "description": "Quality fish steak, suitable for grilling, baking, or pan-searing. Category: Groceries.",
+    "category": "groceries",
+    "price": "14.99",
+    "stock": 74,
+    "image_url": "/catalogue/product-dj-24.webp"
+  },
+  {
+    "id": "product-dj-25",
+    "name": "Green Bell Pepper",
+    "description": "Fresh and vibrant green bell pepper, perfect for adding color and flavor to your dishes. Category: Groceries.",
+    "category": "groceries",
+    "price": "1.29",
+    "stock": 33,
+    "image_url": "/catalogue/product-dj-25.webp"
+  },
+  {
+    "id": "product-dj-26",
+    "name": "Green Chili Pepper",
+    "description": "Spicy green chili pepper, ideal for adding heat to your favorite recipes. Category: Groceries.",
+    "category": "groceries",
+    "price": "0.99",
+    "stock": 3,
+    "image_url": "/catalogue/product-dj-26.webp"
+  },
+  {
+    "id": "product-dj-27",
+    "name": "Honey Jar",
+    "description": "Pure and natural honey in a convenient jar, perfect for sweetening beverages or drizzling over food. Category: Groceries.",
+    "category": "groceries",
+    "price": "6.99",
+    "stock": 34,
+    "image_url": "/catalogue/product-dj-27.webp"
+  },
+  {
+    "id": "product-dj-28",
+    "name": "Ice Cream",
+    "description": "Creamy and delicious ice cream, available in various flavors for a delightful treat. Category: Groceries.",
+    "category": "groceries",
+    "price": "5.49",
+    "stock": 27,
+    "image_url": "/catalogue/product-dj-28.webp"
+  },
+  {
+    "id": "product-dj-29",
+    "name": "Juice",
+    "description": "Refreshing fruit juice, packed with vitamins and great for staying hydrated. Category: Groceries.",
+    "category": "groceries",
+    "price": "3.99",
+    "stock": 50,
+    "image_url": "/catalogue/product-dj-29.webp"
+  },
+  {
+    "id": "product-dj-30",
+    "name": "Kiwi",
+    "description": "Nutrient-rich kiwi, perfect for snacking or adding a tropical twist to your dishes. Category: Groceries.",
+    "category": "groceries",
+    "price": "2.49",
+    "stock": 99,
+    "image_url": "/catalogue/product-dj-30.webp"
+  },
+  {
+    "id": "product-dj-31",
+    "name": "Lemon",
+    "description": "Zesty and tangy lemons, versatile for cooking, baking, or making refreshing beverages. Category: Groceries.",
+    "category": "groceries",
+    "price": "0.79",
+    "stock": 31,
+    "image_url": "/catalogue/product-dj-31.webp"
+  },
+  {
+    "id": "product-dj-32",
+    "name": "Milk",
+    "description": "Fresh and nutritious milk, a staple for various recipes and daily consumption. Category: Groceries.",
+    "category": "groceries",
+    "price": "3.49",
+    "stock": 27,
+    "image_url": "/catalogue/product-dj-32.webp"
+  },
+  {
+    "id": "product-dj-33",
+    "name": "Mulberry",
+    "description": "Sweet and juicy mulberries, perfect for snacking or adding to desserts and cereals. Category: Groceries.",
+    "category": "groceries",
+    "price": "4.99",
+    "stock": 99,
+    "image_url": "/catalogue/product-dj-33.webp"
+  },
+  {
+    "id": "product-dj-34",
+    "name": "Nescafe Coffee",
+    "description": "Quality coffee from Nescafe, available in various blends for a rich and satisfying cup. Category: Groceries.",
+    "category": "groceries",
+    "price": "7.99",
+    "stock": 57,
+    "image_url": "/catalogue/product-dj-34.webp"
+  },
+  {
+    "id": "product-dj-35",
+    "name": "Potatoes",
+    "description": "Versatile and starchy potatoes, great for roasting, mashing, or as a side dish. Category: Groceries.",
+    "category": "groceries",
+    "price": "2.29",
+    "stock": 13,
+    "image_url": "/catalogue/product-dj-35.webp"
+  },
+  {
+    "id": "product-dj-36",
+    "name": "Protein Powder",
+    "description": "Nutrient-packed protein powder, ideal for supplementing your diet with essential proteins. Category: Groceries.",
+    "category": "groceries",
+    "price": "19.99",
+    "stock": 80,
+    "image_url": "/catalogue/product-dj-36.webp"
+  },
+  {
+    "id": "product-dj-37",
+    "name": "Red Onions",
+    "description": "Flavorful and aromatic red onions, perfect for adding depth to your savory dishes. Category: Groceries.",
+    "category": "groceries",
+    "price": "1.99",
+    "stock": 82,
+    "image_url": "/catalogue/product-dj-37.webp"
+  },
+  {
+    "id": "product-dj-38",
+    "name": "Rice",
+    "description": "High-quality rice, a staple for various cuisines and a versatile base for many dishes. Category: Groceries.",
+    "category": "groceries",
+    "price": "5.99",
+    "stock": 59,
+    "image_url": "/catalogue/product-dj-38.webp"
+  },
+  {
+    "id": "product-dj-39",
+    "name": "Soft Drinks",
+    "description": "Assorted soft drinks in various flavors, perfect for refreshing beverages. Category: Groceries.",
+    "category": "groceries",
+    "price": "1.99",
+    "stock": 53,
+    "image_url": "/catalogue/product-dj-39.webp"
+  },
+  {
+    "id": "product-dj-40",
+    "name": "Strawberry",
+    "description": "Sweet and succulent strawberries, great for snacking, desserts, or blending into smoothies. Category: Groceries.",
+    "category": "groceries",
+    "price": "3.99",
+    "stock": 46,
+    "image_url": "/catalogue/product-dj-40.webp"
+  },
+  {
+    "id": "product-dj-41",
+    "name": "Tissue Paper Box",
+    "description": "Convenient tissue paper box for everyday use, providing soft and absorbent tissues. Category: Groceries.",
+    "category": "groceries",
+    "price": "2.49",
+    "stock": 86,
+    "image_url": "/catalogue/product-dj-41.webp"
+  },
+  {
+    "id": "product-dj-42",
+    "name": "Water",
+    "description": "Pure and refreshing bottled water, essential for staying hydrated throughout the day. Category: Groceries.",
+    "category": "groceries",
+    "price": "0.99",
+    "stock": 53,
+    "image_url": "/catalogue/product-dj-42.webp"
+  },
+  {
+    "id": "product-dj-43",
+    "name": "Decoration Swing",
+    "description": "The Decoration Swing is a charming addition to your home decor. Crafted with intricate details, it adds a touch of elegance and whimsy to any room. Category: Home Decoration.",
+    "category": "home-decoration",
+    "price": "59.99",
+    "stock": 47,
+    "image_url": "/catalogue/product-dj-43.webp"
+  },
+  {
+    "id": "product-dj-44",
+    "name": "Family Tree Photo Frame",
+    "description": "The Family Tree Photo Frame is a sentimental and stylish way to display your cherished family memories. With multiple photo slots, it tells the story of your loved ones. Category: Home Decoration.",
+    "category": "home-decoration",
+    "price": "29.99",
+    "stock": 77,
+    "image_url": "/catalogue/product-dj-44.webp"
+  },
+  {
+    "id": "product-dj-45",
+    "name": "House Showpiece Plant",
+    "description": "The House Showpiece Plant is an artificial plant that brings a touch of nature to your home without the need for maintenance. It adds greenery and style to any space. Category: Home Decoration.",
+    "category": "home-decoration",
+    "price": "39.99",
+    "stock": 28,
+    "image_url": "/catalogue/product-dj-45.webp"
+  },
+  {
+    "id": "product-dj-46",
+    "name": "Plant Pot",
+    "description": "The Plant Pot is a stylish container for your favorite plants. With a sleek design, it complements your indoor or outdoor garden, adding a modern touch to your plant display. Category: Home Decoration.",
+    "category": "home-decoration",
+    "price": "14.99",
+    "stock": 59,
+    "image_url": "/catalogue/product-dj-46.webp"
+  },
+  {
+    "id": "product-dj-47",
+    "name": "Table Lamp",
+    "description": "The Table Lamp is a functional and decorative lighting solution for your living space. With a modern design, it provides both ambient and task lighting, enhancing the atmosphere. Category: Home Decoration.",
+    "category": "home-decoration",
+    "price": "49.99",
+    "stock": 9,
+    "image_url": "/catalogue/product-dj-47.webp"
+  },
+  {
+    "id": "product-dj-48",
+    "name": "Bamboo Spatula",
+    "description": "The Bamboo Spatula is a versatile kitchen tool made from eco-friendly bamboo. Ideal for flipping, stirring, and serving various dishes. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "7.99",
+    "stock": 37,
+    "image_url": "/catalogue/product-dj-48.webp"
+  },
+  {
+    "id": "product-dj-49",
+    "name": "Black Aluminium Cup",
+    "description": "The Black Aluminium Cup is a stylish and durable cup suitable for both hot and cold beverages. Its sleek black design adds a modern touch to your drinkware collection. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "5.99",
+    "stock": 75,
+    "image_url": "/catalogue/product-dj-49.webp"
+  },
+  {
+    "id": "product-dj-50",
+    "name": "Black Whisk",
+    "description": "The Black Whisk is a kitchen essential for whisking and beating ingredients. Its ergonomic handle and sleek design make it a practical and stylish tool. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "9.99",
+    "stock": 73,
+    "image_url": "/catalogue/product-dj-50.webp"
+  },
+  {
+    "id": "product-dj-51",
+    "name": "Boxed Blender",
+    "description": "The Boxed Blender is a powerful and compact blender perfect for smoothies, shakes, and more. Its convenient design and multiple functions make it a versatile kitchen appliance. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "39.99",
+    "stock": 9,
+    "image_url": "/catalogue/product-dj-51.webp"
+  },
+  {
+    "id": "product-dj-52",
+    "name": "Carbon Steel Wok",
+    "description": "The Carbon Steel Wok is a versatile cooking pan suitable for stir-frying, sautéing, and deep frying. Its sturdy construction ensures even heat distribution for delicious meals. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "29.99",
+    "stock": 40,
+    "image_url": "/catalogue/product-dj-52.webp"
+  },
+  {
+    "id": "product-dj-53",
+    "name": "Chopping Board",
+    "description": "The Chopping Board is an essential kitchen accessory for food preparation. Made from durable material, it provides a safe and hygienic surface for cutting and chopping. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "12.99",
+    "stock": 14,
+    "image_url": "/catalogue/product-dj-53.webp"
+  },
+  {
+    "id": "product-dj-54",
+    "name": "Citrus Squeezer Yellow",
+    "description": "The Citrus Squeezer in Yellow is a handy tool for extracting juice from citrus fruits. Its vibrant color adds a cheerful touch to your kitchen gadgets. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "8.99",
+    "stock": 22,
+    "image_url": "/catalogue/product-dj-54.webp"
+  },
+  {
+    "id": "product-dj-55",
+    "name": "Egg Slicer",
+    "description": "The Egg Slicer is a convenient tool for slicing boiled eggs evenly. It's perfect for salads, sandwiches, and other dishes where sliced eggs are desired. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "6.99",
+    "stock": 40,
+    "image_url": "/catalogue/product-dj-55.webp"
+  },
+  {
+    "id": "product-dj-56",
+    "name": "Electric Stove",
+    "description": "The Electric Stove provides a portable and efficient cooking solution. Ideal for small kitchens or as an additional cooking surface for various culinary needs. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "49.99",
+    "stock": 21,
+    "image_url": "/catalogue/product-dj-56.webp"
+  },
+  {
+    "id": "product-dj-57",
+    "name": "Fine Mesh Strainer",
+    "description": "The Fine Mesh Strainer is a versatile tool for straining liquids and sifting dry ingredients. Its fine mesh ensures efficient filtering for smooth cooking and baking. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "9.99",
+    "stock": 85,
+    "image_url": "/catalogue/product-dj-57.webp"
+  },
+  {
+    "id": "product-dj-58",
+    "name": "Fork",
+    "description": "The Fork is a classic utensil for various dining and serving purposes. Its durable and ergonomic design makes it a reliable choice for everyday use. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "3.99",
+    "stock": 7,
+    "image_url": "/catalogue/product-dj-58.webp"
+  },
+  {
+    "id": "product-dj-59",
+    "name": "Glass",
+    "description": "The Glass is a versatile and elegant drinking vessel suitable for a variety of beverages. Its clear design allows you to enjoy the colors and textures of your drinks. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "4.99",
+    "stock": 46,
+    "image_url": "/catalogue/product-dj-59.webp"
+  },
+  {
+    "id": "product-dj-60",
+    "name": "Grater Black",
+    "description": "The Grater in Black is a handy kitchen tool for grating cheese, vegetables, and more. Its sleek design and sharp blades make food preparation efficient and easy. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "10.99",
+    "stock": 84,
+    "image_url": "/catalogue/product-dj-60.webp"
+  },
+  {
+    "id": "product-dj-61",
+    "name": "Hand Blender",
+    "description": "The Hand Blender is a versatile kitchen appliance for blending, pureeing, and mixing. Its compact design and powerful motor make it a convenient tool for various recipes. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "34.99",
+    "stock": 84,
+    "image_url": "/catalogue/product-dj-61.webp"
+  },
+  {
+    "id": "product-dj-62",
+    "name": "Ice Cube Tray",
+    "description": "The Ice Cube Tray is a practical accessory for making ice cubes in various shapes. Perfect for keeping your drinks cool and adding a fun element to your beverages. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "5.99",
+    "stock": 13,
+    "image_url": "/catalogue/product-dj-62.webp"
+  },
+  {
+    "id": "product-dj-63",
+    "name": "Kitchen Sieve",
+    "description": "The Kitchen Sieve is a versatile tool for sifting and straining dry and wet ingredients. Its fine mesh design ensures smooth results in your cooking and baking. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "7.99",
+    "stock": 68,
+    "image_url": "/catalogue/product-dj-63.webp"
+  },
+  {
+    "id": "product-dj-64",
+    "name": "Knife",
+    "description": "The Knife is an essential kitchen tool for chopping, slicing, and dicing. Its sharp blade and ergonomic handle make it a reliable choice for food preparation. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "14.99",
+    "stock": 7,
+    "image_url": "/catalogue/product-dj-64.webp"
+  },
+  {
+    "id": "product-dj-65",
+    "name": "Lunch Box",
+    "description": "The Lunch Box is a convenient and portable container for packing and carrying your meals. With compartments for different foods, it's perfect for on-the-go dining. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "12.99",
+    "stock": 94,
+    "image_url": "/catalogue/product-dj-65.webp"
+  },
+  {
+    "id": "product-dj-66",
+    "name": "Microwave Oven",
+    "description": "The Microwave Oven is a versatile kitchen appliance for quick and efficient cooking, reheating, and defrosting. Its compact size makes it suitable for various kitchen setups. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "89.99",
+    "stock": 59,
+    "image_url": "/catalogue/product-dj-66.webp"
+  },
+  {
+    "id": "product-dj-67",
+    "name": "Mug Tree Stand",
+    "description": "The Mug Tree Stand is a stylish and space-saving solution for organizing your mugs. Keep your favorite mugs easily accessible and neatly displayed in your kitchen. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "15.99",
+    "stock": 88,
+    "image_url": "/catalogue/product-dj-67.webp"
+  },
+  {
+    "id": "product-dj-68",
+    "name": "Pan",
+    "description": "The Pan is a versatile and essential cookware item for frying, sautéing, and cooking various dishes. Its non-stick coating ensures easy food release and cleanup. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "24.99",
+    "stock": 90,
+    "image_url": "/catalogue/product-dj-68.webp"
+  },
+  {
+    "id": "product-dj-69",
+    "name": "Plate",
+    "description": "The Plate is a classic and essential dishware item for serving meals. Its durable and stylish design makes it suitable for everyday use or special occasions. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "3.99",
+    "stock": 66,
+    "image_url": "/catalogue/product-dj-69.webp"
+  },
+  {
+    "id": "product-dj-70",
+    "name": "Red Tongs",
+    "description": "The Red Tongs are versatile kitchen tongs suitable for various cooking and serving tasks. Their vibrant color adds a pop of excitement to your kitchen utensils. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "6.99",
+    "stock": 82,
+    "image_url": "/catalogue/product-dj-70.webp"
+  },
+  {
+    "id": "product-dj-71",
+    "name": "Silver Pot With Glass Cap",
+    "description": "The Silver Pot with Glass Cap is a stylish and functional cookware item for boiling, simmering, and preparing delicious meals. Its glass cap allows you to monitor cooking progress. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "39.99",
+    "stock": 40,
+    "image_url": "/catalogue/product-dj-71.webp"
+  },
+  {
+    "id": "product-dj-72",
+    "name": "Slotted Turner",
+    "description": "The Slotted Turner is a kitchen utensil designed for flipping and turning food items. Its slotted design allows excess liquid to drain, making it ideal for frying and sautéing. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "8.99",
+    "stock": 88,
+    "image_url": "/catalogue/product-dj-72.webp"
+  },
+  {
+    "id": "product-dj-73",
+    "name": "Spice Rack",
+    "description": "The Spice Rack is a convenient organizer for your spices and seasonings. Keep your kitchen essentials within reach and neatly arranged with this stylish spice rack. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "19.99",
+    "stock": 79,
+    "image_url": "/catalogue/product-dj-73.webp"
+  },
+  {
+    "id": "product-dj-74",
+    "name": "Spoon",
+    "description": "The Spoon is a versatile kitchen utensil for stirring, serving, and tasting. Its ergonomic design and durable construction make it an essential tool for every kitchen. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "4.99",
+    "stock": 59,
+    "image_url": "/catalogue/product-dj-74.webp"
+  },
+  {
+    "id": "product-dj-75",
+    "name": "Tray",
+    "description": "The Tray is a functional and decorative item for serving snacks, appetizers, or drinks. Its stylish design makes it a versatile accessory for entertaining guests. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "16.99",
+    "stock": 71,
+    "image_url": "/catalogue/product-dj-75.webp"
+  },
+  {
+    "id": "product-dj-76",
+    "name": "Wooden Rolling Pin",
+    "description": "The Wooden Rolling Pin is a classic kitchen tool for rolling out dough for baking. Its smooth surface and sturdy handles make it easy to achieve uniform thickness. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "11.99",
+    "stock": 80,
+    "image_url": "/catalogue/product-dj-76.webp"
+  },
+  {
+    "id": "product-dj-77",
+    "name": "Yellow Peeler",
+    "description": "The Yellow Peeler is a handy tool for peeling fruits and vegetables with ease. Its bright yellow color adds a cheerful touch to your kitchen gadgets. Category: Kitchen Accessories.",
+    "category": "kitchen-accessories",
+    "price": "5.99",
+    "stock": 35,
+    "image_url": "/catalogue/product-dj-77.webp"
+  },
+  {
+    "id": "product-dj-78",
+    "name": "Apple MacBook Pro 14 Inch Space Grey",
+    "description": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display. Brand: Apple. Category: Laptops.",
+    "category": "laptops",
+    "price": "1999.99",
+    "stock": 24,
+    "image_url": "/catalogue/product-dj-78.webp"
+  },
+  {
+    "id": "product-dj-79",
+    "name": "Asus Zenbook Pro Dual Screen Laptop",
+    "description": "The Asus Zenbook Pro Dual Screen Laptop is a high-performance device with dual screens, providing productivity and versatility for creative professionals. Brand: Asus. Category: Laptops.",
+    "category": "laptops",
+    "price": "1799.99",
+    "stock": 45,
+    "image_url": "/catalogue/product-dj-79.webp"
+  },
+  {
+    "id": "product-dj-80",
+    "name": "Huawei Matebook X Pro",
+    "description": "The Huawei Matebook X Pro is a slim and stylish laptop with a high-resolution touchscreen display, offering a premium experience for users on the go. Brand: Huawei. Category: Laptops.",
+    "category": "laptops",
+    "price": "1399.99",
+    "stock": 75,
+    "image_url": "/catalogue/product-dj-80.webp"
+  },
+  {
+    "id": "product-dj-81",
+    "name": "Lenovo Yoga 920",
+    "description": "The Lenovo Yoga 920 is a 2-in-1 convertible laptop with a flexible hinge, allowing you to use it as a laptop or tablet, offering versatility and portability. Brand: Lenovo. Category: Laptops.",
+    "category": "laptops",
+    "price": "1099.99",
+    "stock": 40,
+    "image_url": "/catalogue/product-dj-81.webp"
+  },
+  {
+    "id": "product-dj-82",
+    "name": "New DELL XPS 13 9300 Laptop",
+    "description": "The New DELL XPS 13 9300 Laptop is a compact and powerful device, featuring a virtually borderless InfinityEdge display and high-end performance for various tasks. Brand: Dell. Category: Laptops.",
+    "category": "laptops",
+    "price": "1499.99",
+    "stock": 74,
+    "image_url": "/catalogue/product-dj-82.webp"
+  },
+  {
+    "id": "product-dj-83",
+    "name": "Blue & Black Check Shirt",
+    "description": "The Blue & Black Check Shirt is a stylish and comfortable men's shirt featuring a classic check pattern. Made from high-quality fabric, it's suitable for both casual and semi-formal occasions. Brand: Fashion Trends. Category: Mens Shirts.",
+    "category": "mens-shirts",
+    "price": "29.99",
+    "stock": 38,
+    "image_url": "/catalogue/product-dj-83.webp"
+  },
+  {
+    "id": "product-dj-84",
+    "name": "Gigabyte Aorus Men Tshirt",
+    "description": "The Gigabyte Aorus Men Tshirt is a cool and casual shirt for gaming enthusiasts. With the Aorus logo and sleek design, it's perfect for expressing your gaming style. Brand: Gigabyte. Category: Mens Shirts.",
+    "category": "mens-shirts",
+    "price": "24.99",
+    "stock": 90,
+    "image_url": "/catalogue/product-dj-84.webp"
+  },
+  {
+    "id": "product-dj-85",
+    "name": "Man Plaid Shirt",
+    "description": "The Man Plaid Shirt is a timeless and versatile men's shirt with a classic plaid pattern. Its comfortable fit and casual style make it a wardrobe essential for various occasions. Brand: Classic Wear. Category: Mens Shirts.",
+    "category": "mens-shirts",
+    "price": "34.99",
+    "stock": 82,
+    "image_url": "/catalogue/product-dj-85.webp"
+  },
+  {
+    "id": "product-dj-86",
+    "name": "Man Short Sleeve Shirt",
+    "description": "The Man Short Sleeve Shirt is a breezy and stylish option for warm days. With a comfortable fit and short sleeves, it's perfect for a laid-back yet polished look. Brand: Casual Comfort. Category: Mens Shirts.",
+    "category": "mens-shirts",
+    "price": "19.99",
+    "stock": 2,
+    "image_url": "/catalogue/product-dj-86.webp"
+  },
+  {
+    "id": "product-dj-87",
+    "name": "Men Check Shirt",
+    "description": "The Men Check Shirt is a classic and versatile shirt featuring a stylish check pattern. Suitable for various occasions, it adds a smart and polished touch to your wardrobe. Brand: Urban Chic. Category: Mens Shirts.",
+    "category": "mens-shirts",
+    "price": "27.99",
+    "stock": 95,
+    "image_url": "/catalogue/product-dj-87.webp"
+  },
+  {
+    "id": "product-dj-88",
+    "name": "Nike Air Jordan 1 Red And Black",
+    "description": "The Nike Air Jordan 1 in Red and Black is an iconic basketball sneaker known for its stylish design and high-performance features, making it a favorite among sneaker enthusiasts and athletes. Brand: Nike. Category: Mens Shoes.",
+    "category": "mens-shoes",
+    "price": "149.99",
+    "stock": 7,
+    "image_url": "/catalogue/product-dj-88.webp"
+  },
+  {
+    "id": "product-dj-89",
+    "name": "Nike Baseball Cleats",
+    "description": "Nike Baseball Cleats are designed for maximum traction and performance on the baseball field. They provide stability and support for players during games and practices. Brand: Nike. Category: Mens Shoes.",
+    "category": "mens-shoes",
+    "price": "79.99",
+    "stock": 12,
+    "image_url": "/catalogue/product-dj-89.webp"
+  },
+  {
+    "id": "product-dj-90",
+    "name": "Puma Future Rider Trainers",
+    "description": "The Puma Future Rider Trainers offer a blend of retro style and modern comfort. Perfect for casual wear, these trainers provide a fashionable and comfortable option for everyday use. Brand: Puma. Category: Mens Shoes.",
+    "category": "mens-shoes",
+    "price": "89.99",
+    "stock": 90,
+    "image_url": "/catalogue/product-dj-90.webp"
+  },
+  {
+    "id": "product-dj-91",
+    "name": "Sports Sneakers Off White & Red",
+    "description": "The Sports Sneakers in Off White and Red combine style and functionality, making them a fashionable choice for sports enthusiasts. The red and off-white color combination adds a bold and energetic touch. Brand: Off White. Category: Mens Shoes.",
+    "category": "mens-shoes",
+    "price": "119.99",
+    "stock": 17,
+    "image_url": "/catalogue/product-dj-91.webp"
+  },
+  {
+    "id": "product-dj-92",
+    "name": "Sports Sneakers Off White Red",
+    "description": "Another variant of the Sports Sneakers in Off White Red, featuring a unique design. These sneakers offer style and comfort for casual occasions. Brand: Off White. Category: Mens Shoes.",
+    "category": "mens-shoes",
+    "price": "109.99",
+    "stock": 62,
+    "image_url": "/catalogue/product-dj-92.webp"
+  },
+  {
+    "id": "product-dj-93",
+    "name": "Brown Leather Belt Watch",
+    "description": "The Brown Leather Belt Watch is a stylish timepiece with a classic design. Featuring a genuine leather strap and a sleek dial, it adds a touch of sophistication to your look. Brand: Fashion Timepieces. Category: Mens Watches.",
+    "category": "mens-watches",
+    "price": "89.99",
+    "stock": 32,
+    "image_url": "/catalogue/product-dj-93.webp"
+  },
+  {
+    "id": "product-dj-94",
+    "name": "Longines Master Collection",
+    "description": "The Longines Master Collection is an elegant and refined watch known for its precision and craftsmanship. With a timeless design, it's a symbol of luxury and sophistication. Brand: Longines. Category: Mens Watches.",
+    "category": "mens-watches",
+    "price": "1499.99",
+    "stock": 100,
+    "image_url": "/catalogue/product-dj-94.webp"
+  },
+  {
+    "id": "product-dj-95",
+    "name": "Rolex Cellini Date Black Dial",
+    "description": "The Rolex Cellini Date with Black Dial is a classic and prestigious watch. With a black dial and date complication, it exudes sophistication and is a symbol of Rolex's heritage. Brand: Rolex. Category: Mens Watches.",
+    "category": "mens-watches",
+    "price": "8999.99",
+    "stock": 40,
+    "image_url": "/catalogue/product-dj-95.webp"
+  },
+  {
+    "id": "product-dj-96",
+    "name": "Rolex Cellini Moonphase",
+    "description": "The Rolex Cellini Moonphase is a masterpiece of horology, featuring a moon phase complication and exquisite design. It reflects Rolex's commitment to precision and elegance. Brand: Rolex. Category: Mens Watches.",
+    "category": "mens-watches",
+    "price": "12999.99",
+    "stock": 36,
+    "image_url": "/catalogue/product-dj-96.webp"
+  },
+  {
+    "id": "product-dj-97",
+    "name": "Rolex Datejust",
+    "description": "The Rolex Datejust is an iconic and versatile timepiece with a date window. Known for its timeless design and reliability, it's a symbol of Rolex's watchmaking excellence. Brand: Rolex. Category: Mens Watches.",
+    "category": "mens-watches",
+    "price": "10999.99",
+    "stock": 86,
+    "image_url": "/catalogue/product-dj-97.webp"
+  },
+  {
+    "id": "product-dj-98",
+    "name": "Rolex Submariner Watch",
+    "description": "The Rolex Submariner is a legendary dive watch with a rich history. Known for its durability and water resistance, it's a symbol of adventure and exploration. Brand: Rolex. Category: Mens Watches.",
+    "category": "mens-watches",
+    "price": "13999.99",
+    "stock": 55,
+    "image_url": "/catalogue/product-dj-98.webp"
+  },
+  {
+    "id": "product-dj-99",
+    "name": "Amazon Echo Plus",
+    "description": "The Amazon Echo Plus is a smart speaker with built-in Alexa voice control. It features premium sound quality and serves as a hub for controlling smart home devices. Brand: Amazon. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "99.99",
+    "stock": 61,
+    "image_url": "/catalogue/product-dj-99.webp"
+  },
+  {
+    "id": "product-dj-100",
+    "name": "Apple Airpods",
+    "description": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening. Brand: Apple. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "129.99",
+    "stock": 67,
+    "image_url": "/catalogue/product-dj-100.webp"
+  },
+  {
+    "id": "product-dj-101",
+    "name": "Apple AirPods Max Silver",
+    "description": "The Apple AirPods Max in Silver are premium over-ear headphones with high-fidelity audio, adaptive EQ, and active noise cancellation. Experience immersive sound in style. Brand: Apple. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "549.99",
+    "stock": 59,
+    "image_url": "/catalogue/product-dj-101.webp"
+  },
+  {
+    "id": "product-dj-102",
+    "name": "Apple Airpower Wireless Charger",
+    "description": "The Apple AirPower Wireless Charger provides a convenient way to charge your compatible Apple devices wirelessly. Simply place your devices on the charging mat for effortless charging. Brand: Apple. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "79.99",
+    "stock": 1,
+    "image_url": "/catalogue/product-dj-102.webp"
+  },
+  {
+    "id": "product-dj-103",
+    "name": "Apple HomePod Mini Cosmic Grey",
+    "description": "The Apple HomePod Mini in Cosmic Grey is a compact smart speaker that delivers impressive audio and integrates seamlessly with the Apple ecosystem for a smart home experience. Brand: Apple. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "99.99",
+    "stock": 27,
+    "image_url": "/catalogue/product-dj-103.webp"
+  },
+  {
+    "id": "product-dj-104",
+    "name": "Apple iPhone Charger",
+    "description": "The Apple iPhone Charger is a high-quality charger designed for fast and efficient charging of your iPhone. Ensure your device stays powered up and ready to go. Brand: Apple. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "19.99",
+    "stock": 31,
+    "image_url": "/catalogue/product-dj-104.webp"
+  },
+  {
+    "id": "product-dj-105",
+    "name": "Apple MagSafe Battery Pack",
+    "description": "The Apple MagSafe Battery Pack is a portable and convenient way to add extra battery life to your MagSafe-compatible iPhone. Attach it magnetically for a secure connection. Brand: Apple. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "99.99",
+    "stock": 1,
+    "image_url": "/catalogue/product-dj-105.webp"
+  },
+  {
+    "id": "product-dj-106",
+    "name": "Apple Watch Series 4 Gold",
+    "description": "The Apple Watch Series 4 in Gold is a stylish and advanced smartwatch with features like heart rate monitoring, fitness tracking, and a beautiful Retina display. Brand: Apple. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "349.99",
+    "stock": 33,
+    "image_url": "/catalogue/product-dj-106.webp"
+  },
+  {
+    "id": "product-dj-107",
+    "name": "Beats Flex Wireless Earphones",
+    "description": "The Beats Flex Wireless Earphones offer a comfortable and versatile audio experience. With magnetic earbuds and up to 12 hours of battery life, they are ideal for everyday use. Brand: Beats. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "49.99",
+    "stock": 50,
+    "image_url": "/catalogue/product-dj-107.webp"
+  },
+  {
+    "id": "product-dj-108",
+    "name": "iPhone 12 Silicone Case with MagSafe Plum",
+    "description": "The iPhone 12 Silicone Case with MagSafe in Plum is a stylish and protective case designed for the iPhone 12. It features MagSafe technology for easy attachment of accessories. Brand: Apple. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "29.99",
+    "stock": 69,
+    "image_url": "/catalogue/product-dj-108.webp"
+  },
+  {
+    "id": "product-dj-109",
+    "name": "Monopod",
+    "description": "The Monopod is a versatile camera accessory for stable and adjustable shooting. Perfect for capturing selfies, group photos, and videos with ease. Brand: TechGear. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "19.99",
+    "stock": 48,
+    "image_url": "/catalogue/product-dj-109.webp"
+  },
+  {
+    "id": "product-dj-110",
+    "name": "Selfie Lamp with iPhone",
+    "description": "The Selfie Lamp with iPhone is a portable and adjustable LED light designed to enhance your selfies and video calls. Attach it to your iPhone for well-lit photos. Brand: GadgetMaster. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "14.99",
+    "stock": 58,
+    "image_url": "/catalogue/product-dj-110.webp"
+  },
+  {
+    "id": "product-dj-111",
+    "name": "Selfie Stick Monopod",
+    "description": "The Selfie Stick Monopod is a extendable and foldable device for capturing the perfect selfie or group photo. Compatible with smartphones and cameras. Brand: SnapTech. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "12.99",
+    "stock": 11,
+    "image_url": "/catalogue/product-dj-111.webp"
+  },
+  {
+    "id": "product-dj-112",
+    "name": "TV Studio Camera Pedestal",
+    "description": "The TV Studio Camera Pedestal is a professional-grade camera support system for smooth and precise camera movements in a studio setting. Ideal for broadcast and production. Brand: ProVision. Category: Mobile Accessories.",
+    "category": "mobile-accessories",
+    "price": "499.99",
+    "stock": 15,
+    "image_url": "/catalogue/product-dj-112.webp"
+  },
+  {
+    "id": "product-dj-118",
+    "name": "Attitude Super Leaves Hand Soap",
+    "description": "Attitude Super Leaves Hand Soap is a natural and nourishing hand soap enriched with the goodness of super leaves. It cleanses and moisturizes your hands, leaving them feeling fresh and soft. Brand: Attitude. Category: Skin Care.",
+    "category": "skin-care",
+    "price": "8.99",
+    "stock": 94,
+    "image_url": "/catalogue/product-dj-118.webp"
+  },
+  {
+    "id": "product-dj-119",
+    "name": "Olay Ultra Moisture Shea Butter Body Wash",
+    "description": "Olay Ultra Moisture Shea Butter Body Wash is a luxurious body wash that hydrates and nourishes your skin with the moisturizing power of shea butter. Enjoy a rich lather and silky-smooth skin. Brand: Olay. Category: Skin Care.",
+    "category": "skin-care",
+    "price": "12.99",
+    "stock": 34,
+    "image_url": "/catalogue/product-dj-119.webp"
+  },
+  {
+    "id": "product-dj-120",
+    "name": "Vaseline Men Body and Face Lotion",
+    "description": "Vaseline Men Body and Face Lotion is a specially formulated lotion designed to provide long-lasting moisture to men's skin. It absorbs quickly and helps keep the skin hydrated and healthy. Brand: Vaseline. Category: Skin Care.",
+    "category": "skin-care",
+    "price": "9.99",
+    "stock": 95,
+    "image_url": "/catalogue/product-dj-120.webp"
+  },
+  {
+    "id": "product-dj-121",
+    "name": "iPhone 5s",
+    "description": "The iPhone 5s is a classic smartphone known for its compact design and advanced features during its release. While it's an older model, it still provides a reliable user experience. Brand: Apple. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "199.99",
+    "stock": 25,
+    "image_url": "/catalogue/product-dj-121.webp"
+  },
+  {
+    "id": "product-dj-122",
+    "name": "iPhone 6",
+    "description": "The iPhone 6 is a stylish and capable smartphone with a larger display and improved performance. It introduced new features and design elements, making it a popular choice in its time. Brand: Apple. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "299.99",
+    "stock": 60,
+    "image_url": "/catalogue/product-dj-122.webp"
+  },
+  {
+    "id": "product-dj-123",
+    "name": "iPhone 13 Pro",
+    "description": "The iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology. Brand: Apple. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "1099.99",
+    "stock": 56,
+    "image_url": "/catalogue/product-dj-123.webp"
+  },
+  {
+    "id": "product-dj-124",
+    "name": "iPhone X",
+    "description": "The iPhone X is a flagship smartphone featuring a bezel-less OLED display, facial recognition technology (Face ID), and impressive performance. It represents a milestone in iPhone design and innovation. Brand: Apple. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "899.99",
+    "stock": 37,
+    "image_url": "/catalogue/product-dj-124.webp"
+  },
+  {
+    "id": "product-dj-125",
+    "name": "Oppo A57",
+    "description": "The Oppo A57 is a mid-range smartphone known for its sleek design and capable features. It offers a balance of performance and affordability, making it a popular choice. Brand: Oppo. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "249.99",
+    "stock": 19,
+    "image_url": "/catalogue/product-dj-125.webp"
+  },
+  {
+    "id": "product-dj-126",
+    "name": "Oppo F19 Pro Plus",
+    "description": "The Oppo F19 Pro Plus is a feature-rich smartphone with a focus on camera capabilities. It boasts advanced photography features and a powerful performance for a premium user experience. Brand: Oppo. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "399.99",
+    "stock": 78,
+    "image_url": "/catalogue/product-dj-126.webp"
+  },
+  {
+    "id": "product-dj-127",
+    "name": "Oppo K1",
+    "description": "The Oppo K1 series offers a range of smartphones with various features and specifications. Known for their stylish design and reliable performance, the Oppo K1 series caters to diverse user preferences. Brand: Oppo. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "299.99",
+    "stock": 55,
+    "image_url": "/catalogue/product-dj-127.webp"
+  },
+  {
+    "id": "product-dj-128",
+    "name": "Realme C35",
+    "description": "The Realme C35 is a budget-friendly smartphone with a focus on providing essential features for everyday use. It offers a reliable performance and user-friendly experience. Brand: Realme. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "149.99",
+    "stock": 48,
+    "image_url": "/catalogue/product-dj-128.webp"
+  },
+  {
+    "id": "product-dj-129",
+    "name": "Realme X",
+    "description": "The Realme X is a mid-range smartphone known for its sleek design and impressive display. It offers a good balance of performance and camera capabilities for users seeking a quality device. Brand: Realme. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "299.99",
+    "stock": 12,
+    "image_url": "/catalogue/product-dj-129.webp"
+  },
+  {
+    "id": "product-dj-130",
+    "name": "Realme XT",
+    "description": "The Realme XT is a feature-rich smartphone with a focus on camera technology. It comes equipped with advanced camera sensors, delivering high-quality photos and videos for photography enthusiasts. Brand: Realme. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "349.99",
+    "stock": 80,
+    "image_url": "/catalogue/product-dj-130.webp"
+  },
+  {
+    "id": "product-dj-131",
+    "name": "Samsung Galaxy S7",
+    "description": "The Samsung Galaxy S7 is a flagship smartphone known for its sleek design and advanced features. It features a high-resolution display, powerful camera, and robust performance. Brand: Samsung. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "299.99",
+    "stock": 67,
+    "image_url": "/catalogue/product-dj-131.webp"
+  },
+  {
+    "id": "product-dj-132",
+    "name": "Samsung Galaxy S8",
+    "description": "The Samsung Galaxy S8 is a premium smartphone with an Infinity Display, offering a stunning visual experience. It boasts advanced camera capabilities and cutting-edge technology. Brand: Samsung. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "499.99",
+    "stock": 1,
+    "image_url": "/catalogue/product-dj-132.webp"
+  },
+  {
+    "id": "product-dj-133",
+    "name": "Samsung Galaxy S10",
+    "description": "The Samsung Galaxy S10 is a flagship device featuring a dynamic AMOLED display, versatile camera system, and powerful performance. It represents innovation and excellence in smartphone technology. Brand: Samsung. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "699.99",
+    "stock": 19,
+    "image_url": "/catalogue/product-dj-133.webp"
+  },
+  {
+    "id": "product-dj-134",
+    "name": "Vivo S1",
+    "description": "The Vivo S1 is a stylish and mid-range smartphone offering a blend of design and performance. It features a vibrant display, capable camera system, and reliable functionality. Brand: Vivo. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "249.99",
+    "stock": 50,
+    "image_url": "/catalogue/product-dj-134.webp"
+  },
+  {
+    "id": "product-dj-135",
+    "name": "Vivo V9",
+    "description": "The Vivo V9 is a smartphone known for its sleek design and emphasis on capturing high-quality selfies. It features a notch display, dual-camera setup, and a modern design. Brand: Vivo. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "299.99",
+    "stock": 82,
+    "image_url": "/catalogue/product-dj-135.webp"
+  },
+  {
+    "id": "product-dj-136",
+    "name": "Vivo X21",
+    "description": "The Vivo X21 is a premium smartphone with a focus on cutting-edge technology. It features an in-display fingerprint sensor, a high-resolution display, and advanced camera capabilities. Brand: Vivo. Category: Smartphones.",
+    "category": "smartphones",
+    "price": "499.99",
+    "stock": 7,
+    "image_url": "/catalogue/product-dj-136.webp"
+  },
+  {
+    "id": "product-dj-137",
+    "name": "American Football",
+    "description": "The American Football is a classic ball used in American football games. It is designed for throwing and catching, making it an essential piece of equipment for the sport. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "19.99",
+    "stock": 53,
+    "image_url": "/catalogue/product-dj-137.webp"
+  },
+  {
+    "id": "product-dj-138",
+    "name": "Baseball Ball",
+    "description": "The Baseball Ball is a standard baseball used in baseball games. It features a durable leather cover and is designed for pitching, hitting, and fielding in the game of baseball. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "8.99",
+    "stock": 100,
+    "image_url": "/catalogue/product-dj-138.webp"
+  },
+  {
+    "id": "product-dj-139",
+    "name": "Baseball Glove",
+    "description": "The Baseball Glove is a protective glove worn by baseball players. It is designed to catch and field the baseball, providing players with comfort and control during the game. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "24.99",
+    "stock": 22,
+    "image_url": "/catalogue/product-dj-139.webp"
+  },
+  {
+    "id": "product-dj-140",
+    "name": "Basketball",
+    "description": "The Basketball is a standard ball used in basketball games. It is designed for dribbling, shooting, and passing in the game of basketball, suitable for both indoor and outdoor play. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "14.99",
+    "stock": 75,
+    "image_url": "/catalogue/product-dj-140.webp"
+  },
+  {
+    "id": "product-dj-141",
+    "name": "Basketball Rim",
+    "description": "The Basketball Rim is a sturdy hoop and net assembly mounted on a basketball backboard. It provides a target for shooting and scoring in the game of basketball. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "39.99",
+    "stock": 43,
+    "image_url": "/catalogue/product-dj-141.webp"
+  },
+  {
+    "id": "product-dj-142",
+    "name": "Cricket Ball",
+    "description": "The Cricket Ball is a hard leather ball used in the sport of cricket. It is bowled and batted in the game, and its hardness and seam contribute to the dynamics of cricket play. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "12.99",
+    "stock": 30,
+    "image_url": "/catalogue/product-dj-142.webp"
+  },
+  {
+    "id": "product-dj-143",
+    "name": "Cricket Bat",
+    "description": "The Cricket Bat is an essential piece of cricket equipment used by batsmen to hit the cricket ball. It is made of wood and comes in various sizes and designs. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "29.99",
+    "stock": 98,
+    "image_url": "/catalogue/product-dj-143.webp"
+  },
+  {
+    "id": "product-dj-144",
+    "name": "Cricket Helmet",
+    "description": "The Cricket Helmet is a protective headgear worn by cricket players, especially batsmen and wicketkeepers. It provides protection against fast bowling and bouncers. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "44.99",
+    "stock": 10,
+    "image_url": "/catalogue/product-dj-144.webp"
+  },
+  {
+    "id": "product-dj-145",
+    "name": "Cricket Wicket",
+    "description": "The Cricket Wicket is a set of three stumps and two bails, forming a wicket used in the sport of cricket. Batsmen aim to protect the wicket while scoring runs. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "29.99",
+    "stock": 25,
+    "image_url": "/catalogue/product-dj-145.webp"
+  },
+  {
+    "id": "product-dj-146",
+    "name": "Feather Shuttlecock",
+    "description": "The Feather Shuttlecock is used in the sport of badminton. It features natural feathers and is designed for high-speed play, providing stability and accuracy during matches. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "5.99",
+    "stock": 95,
+    "image_url": "/catalogue/product-dj-146.webp"
+  },
+  {
+    "id": "product-dj-147",
+    "name": "Football",
+    "description": "The Football, also known as a soccer ball, is the standard ball used in the sport of football (soccer). It is designed for kicking and passing in the game. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "17.99",
+    "stock": 96,
+    "image_url": "/catalogue/product-dj-147.webp"
+  },
+  {
+    "id": "product-dj-148",
+    "name": "Golf Ball",
+    "description": "The Golf Ball is a small ball used in the sport of golf. It features dimples on its surface, providing aerodynamic lift and distance when struck by a golf club. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "9.99",
+    "stock": 84,
+    "image_url": "/catalogue/product-dj-148.webp"
+  },
+  {
+    "id": "product-dj-149",
+    "name": "Iron Golf",
+    "description": "The Iron Golf is a type of golf club designed for various golf shots. It features a solid metal head and is used for approach shots, chipping, and other golfing techniques. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "49.99",
+    "stock": 90,
+    "image_url": "/catalogue/product-dj-149.webp"
+  },
+  {
+    "id": "product-dj-150",
+    "name": "Metal Baseball Bat",
+    "description": "The Metal Baseball Bat is a durable and lightweight baseball bat made from metal alloys. It is commonly used in baseball games for hitting and batting practice. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "29.99",
+    "stock": 16,
+    "image_url": "/catalogue/product-dj-150.webp"
+  },
+  {
+    "id": "product-dj-151",
+    "name": "Tennis Ball",
+    "description": "The Tennis Ball is a standard ball used in the sport of tennis. It is designed for bouncing and hitting with tennis rackets during matches or practice sessions. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "6.99",
+    "stock": 28,
+    "image_url": "/catalogue/product-dj-151.webp"
+  },
+  {
+    "id": "product-dj-152",
+    "name": "Tennis Racket",
+    "description": "The Tennis Racket is an essential piece of equipment used in the sport of tennis. It features a frame with strings and a grip, allowing players to hit the tennis ball. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "49.99",
+    "stock": 6,
+    "image_url": "/catalogue/product-dj-152.webp"
+  },
+  {
+    "id": "product-dj-153",
+    "name": "Volleyball",
+    "description": "The Volleyball is a standard ball used in the sport of volleyball. It is designed for passing, setting, and spiking over the net during volleyball matches. Category: Sports Accessories.",
+    "category": "sports-accessories",
+    "price": "11.99",
+    "stock": 1,
+    "image_url": "/catalogue/product-dj-153.webp"
+  },
+  {
+    "id": "product-dj-154",
+    "name": "Black Sun Glasses",
+    "description": "The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look. Brand: Fashion Shades. Category: Sunglasses.",
+    "category": "sunglasses",
+    "price": "29.99",
+    "stock": 60,
+    "image_url": "/catalogue/product-dj-154.webp"
+  },
+  {
+    "id": "product-dj-155",
+    "name": "Classic Sun Glasses",
+    "description": "The Classic Sun Glasses offer a timeless design with a neutral frame and UV-protected lenses. These sunglasses are versatile and suitable for various occasions. Brand: Fashion Shades. Category: Sunglasses.",
+    "category": "sunglasses",
+    "price": "24.99",
+    "stock": 1,
+    "image_url": "/catalogue/product-dj-155.webp"
+  },
+  {
+    "id": "product-dj-156",
+    "name": "Green and Black Glasses",
+    "description": "The Green and Black Glasses feature a bold combination of green and black colors, adding a touch of vibrancy to your eyewear collection. They are both stylish and eye-catching. Brand: Fashion Shades. Category: Sunglasses.",
+    "category": "sunglasses",
+    "price": "34.99",
+    "stock": 24,
+    "image_url": "/catalogue/product-dj-156.webp"
+  },
+  {
+    "id": "product-dj-157",
+    "name": "Party Glasses",
+    "description": "The Party Glasses are designed to add flair to your party outfit. With unique shapes or colorful frames, they're perfect for adding a playful touch to your look during celebrations. Brand: Fashion Fun. Category: Sunglasses.",
+    "category": "sunglasses",
+    "price": "19.99",
+    "stock": 86,
+    "image_url": "/catalogue/product-dj-157.webp"
+  },
+  {
+    "id": "product-dj-158",
+    "name": "Sunglasses",
+    "description": "The Sunglasses offer a classic and simple design with a focus on functionality. These sunglasses provide essential UV protection while maintaining a timeless look. Brand: Fashion Shades. Category: Sunglasses.",
+    "category": "sunglasses",
+    "price": "22.99",
+    "stock": 27,
+    "image_url": "/catalogue/product-dj-158.webp"
+  },
+  {
+    "id": "product-dj-159",
+    "name": "iPad Mini 2021 Starlight",
+    "description": "The iPad Mini 2021 in Starlight is a compact and powerful tablet from Apple. Featuring a stunning Retina display, powerful A-series chip, and a sleek design, it offers a premium tablet experience. Brand: Apple. Category: Tablets.",
+    "category": "tablets",
+    "price": "499.99",
+    "stock": 47,
+    "image_url": "/catalogue/product-dj-159.webp"
+  },
+  {
+    "id": "product-dj-160",
+    "name": "Samsung Galaxy Tab S8 Plus Grey",
+    "description": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment. Brand: Samsung. Category: Tablets.",
+    "category": "tablets",
+    "price": "599.99",
+    "stock": 62,
+    "image_url": "/catalogue/product-dj-160.webp"
+  },
+  {
+    "id": "product-dj-161",
+    "name": "Samsung Galaxy Tab White",
+    "description": "The Samsung Galaxy Tab in White is a sleek and versatile Android tablet. With a vibrant display, long-lasting battery, and a range of features, it offers a great user experience for various tasks. Brand: Samsung. Category: Tablets.",
+    "category": "tablets",
+    "price": "349.99",
+    "stock": 92,
+    "image_url": "/catalogue/product-dj-161.webp"
+  },
+  {
+    "id": "product-dj-162",
+    "name": "Blue Frock",
+    "description": "The Blue Frock is a charming and stylish dress for various occasions. With a vibrant blue color and a comfortable design, it adds a touch of elegance to your wardrobe. Category: Tops.",
+    "category": "tops",
+    "price": "29.99",
+    "stock": 52,
+    "image_url": "/catalogue/product-dj-162.webp"
+  },
+  {
+    "id": "product-dj-163",
+    "name": "Girl Summer Dress",
+    "description": "The Girl Summer Dress is a cute and breezy dress designed for warm weather. With playful patterns and lightweight fabric, it's perfect for keeping cool and stylish during the summer. Category: Tops.",
+    "category": "tops",
+    "price": "19.99",
+    "stock": 43,
+    "image_url": "/catalogue/product-dj-163.webp"
+  },
+  {
+    "id": "product-dj-164",
+    "name": "Gray Dress",
+    "description": "The Gray Dress is a versatile and chic option for various occasions. With a neutral gray color, it can be dressed up or down, making it a wardrobe staple for any fashion-forward individual. Category: Tops.",
+    "category": "tops",
+    "price": "34.99",
+    "stock": 55,
+    "image_url": "/catalogue/product-dj-164.webp"
+  },
+  {
+    "id": "product-dj-165",
+    "name": "Short Frock",
+    "description": "The Short Frock is a playful and trendy dress with a shorter length. Ideal for casual outings or special occasions, it combines style and comfort for a fashionable look. Category: Tops.",
+    "category": "tops",
+    "price": "24.99",
+    "stock": 22,
+    "image_url": "/catalogue/product-dj-165.webp"
+  },
+  {
+    "id": "product-dj-166",
+    "name": "Tartan Dress",
+    "description": "The Tartan Dress features a classic tartan pattern, bringing a timeless and sophisticated touch to your wardrobe. Perfect for fall and winter, it adds a hint of traditional charm. Category: Tops.",
+    "category": "tops",
+    "price": "39.99",
+    "stock": 73,
+    "image_url": "/catalogue/product-dj-166.webp"
+  },
+  {
+    "id": "product-dj-172",
+    "name": "Blue Women's Handbag",
+    "description": "The Blue Women's Handbag is a stylish and spacious accessory for everyday use. With a vibrant blue color and multiple compartments, it combines fashion and functionality. Brand: Fashionista. Category: Womens Bags.",
+    "category": "womens-bags",
+    "price": "49.99",
+    "stock": 76,
+    "image_url": "/catalogue/product-dj-172.webp"
+  },
+  {
+    "id": "product-dj-173",
+    "name": "Heshe Women's Leather Bag",
+    "description": "The Heshe Women's Leather Bag is a luxurious and high-quality leather bag for the sophisticated woman. With a timeless design and durable craftsmanship, it's a versatile accessory. Brand: Heshe. Category: Womens Bags.",
+    "category": "womens-bags",
+    "price": "129.99",
+    "stock": 99,
+    "image_url": "/catalogue/product-dj-173.webp"
+  },
+  {
+    "id": "product-dj-174",
+    "name": "Prada Women Bag",
+    "description": "The Prada Women Bag is an iconic designer bag that exudes elegance and luxury. Crafted with precision and featuring the Prada logo, it's a statement piece for fashion enthusiasts. Brand: Prada. Category: Womens Bags.",
+    "category": "womens-bags",
+    "price": "599.99",
+    "stock": 75,
+    "image_url": "/catalogue/product-dj-174.webp"
+  },
+  {
+    "id": "product-dj-175",
+    "name": "White Faux Leather Backpack",
+    "description": "The White Faux Leather Backpack is a trendy and practical backpack for the modern woman. With a sleek white design and ample storage space, it's perfect for both casual and on-the-go styles. Brand: Urban Chic. Category: Womens Bags.",
+    "category": "womens-bags",
+    "price": "39.99",
+    "stock": 39,
+    "image_url": "/catalogue/product-dj-175.webp"
+  },
+  {
+    "id": "product-dj-176",
+    "name": "Women Handbag Black",
+    "description": "The Women Handbag in Black is a classic and versatile accessory that complements various outfits. With a timeless black color and functional design, it's a must-have in every woman's wardrobe. Brand: Elegance Collection. Category: Womens Bags.",
+    "category": "womens-bags",
+    "price": "59.99",
+    "stock": 11,
+    "image_url": "/catalogue/product-dj-176.webp"
+  },
+  {
+    "id": "product-dj-177",
+    "name": "Black Women's Gown",
+    "description": "The Black Women's Gown is an elegant and timeless evening gown. With a sleek black design, it's perfect for formal events and special occasions, exuding sophistication and style. Category: Womens Dresses.",
+    "category": "womens-dresses",
+    "price": "129.99",
+    "stock": 25,
+    "image_url": "/catalogue/product-dj-177.webp"
+  },
+  {
+    "id": "product-dj-178",
+    "name": "Corset Leather With Skirt",
+    "description": "The Corset Leather With Skirt is a bold and edgy ensemble that combines a stylish corset with a matching skirt. Ideal for fashion-forward individuals, it makes a statement at any event. Category: Womens Dresses.",
+    "category": "womens-dresses",
+    "price": "89.99",
+    "stock": 30,
+    "image_url": "/catalogue/product-dj-178.webp"
+  },
+  {
+    "id": "product-dj-179",
+    "name": "Corset With Black Skirt",
+    "description": "The Corset With Black Skirt is a chic and versatile outfit that pairs a fashionable corset with a classic black skirt. It offers a trendy and coordinated look for various occasions. Category: Womens Dresses.",
+    "category": "womens-dresses",
+    "price": "79.99",
+    "stock": 33,
+    "image_url": "/catalogue/product-dj-179.webp"
+  },
+  {
+    "id": "product-dj-180",
+    "name": "Dress Pea",
+    "description": "The Dress Pea is a stylish and comfortable dress with a pea pattern. Perfect for casual outings, it adds a playful and fun element to your wardrobe, making it a great choice for day-to-day wear. Category: Womens Dresses.",
+    "category": "womens-dresses",
+    "price": "49.99",
+    "stock": 6,
+    "image_url": "/catalogue/product-dj-180.webp"
+  },
+  {
+    "id": "product-dj-181",
+    "name": "Marni Red & Black Suit",
+    "description": "The Marni Red & Black Suit is a sophisticated and fashion-forward suit ensemble. With a combination of red and black tones, it showcases a modern design for a bold and confident look. Category: Womens Dresses.",
+    "category": "womens-dresses",
+    "price": "179.99",
+    "stock": 62,
+    "image_url": "/catalogue/product-dj-181.webp"
+  },
+  {
+    "id": "product-dj-182",
+    "name": "Green Crystal Earring",
+    "description": "The Green Crystal Earring is a dazzling accessory that features a vibrant green crystal. With a classic design, it adds a touch of elegance to your ensemble, perfect for formal or special occasions. Category: Womens Jewellery.",
+    "category": "womens-jewellery",
+    "price": "29.99",
+    "stock": 54,
+    "image_url": "/catalogue/product-dj-182.webp"
+  },
+  {
+    "id": "product-dj-183",
+    "name": "Green Oval Earring",
+    "description": "The Green Oval Earring is a stylish and versatile accessory with a unique oval shape. Whether for casual or dressy occasions, its green hue and contemporary design make it a standout piece. Category: Womens Jewellery.",
+    "category": "womens-jewellery",
+    "price": "24.99",
+    "stock": 73,
+    "image_url": "/catalogue/product-dj-183.webp"
+  },
+  {
+    "id": "product-dj-184",
+    "name": "Tropical Earring",
+    "description": "The Tropical Earring is a fun and playful accessory inspired by tropical elements. Featuring vibrant colors and a lively design, it's perfect for adding a touch of summer to your look. Category: Womens Jewellery.",
+    "category": "womens-jewellery",
+    "price": "19.99",
+    "stock": 1,
+    "image_url": "/catalogue/product-dj-184.webp"
+  },
+  {
+    "id": "product-dj-185",
+    "name": "Black & Brown Slipper",
+    "description": "The Black & Brown Slipper is a comfortable and stylish choice for casual wear. Featuring a blend of black and brown colors, it adds a touch of sophistication to your relaxation. Brand: Comfort Trends. Category: Womens Shoes.",
+    "category": "womens-shoes",
+    "price": "19.99",
+    "stock": 3,
+    "image_url": "/catalogue/product-dj-185.webp"
+  },
+  {
+    "id": "product-dj-186",
+    "name": "Calvin Klein Heel Shoes",
+    "description": "Calvin Klein Heel Shoes are elegant and sophisticated, designed for formal occasions. With a classic design and high-quality materials, they complement your stylish ensemble. Brand: Calvin Klein. Category: Womens Shoes.",
+    "category": "womens-shoes",
+    "price": "79.99",
+    "stock": 93,
+    "image_url": "/catalogue/product-dj-186.webp"
+  },
+  {
+    "id": "product-dj-187",
+    "name": "Golden Shoes Woman",
+    "description": "The Golden Shoes for Women are a glamorous choice for special occasions. Featuring a golden hue and stylish design, they add a touch of luxury to your outfit. Brand: Fashion Diva. Category: Womens Shoes.",
+    "category": "womens-shoes",
+    "price": "49.99",
+    "stock": 88,
+    "image_url": "/catalogue/product-dj-187.webp"
+  },
+  {
+    "id": "product-dj-188",
+    "name": "Pampi Shoes",
+    "description": "Pampi Shoes offer a blend of comfort and style for everyday use. With a versatile design, they are suitable for various casual occasions, providing a trendy and relaxed look. Brand: Pampi. Category: Womens Shoes.",
+    "category": "womens-shoes",
+    "price": "29.99",
+    "stock": 49,
+    "image_url": "/catalogue/product-dj-188.webp"
+  },
+  {
+    "id": "product-dj-189",
+    "name": "Red Shoes",
+    "description": "The Red Shoes make a bold statement with their vibrant red color. Whether for a party or a casual outing, these shoes add a pop of color and style to your wardrobe. Brand: Fashion Express. Category: Womens Shoes.",
+    "category": "womens-shoes",
+    "price": "34.99",
+    "stock": 7,
+    "image_url": "/catalogue/product-dj-189.webp"
+  },
+  {
+    "id": "product-dj-190",
+    "name": "IWC Ingenieur Automatic Steel",
+    "description": "The IWC Ingenieur Automatic Steel watch is a durable and sophisticated timepiece. With a stainless steel case and automatic movement, it combines precision and style for watch enthusiasts. Brand: IWC. Category: Womens Watches.",
+    "category": "womens-watches",
+    "price": "4999.99",
+    "stock": 90,
+    "image_url": "/catalogue/product-dj-190.webp"
+  },
+  {
+    "id": "product-dj-191",
+    "name": "Rolex Cellini Moonphase",
+    "description": "The Rolex Cellini Moonphase watch is a masterpiece of horology. Featuring a moon phase complication, it showcases the craftsmanship and elegance that Rolex is renowned for. Brand: Rolex. Category: Womens Watches.",
+    "category": "womens-watches",
+    "price": "15999.99",
+    "stock": 52,
+    "image_url": "/catalogue/product-dj-191.webp"
+  },
+  {
+    "id": "product-dj-192",
+    "name": "Rolex Datejust Women",
+    "description": "The Rolex Datejust Women's watch is an iconic timepiece designed for women. With a timeless design and a date complication, it offers both elegance and functionality. Brand: Rolex. Category: Womens Watches.",
+    "category": "womens-watches",
+    "price": "10999.99",
+    "stock": 4,
+    "image_url": "/catalogue/product-dj-192.webp"
+  },
+  {
+    "id": "product-dj-193",
+    "name": "Watch Gold for Women",
+    "description": "The Gold Women's Watch is a stunning accessory that combines luxury and style. Featuring a gold-plated case and a chic design, it adds a touch of glamour to any outfit. Brand: Fashion Gold. Category: Womens Watches.",
+    "category": "womens-watches",
+    "price": "799.99",
+    "stock": 1,
+    "image_url": "/catalogue/product-dj-193.webp"
+  },
+  {
+    "id": "product-dj-194",
+    "name": "Women's Wrist Watch",
+    "description": "The Women's Wrist Watch is a versatile and fashionable timepiece for everyday wear. With a comfortable strap and a simple yet elegant design, it complements various styles. Brand: Fashion Co.. Category: Womens Watches.",
+    "category": "womens-watches",
+    "price": "129.99",
+    "stock": 12,
+    "image_url": "/catalogue/product-dj-194.webp"
+  }
+]
