@@ -4,6 +4,15 @@ The Sanduni project implements the [approved API contract](docs/API_CONTRACTS.md
 
 All products, accounts, credentials and funds in the demo are simulated. Production credential and key ownership remains a team and WSO2 decision. Demo signatures identify the signing party as `TrustedSurface(UserAuthorized)`.
 
+## Quick start on Windows (one click)
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and Git once.
+2. Run `git clone https://github.com/The-Jaaa/Agent-Pay-Nexus.git` in your user folder, such as Documents.
+3. Open the cloned `Sanduni` folder and double-click `start-agentpay.bat`. Open the printed address (usually `http://localhost:8080` or `http://localhost:8090`).
+4. Double-click `stop-agentpay.bat` to stop and keep your data. Use `reset-agentpay.bat` to start fresh after confirming deletion of the local demo database.
+
+The scripts work without Python. Gemini and WSO2 are optional; the default configuration uses local rules. The first start generates private settings in `.env`; subsequent starts use that file.
+
 ## Implemented connected flow
 
 1. The Shopper submits a request. The Agent parses keywords, budget and quantity, then searches Merchant. An unclear request returns a clarification.
@@ -169,7 +178,7 @@ python scripts/generate-env.py
 docker compose up -d --build --wait
 ```
 
-Open `http://localhost:8080`. Nginx serves the app and forwards `/api` to FastAPI on the same origin. Use `WEB_PORT` in `.env` to change the browser port. The API debug port is bound to `127.0.0.1:8000`. If the default Compose subnet overlaps a local network, set `COMPOSE_SUBNET` to an unused private subnet before starting the stack.
+Open `http://localhost:8080`. Nginx serves the app and forwards `/api` to FastAPI on the same origin. Use `WEB_PORT` in `.env` to change the browser port. The API debug port is bound to `127.0.0.1:8000` by default and can be changed with `API_PORT`. If the default Compose subnet overlaps a local network, set `COMPOSE_SUBNET` to an unused private subnet before starting the stack.
 
 The generated `.env` holds the database password and server-side credentials. Keep it out of version control and use its `ADMIN_TOKEN` for the Audit Console. Keep `POSTGRES_PASSWORD` URL-safe because Compose inserts it in the API's connection URL. To enable Gemini, set `AGENTPAY_LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in `.env`. Set `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL` and `GEMINI_TIMEOUT_SECONDS` there as needed, then run `docker compose up -d --wait` to apply the changes.
 

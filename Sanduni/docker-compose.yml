@@ -62,7 +62,7 @@ services:
       - "host.docker.internal:host-gateway"
       - "${WSO2_GATEWAY_HOST:-wso2-gateway.invalid}:host-gateway"
       - "${AGENTID_HOST:-agentid.invalid}:host-gateway"
-    ports: ["127.0.0.1:8000:8000"]
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
     depends_on:
       db:
         condition: service_healthy
