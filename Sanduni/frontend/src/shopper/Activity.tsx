@@ -3,6 +3,7 @@ import { Empty, money } from "../components";
 import { interpretationLabel, stepLabel, TERMINAL } from "./model";
 import { StatusChip } from "./StatusChip";
 import type { Progress, RequestRecord } from "./model";
+import { CheckCircle2, CircleHelp, CreditCard, MessageSquare, RefreshCw, Search, ShoppingCart, WalletCards, XCircle } from "lucide-react";
 
 type Props = {
   requests: RequestRecord[];
@@ -15,6 +16,11 @@ type Props = {
 };
 
 const POLL_MS = 4000;
+const stepIcons = {
+  catalogue_search: Search, clarification_required: CircleHelp, checkout_pending: ShoppingCart,
+  wallet_handoff: WalletCards, checkout_accepted: CreditCard, completed: CheckCircle2,
+  checkout_rejected: XCircle, payment_rejected: XCircle,
+};
 
 function time(value: string) {
   const date = new Date(value);
@@ -94,17 +100,17 @@ export function Activity({ requests, current, progress, onRefresh, onOpen, onWal
       <div className="card">
         <div className="row">
           <h2>Agent activity</h2>
-          <button type="button" className="secondary" onClick={onRefresh}>Refresh</button>
+          <button type="button" className="secondary icon-button" onClick={onRefresh}><RefreshCw size={15} aria-hidden="true" />Refresh</button>
         </div>
         <p className="helper">{live ? "Updates every few seconds while a decision is pending." : "Every step the agent recorded for this request."}</p>
         <Outcome record={current} progress={progress} onWallet={onWallet} />
         {progress.length
           ? <ol className="steps" aria-label="Agent activity">
-            {progress.map((row, index) => <li key={`${row.created_at}-${index}`} className={`step ${row.step}`}>
-              <span aria-hidden="true" />
+            {progress.map((row, index) => { const Icon = stepIcons[row.step as keyof typeof stepIcons] ?? MessageSquare; return <li key={`${row.created_at}-${index}`} className={`step ${row.step}`}>
+              <span aria-hidden="true"><Icon size={16} strokeWidth={1.8} /></span>
               <div><strong>{stepLabel(row.step)}</strong><p>{row.message}</p></div>
               <time dateTime={row.created_at}>{time(row.created_at)}</time>
-            </li>)}
+            </li>; })}
           </ol>
           : <Empty text="No steps recorded yet." />}
       </div>

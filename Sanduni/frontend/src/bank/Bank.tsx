@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
-import { ErrorBox } from "../components";
+import { ErrorBox, Skeleton } from "../components";
 import { AccountView } from "./AccountView";
 import { Authorizations } from "./Authorizations";
 import type { Account, Debit, Decision } from "./model";
@@ -14,6 +14,7 @@ export function Bank({ inspector }: { inspector: boolean }) {
   const [decisions, setDecisions] = useState<Decision[]>([]);
   const [ledger, setLedger] = useState<Debit[]>([]);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     const [accounts, transactions, debits] = await Promise.all([
@@ -23,7 +24,7 @@ export function Bank({ inspector }: { inspector: boolean }) {
     setDecisions(transactions);
     setLedger(debits);
   }, []);
-  useEffect(() => { load().catch(cause => setError(cause.message)); }, [load]);
+  useEffect(() => { load().catch(cause => setError(cause.message)).finally(() => setLoading(false)); }, [load]);
 
   return <div className="bank-module">
     <nav className="bank-views" aria-label="Mock Bank views">
@@ -31,8 +32,9 @@ export function Bank({ inspector }: { inspector: boolean }) {
         className={view === name ? "active" : ""} aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}
     </nav>
     <ErrorBox error={error} />
-    {view === "Account & receipts"
+    {loading && <Skeleton />}
+    <div hidden={loading} aria-busy={loading}>{view === "Account & receipts"
       ? <AccountView account={account} decisions={decisions} ledger={ledger} inspector={inspector} />
-      : <Authorizations account={account} decisions={decisions} ledger={ledger} inspector={inspector} />}
+      : <Authorizations account={account} decisions={decisions} ledger={ledger} inspector={inspector} />}</div>
   </div>;
 }

@@ -5,13 +5,39 @@ import App from "./App";
 vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => [] })));
 
 describe("AgentPay Nexus shell", () => {
-  beforeEach(() => sessionStorage.clear());
+  beforeEach(() => { sessionStorage.clear(); localStorage.clear(); });
 
   it("shows all five owned workspaces", () => {
     render(<App />);
     for (const label of ["Shopper", "Secure Wallet", "Merchant", "Mock Bank", "Audit Console"]) {
       expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
     }
+  });
+
+  it("shows technical explanations only when Inspector is enabled", () => {
+    cleanup();
+    render(<App />);
+    const explanation = "Describe what you need, for example “2 headphones under $200”. The agent finds offers but cannot pay. Only you can approve a purchase, in the Secure Wallet.";
+    expect(screen.queryByText(explanation)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Inspector Off" }));
+    expect(screen.getByText(explanation)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Inspector On" }));
+    expect(screen.queryByText(explanation)).not.toBeInTheDocument();
+  });
+
+  it("toggles the document theme and remembers the selection on remount", () => {
+    cleanup();
+    const { unmount } = render(<App />);
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    fireEvent.click(screen.getByRole("button", { name: "Switch to light theme" }));
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(localStorage.getItem("agentpay.theme")).toBe("light");
+    unmount();
+    render(<App />);
+    expect(document.documentElement.dataset.theme).toBe("light");
+    fireEvent.click(screen.getByRole("button", { name: "Switch to dark theme" }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(localStorage.getItem("agentpay.theme")).toBe("dark");
   });
 
   it("carries the session trace through shopping and confirms the order in Wallet", async () => {

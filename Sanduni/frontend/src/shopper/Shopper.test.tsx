@@ -34,6 +34,22 @@ beforeEach(() => sessionStorage.clear());
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe("Shopping Agent assistant", () => {
+  it("fills an example without submitting and displays category artwork for a missing photo", async () => {
+    const calls = mockApi({
+      "/shopping/sessions": session,
+      "/shopping/sessions/session_shop/offers": offers,
+      "/shopping/sessions/session_shop/progress": [],
+    });
+    render(<Shopper onWallet={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Find headphones under $150" }));
+    expect(screen.getByLabelText("Purchase request")).toHaveValue("Find headphones under $150");
+    expect(screen.getByLabelText("Budget (USD)")).toHaveValue(150);
+    expect(calls).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "Find matching products" }));
+    const list = await screen.findByRole("list", { name: /Offers for/ });
+    expect(list.querySelector(".offer-art svg.lucide-headphones")).toBeInTheDocument();
+  });
+
   it("shows what the agent understood, totals the selected offer and hands off to the Wallet", async () => {
     const calls = mockApi({
       "/shopping/sessions": session,

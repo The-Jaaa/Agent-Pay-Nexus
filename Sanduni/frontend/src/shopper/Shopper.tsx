@@ -9,7 +9,7 @@ import "./shopper.css";
 
 type View = "Assistant" | "Activity";
 
-export function Shopper({ onWallet }: { onWallet: (checkoutId: string) => void }) {
+export function Shopper({ onWallet, inspector = false }: { onWallet: (checkoutId: string) => void; inspector?: boolean }) {
   const [state, setState] = useState<ShopperState>(loadState);
   const latest = useRef(state);
   latest.current = state;
@@ -107,7 +107,7 @@ export function Shopper({ onWallet }: { onWallet: (checkoutId: string) => void }
     </nav>
     <ErrorBox error={error} />
     {view === "Assistant"
-      ? <Assistant requests={state.requests} current={current} busy={busy} onSubmit={submit} onChoose={choose}
+      ? <Assistant inspector={inspector} requests={state.requests} current={current} busy={busy} onSubmit={submit} onChoose={choose}
           onCheckout={checkout} onWallet={onWallet} onActivity={() => setView("Activity")} />
       : <Activity requests={state.requests} current={current} progress={progress}
           onRefresh={() => refresh(current)} onOpen={open} onWallet={onWallet}

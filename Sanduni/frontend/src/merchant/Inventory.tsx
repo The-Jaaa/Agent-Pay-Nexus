@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Checkout, Product } from "../api";
-import { Empty, money } from "../components";
+import { Empty, money, Skeleton } from "../components";
 import { CataloguePaging, CatalogueSearch, CategoryChips, currentPage, useCatalogueView } from "./CatalogueControls";
 import { ago, Art, checkoutState, Chip, isOpen, LOW_STOCK, short, sku, stockState } from "./model";
 import type { Category, MerchantProduct, Order } from "./model";
@@ -13,9 +13,9 @@ function keep(filter: Filter, product: Product) {
   return true;
 }
 
-export function Inventory({ products, categories, checkouts, orders, onError }: {
+export function Inventory({ products, categories, checkouts, orders, onError, inspector }: {
   products: MerchantProduct[]; categories: Category[]; checkouts: Checkout[]; orders: Order[];
-  onError: (message: string) => void;
+  onError: (message: string) => void; inspector: boolean;
 }) {
   const [filter, setFilter] = useState<Filter>("All");
   const view = useCatalogueView(products, onError);
@@ -38,11 +38,11 @@ export function Inventory({ products, categories, checkouts, orders, onError }: 
         <h2>Recent orders</h2>
         {orders.length
           ? <div className="table-wrap"><table>
-            <thead><tr><th>Order</th><th>Checkout</th><th>Total</th><th>Completed</th></tr></thead>
+            <thead><tr><th>Order</th><th>Checkout</th><th>Total</th><th>Completed</th><th>Status</th></tr></thead>
             <tbody>{orders.map(order => <tr key={order.id}>
               <td><code>{short(order.id)}</code></td><td><code>{short(order.checkout_id)}</code></td>
               <td>{byCheckout.get(order.checkout_id) ? money(byCheckout.get(order.checkout_id)!.total) : "—"}</td>
-              <td>{ago(order.completed_at)}</td>
+              <td>{ago(order.completed_at)}</td><td><Chip tone={order.status === "completed" ? "ok" : "idle"} label={order.status === "completed" ? "Completed" : order.status.replaceAll("_", " ")} /></td>
             </tr>)}</tbody>
           </table></div>
           : <Empty text="No order has been completed yet." />}
@@ -51,11 +51,11 @@ export function Inventory({ products, categories, checkouts, orders, onError }: 
         <h2>Checkouts</h2>
         <p className="helper">Latest first</p>
         {checkouts.length
-          ? <ul className="merchant-checkouts" aria-label="Checkouts">
+          ? <><div className="merchant-checkout-heading" aria-hidden="true"><span>Checkout</span><span>Total</span><span>Status</span></div><ul className="merchant-checkouts" aria-label="Checkouts">
             {checkouts.map(row => <li key={row.id}>
-              <span><strong>{money(row.total)}</strong> <code>{short(row.id)}</code></span><Chip {...checkoutState(row)} />
+              <code>{short(row.id)}</code><strong>{money(row.total)}</strong><Chip {...checkoutState(row)} />
             </li>)}
-          </ul>
+          </ul></>
           : <Empty text="No merchant checkout has been created." />}
       </section>
     </div>
@@ -67,13 +67,16 @@ export function Inventory({ products, categories, checkouts, orders, onError }: 
             className={filter === name ? "active" : ""} onClick={() => { setFilter(name); view.setPage(0); }}>{name}</button>)}
         </div>
       </div>
-      <CatalogueSearch view={view} />
-      <CategoryChips categories={categories} total={products.length} selected={view.category} onSelect={view.selectCategory} />
+      <div className="merchant-toolbar">
+        <CatalogueSearch view={view} />
+        <CategoryChips categories={categories} total={products.length} selected={view.category} onSelect={view.selectCategory} />
+      </div>
+      {view.busy && <Skeleton />}
       <div className="table-wrap">
         <table>
           <thead><tr><th>Product</th><th>SKU</th><th>Unit price</th><th>On hand</th><th>Status</th></tr></thead>
           <tbody>{items.map(product => <tr key={product.id}>
-            <td><span className="merchant-cell"><Art name={product.name} imageUrl={product.image_url} />{product.name}</span></td>
+            <td><span className="merchant-cell"><Art name={product.name} imageUrl={product.image_url} category={product.category} />{product.name}</span></td>
             <td><code>{sku(product)}</code></td><td>{money(product.price)}</td><td>{product.stock}</td>
             <td><Chip {...stockState(product.stock)} /></td>
           </tr>)}</tbody>
@@ -82,6 +85,6 @@ export function Inventory({ products, categories, checkouts, orders, onError }: 
       </div>
       <CataloguePaging total={shown.length} page={page} onChange={view.setPage} />
     </section>
-    <p className="merchant-note">Stock is reduced only when an order completes after a validated payment. Open checkouts lock the price, not the stock.</p>
+    {inspector && <p className="merchant-note">Stock is reduced only when an order completes after a validated payment. Open checkouts lock the price, not the stock.</p>}
   </>;
 }

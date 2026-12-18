@@ -1,42 +1,56 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Shopper } from "./shopper/Shopper";
 import { Wallet } from "./wallet/Wallet";
 import { Merchant } from "./merchant/Merchant";
 import { Bank } from "./bank/Bank";
 import { Audit } from "./audit/Audit";
+import { Logo } from "./components/Logo";
+import { Moon, Sun } from "lucide-react";
 
 type Workspace = "Shopper" | "Secure Wallet" | "Merchant" | "Mock Bank" | "Audit Console";
-const tabs: { name: Workspace; owner: string }[] = [
-  { name: "Shopper", owner: "Jayalath J.H.P.H.K." },
-  { name: "Secure Wallet", owner: "Seneviratne MVTP" },
-  { name: "Merchant", owner: "Dahamsa WKMS" },
-  { name: "Mock Bank", owner: "Kamburawala K.K.D.S.V." },
-  { name: "Audit Console", owner: "Udeshika P S" },
-];
+const tabs: Workspace[] = ["Shopper", "Secure Wallet", "Merchant", "Mock Bank", "Audit Console"];
+type Theme = "dark" | "light";
+
+function savedTheme(): Theme {
+  try {
+    return localStorage.getItem("agentpay.theme") === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+}
 
 export default function App() {
   const [workspace, setWorkspace] = useState<Workspace>("Shopper");
   const [inspector, setInspector] = useState(false);
+  const [theme, setTheme] = useState<Theme>(savedTheme);
   const [checkoutId, setCheckoutId] = useState<string>();
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("agentpay.theme", theme); } catch { /* Storage may be disabled. */ }
+  }, [theme]);
   return <div className="app-shell">
     <header className="topbar">
-      <div className="brand"><span className="brand-mark">AP</span><div><strong>AgentPay Nexus</strong><small>Simulated AP2 reference flow</small></div></div>
-      <nav aria-label="Demo workspace switcher">{tabs.map(tab => <button key={tab.name} className={workspace === tab.name ? "active" : ""} onClick={() => {
+      <div className="brand"><Logo /><span className="wordmark"><strong>AgentPay</strong> Nexus</span></div>
+      <nav aria-label="Demo workspace switcher">{tabs.map(tab => <button key={tab} aria-pressed={workspace === tab} className={workspace === tab ? "active" : ""} onClick={() => {
         setCheckoutId(undefined);
-        setWorkspace(tab.name);
-      }}>{tab.name}</button>)}</nav>
+        setWorkspace(tab);
+      }}>{tab}</button>)}</nav>
       <button className={`inspector ${inspector ? "on" : ""}`} onClick={() => setInspector(!inspector)}>Inspector {inspector ? "On" : "Off"}</button>
+      <button type="button" className="theme-toggle" aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+        {theme === "dark" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+      </button>
     </header>
     <main>
-      <div className="page-heading"><div><p className="eyebrow">AUTHORIZED DEMO WORKSPACE</p><h1>{workspace}</h1><p>{tabs.find(t => t.name === workspace)?.owner}'s component · mock data only</p></div><span className="environment">LOCAL MVP</span></div>
-      {workspace === "Shopper" && <Shopper onWallet={id => {
+      <div className="page-heading"><div><h1>{workspace}</h1>{inspector && <p className="helper">Simulated AP2 reference flow</p>}</div></div>
+      {workspace === "Shopper" && <Shopper inspector={inspector} onWallet={id => {
         setCheckoutId(id);
         setWorkspace("Secure Wallet");
       }} />}
       {workspace === "Secure Wallet" && <Wallet inspector={inspector} checkoutId={checkoutId} />}
-      {workspace === "Merchant" && <Merchant />}
+      {workspace === "Merchant" && <Merchant inspector={inspector} />}
       {workspace === "Mock Bank" && <Bank inspector={inspector} />}
-      {workspace === "Audit Console" && <Audit />}
+      {workspace === "Audit Console" && <Audit inspector={inspector} />}
     </main>
   </div>;
 }

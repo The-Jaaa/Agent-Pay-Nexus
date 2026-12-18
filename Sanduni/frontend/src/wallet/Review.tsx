@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Empty, money } from "../components";
 import { Check, Chip, countdown, minutesLeft, reviewStatus, short } from "./model";
 import type { Approval, Tone, WalletReview } from "./model";
+import { Check as CheckIcon, CheckCircle2, Circle, Clock3, LockKeyhole, ShieldCheck, X, XCircle } from "lucide-react";
 
 type Props = {
   reviews: WalletReview[];
@@ -69,15 +70,15 @@ export function Review({ reviews, checkoutId, results, busy, inspector, message,
 
   return <div className="wallet-review">
     <div className="wallet-main">
-      <section className="card">
-        <div className="row">
-          <h2>Review & approve purchase</h2>
-          {isPending && left !== null && <Chip tone={expired ? "bad" : "warn"} label={expired ? "Offer expired" : `Offer expires in ${countdown(left)}`} />}
+      <section className="card wallet-sheet">
+        <div className="wallet-sheet-heading">
+          <div className="wallet-sheet-icon"><LockKeyhole size={23} strokeWidth={1.7} aria-hidden="true" /></div>
+          <div><span className="wallet-sheet-brand">Secure Wallet</span><h2>Review & approve purchase</h2></div>
+          {isPending && left !== null && <span className="inline-icon"><Clock3 size={15} aria-hidden="true" /><Chip tone={expired ? "bad" : "warn"} label={expired ? "Offer expired" : `Offer expires in ${countdown(left)}`} /></span>}
         </div>
-        <p className="helper">This is the trusted surface. Check the exact terms below; only your approval creates signed payment evidence.</p>
-        <div className="wallet-verified">✓ {selected.merchant_evidence} from {selected.merchant_id ?? "the merchant"}. The signature covers the checkout ID, payee, total, currency and expiry.</div>
+        {inspector && <p className="helper">This is the trusted surface. Check the exact terms below; only your approval creates signed payment evidence.</p>}
         <div className="wallet-offer">
-          <div className="row"><span className="helper">Merchant offer</span><Chip {...status} /></div>
+          <div className="row"><div className="wallet-payee"><span className="helper">Payee</span><strong>{selected.merchant_id ?? "—"}</strong></div><Chip {...status} /></div>
           <strong className="wallet-total">{money(selected.total)} <small>{selected.currency ?? "USD"}</small></strong>
           {items && items.length > 0 && <div className="wallet-offer-items">
             <span className="helper">Items (from the merchant's checkout)</span>
@@ -91,20 +92,20 @@ export function Review({ reviews, checkoutId, results, busy, inspector, message,
                 <Chip label={withinBudget ? "Within budget" : "Over budget"} tone={withinBudget ? "ok" : "bad"} />
               </dd>
             </div>}
-            <div><dt>Payee</dt><dd>{selected.merchant_id ?? "—"}</dd></div>
             <div><dt>Checkout</dt><dd>{short(selected.id)}</dd></div>
             <div><dt>Price held until</dt><dd>{selected.expires_at ? new Date(selected.expires_at).toLocaleTimeString() : "Unavailable"}</dd></div>
           </dl>
         </div>
-        {message && <p className="notice" role="status">{message}</p>}
+        {message && <p className={`notice wallet-result ${message.startsWith("Order confirmed:") ? "confirmed" : message.startsWith("Order rejected:") || message.startsWith("Checkout rejected.") ? "declined" : ""}`} role="status">
+          {message.startsWith("Order confirmed:") ? <CheckCircle2 size={21} aria-hidden="true" /> : (message.startsWith("Order rejected:") || message.startsWith("Checkout rejected.")) ? <XCircle size={21} aria-hidden="true" /> : null}{message}</p>}
         {isPending && <div className="wallet-actions">
-          <button className="primary wide" disabled={busy || expired} onClick={() => onDecide(selected, true)}>Approve exact terms</button>
+          <button className="primary wide" disabled={busy || expired} onClick={() => onDecide(selected, true)}><LockKeyhole size={16} aria-hidden="true" />Approve exact terms</button>
           <button className="wallet-reject" disabled={busy} onClick={() => onDecide(selected, false)}>Reject purchase</button>
         </div>}
-        {inspector && <div className="inspector-data">
+        {inspector && <><div className="wallet-verified"><ShieldCheck size={17} aria-hidden="true" /> {selected.merchant_evidence} from {selected.merchant_id ?? "the merchant"}. The signature covers the checkout ID, payee, total, currency and expiry.</div><div className="inspector-data">
           <span>Review: {selected.review_id ?? "—"}</span><span>Checkout: {selected.id}</span>
           <span>Trace: {selected.trace_id ?? "—"}</span><span>Checkout hash: {selected.checkout_hash ?? "—"}</span>
-        </div>}
+        </div></>}
       </section>
       {others.length > 0 && <section className="card">
         <h2>Other checkouts</h2>
@@ -125,12 +126,12 @@ export function Review({ reviews, checkoutId, results, busy, inspector, message,
       <section className="card">
         <h2>Progress</h2>
         <ol className="wallet-steps" aria-label="Payment progress">
-          {steps(selected, results[selected.id]).map(step => <li key={step.title} className={step.state}>
-            <span aria-hidden="true" /><div><strong>{step.title}</strong><p>{step.detail}</p></div>
-          </li>)}
+          {steps(selected, results[selected.id]).map(step => { const Icon = step.state === "done" ? CheckIcon : step.state === "failed" ? X : step.state === "current" ? Clock3 : Circle; return <li key={step.title} className={step.state}>
+            <span aria-hidden="true"><Icon size={16} /></span><div><strong>{step.title}</strong><p>{step.detail}</p></div>
+          </li>; })}
         </ol>
       </section>
-      <section className="card">
+      {inspector && <section className="card">
         <div className="row"><h2>Payment mandate</h2><Chip {...(isPending ? { label: "Awaiting approval", tone: "warn" as Tone } : status)} /></div>
         <dl>
           <div><dt>Amount</dt><dd>{money(selected.total)}</dd></div>
@@ -138,7 +139,7 @@ export function Review({ reviews, checkoutId, results, busy, inspector, message,
           <div><dt>Signed by</dt><dd>{selected.approval_status === "approved" ? "You, on the trusted surface" : "Not yet signed"}</dd></div>
           <div><dt>Bound to checkout</dt><dd>{short(selected.id)}</dd></div>
         </dl>
-      </section>
+      </section>}
     </aside>
   </div>;
 }

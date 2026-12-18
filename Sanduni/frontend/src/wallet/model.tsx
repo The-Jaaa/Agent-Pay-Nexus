@@ -1,4 +1,5 @@
 import type { Checkout, Mandate } from "../api";
+import { Check as CheckIcon, X } from "lucide-react";
 
 export type WalletReview = Checkout & {
   checkout_hash?: string;
@@ -58,6 +59,6 @@ export function Chip({ label, tone }: { label: string; tone: Tone }) {
 
 export function Check({ ok, label, value }: { ok: boolean; label: string; value: string }) {
   return <li className={`wallet-check ${ok ? "ok" : "bad"}`}>
-    <span aria-hidden="true">{ok ? "✓" : "!"}</span><strong>{label}</strong><code>{value}</code>
+    <span aria-hidden="true">{ok ? <CheckIcon size={14} /> : <X size={14} />}</span><strong>{label}</strong><code>{value}</code>
   </li>;
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Empty } from "../components";
 import { action, ago, Chip, component, COMPONENTS, ComponentTag, download, time, tone } from "./model";
 import type { Event } from "./model";
+import { Check, Clock3, Download, Search, X } from "lucide-react";
 
 type Trace = { id: string; events: Event[]; failed: boolean; latest: string };
 
@@ -31,7 +32,7 @@ function matches(trace: Trace, query: string) {
     [row.id, row.transaction_id ?? "", JSON.stringify(row.details ?? {})].some(value => value.toLowerCase().includes(text)));
 }
 
-export function TraceView({ events }: { events: Event[] }) {
+export function TraceView({ events, inspector }: { events: Event[]; inspector: boolean }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
   const [traceId, setTraceId] = useState<string>();
@@ -43,9 +44,9 @@ export function TraceView({ events }: { events: Event[] }) {
   const selected = timeline.find(row => row.id === eventId) ?? timeline[timeline.length - 1];
 
   return <>
-    <div className="card audit-search">
-      <input aria-label="Search by trace, transaction or session ID" placeholder="Search by trace, transaction or session ID"
-        value={query} onChange={event => setQuery(event.target.value)} />
+    <div className="audit-search">
+      <div className="audit-search-field"><Search size={17} aria-hidden="true" /><input aria-label="Search by trace, transaction or session ID" placeholder="Search by trace, transaction or session ID"
+        value={query} onChange={event => setQuery(event.target.value)} /></div>
       <div className="audit-filters" role="group" aria-label="Filter by component">
         {["", "shopping-agent", "merchant", "secure-wallet", "mock-bank"].map(name => <button key={name || "all"} type="button"
           aria-pressed={filter === name} className={filter === name ? "active" : ""} onClick={() => setFilter(name)}>
@@ -73,14 +74,14 @@ export function TraceView({ events }: { events: Event[] }) {
             <Chip tone={trace.failed ? "bad" : "ok"} label={trace.failed ? "A step failed" : "All steps passed"} />
           </div>
           <ol className="audit-timeline" aria-label="Event timeline">
-            {timeline.map(row => <li key={row.id}>
-              <button type="button" className={`${tone(row.outcome)}${row.id === selected?.id ? " active" : ""}`} onClick={() => setEventId(row.id)}>
-                <span className="audit-dot" aria-hidden="true" />
+            {timeline.map(row => { const state = tone(row.outcome); const Icon = state === "ok" ? Check : state === "bad" ? X : Clock3; return <li key={row.id}>
+              <button type="button" className={`${state}${row.id === selected?.id ? " active" : ""}`} aria-pressed={row.id === selected?.id} onClick={() => setEventId(row.id)}>
+                <span className="audit-dot" aria-hidden="true"><Icon size={13} /></span>
                 <span className="audit-event"><ComponentTag name={row.component} /> <strong>{action(row.event_type)}</strong></span>
                 <time dateTime={row.created_at}>{time(row.created_at)}</time>
-                <span className="audit-by">by {row.component} <Chip tone={tone(row.outcome)} label={row.outcome} /></span>
+                <span className="audit-by"><Chip tone={state} label={row.outcome} /></span>
               </button>
-            </li>)}
+            </li>; })}
           </ol>
           {!timeline.length && <Empty text="No event from this component in the trace." />}
         </section>
@@ -95,10 +96,10 @@ export function TraceView({ events }: { events: Event[] }) {
               <div><dt>Event ID</dt><dd>{selected.id}</dd></div>
             </dl>
             <p className="audit-label">Details (secrets redacted)</p>
-            <pre className="audit-json">{JSON.stringify(selected.details ?? {}, null, 2)}</pre>
+            <pre className="audit-json" tabIndex={0}>{JSON.stringify(selected.details ?? {}, null, 2)}</pre>
           </section>}
-          <button type="button" className="audit-secondary wide" onClick={() => download(`${trace.id}.json`, trace.events)}>Export trace (JSON)</button>
-          <p className="audit-note">The audit log is append-only. Resets keep history, and events cannot be edited or deleted.</p>
+          <button type="button" className="audit-secondary wide icon-button" onClick={() => download(`${trace.id}.json`, trace.events)}><Download size={15} aria-hidden="true" />Export trace (JSON)</button>
+          {inspector && <p className="audit-note">The audit log is append-only. Resets keep history, and events cannot be edited or deleted.</p>}
         </aside>
       </div>}
   </>;

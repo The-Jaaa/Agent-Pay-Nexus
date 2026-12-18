@@ -1191,3 +1191,49 @@ The first real launch correctly detected a database password mismatch. After the
 
 **Notes for Other Agents:**\
 AgentPay is running at http://localhost:8090 with the existing private configuration. The real demo scenario was retained. No reset was performed, no volume was deleted and no Docker or PC restart was required.
+
+### [2026-12-19 00:31 UTC+05:30] — Refresh the AgentPay Nexus user interface
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+The UI refresh began from main at `70d3376`, including the S1 Windows launchers. The goal was a shared product identity and distinct workspace layouts while preserving the application flow and existing accessible control names.
+
+**Entry:**\
+Phase 1 removed member names and decorative page labels, moved technical explanations into Inspector, added persistent light and dark themes, a shield wordmark and favicon, local Inter fonts, consistent surfaces, icons, product category illustrations, loading skeletons and purchase feedback. Phase 2 refined the Shopper conversation and activity, the Wallet payment sheet and mandate view, the Merchant storefront and inventory, the Mock Bank balance and checks, and the Audit Console's trace and operations views. The README describes the theme and Inspector. The implementation validation document records that the Figma file is being updated.
+
+**Files / Components Affected:**
+- `Sanduni/frontend/` shared application shell, styles, workspace markup, icons, font dependencies and tests
+- `Sanduni/README.md`, `Sanduni/IMPLEMENTATION_VALIDATION.md`
+
+**Decisions:**
+- Persist the theme using `agentpay.theme` and apply it before first paint. Loading flags and chat scrolling are presentation-only. Example chips fill the form without submitting.
+- Keep all existing test assertions. The placeholder initials remain as a visually hidden fallback and the rendered category illustration is checked by a new test.
+- Capture the original main dark theme, both themes at the Phase 1 checkpoint, and both themes for all final sub-views, plus selected-offer and pending-review screenshots. Main had no light theme. All 59 screenshots are 1440 by 900 and are stored outside the repository in the sibling `ui-refresh-shots` directory.
+- Keep the baseline Vite version; dependency audit reported an existing critical Vite advisory. The requested font and icon dependencies were added without a Vite upgrade.
+
+**Commits (in order):**
+- `559c214` Remove member names from workspace headings and health cards
+- `5a4a7c6` Move explanatory copy into Inspector and simplify headings
+- `c449f7e` Add persistent light and dark themes with shared colour tokens
+- `0603720` Add AgentPay logo, wordmark, favicon and offline Inter font
+- `e461aab` Simplify shared surfaces, controls and responsive spacing
+- `7b33609` Add illustrations, meaningful icons, skeletons and purchase feedback
+- `364ecef` Design the Shopper as a conversational purchase workspace
+- `8ad36bb` Style the Secure Wallet as a verified payment sheet
+- `9fa3fea` Refresh the Merchant storefront and inventory tables
+- `25cfa8c` Present Mock Bank balances, receipts and checks as banking views
+- `d58ea41` Refine Audit Console into a compact trace and operations tool
+
+**Action Items / Next Steps:**
+- [x] Both phases passed 184 backend tests, 41 frontend tests (38 existing and 3 new) and production builds. The backend diff against main is empty.
+- [x] Both phases completed the Sony purchase, Merchant order, Bank debit and exactly 10 audit events; the JBL rejection and scenarios B, C, G and D behaved as expected. Keyboard-only approval passed and the demo data was reset through the requested controls.
+- [x] Both phases passed theme persistence, Inspector visibility and 22 axe scans across the 11 sub-views in both themes with zero serious or critical violations. The final run also checked all 22 views at 375 px with no horizontal overflow and confirmed reduced-motion success feedback.
+- [x] Verify the final app through the one-click launcher at http://localhost:8090; the existing private settings were byte-identical on each rebuild.
+
+**Notes for Other Agents:**\
+The work remains local on `hirun/ui-refresh`. Final verification ended with demo scenario A restored and the refreshed AgentPay application running. The existing WSO2 configuration was retained. No backend, database schema, API contract, payment state, mandate or audit implementation changed.

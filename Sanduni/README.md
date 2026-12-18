@@ -13,6 +13,10 @@ All products, accounts, credentials and funds in the demo are simulated. Product
 
 The scripts work without Python. Gemini and WSO2 are optional; the default configuration uses local rules. The first start generates private settings in `.env`; subsequent starts use that file.
 
+## UI
+
+Use the sun or moon button in the top bar to switch between light and dark themes. The browser remembers your choice. Turn Inspector On to see the technical explanations and verification details.
+
 ## Implemented connected flow
 
 1. The Shopper submits a request. The Agent parses keywords, budget and quantity, then searches Merchant. An unclear request returns a clarification.
