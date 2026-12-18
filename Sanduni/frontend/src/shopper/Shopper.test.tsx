@@ -12,8 +12,8 @@ const session = {
   budget: "200.00", currency: "USD", understood: { keywords: ["headphones"], max_price: "200.00", quantity: 2 },
 };
 const offers = [
-  { product_id: "product_jbl", name: "JBL Tune 770NC", price: "99.00", currency: "USD", stock: 8 },
-  { product_id: "product_sony", name: "Sony WH-CH720N", price: "128.00", currency: "USD", stock: 1 },
+  { product_id: "product_jbl", name: "JBL Tune 770NC", price: "99.00", currency: "USD", stock: 8, category: "headphones", image_url: null },
+  { product_id: "product_sony", name: "Sony WH-CH720N", price: "128.00", currency: "USD", stock: 1, category: "headphones", image_url: null },
 ];
 
 function mockApi(payloads: Payloads) {
@@ -68,6 +68,61 @@ describe("Shopping Agent assistant", () => {
     const select = calls.find(call => call.path.endsWith("/select"));
     expect(select?.body).toEqual({ product_id: "product_jbl", quantity: 2 });
     expect(calls.filter(call => call.path.includes("session_shop")).every(call => call.trace === trace)).toBe(true);
+  });
+
+  it("shows a lazy local product photo and the category label", async () => {
+    const product = { ...offers[0], name: "Demo smartphone", category: "smartphones", image_url: "/catalogue/product-dj-121.webp" };
+    mockApi({ "/shopping/sessions": session, "/shopping/sessions/session_shop/offers": [product],
+      "/shopping/sessions/session_shop/progress": [] });
+    render(<Shopper onWallet={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Find matching products" }));
+    const image = await screen.findByRole("img", { name: product.name });
+    expect(image).toHaveAttribute("src", product.image_url);
+    expect(image).toHaveAttribute("loading", "lazy");
+    expect(screen.getByText("smartphones")).toHaveClass("offer-category");
+    fireEvent.error(image);
+    const card = screen.getByRole("list", { name: /Offers for/ }).querySelector("li")!;
+    expect(within(card).queryByRole("img")).not.toBeInTheDocument();
+    expect(card.querySelector(".offer-art")).toHaveTextContent("DE");
+    expect(within(card).getByText(product.name)).toBeInTheDocument();
+  });
+
+  it.each([
+    null,
+    undefined,
+    "https://example.test/catalogue/product.webp",
+    "//example.test/catalogue/product.webp",
+    "/catalogue/../unrelated.webp",
+  ])("uses a placeholder for an absent or non-local photo (%s)", async imageUrl => {
+    mockApi({ "/shopping/sessions": session,
+      "/shopping/sessions/session_shop/offers": [{ ...offers[0], image_url: imageUrl }],
+      "/shopping/sessions/session_shop/progress": [] });
+    render(<Shopper onWallet={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Find matching products" }));
+    const list = await screen.findByRole("list", { name: /Offers for/ });
+    expect(within(list).queryByRole("img")).not.toBeInTheDocument();
+    expect(list.querySelector(".offer-art")).toHaveTextContent("JB");
+  });
+
+  it("shows the first 12 offers and expands all offers in their original order", async () => {
+    const numerous = Array.from({ length: 14 }, (_, index) => ({
+      ...offers[0], product_id: `product-test-${index + 1}`, name: `Offer ${index + 1}`,
+      price: (10 + index).toFixed(2),
+    }));
+    mockApi({ "/shopping/sessions": session, "/shopping/sessions/session_shop/offers": numerous,
+      "/shopping/sessions/session_shop/progress": [] });
+    render(<Shopper onWallet={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Find matching products" }));
+    const list = await screen.findByRole("list", { name: /Offers for/ });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(12);
+    expect(within(list).queryByRole("button", { name: "Select Offer 13" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show all 14 offers" }));
+    expect(within(list).getAllByRole("button").map(button => button.getAttribute("aria-label")))
+      .toEqual(numerous.map(offer => `Select ${offer.name}`));
+    fireEvent.click(within(list).getByRole("button", { name: "Select Offer 14" }));
+    expect(within(screen.getByRole("complementary", { name: "Checkout summary" })).getByText("Offer 14")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show first 12 offers" }));
+    expect(within(list).getAllByRole("listitem")).toHaveLength(12);
   });
 
   it.each([
