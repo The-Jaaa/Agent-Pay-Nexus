@@ -20,8 +20,10 @@ export function Storefront({ products, categories, checkouts, onError, inspector
 
   return <div className="merchant-store">
     <section>
-      <CatalogueSearch view={view} />
-      <CategoryChips categories={categories} total={products.length} selected={view.category} onSelect={view.selectCategory} />
+      <div className="merchant-toolbar">
+        <CatalogueSearch view={view} />
+        <CategoryChips categories={categories} total={products.length} selected={view.category} onSelect={view.selectCategory} />
+      </div>
       {view.busy && <Skeleton />}
       <p className="merchant-label">{view.result ? `Results for “${view.result.query}”` : "Catalogue"} · {view.rows.length} {view.rows.length === 1 ? "product" : "products"}</p>
       {items.length

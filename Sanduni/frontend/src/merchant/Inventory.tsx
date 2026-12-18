@@ -38,11 +38,11 @@ export function Inventory({ products, categories, checkouts, orders, onError, in
         <h2>Recent orders</h2>
         {orders.length
           ? <div className="table-wrap"><table>
-            <thead><tr><th>Order</th><th>Checkout</th><th>Total</th><th>Completed</th></tr></thead>
+            <thead><tr><th>Order</th><th>Checkout</th><th>Total</th><th>Completed</th><th>Status</th></tr></thead>
             <tbody>{orders.map(order => <tr key={order.id}>
               <td><code>{short(order.id)}</code></td><td><code>{short(order.checkout_id)}</code></td>
               <td>{byCheckout.get(order.checkout_id) ? money(byCheckout.get(order.checkout_id)!.total) : "—"}</td>
-              <td>{ago(order.completed_at)}</td>
+              <td>{ago(order.completed_at)}</td><td><Chip tone={order.status === "completed" ? "ok" : "idle"} label={order.status === "completed" ? "Completed" : order.status.replaceAll("_", " ")} /></td>
             </tr>)}</tbody>
           </table></div>
           : <Empty text="No order has been completed yet." />}
@@ -51,11 +51,11 @@ export function Inventory({ products, categories, checkouts, orders, onError, in
         <h2>Checkouts</h2>
         <p className="helper">Latest first</p>
         {checkouts.length
-          ? <ul className="merchant-checkouts" aria-label="Checkouts">
+          ? <><div className="merchant-checkout-heading" aria-hidden="true"><span>Checkout</span><span>Total</span><span>Status</span></div><ul className="merchant-checkouts" aria-label="Checkouts">
             {checkouts.map(row => <li key={row.id}>
-              <span><strong>{money(row.total)}</strong> <code>{short(row.id)}</code></span><Chip {...checkoutState(row)} />
+              <code>{short(row.id)}</code><strong>{money(row.total)}</strong><Chip {...checkoutState(row)} />
             </li>)}
-          </ul>
+          </ul></>
           : <Empty text="No merchant checkout has been created." />}
       </section>
     </div>
@@ -67,8 +67,10 @@ export function Inventory({ products, categories, checkouts, orders, onError, in
             className={filter === name ? "active" : ""} onClick={() => { setFilter(name); view.setPage(0); }}>{name}</button>)}
         </div>
       </div>
-      <CatalogueSearch view={view} />
-      <CategoryChips categories={categories} total={products.length} selected={view.category} onSelect={view.selectCategory} />
+      <div className="merchant-toolbar">
+        <CatalogueSearch view={view} />
+        <CategoryChips categories={categories} total={products.length} selected={view.category} onSelect={view.selectCategory} />
+      </div>
       {view.busy && <Skeleton />}
       <div className="table-wrap">
         <table>
