@@ -1,11 +1,11 @@
 /* Merchant workspace (Figma 05 Storefront, 06 Inventory & orders). Uses the shared tokens from styles.css. */
-.merchant-views, .merchant-filters { display: inline-flex; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.merchant-views, .merchant-filters { display: inline-flex; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 .merchant-views { margin-bottom: 22px; }
-.merchant-views button, .merchant-filters button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.merchant-views button, .merchant-filters button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; }
 .merchant-filters button { padding: 6px 12px; }
 .merchant-views button.active, .merchant-filters button.active { background: var(--raised); color: var(--text); }
 
-.merchant-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.merchant-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .merchant-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .merchant-chip.ok { color: var(--success-text); background: rgba(var(--green-rgb), .12); }
 .merchant-chip.warn { color: var(--warning-text); background: rgba(var(--amber-rgb), .12); }
@@ -15,10 +15,10 @@
 .merchant-art { width: 40px; height: 40px; flex: none; display: inline-grid; place-items: center; border-radius: 8px; background: var(--art-bg); color: var(--subtle); font-weight: 800; font-size: 13px; }
 .merchant-thumbnail { object-fit: contain; display: block; }
 .merchant-categories { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-.merchant-categories button { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+.merchant-categories button { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
 .merchant-categories button[aria-pressed="true"] { background: var(--raised); color: var(--text); border-color: var(--subtle); }
 .merchant-paging { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
-.merchant-label { margin: 18px 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.merchant-label { margin: 18px 0 10px; font-size: 12px; font-weight: 700;   color: var(--muted); }
 .merchant-link { border: 0; background: none; color: var(--info-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .merchant-secondary { border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; background: var(--raised); color: var(--text-secondary); font-size: 13px; font-weight: 600; }
 
@@ -36,7 +36,7 @@
 
 .merchant-open { position: sticky; top: 88px; }
 .merchant-holds { list-style: none; margin: 12px 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.merchant-holds li { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); display: flex; flex-direction: column; gap: 8px; }
+.merchant-holds li { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
 .merchant-holds span { color: var(--text-soft); font-size: 13px; }
 
 .merchant-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
@@ -49,7 +49,7 @@
 .merchant-checkouts li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(var(--line-rgb), .7); }
 .merchant-cell { display: inline-flex; align-items: center; gap: 10px; }
 .merchant-cell .merchant-art { width: 32px; height: 32px; font-size: 11px; }
-.merchant-note { margin: 22px 0 0; padding: 12px 16px; border: 1px solid rgba(var(--blue-rgb), .5); border-radius: 10px; background: rgba(var(--blue-rgb), .06); color: var(--info-soft); font-size: 14px; }
+.merchant-note { margin: 22px 0 0; padding: 12px 16px; border: 1px solid rgba(var(--blue-rgb), .5); border-radius: 8px; background: rgba(var(--blue-rgb), .06); color: var(--info-soft); font-size: 14px; }
 
 @media (max-width: 1050px) {
   .merchant-store, .merchant-split { grid-template-columns: 1fr; }

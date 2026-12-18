@@ -1,9 +1,9 @@
 /* Mock Bank workspace (Figma 07 Account & receipts, 08 Authorization & ledger). Uses the shared tokens from styles.css. */
-.bank-views { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
-.bank-views button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.bank-views { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.bank-views button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; }
 .bank-views button.active { background: var(--raised); color: var(--text); }
 
-.bank-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.bank-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .bank-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .bank-chip.ok { color: var(--success-text); background: rgba(var(--green-rgb), .12); }
 .bank-chip.warn { color: var(--warning-text); background: rgba(var(--amber-rgb), .12); }
@@ -17,18 +17,18 @@
 .bank-metrics strong small { font-size: 13px; font-weight: 500; }
 .bank-good { color: var(--positive-text) !important; }
 .bank-bad { color: var(--negative-text) !important; }
-.bank-meter { height: 6px; border-radius: 999px; background: var(--raised); overflow: hidden; }
-.bank-meter span { display: block; height: 100%; border-radius: 999px; background: var(--blue); }
+.bank-meter { height: 6px; border-radius: 8px; background: var(--raised); overflow: hidden; }
+.bank-meter span { display: block; height: 100%; border-radius: 8px; background: var(--blue); }
 
 .bank-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; margin-bottom: 22px; align-items: start; }
 .bank-receipt > div { padding: 10px 0; border-bottom: 1px solid rgba(var(--line-rgb), .7); }
 .bank-amount { color: var(--positive-text); font-size: 26px; font-weight: 700; }
 .bank-amount small { color: var(--muted); font-size: 13px; font-weight: 500; }
-.bank-note { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+.bank-note { margin: 16px 0 0; padding: 12px 14px; border-radius: 8px; font-size: 14px; }
 .bank-note.ok { border: 1px solid rgba(var(--green-rgb), .45); background: rgba(var(--green-rgb), .08); color: var(--success-soft); }
 
 .bank-decisions { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.bank-decisions li { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 10px; background: var(--raised); border-left: 3px solid var(--muted); }
+.bank-decisions li { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 8px; background: var(--raised); border-left: 3px solid var(--muted); }
 .bank-decisions li.ok { border-left-color: var(--green); }
 .bank-decisions li.bad { border-left-color: var(--red); }
 .bank-decisions span { color: var(--muted); font-size: 13px; }
@@ -39,14 +39,14 @@
 .bank-checks li > span { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; font-size: 11px; font-weight: 700; }
 .bank-checks li.passed > span { color: var(--green); border: 1.5px solid var(--green); }
 .bank-checks li.failed > span { color: var(--red); border: 1.5px solid var(--red); }
-.bank-checks li.failed { box-shadow: inset 0 0 0 1px rgba(var(--red-rgb), .45); }
-.bank-checks li.skipped { opacity: .55; }
+.bank-checks li.failed {  }
+.bank-checks li.skipped { opacity: 1; }
 .bank-checks li.skipped > span { color: var(--muted); border: 1.5px dashed var(--muted); }
 .bank-checks strong { font-weight: 500; }
 .bank-checks code { color: var(--muted); font-size: 12px; }
 
 .bank-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-.bank-counts div { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); display: flex; flex-direction: column; gap: 6px; }
+.bank-counts div { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
 .bank-counts span { color: var(--muted); font-size: 13px; }
 .bank-counts strong { font-size: 24px; color: var(--text); }
 
@@ -56,6 +56,10 @@
 
 @media (max-width: 1050px) {
   .bank-split, .bank-metrics { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .bank-checks li { grid-template-columns: 22px minmax(0, 1fr); }
+  .bank-checks code { grid-column: 2; overflow-wrap: anywhere; }
 }
 
 /* Section headings sized as in Figma; the shared card heading is larger. */

@@ -1,6 +1,6 @@
 /* Shopping Agent workspace (Figma 01 Assistant, 02 Activity). Uses the shared tokens from styles.css. */
-.shopper-views { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
-.shopper-views button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.shopper-views { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.shopper-views button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; }
 .shopper-views button.active { background: var(--raised); color: var(--text); }
 
 .secondary { border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; background: var(--raised); color: var(--text-secondary); font-weight: 600; }
@@ -10,7 +10,7 @@
 .conversation { display: flex; flex-direction: column; min-height: 520px; }
 .thread { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 18px; flex: 1; }
 .turn { display: flex; flex-direction: column; gap: 10px; }
-.bubble { max-width: 86%; padding: 12px 15px; border-radius: 12px; border: 1px solid var(--line); }
+.bubble { max-width: 86%; padding: 12px 15px; border-radius: 14px; }
 .bubble p { margin: 4px 0 0; color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
 .bubble.user { align-self: flex-end; background: rgba(var(--orange-rgb), .1); border-color: rgba(var(--orange-rgb), .3); }
 .bubble.agent { align-self: flex-start; background: var(--raised); }
@@ -18,8 +18,8 @@
 .bubble .understood { color: var(--info-text); font-size: 13px; }
 
 .offers { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.offer { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
-.offer.chosen { border-color: var(--orange); box-shadow: 0 0 0 1px rgba(var(--orange-rgb), .35); }
+.offer { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.offer.chosen { background: rgba(var(--orange-rgb), .08); border-radius: 8px; }
 .offer-art { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 8px; background: var(--art-bg); color: var(--subtle); font-weight: 800; }
 .offer-photo { display: block; object-fit: contain; }
 .offer-body { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 0; overflow-wrap: anywhere; }
@@ -52,10 +52,10 @@
 
 .steps { list-style: none; margin: 0; padding: 0; }
 .step { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(var(--line-rgb), .7); }
-.step > span { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(var(--blue-rgb), .12); }
-.step.completed > span, .step.checkout_accepted > span { background: var(--green); box-shadow: 0 0 0 4px rgba(var(--green-rgb), .12); }
-.step.checkout_rejected > span, .step.payment_rejected > span { background: var(--red); box-shadow: 0 0 0 4px rgba(var(--red-rgb), .12); }
-.step.clarification_required > span, .step.checkout_pending > span { background: var(--amber); box-shadow: 0 0 0 4px rgba(var(--amber-rgb), .12); }
+.step > span { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--blue);  }
+.step.completed > span, .step.checkout_accepted > span { background: var(--green);  }
+.step.checkout_rejected > span, .step.payment_rejected > span { background: var(--red);  }
+.step.clarification_required > span, .step.checkout_pending > span { background: var(--amber);  }
 .step strong { font-size: 13px; }
 .step p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 .step time { color: var(--muted); font-size: 12px; white-space: nowrap; }

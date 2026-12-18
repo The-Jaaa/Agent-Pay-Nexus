@@ -1,11 +1,11 @@
 /* Secure Wallet workspace (Figma 03 Review & approve, 04 Mandate vault). Uses the shared tokens from styles.css. */
-.wallet-views, .wallet-filters { display: inline-flex; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.wallet-views, .wallet-filters { display: inline-flex; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 .wallet-views { margin-bottom: 22px; }
-.wallet-views button, .wallet-filters button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.wallet-views button, .wallet-filters button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; }
 .wallet-filters button { padding: 6px 12px; }
 .wallet-views button.active, .wallet-filters button.active { background: var(--raised); color: var(--text); }
 
-.wallet-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.wallet-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .wallet-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .wallet-chip.ok { color: var(--success-text); background: rgba(var(--green-rgb), .12); }
 .wallet-chip.warn { color: var(--warning-text); background: rgba(var(--amber-rgb), .12); }
@@ -16,8 +16,8 @@
 .wallet-vault { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 .wallet-main, .wallet-side { display: flex; flex-direction: column; gap: 22px; }
 
-.wallet-verified { margin: 14px 0; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(var(--green-rgb), .4); background: rgba(var(--green-rgb), .08); color: var(--success-soft); font-size: 14px; }
-.wallet-offer { padding: 16px; border: 1px solid var(--orange); border-radius: 12px; background: rgba(var(--orange-rgb), .05); }
+.wallet-verified { margin: 14px 0; padding: 10px 0; color: var(--success-soft); font-size: 14px; }
+.wallet-offer { padding: 12px 0 0; border-top: 1px solid var(--line); }
 .wallet-total { display: block; margin: 8px 0 4px; font-size: 30px; color: var(--text); }
 .wallet-total small { font-size: 13px; color: var(--muted); font-weight: 500; }
 .wallet-offer-items { margin-top: 12px; }
@@ -29,7 +29,7 @@
 .wallet-reject:hover:not(:disabled) { color: var(--danger-text); }
 
 .wallet-checks { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.wallet-check { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 8px; background: var(--raised); font-size: 14px; }
+.wallet-check { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .wallet-check span { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; font-size: 12px; font-weight: 700; }
 .wallet-check.ok span { color: var(--green); border: 1.5px solid var(--green); }
 .wallet-check.bad span { color: var(--red); border: 1.5px solid var(--red); }
@@ -39,7 +39,7 @@
 .wallet-steps { list-style: none; margin: 8px 0 0; padding: 0; }
 .wallet-steps li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; padding: 9px 0; }
 .wallet-steps li > span { width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; border: 1.5px dashed var(--inactive); }
-.wallet-steps li.current > span { border: 2px solid var(--orange); box-shadow: 0 0 0 4px rgba(var(--orange-rgb), .12); }
+.wallet-steps li.current > span { border: 2px solid var(--orange);  }
 .wallet-steps li.done > span { border: 0; background: var(--green); }
 .wallet-steps li.failed > span { border: 0; background: var(--red); }
 .wallet-steps strong { font-size: 14px; }
@@ -53,16 +53,21 @@
 .wallet-select { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 12px; }
 
 .wallet-chain { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 26px; }
-.wallet-chain li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); }
+.wallet-chain li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); }
 .wallet-chain li + li::before { content: "↓"; position: absolute; top: -22px; left: 50%; color: var(--muted); font-size: 13px; }
 .wallet-chain li.final { border-color: var(--orange); }
-.wallet-chain .wallet-step { grid-column: 1; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.wallet-chain .wallet-step { grid-column: 1; font-size: 11px; font-weight: 700;   color: var(--muted); }
 .wallet-chain strong { grid-column: 1; margin-top: 4px; color: var(--text); }
 .wallet-chain p { grid-column: 1; margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 .wallet-chain .wallet-chip { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 
 @media (max-width: 1050px) {
   .wallet-review, .wallet-vault { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .wallet-check, .wallet-pick { grid-template-columns: 22px minmax(0, 1fr); }
+  .wallet-check code { grid-column: 2; white-space: normal; overflow-wrap: anywhere; max-width: none; }
+  .wallet-pick { grid-template-columns: minmax(0, 1fr) auto; }
 }
 
 /* Section headings sized as in Figma; the shared card heading is larger. */

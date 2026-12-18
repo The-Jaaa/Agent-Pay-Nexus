@@ -30,7 +30,7 @@ export default function App() {
   return <div className="app-shell">
     <header className="topbar">
       <div className="brand"><Logo /><span className="wordmark"><strong>AgentPay</strong> Nexus</span></div>
-      <nav aria-label="Demo workspace switcher">{tabs.map(tab => <button key={tab} className={workspace === tab ? "active" : ""} onClick={() => {
+      <nav aria-label="Demo workspace switcher">{tabs.map(tab => <button key={tab} aria-pressed={workspace === tab} className={workspace === tab ? "active" : ""} onClick={() => {
         setCheckoutId(undefined);
         setWorkspace(tab);
       }}>{tab}</button>)}</nav>
