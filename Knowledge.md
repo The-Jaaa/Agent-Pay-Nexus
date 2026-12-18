@@ -1086,3 +1086,37 @@ AgentPay remains running in required mode with gateway and tracing configured. T
 Following the earlier W3 entry, both observability deployments recovered after the local probe and resource-limit patches. All four WSO2 checks passed, and a subsequent browser purchase produced a matching Agent Manager trace with agent, tool and LLM spans. The demo script now records the user-supplied k3d address recovery sequence, the local deployment patch settings, and the requirement to run the four checks after restarts. The backend and frontend suites passed 171 and 29 tests; the frontend build passed.
 
 **Next:** Reapply the local deployment patches if Agent Manager is reinstalled.
+
+### [2026-12-18 13:31 UTC+05:30] — M7 expands the Merchant demo catalogue
+
+**User:** Dahamsa Wickramasinghe\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+M7 builds on `origin/main` at `4fa91ea` to exercise Merchant search and browsing against a larger offline catalogue. Product data and thumbnails come from DummyJSON, with vehicle and motorcycle categories excluded.
+
+**Entry:**\
+The committed snapshot contains 184 products in 22 categories and 184 WebP thumbnails totalling 1,611,784 bytes. Together with the three existing products the full seed contains 187 products. The model and guarded database migration add nullable category and image fields. Default full mode inserts missing products without overwriting existing rows. Basic mode seeds the original three products on an empty or reset database.
+
+**Files / Components Affected:**
+- `Sanduni/scripts/import_catalogue.py`, `Sanduni/backend/app/data/catalogue.json`, and `Sanduni/frontend/public/catalogue/`
+- Product model, database initialization, demo seed, Merchant router, API contracts, Compose settings and backend tests
+- Merchant storefront, inventory, category/search controls, thumbnail styling, tests and nginx static caching
+- `Sanduni/README.md`, the two shared Merchant UML copies, and `Sanduni/docs/uml/CHANGES.md`
+
+**Decisions:**
+- Keep the existing price/ID ordering and unlimited Shopping Agent catalogue search. Merchant HTTP callers can add a category and pagination; the two Merchant views page the available results in groups of 24.
+- Preserve the existing local PostgreSQL data and the G2, W2 and W3 configurations. Verify the Sony offer separately and complete the live purchase using an affordable imported item, as agreed with the user.
+
+**Action Items / Next Steps:**
+- [x] Pass 182 backend tests (11 new) and 31 frontend tests (2 new), and build the frontend.
+- [x] Validate both shared UML files as identical XML, preserve all existing edges, and render the updated ER and Class pages locally.
+- [x] Rebuild Compose with the existing database. Verify HTTP 200 for 187 products, 22 categorized groups, and a local WebP thumbnail served with a 30-day cache header. Older original products retain their nullable metadata.
+- [x] Verify the Merchant storefront and inventory thumbnails, category filters and paging in a browser.
+- [x] Verify the Sony WH-CH720N offer at $128.00, five offers for the smartphone request under $250, and a complete affordable purchase with accepted mandates, Bank approval and Merchant completion.
+
+**Notes for Other Agents:**\
+The local catalogue is in full mode with the Gemini gateway, tracing and required AgentID settings preserved. The existing PostgreSQL database was retained. A fresh full seed also categorizes the three original products, producing 24 distinct category slugs.

@@ -35,6 +35,16 @@ npm run dev
 
 Open `http://localhost:5173` and start with **Shopper**. Use the token you configured in the backend to open **Audit Console** and run protected demo controls. Scenario G demonstrates the daily limit. The API exposes OpenAPI documentation at `http://localhost:8000/docs`.
 
+### Demo catalogue
+
+Merchant ships with 184 DummyJSON sample products in 22 categories, plus the three original demo products. Prices are in USD, and the product data and WebP thumbnails are stored locally so the catalogue works offline. Both Merchant views support search, category filters and 24-product pages.
+
+The default `AGENTPAY_CATALOGUE=full` seeds missing catalogue rows while preserving existing stock and prices. Use `AGENTPAY_CATALOGUE=basic` to seed only the three original products on an empty or reset database. Existing product rows retain their data.
+
+To refresh the committed snapshot from the repository root, run `python Sanduni/scripts/import_catalogue.py`. The script reuses existing thumbnails and validates the catalogue before saving it.
+
+Product data and images: DummyJSON (dummyjson.com), fake data for testing. Not real offers.
+
 ### Optional Gemini request understanding
 
 The Shopping Agent uses local rules by default. To enable Gemini, set `AGENTPAY_LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in the backend environment. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite` and `GEMINI_TIMEOUT_SECONDS` defaults to `8` seconds.
