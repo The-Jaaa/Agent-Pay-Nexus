@@ -4,6 +4,7 @@ import { Wallet } from "./wallet/Wallet";
 import { Merchant } from "./merchant/Merchant";
 import { Bank } from "./bank/Bank";
 import { Audit } from "./audit/Audit";
+import { Logo } from "./components/Logo";
 
 type Workspace = "Shopper" | "Secure Wallet" | "Merchant" | "Mock Bank" | "Audit Console";
 const tabs: Workspace[] = ["Shopper", "Secure Wallet", "Merchant", "Mock Bank", "Audit Console"];
@@ -28,7 +29,7 @@ export default function App() {
   }, [theme]);
   return <div className="app-shell">
     <header className="topbar">
-      <div className="brand"><span className="brand-mark">AP</span><div><strong>AgentPay Nexus</strong><small>Simulated AP2 reference flow</small></div></div>
+      <div className="brand"><Logo /><span className="wordmark"><strong>AgentPay</strong> Nexus</span></div>
       <nav aria-label="Demo workspace switcher">{tabs.map(tab => <button key={tab} className={workspace === tab ? "active" : ""} onClick={() => {
         setCheckoutId(undefined);
         setWorkspace(tab);
@@ -42,7 +43,7 @@ export default function App() {
       </button>
     </header>
     <main>
-      <div className="page-heading"><h1>{workspace}</h1></div>
+      <div className="page-heading"><div><h1>{workspace}</h1>{inspector && <p className="helper">Simulated AP2 reference flow</p>}</div></div>
       {workspace === "Shopper" && <Shopper inspector={inspector} onWallet={id => {
         setCheckoutId(id);
         setWorkspace("Secure Wallet");
