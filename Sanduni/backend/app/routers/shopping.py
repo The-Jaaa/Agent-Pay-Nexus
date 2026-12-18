@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
+from .. import agent_identity
 from ..agent_telemetry import agent_span, tool_span
 from ..common import audit, uid
 from ..contracts import CartSelection, CheckoutVerification, ReviewCreation, WalletDecision, money, timestamp
@@ -252,6 +253,14 @@ router.add_api_route(
     "/api/shopping/sessions", create_session, methods=["POST"], status_code=201,
     route_class_override=SessionCreationRoute,
 )
+
+
+@router.get("/api/shopping/agent-identity")
+def agent_identity_status(request: Request, caller: str = service_access("shopping-agent"),
+                          db: Session = Depends(write_db)):
+    auth = request.state.caller_auth
+    audit(db, caller, "agent.identity.verified", "success", trace_id(request), {"auth": auth})
+    return {"caller": caller, "auth": auth, "mode": agent_identity.settings().mode}
 
 
 @router.get("/api/shopping/sessions")

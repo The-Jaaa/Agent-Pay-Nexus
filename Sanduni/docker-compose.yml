@@ -51,10 +51,16 @@ services:
       AMP_AGENT_API_KEY: ${AMP_AGENT_API_KEY:-}
       AMP_AGENT_NAME: ${AMP_AGENT_NAME:-}
       AMP_AGENT_VERSION: ${AMP_AGENT_VERSION:-}
+      AGENTID_MODE: ${AGENTID_MODE:-}
+      AGENTID_ISSUER: ${AGENTID_ISSUER:-}
+      AGENTID_JWKS_URL: ${AGENTID_JWKS_URL:-}
+      AGENTID_CLIENT_ID: ${AGENTID_CLIENT_ID:-}
+      AGENTID_AUDIENCE: ${AGENTID_AUDIENCE:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-}
     extra_hosts:
       - "host.docker.internal:host-gateway"
       - "${WSO2_GATEWAY_HOST:-wso2-gateway.invalid}:host-gateway"
+      - "${AGENTID_HOST:-agentid.invalid}:host-gateway"
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
       db:

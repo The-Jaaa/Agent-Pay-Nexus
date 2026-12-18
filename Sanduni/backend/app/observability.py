@@ -10,7 +10,8 @@ from .models import Account, AuditEvent, Product, ShoppingSession, WalletReview
 
 
 EVENTS = {
-    "shopping-agent": {"shopping.session.created", "shopping.request.clarification_requested", "shopping.catalogue.searched"},
+    "shopping-agent": {"shopping.session.created", "shopping.request.clarification_requested", "shopping.catalogue.searched",
+                       "agent.identity.verified"},
     "merchant": {
         "cart.created", "cart.updated", "cart.item.rejected", "checkout.creation",
         "checkout.jwt.created", "checkout.mandate.verified", "order.completion", "order.completed",

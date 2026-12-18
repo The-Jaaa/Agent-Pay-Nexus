@@ -1,8 +1,10 @@
 import base64
 import hashlib
 import hmac
+import importlib.util
 import json
 import os
+from pathlib import Path
 from time import time
 
 import jwt
@@ -210,3 +212,73 @@ def test_agentid_metadata_excludes_credentials(monkeypatch, identity, signing_ke
     recorded = repr((events, span.attributes, span.events, caplog.text))
     assert all(value not in recorded for value in (token, invalid, CLIENT_ID, SECRET))
     assert "agentid_wrong_client" in caplog.text
+
+
+@pytest.mark.parametrize("mode,credentials,code,auth", [
+    ("off", "service", 200, "service_token"),
+    ("off", "valid", 403, "forbidden_caller"),
+    ("optional", "service", 200, "service_token"),
+    ("optional", "valid", 200, "agentid"),
+    ("optional", "invalid_with_service", 403, "forbidden_caller"),
+    ("required", "valid", 200, "agentid"),
+    ("required", "service", 403, "agent_identity_required"),
+    ("required", "missing", 403, "agent_identity_required"),
+    ("required", "invalid_with_service", 403, "agent_identity_invalid"),
+    ("required", "wallet", 403, "forbidden_caller"),
+])
+def test_identity_endpoint_response_and_audit(monkeypatch, identity, signing_key, mode, credentials, code, auth):
+    monkeypatch.setenv("AGENTID_MODE", mode)
+    headers = {
+        "service": SERVICE, "valid": bearer(signed(signing_key)),
+        "invalid_with_service": {**SERVICE, **bearer("fake")}, "wallet": WALLET, "missing": {},
+    }[credentials]
+    trace_id = uid("trace")
+    with TestClient(app) as client:
+        response = client.get("/api/shopping/agent-identity", headers={**headers, "X-Trace-Id": trace_id})
+        events = client.get("/api/audit/events", params={"trace_id": trace_id},
+                            headers={"X-Admin-Token": os.environ["ADMIN_TOKEN"]}).json()
+    assert response.status_code == code
+    if code == 200:
+        assert response.json() == {"caller": "shopping-agent", "auth": auth, "mode": mode}
+        event, = events
+        assert (event["component"], event["event_type"], event["outcome"], event["details"]) == (
+            "shopping-agent", "agent.identity.verified", "success", {"auth": auth},
+        )
+    else:
+        assert response.json()["code"] == auth
+        assert events == []
+
+
+@pytest.mark.parametrize("success", [True, False])
+def test_demo_prints_only_statuses(monkeypatch, capsys, success):
+    path = Path(__file__).resolve().parents[2] / "scripts" / "agentid_demo.py"
+    spec = importlib.util.spec_from_file_location("agentid_demo", path)
+    demo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(demo)
+    fake_token = "test-generated-access-token"
+    basic = base64.b64encode((CLIENT_ID + ":" + SECRET).encode()).decode()
+    monkeypatch.setattr(demo, "load_settings", lambda _file: {
+        "AGENTID_CLIENT_ID": CLIENT_ID, "AGENTID_CLIENT_SECRET": SECRET,
+        "AGENTID_TOKEN_URL": ISSUER + "/oauth2/token", "CONNECT_HOST": "127.0.0.1",
+    })
+    responses = iter([
+        (403, {"code": "agent_identity_required"}), (403, {"code": "agent_identity_invalid"}),
+        (200, {"access_token": fake_token}),
+        (200, {"caller": "shopping-agent", "auth": "agentid", "mode": "required"}) if success
+        else (401, {"detail": fake_token}),
+    ])
+    def request(url, method="GET", **kwargs):
+        assert (method == "POST") == (url == ISSUER + "/oauth2/token")
+        if method == "POST":
+            assert kwargs["connect_host"] == "127.0.0.1"
+            assert kwargs["headers"]["Authorization"] == "Basic " + basic
+        return next(responses)
+    monkeypatch.setattr(demo, "request", request)
+    assert demo.main([]) == (0 if success else 1)
+    output = capsys.readouterr().out
+    assert all(value not in output for value in (fake_token, CLIENT_ID, SECRET, basic))
+    assert output.splitlines() == [
+        "No credentials: 403 agent_identity_required",
+        "Forged token: 403 agent_identity_invalid",
+        "Real token: 200 auth=agentid" if success else "Real token: 401 unexpected_response",
+    ]
