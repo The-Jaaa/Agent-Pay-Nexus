@@ -84,7 +84,7 @@ export function MandateVault({ reviews, mandates, inspector }: { reviews: Wallet
             {name}{name === "All" ? ` (${mandates.length})` : ""}</button>)}
         </div>
       </div>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Issued mandates">
         <table>
           <thead><tr><th>Mandate</th><th>Type</th><th>Checkout</th><th>Amount</th><th>Status</th></tr></thead>
           <tbody>{rows.map(row => <tr key={row.id}>

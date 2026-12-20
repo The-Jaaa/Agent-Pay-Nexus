@@ -1246,3 +1246,13 @@ Based on PR #52 (main at c9184e0), the shared and workspace CSS now wraps naviga
 
 **Next:**\
 Address the existing selected-offer label and table keyboard-accessibility findings in a separate authorized change.
+
+### [2026-12-20 16:44 UTC+05:30] — Fix selected-offer and table accessibility
+
+**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 | **Type:** Implementation | **Status:** Completed
+
+**Update:**\
+Follow-up to the UI polish at 879027c: the Shopper offer button now names its selected state consistently with its visible text. Seven table wrappers in Shopper, Merchant, Mock Bank, Audit and Wallet are keyboard-focusable, named regions using their visible headings, with the shared focus outline. Backend 184 tests and frontend 41 tests passed; production build passed. All 88 live axe scans (11 views, four widths, both themes) returned zero serious and zero critical findings. Six live table regions were verified, including 12 mobile keyboard-scroll checks; the conditional Rejection log was checked with a browser-only sample event in eight additional axe scans, also with zero serious or critical findings. One live Sony WH-CH720N purchase completed at 128 USD with a 150 USD budget. Web rebuilt; no backend, existing test, dependency or private configuration changes.
+
+**Next:**\
+None.

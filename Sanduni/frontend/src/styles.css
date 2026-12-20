@@ -189,6 +189,7 @@ table { width: 100%; border-collapse: collapse; text-align: left; }
 th { font-size: 11px; font-weight: 600; color: var(--table-muted); }
 th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); font-size: 12px; vertical-align: middle; }
 .table-wrap { width: 100%; padding: 0; overflow: auto; }
+.table-wrap:focus-visible { outline: 2px solid var(--info-text); outline-offset: 3px; }
 .empty { grid-column: 1 / -1; min-height: 120px; display: grid; place-items: center; align-content: center; color: var(--muted); text-align: center; padding: 14px; }
 .empty span { font-size: 26px; }
 .empty p { margin: 6px 0; color: var(--muted); }

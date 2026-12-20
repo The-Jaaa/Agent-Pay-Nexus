@@ -117,7 +117,7 @@ export function Activity({ requests, current, progress, onRefresh, onOpen, onWal
     </section>
     <section className="card past">
       <div className="row"><h2>Past requests</h2><span className="helper">{requests.length} in this browser session</span></div>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Past requests">
         <table>
           <thead><tr><th>When</th><th>Request</th><th>Budget</th><th>Selected item</th><th>Status</th><th /></tr></thead>
           <tbody>

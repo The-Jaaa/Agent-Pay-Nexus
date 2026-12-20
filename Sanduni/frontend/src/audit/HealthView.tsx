@@ -32,7 +32,7 @@ export function HealthView({ health, events, checkedAt, inspector }: { health: H
         </div>
       </div>
       {shown.length
-        ? <div className="table-wrap"><table>
+        ? <div className="table-wrap" tabIndex={0} role="region" aria-label="Rejection log"><table>
           <thead><tr><th>Time</th><th>Component</th><th>Event</th><th>Reason</th><th>Trace</th><th>Outcome</th></tr></thead>
           <tbody>{shown.map(row => <tr key={row.id}>
             <td>{time(row.created_at)}</td><td><ComponentTag name={row.component} /></td><td>{action(row.event_type)}</td>
