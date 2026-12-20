@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Shopper } from "./shopper/Shopper";
 import { Wallet } from "./wallet/Wallet";
 import { Merchant } from "./merchant/Merchant";
@@ -24,6 +24,16 @@ export default function App() {
   const [inspector, setInspector] = useState(false);
   const [theme, setTheme] = useState<Theme>(savedTheme);
   const [checkoutId, setCheckoutId] = useState<string>();
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? "auto" : "smooth";
+    const scrollActive = (behavior: ScrollBehavior) =>
+      navRef.current?.querySelector("button.active")?.scrollIntoView?.({ block: "nearest", inline: "nearest", behavior });
+    const onResize = () => scrollActive("auto");
+    scrollActive(behavior);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [workspace]);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem("agentpay.theme", theme); } catch { /* Storage may be disabled. */ }
@@ -31,7 +41,7 @@ export default function App() {
   return <div className="app-shell">
     <header className="topbar">
       <div className="brand"><Logo /><span className="wordmark"><strong>AgentPay</strong> Nexus</span></div>
-      <nav aria-label="Demo workspace switcher">{tabs.map(tab => <button key={tab} aria-pressed={workspace === tab} className={workspace === tab ? "active" : ""} onClick={() => {
+      <nav ref={navRef} aria-label="Demo workspace switcher">{tabs.map(tab => <button key={tab} aria-pressed={workspace === tab} className={workspace === tab ? "active" : ""} onClick={() => {
         setCheckoutId(undefined);
         setWorkspace(tab);
       }}>{tab}</button>)}</nav>

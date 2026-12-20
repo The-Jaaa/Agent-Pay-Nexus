@@ -79,7 +79,7 @@ function Turn({ record, active, busy, onChoose }: { record: RequestRecord; activ
               <StockChip stock={offer.stock} quantity={quantity} />
             </div>
             {active && <button type="button" className={chosen ? "secondary" : "primary"} disabled={busy || short || chosen}
-              onClick={() => onChoose(offer)} aria-label={`Select ${offer.name}`}>{chosen ? "Selected" : "Select"}</button>}
+              onClick={() => onChoose(offer)} aria-label={`${chosen ? "Selected" : "Select"} ${offer.name}`}>{chosen ? "Selected" : "Select"}</button>}
           </li>;
         })}
       </ul>}

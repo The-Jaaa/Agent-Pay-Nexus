@@ -72,6 +72,12 @@
 .wallet-chain p { grid-column: 1; margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 .wallet-chain .wallet-chip { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 
+.wallet-total, .wallet-budget > span:first-child, .wallet-offer dl > div:last-child dd,
+.wallet-sheet-heading .wallet-chip, .wallet-pick > strong, .wallet-module tbody td:nth-child(4),
+.wallet-side dl > div:first-child dd {
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 1050px) {
   .wallet-review, .wallet-vault { grid-template-columns: 1fr; }
 }

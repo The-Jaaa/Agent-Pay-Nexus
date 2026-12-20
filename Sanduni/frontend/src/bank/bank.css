@@ -57,6 +57,14 @@
 .bank-key { display: inline-block; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 .bank-debit { color: var(--accent-text); }
 
+.bank-metrics .card:nth-child(-n+2) strong, .bank-metrics .card:nth-child(2) > small,
+.bank-amount, .bank-receipt > div:last-child dd, .bank-decision-amount,
+.bank-counts strong, .bank-table tbody td:nth-child(4),
+.bank-table tr:has(.bank-debit) td:nth-child(2), .bank-debit + td {
+  font-variant-numeric: tabular-nums;
+}
+.bank-decision-amount code { font-variant-numeric: normal; }
+
 @media (max-width: 1050px) {
   .bank-split, .bank-metrics { grid-template-columns: 1fr; }
   .bank-metrics .card + .card { border-left: 0; border-top: 1px solid var(--line); }

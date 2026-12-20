@@ -44,7 +44,7 @@ export function Authorizations({ account, decisions, ledger, inspector }: Props)
     <section className="card bank-table">
       <h2>Payment decisions</h2>
       {decisions.length
-        ? <div className="table-wrap"><table>
+        ? <div className="table-wrap" tabIndex={0} role="region" aria-label="Payment decisions"><table>
           <thead><tr><th>Transaction</th><th>Idempotency key</th><th>Checkout</th><th>Amount</th><th>Outcome</th><th>Receipt</th></tr></thead>
           <tbody>{decisions.map(row => <tr key={row.id}>
             <td><code>{short(row.id)}</code></td>
@@ -59,7 +59,7 @@ export function Authorizations({ account, decisions, ledger, inspector }: Props)
       <h2>Ledger</h2>
       {inspector && <p className="helper">Append-only · one debit per approved payment</p>}
       {ledger.length
-        ? <div className="table-wrap"><table>
+        ? <div className="table-wrap" tabIndex={0} role="region" aria-label="Ledger"><table>
           <thead><tr><th>Entry</th><th>Time</th><th>Transaction</th><th>Debit</th><th>Balance after</th></tr></thead>
           <tbody>{ledger.map(row => <tr key={row.id}>
             <td><code>{short(row.id)}</code></td>

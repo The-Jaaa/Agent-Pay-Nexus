@@ -37,7 +37,7 @@ export function Inventory({ products, categories, checkouts, orders, onError, in
       <section className="card">
         <h2>Recent orders</h2>
         {orders.length
-          ? <div className="table-wrap"><table>
+          ? <div className="table-wrap" tabIndex={0} role="region" aria-label="Recent orders"><table>
             <thead><tr><th>Order</th><th>Checkout</th><th>Total</th><th>Completed</th><th>Status</th></tr></thead>
             <tbody>{orders.map(order => <tr key={order.id}>
               <td><code>{short(order.id)}</code></td><td><code>{short(order.checkout_id)}</code></td>
@@ -72,7 +72,7 @@ export function Inventory({ products, categories, checkouts, orders, onError, in
         <CategoryChips categories={categories} total={products.length} selected={view.category} onSelect={view.selectCategory} />
       </div>
       {view.busy && <Skeleton />}
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Inventory">
         <table>
           <thead><tr><th>Product</th><th>SKU</th><th>Unit price</th><th>On hand</th><th>Status</th></tr></thead>
           <tbody>{items.map(product => <tr key={product.id}>
