@@ -1256,3 +1256,12 @@ Follow-up to the UI polish at 879027c: the Shopper offer button now names its se
 
 **Next:**\
 None.
+
+### [2026-12-20 16:52 UTC+05:30] — Add the team setup and usage guide
+**User:** Hirun Jayalath | **Agent:** Claude Code | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
+
+**Update:**\
+Added `Sanduni/docs/TEAM_GUIDE.md` for group members: one-time Windows setup (Git, Docker Desktop, clone into the user folder), the one-click start, stop and reset scripts, finding the private Audit Console token in `Sanduni\.env` without sharing it, a tour of the five workspaces with the refreshed UI (theme toggle, Inspector), demo scenarios A to G, and common problems with their fixes. The README links to it. Labels and messages were checked against the current frontend and the start and reset scripts on main (579f17b). Documentation only; no code changed.
+
+**Next:**\
+Update the guide when the start scripts or demo scenarios change.

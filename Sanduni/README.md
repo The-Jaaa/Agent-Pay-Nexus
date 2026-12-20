@@ -13,6 +13,8 @@ All products, accounts, credentials and funds in the demo are simulated. Product
 
 The scripts work without Python. Gemini and WSO2 are optional; the default configuration uses local rules. The first start generates private settings in `.env`; subsequent starts use that file.
 
+Group members: see the [team guide](docs/TEAM_GUIDE.md) for step-by-step setup, a tour of each workspace, the demo scenarios and common fixes.
+
 ## UI
 
 Use the sun or moon button in the top bar to switch between light and dark themes. The browser remembers your choice. Turn Inspector On to see the technical explanations and verification details.
