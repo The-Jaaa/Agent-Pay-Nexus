@@ -1,6 +1,6 @@
 :root {
   font-family: Inter, system-ui, sans-serif;
-  font-synthesis: none; font-variant-numeric: tabular-nums;
+  font-synthesis: none;
   color-scheme: dark;
   color: var(--text);
   background: var(--bg);
@@ -183,6 +183,8 @@ dd { margin: 0; font-weight: 600; text-align: end; min-width: 0; overflow-wrap: 
 .metric { display: flex; flex-direction: column; gap: 7px; }
 .metric span { font-size: 12px; color: var(--muted); }
 .metric strong { font-size: 25px; }
+/* Use fixed-width figures for numerical readouts, not product names or identifiers. */
+time, input[type="number"], .price, .metric strong { font-variant-numeric: tabular-nums; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
 th { font-size: 11px; font-weight: 600; color: var(--table-muted); }
 th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); font-size: 12px; vertical-align: middle; }
@@ -220,7 +222,7 @@ th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); font-size: 12
 .shopper-views, .wallet-views, .merchant-views, .bank-views, .audit-views { max-width: 100%; }
 @media (max-width: 1050px) {
   .topbar { flex-wrap: wrap; padding: 10px 18px; gap: 8px; }
-  .topbar nav { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; margin: 0; }
+  .topbar nav { order: 3; width: 100%; min-width: 0; flex-wrap: wrap; justify-content: flex-start; margin: 0; }
   .topbar nav button { flex: 0 0 auto; }
   .inspector { margin-left: auto; }
   main { padding: 24px 18px; }
@@ -237,6 +239,21 @@ th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); font-size: 12
   main { padding: 22px 12px 40px; }
   .card { padding: 15px; }
   .section-title { align-items: flex-start; }
+}
+@media (max-width: 719px) {
+  .topbar nav, .merchant-module .merchant-categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    padding: 5px 16px;
+    scroll-padding-inline: 16px;
+    mask-image: linear-gradient(to right, transparent, black 10px, black calc(100% - 10px), transparent);
+  }
+  .topbar nav::-webkit-scrollbar, .merchant-categories::-webkit-scrollbar { display: none; }
+  .topbar nav button, .merchant-categories button { flex: 0 0 auto; scroll-margin-inline: 2px; }
+  .merchant-module .merchant-categories { scroll-snap-type: x proximity; }
+  .merchant-categories button { scroll-snap-align: start; scroll-margin-inline: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

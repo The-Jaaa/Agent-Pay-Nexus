@@ -75,6 +75,12 @@
 .audit-recent li div { display: flex; flex-direction: column; gap: 2px; }
 .audit-recent small { color: var(--muted); }
 
+.audit-health strong, .audit-health p, .audit-traces small,
+.audit-metrics strong, .audit-metrics .card:nth-child(-n+2) small,
+.audit-health + .card tbody td:first-child, .audit-side dl > div:nth-child(3) dd {
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 1200px) {
   .audit-trace { grid-template-columns: 240px minmax(0, 1fr); }
   .audit-trace .audit-side { grid-column: 1 / -1; }

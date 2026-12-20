@@ -1237,3 +1237,12 @@ Phase 1 removed member names and decorative page labels, moved technical explana
 
 **Notes for Other Agents:**\
 The work remains local on `hirun/ui-refresh`. Final verification ended with demo scenario A restored and the refreshed AgentPay application running. The existing WSO2 configuration was retained. No backend, database schema, API contract, payment state, mandate or audit implementation changed.
+
+### [2026-12-20 16:30 UTC+05:30] — Polish workspace scrolling and numeric figures
+**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 | **Type:** Implementation | **Status:** Completed
+
+**Update:**\
+Based on PR #52 (main at c9184e0), the shared and workspace CSS now wraps navigation and category chips at widths of 720 px and above, hides mobile scrollbar tracks with a theme-independent edge fade, and preserves keyboard selection with scroll padding and category snapping. App.tsx scrolls the active workspace into view on selection and resize, respecting reduced motion. Tabular figures are scoped to numerical readouts, so product names and identifiers use proportional figures. The backend (184 tests), frontend (41 tests) and production build passed. Both themes at 1440, 1024, 768 and 375 px passed the layout and active-control checks, and a live Sony purchase with a 150 USD budget completed with Wallet approval, Bank debit and Merchant order. The 88 axe scans reported 14 serious rule occurrences and zero critical findings: the selected-offer label mismatch and existing non-focusable scrollable tables on mobile. Both findings were reproduced against the original main build; the requested CSS and accessible-name scope was preserved. Saved 40 before, 40 after and 6 final mobile screenshots outside the repository in ui-polish-shots. Rebuilt only web; private configuration and API/database containers were unchanged.
+
+**Next:**\
+Address the existing selected-offer label and table keyboard-accessibility findings in a separate authorized change.

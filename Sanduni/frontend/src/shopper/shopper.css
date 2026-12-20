@@ -79,6 +79,13 @@
 
 .past tr.current td { background: rgba(var(--blue-rgb), .06); }
 
+.offer-price, .offer .status, .bubble.user .speaker, .budget-check,
+.summary dl > div:not(:first-child) dd,
+.request-card dl > div:nth-child(n+2):nth-child(-n+4) dd,
+.past tbody td:nth-child(1), .past tbody td:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 1050px) {
   .assistant, .activity { grid-template-columns: 1fr; }
   .summary { position: static; }
