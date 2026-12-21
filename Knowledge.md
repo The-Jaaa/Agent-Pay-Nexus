@@ -1411,3 +1411,40 @@ Keep the existing signing implementation, signed terms, lookup and write order, 
 
 **Notes for Other Agents:**\
 The existing expiry test still controls the approval clock from the router. Existing test files, the shared signing module and the database models were preserved.
+
+### [2026-12-21 14:41 UTC+05:30] — CR2 Merchant cleanup
+
+**User:** Dahamsa Wickramasinghe\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+Prepare the Merchant component for the IN2901 code review, based on main at `f7a2a89`.
+
+**Entry:**\
+Extracted catalogue, cart, checkout, mandate verification, withdrawal, and settlement rules into the Merchant service. The router translates domain errors and preserves the helper signatures used by Shopping and Wallet. The Merchant views use named limits and workflow values, reject overlong searches locally, and display request errors. Malformed input follows the existing error format. A duplicate legacy cart now returns a clear conflict.
+
+**Files / Components Affected:**
+
+- `Sanduni/backend/app/routers/merchant.py`
+- `Sanduni/backend/app/services/merchant_service.py`
+- `Sanduni/backend/tests/test_merchant_service.py`
+- `Sanduni/frontend/src/merchant/` application files and stylesheet
+- `Knowledge.md`
+
+**Decisions:**
+
+- Preserve signing, lock order, settlement replay, and audited rejections. Normalize validated payment evidence so omitted optional fields and explicit nulls replay the same way.
+- Keep the existing catalogue text, routes, response fields, status values, and database definitions. Leave existing test files byte-identical.
+
+**Action Items / Next Steps:**
+
+- [x] Baseline main passed 204 backend tests, 41 frontend tests, the production build, and 23 Playwright tests.
+- [x] The cleanup passed 215 backend tests serially, including 11 direct Merchant service cases with disposable SQLite. All 41 frontend tests, the production build, and all 23 Playwright tests passed.
+- [x] Ruff, ESLint, and Prettier passed for the changed source files. The existing Merchant test file has a pre-existing Prettier discrepancy and was kept byte-identical.
+- [x] Compared OpenAPI to main and verified that only eight Merchant endpoint descriptions were added. Checked invalid catalogue filters, cart quantity validation, duplicate legacy cart handling, and visible search and load errors in Chromium.
+
+**Notes for Other Agents:**\
+Shopping and Wallet can continue importing the existing adapters from the Merchant router. The service operates directly on a SQLAlchemy session and plain request values. The new tests use disposable SQLite and require no HTTP server.
