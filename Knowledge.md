@@ -1380,3 +1380,34 @@ Keep Merchant and Wallet interfaces intact. Return audited checkout rejections a
 
 **Notes for Other Agents:**\
 Existing test files and database schemas were preserved. Direct service tests use disposable SQLite. Playwright used isolated ports and test data.
+
+### [2026-12-21 13:53 UTC+05:30] — CR3 Secure Wallet cleanup
+
+**User:** Thejaka Seneviratne\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+Prepare the Secure Wallet for the IN2901 code review, based on main at d9f0bb5.
+
+**Entry:**\
+Moved review validation, approval, rejection, mandate issuance and payment forwarding into the Wallet service. The router retains HTTP responsibilities and the helper interfaces used by Shopping. The Wallet UI uses named workflow values and shows missing validation and request errors while retaining existing messages.
+
+**Files / Components Affected:**
+- Sanduni/backend/app/routers/wallet.py and app/services/wallet_service.py
+- Sanduni/backend/tests/test_wallet_service.py
+- Sanduni/frontend/src/wallet/ implementation and Knowledge.md
+
+**Decisions:**\
+Keep the existing signing implementation, signed terms, lookup and write order, and HTTP error responses. The approval route still commits an expiry or changed-terms decision while returning its conflict. Repeated rejection returns the recorded decision without repeating Merchant withdrawal or audit writes.
+
+**Action Items / Next Steps:**
+- [x] Serial backend run passed 204 tests, including 10 new direct service cases on disposable SQLite.
+- [x] Frontend 41 passed, build succeeded, and Playwright 23 passed.
+- [x] Scoped Ruff, Prettier and ESLint passed. Compared Wallet OpenAPI with main and found only endpoint description changes.
+- [x] Browser checks confirmed a missing review ID blocks submission, the server conflict message stays visible, and an error lacking text gets a fallback message.
+
+**Notes for Other Agents:**\
+The existing expiry test still controls the approval clock from the router. Existing test files, the shared signing module and the database models were preserved.
