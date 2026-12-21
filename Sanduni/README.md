@@ -221,6 +221,8 @@ Build the backend and frontend images separately and connect FastAPI to a manage
 
 ## Testing
 
+The [test plan and report](docs/TEST_REPORT.md) lists every test case, the requirements they cover and the latest results.
+
 Use Python 3.12 and Node.js 22. From `Sanduni`, activate the backend virtual environment (or use an installed Python with the backend requirements), then run:
 
 ```powershell
