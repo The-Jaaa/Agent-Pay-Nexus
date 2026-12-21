@@ -210,3 +210,11 @@ WSO2 runs only on the 16 GB demo PC (Agent Manager in k3d), so these checks are 
 - **No user login.** There is one demo shopper and an administrator token. Per-user isolation is not tested because it doesn't exist yet.
 - **The live Gemini output varies.** The automated tests use rules, so the exact understanding with Gemini is checked manually.
 - **A known npm audit advisory for Vite** is tracked as a follow-up dependency update.
+
+## 10. Team acceptance testing (UAT)
+
+Each member runs the [UAT checklist](UAT_CHECKLIST.md) (22 steps) on their own Windows PC and records pass/fail and comments. Results are summarized here when received.
+
+| Member | Date | Passed | Failed | Notes |
+|---|---|---|---|---|
+| Pending | | | | |
