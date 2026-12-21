@@ -1448,3 +1448,41 @@ Extracted catalogue, cart, checkout, mandate verification, withdrawal, and settl
 
 **Notes for Other Agents:**\
 Shopping and Wallet can continue importing the existing adapters from the Merchant router. The service operates directly on a SQLAlchemy session and plain request values. The new tests use disposable SQLite and require no HTTP server.
+
+### [2026-12-22 01:15 UTC+05:30] — CR4 Mock Bank cleanup
+
+**User:** Sathira-Vikasitha\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**
+Prepare the Mock Bank for the IN2901 code review from main at `236b16e`.
+
+**Entry:**
+Moved bank reads and current and legacy authorization rules into the Bank service. The HTTP router retains Wallet authentication, the existing error response format, and the helper interfaces used by existing callers. The authorization keeps the evidence, single use, account status, per-payment limit, UTC daily limit, and balance check order. The read-only Bank workspace uses named values and reports a request failure when no message is available.
+
+**Files / Components Affected:**
+
+- `Sanduni/backend/app/routers/bank.py`
+- `Sanduni/backend/app/services/bank_service.py`
+- `Sanduni/backend/tests/test_bank_service.py`
+- `Sanduni/frontend/src/bank/`
+- `Knowledge.md`
+
+**Decisions:**
+
+- Preserve account and debit persistence, public routes, successful response shapes, payment outcomes, and audit behavior. Translate malformed stored legacy evidence and missing checkout references into clear 4xx responses.
+- Keep the Wallet adapter signature and both replay paths. Current callers still own their transaction, and the legacy path keeps its existing commit points.
+- Keep Bank.test.tsx assertions intact. Verified that the file exactly matches Prettier output for the main version.
+
+**Action Items / Next Steps:**
+
+- [x] Baseline main passed 215 backend tests, 41 frontend tests, the production build, and 23 Playwright tests.
+- [x] The cleanup passed 228 backend tests serially, including 13 direct SQLite cases. The 41 frontend tests, the production build, and all 23 Playwright tests passed.
+- [x] Scoped Ruff, Prettier, and ESLint passed. OpenAPI matches main after removing four added Bank endpoint descriptions.
+- [ ] Wait for GitHub checks and merge through the CR4 pull request if they pass.
+
+**Notes for Other Agents:**
+The Bank views contain no forms. Database models and other components' files were preserved. The direct tests cover first-failure ordering, expired and reused evidence, UTC rollover, single-debit replay, and key conflicts.
