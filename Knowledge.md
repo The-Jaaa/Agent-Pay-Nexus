@@ -1307,3 +1307,12 @@ Added `Sanduni/docs/TEST_REPORT.md`: scope, strategy, environment, 52 test cases
 
 **Next:**\
 Add the team acceptance (UAT) results when members run their checklist.
+
+### [2026-12-21 11:44 UTC+05:30] — Add the team UAT checklist
+**User:** Hirun Jayalath | **Agent:** Claude Code | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
+
+**Update:**\
+Added `Sanduni/docs/UAT_CHECKLIST.md`: a 22-step user acceptance checklist for each member's PC (setup, purchase, rejection, request types, scenarios B, C, G and D, reset, admin token refusal, Inspector, narrow window, restart) plus four opinion scores and a results summary table. Added section 10 to `Sanduni/docs/TEST_REPORT.md` for the UAT results. Steps and expected values were checked against the E2E tests and the demo data on main (32dcf97). Documentation only.
+
+**Next:**\
+Collect each member's results and record them in section 10 of the test report.
