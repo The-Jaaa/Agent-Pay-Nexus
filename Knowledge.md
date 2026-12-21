@@ -1316,3 +1316,35 @@ Added `Sanduni/docs/UAT_CHECKLIST.md`: a 22-step user acceptance checklist for e
 
 **Next:**\
 Collect each member's results and record them in section 10 of the test report.
+
+### [2026-12-21 12:50 UTC+05:30] — CR0 shared code-quality foundations
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+Prepare the shared backend and frontend for the IN2901 code review, based on main at 992907c.
+
+**Entry:**\
+Added Ruff, Prettier and ESLint configuration and shared backend StrEnums and limits based on the existing workflow values. Updated only the shared backend and frontend source files, added public docstrings/JSDoc, centralized the existing HTTP error body, and limited database error handling to SQLAlchemy exceptions with logs that contain only exception types. Added six check constraints covering catalogue stock and prices, cart unit prices, and account balance and limits. Created the shared UI constants and switched the API base to VITE_API_BASE, updating the Docker build and isolated E2E launcher to supply the same URLs.
+
+**Files / Components Affected:**
+- Sanduni/backend/app/ shared modules and constants.py; pyproject.toml and requirements-dev.txt
+- Sanduni/frontend/ formatter and linter configuration, separate linting dependencies, shared source and Docker configuration
+- Sanduni/e2e/start-server.mjs (API base variable only)
+- Sanduni/docs/CODE_STANDARDS.md, Knowledge.md
+
+**Decisions:**\
+Keep status columns as strings, retain explicit literal types in the HTTP contract, and leave component routers and member-owned source files for their respective reviews. The linter has a separate lockfile and compatible compiler because the existing application uses TypeScript 7.0.2. No existing app dependency version or lock entry changed. New check constraints apply when tables are created; the existing database migration still only adds the supported missing columns.
+
+**Action Items / Next Steps:**
+- [x] Scoped Ruff, Prettier and ESLint checks passed.
+- [x] SQLite and isolated PostgreSQL 17 both seeded all 187 products and rejected the six invalid field updates; zero stock and balance remain valid.
+- [x] Compared old and new database column metadata and OpenAPI: columns/defaults unchanged, only docstring descriptions added to the API schema.
+- [x] Backend 184, frontend 41, production build and E2E 23 passed; 44 axe scans reported zero serious/critical findings. Two audit-order assertions failed during the initial concurrent local test run; all 184 passed on a serial rerun with the existing ordering logic preserved.
+
+**Notes for Other Agents:**\
+Component owners can migrate their own status literals and format their own files using CODE_STANDARDS.md. No existing tests, routers, application API paths, JSON fields, error codes or UI text were changed. Local E2E used alternate ports and the PostgreSQL verification used a disposable container, preserving the live demo.

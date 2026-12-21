@@ -1,3 +1,5 @@
+"""Assemble the AgentPay API, middleware, and application lifecycle."""
+
 import os
 from contextlib import asynccontextmanager
 
@@ -13,6 +15,7 @@ from .transport import install_transport
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    """Initialize and seed the database, configure telemetry, and stop telemetry on shutdown."""
     agent_identity.warn_if_incomplete()
     initialize_database()
     with SessionLocal() as db:
@@ -39,6 +42,7 @@ app.add_middleware(
 
 @app.get("/api")
 def api_root():
+    """Return the API name, version, and demo mode for the root health check."""
     return {"name": "AgentPay Nexus", "version": "0.1.0", "mode": "mock-data reference implementation"}
 
 

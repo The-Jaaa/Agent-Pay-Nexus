@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
+    "lint": "node linting/node_modules/eslint/bin/eslint.js src"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
@@ -23,6 +26,7 @@
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "jsdom": "latest",
-    "vitest": "latest"
+    "vitest": "latest",
+    "prettier": "^3.10.3"
   }
 }

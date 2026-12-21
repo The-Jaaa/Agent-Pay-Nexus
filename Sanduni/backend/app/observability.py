@@ -1,3 +1,5 @@
+"""Define the shared audit vocabulary, health probes, and sensitive-data redaction."""
+
 import os
 import re
 from time import perf_counter
@@ -5,25 +7,45 @@ from time import perf_counter
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 
+from .constants import AuthorizationStatus, ReviewStatus
 from .database import SessionLocal
 from .models import Account, AuditEvent, Product, ShoppingSession, WalletReview
 
-
 EVENTS = {
-    "shopping-agent": {"shopping.session.created", "shopping.request.clarification_requested", "shopping.catalogue.searched",
-                       "agent.identity.verified"},
+    "shopping-agent": {
+        "shopping.session.created",
+        "shopping.request.clarification_requested",
+        "shopping.catalogue.searched",
+        "agent.identity.verified",
+    },
     "merchant": {
-        "cart.created", "cart.updated", "cart.item.rejected", "checkout.creation",
-        "checkout.jwt.created", "checkout.mandate.verified", "order.completion", "order.completed",
+        "cart.created",
+        "cart.updated",
+        "cart.item.rejected",
+        "checkout.creation",
+        "checkout.jwt.created",
+        "checkout.mandate.verified",
+        "order.completion",
+        "order.completed",
     },
     "secure-wallet": {
-        "checkout.review.requested", "checkout.approval", "checkout.approved",
-        "checkout.rejected", "payment.result.forwarded",
+        "checkout.review.requested",
+        "checkout.approval",
+        "checkout.approved",
+        "checkout.rejected",
+        "payment.result.forwarded",
     },
     "mock-bank": {"payment.authorization", "payment.idempotency_conflict", "payment.result.replayed"},
     "audit": {"admin.reset", "admin.prepare", "admin.scenario.prepared", "demo.fixture.prepared"},
 }
-OUTCOMES = {"success", "failure", "approved", "declined", "rejected", "pending"}
+OUTCOMES = {
+    "success",
+    "failure",
+    AuthorizationStatus.APPROVED.value,
+    AuthorizationStatus.DECLINED.value,
+    AuthorizationStatus.REJECTED.value,
+    ReviewStatus.PENDING.value,
+}
 
 MODULE_PROBES = {
     "shopping-agent": (ShoppingSession, "Jayalath J.H.P.H.K."),
@@ -35,13 +57,24 @@ MODULE_PROBES = {
 PROBE_TIMEOUT = 0.5
 JWT = re.compile(r"eyJ[\w-]+\.[\w-]+\.[\w-]+", re.ASCII)
 SECRET_SETTINGS = (
-    "ADMIN_TOKEN", "MERCHANT_SIGNING_SECRET", "TRUSTED_SURFACE_SIGNING_SECRET",
-    "SHOPPING_SERVICE_TOKEN", "MERCHANT_SERVICE_TOKEN", "WALLET_SERVICE_TOKEN", "BANK_SERVICE_TOKEN", "AUDIT_SERVICE_TOKEN",
-    "GEMINI_API_KEY", "GEMINI_GATEWAY_API_KEY", "AMP_AGENT_API_KEY", "AGENTID_CLIENT_SECRET", "AGENTID_CLIENT_ID",
+    "ADMIN_TOKEN",
+    "MERCHANT_SIGNING_SECRET",
+    "TRUSTED_SURFACE_SIGNING_SECRET",
+    "SHOPPING_SERVICE_TOKEN",
+    "MERCHANT_SERVICE_TOKEN",
+    "WALLET_SERVICE_TOKEN",
+    "BANK_SERVICE_TOKEN",
+    "AUDIT_SERVICE_TOKEN",
+    "GEMINI_API_KEY",
+    "GEMINI_GATEWAY_API_KEY",
+    "AMP_AGENT_API_KEY",
+    "AGENTID_CLIENT_SECRET",
+    "AGENTID_CLIENT_ID",
 )
 
 
 def probe(component: str) -> dict:
+    """Check a known component's database model and return status and response time."""
     model, _owner = MODULE_PROBES[component]
     started = perf_counter()
     try:
@@ -54,12 +87,24 @@ def probe(component: str) -> dict:
 
 
 def component_status(component: str) -> dict:
+    """Return a component's name and current database-probe status."""
     return {"component": component, "status": probe(component)["status"]}
 
 
 def redact(value):
+    """Recursively remove private fields and redact known credential strings from a value."""
     if isinstance(value, dict):
-        private = ("secret", "password", "signature", "token", "credential", "jwt", "privatekey", "signedmandate", "apikey")
+        private = (
+            "secret",
+            "password",
+            "signature",
+            "token",
+            "credential",
+            "jwt",
+            "privatekey",
+            "signedmandate",
+            "apikey",
+        )
         return {
             key: redact(item)
             for key, item in value.items()
