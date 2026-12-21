@@ -1265,3 +1265,36 @@ Added `Sanduni/docs/TEAM_GUIDE.md` for group members: one-time Windows setup (Gi
 
 **Next:**\
 Update the guide when the start scripts or demo scenarios change.
+
+### [2026-12-21 11:24 UTC+05:30] — Add Playwright E2E tests and CI
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+Starting from main at 8f4a5a2, add repeatable offline E2E coverage and automated pull request checks for the five workspaces.
+
+**Entry:**\
+Added 23 Playwright tests across seven component files: Shopper requests, purchase, Wallet rejection, scenarios, security, responsive UI and accessibility. Each test resets a temporary SQLite database through the real API; the launcher uses fake credentials, disables external provider settings and dotenv loading, and guards against reusing the live demo servers. Chromium requests are limited to the test servers. Added CI jobs for backend, frontend, E2E and Docker image builds plus the testing instructions in the README and team guide.
+
+**Files / Components Affected:**
+- Sanduni/e2e/ (separate dependencies, launcher, configuration, helpers and tests)
+- .github/workflows/ci.yml
+- Sanduni/README.md, Sanduni/docs/TEAM_GUIDE.md, Knowledge.md
+
+**Decisions:**
+- Default local ports are 8000 and 5173. Local verification used 18000 and 15173 to leave the live demo operational. Tests run sequentially and may only reset a test-owned server.
+- Keep application code and existing test assertions unchanged. No test hooks were needed.
+- Use the existing environment generator in the fresh CI Docker checkout to create random throwaway credentials.
+
+**Action Items / Next Steps:**
+- [x] Python 3.12.16: installed backend requirements and passed 184 tests.
+- [x] Node 22.24.0: frontend npm ci, 41 tests and production build passed; E2E npm ci and Chromium installation passed.
+- [x] All 23 E2E tests passed on three consecutive runs without retries (106.1 s, 48.0 s, 45.1 s), with 44 axe scans per run and zero serious or critical findings. CI=true passed a fourth run in 47.2 s without retry.
+- [x] Workflow YAML parsed and its four jobs, triggers, permissions and dependency order checked. Isolated Docker Compose build of both images passed with fake configuration and a separate project name.
+
+**Notes for Other Agents:**\
+Changes remain local on hirun/e2e-ci. GitHub-hosted execution and Linux-specific browser system dependency installation await the first CI run. The live demo and WSO2 cluster were excluded from testing. No private configuration was accessed and no backend or frontend application files were changed.
