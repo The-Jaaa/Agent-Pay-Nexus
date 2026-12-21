@@ -219,17 +219,39 @@ Keep the dump outside version control. To start with a fresh demo database, back
 
 Build the backend and frontend images separately and connect FastAPI to a managed PostgreSQL instance using `DATABASE_URL`. Supply all credentials through Choreo configuration. Preserve the single origin by routing `/api` to FastAPI at ingress or adapting the nginx upstream and DNS resolver to the platform. The hosting target and deployment remain pending under D1.
 
-## Validate
+## Testing
+
+Use Python 3.12 and Node.js 22. From `Sanduni`, activate the backend virtual environment (or use an installed Python with the backend requirements), then run:
 
 ```powershell
 cd backend
-.venv\Scripts\python -m pytest -q
+python -m pip install -r requirements.txt
+python -m pytest
 cd ..\frontend
+npm ci
 npm test
 npm run build
+cd ..\e2e
+npm ci
+npx playwright install chromium
+npm test
 ```
 
 The backend tests check the 30 approved routes, the complete checkout workflow, concurrent retries, changed terms, UTC daily limits, migration of existing accounts, audit redaction and health timeouts. The frontend tests exercise workspace navigation and trace propagation through Shopper and Wallet. The Shopper tests cover the Assistant (understood request, offer selection, stock and budget checks, clarification, no-match and error messages, the hand-off to the Wallet) and the Activity view (rejected, pending, completed and no-match outcomes, and past requests kept for the browser session).
+
+The Chromium E2E suite starts its own backend and Vite server, uses a fresh temporary SQLite database with fake credentials, and resets the demo before each test. It covers purchase, rejection, scenarios, idempotency, the responsive UI and accessibility in both themes. Gemini, WSO2 and the real private configuration are unnecessary. On Linux, run `npx playwright install --with-deps chromium` if Chromium's system dependencies are missing. Use `npm run test:headed` to watch the suite and `npm run report` to review failures.
+
+The test servers normally use ports 8000 and 5173. If another app is using those ports, set `E2E_API_PORT` and `E2E_WEB_PORT` to free ports before running the tests. For example, in PowerShell:
+
+```powershell
+$env:E2E_API_PORT = '18000'
+$env:E2E_WEB_PORT = '15173'
+npm test
+```
+
+On Linux, use `E2E_API_PORT=18000 E2E_WEB_PORT=15173 npm test`. Set `E2E_PYTHON` to the backend virtual environment's Python executable if it is not already on PATH. The suite only reuses servers started by its own launcher.
+
+GitHub Actions runs the backend and frontend tests, production frontend build, Playwright suite and Docker image builds on each pull request targeting `main` and each push to `main`. The E2E job publishes failure reports and traces for seven days.
 
 ## Current limits
 

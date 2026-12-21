@@ -97,6 +97,10 @@ Open **Audit Console → Demo controls** and click **Load** on a scenario. Then,
 
 After a declined payment, check **Mock Bank → Authorization & ledger** (the failed check is red) and the trace in the **Audit Console**. When you finish, click **Reset demo data** to return to scenario A.
 
+### Running the tests
+
+Before opening a pull request, follow the [Testing instructions in the README](../README.md#testing) to run the backend, frontend and Chromium end-to-end tests. The E2E suite starts separate local servers with fake credentials and a temporary database. Use its port overrides if your Docker demo is running. GitHub Actions runs the same checks and builds the Docker images for pull requests to `main`.
+
 ## 5. Problems and fixes
 
 | Message or symptom | Fix |
