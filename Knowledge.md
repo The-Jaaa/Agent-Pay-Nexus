@@ -1298,3 +1298,12 @@ Added 23 Playwright tests across seven component files: Shopper requests, purcha
 
 **Notes for Other Agents:**\
 Changes remain local on hirun/e2e-ci. GitHub-hosted execution and Linux-specific browser system dependency installation await the first CI run. The live demo and WSO2 cluster were excluded from testing. No private configuration was accessed and no backend or frontend application files were changed.
+
+### [2026-12-21 11:37 UTC+05:30] — Add the test plan and test report
+**User:** Hirun Jayalath | **Agent:** Claude Code | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
+
+**Update:**\
+Added `Sanduni/docs/TEST_REPORT.md`: scope, strategy, environment, 52 test cases by component (Shopping Agent, Merchant, Secure Wallet, Mock Bank, Audit, WSO2 and UI) mapped to the actual pytest, Vitest and Playwright tests, a requirements traceability table, results (184 backend, 41 frontend, 23 E2E, 44 axe scans, Docker build; all four CI jobs passed on d85288f), the manual live-WSO2 checklist from the demo PC, defects found through testing and known limitations. Test names and counts were collected from main at d85288f. The README Testing section links to it. Documentation only.
+
+**Next:**\
+Add the team acceptance (UAT) results when members run their checklist.
