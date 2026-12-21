@@ -77,7 +77,7 @@ if (kind === "backend") {
   // Vite's programmatic API lets us disable dotenv loading entirely.
   for (const name of Object.keys(process.env)) delete process.env[name];
   Object.assign(process.env, systemEnv, {
-    VITE_API_URL: `${apiOrigin}/api`,
+    VITE_API_BASE: `${apiOrigin}/api`,
     RAYON_NUM_THREADS: "2",
   });
   const frontend = join(sanduni, "frontend");
