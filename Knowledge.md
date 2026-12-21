@@ -1348,3 +1348,35 @@ Keep status columns as strings, retain explicit literal types in the HTTP contra
 
 **Notes for Other Agents:**\
 Component owners can migrate their own status literals and format their own files using CODE_STANDARDS.md. No existing tests, routers, application API paths, JSON fields, error codes or UI text were changed. Local E2E used alternate ports and the PostgreSQL verification used a disposable container, preserving the live demo.
+
+### [2026-12-21 13:15 UTC+05:30] — CR1 Shopping Agent cleanup
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**\
+Prepare the Shopping Agent for the IN2901 code review after PR #58 established the shared standards.
+
+**Entry:**\
+Moved request interpretation, offer retrieval, checkout handoff and mandate decisions into the Shopping service. The router handles HTTP and preserves existing Merchant and Wallet imports. Reused existing workflow constants and error codes. Scoped Gemini, AgentID and telemetry error handling to their integration boundaries. The Shopper now shows validation messages for invalid input and retains existing request error messages.
+
+**Files / Components Affected:**
+- Sanduni/backend/app/routers/shopping.py and app/services/
+- Sanduni/backend/app/shopping_gemini.py, agent_identity.py and agent_telemetry.py
+- Sanduni/frontend/src/shopper/ implementation
+- Sanduni/backend/tests/test_shopping_service.py and Knowledge.md
+
+**Decisions:**\
+Keep Merchant and Wallet interfaces intact. Return audited checkout rejections after the savepoint rolls back so their audit entries still commit. Keep deterministic rules available when Gemini fails and prevent optional telemetry from interrupting purchases.
+
+**Action Items / Next Steps:**
+- [x] Scoped Ruff, ESLint and Prettier passed.
+- [x] Backend 194 passed, including 10 new service cases. Frontend 41 passed and the production build succeeded.
+- [x] Playwright 23 passed. Browser form checks confirmed invalid requests stay local and failed submissions show an error.
+- [x] Compared Shopping OpenAPI with the baseline. Only endpoint documentation descriptions changed.
+
+**Notes for Other Agents:**\
+Existing test files and database schemas were preserved. Direct service tests use disposable SQLite. Playwright used isolated ports and test data.
