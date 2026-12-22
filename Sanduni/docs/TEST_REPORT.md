@@ -24,7 +24,7 @@ Out of scope:
 
 | Level | Tool | What it proves | Count |
 |---|---|---|---|
-| Backend unit and integration | pytest, FastAPI TestClient, SQLite | Business rules, security checks, API contracts, WSO2 settings, audit | 184 |
+| Backend unit and integration | pytest, FastAPI TestClient, SQLite | Business rules, security checks, API contracts, WSO2 settings, audit | 246 |
 | Frontend component | Vitest, React Testing Library, jsdom | Each workspace renders the right states and calls the right APIs | 41 |
 | End-to-end (E2E) | Playwright (Chromium) | Real browser against the real backend and frontend: full purchases, rejections, scenarios, security, UI | 23 |
 | Accessibility | axe-core in Playwright | 11 views × 2 themes × 2 widths = 44 scans, with 0 serious or critical findings | 4 tests |
@@ -44,7 +44,7 @@ Principles:
 | Backend | Python 3.12, FastAPI, SQLite in tests, PostgreSQL 17 in Docker |
 | Frontend | Node 22, React, Vite |
 | Browser | Chromium (Playwright) |
-| CI | GitHub Actions `AgentPay CI` (`.github/workflows/ci.yml`), ubuntu-latest, jobs `backend`, `frontend`, `e2e`, `docker` |
+| CI | GitHub Actions `AgentPay CI` (`.github/workflows/ci.yml`), ubuntu-latest, jobs `backend`, `frontend`, `e2e`, `docker`, `lint` |
 | Local platforms checked | Windows 11 (team laptops), Linux (CI and review) |
 | Demo data | Account •••• 4242, balance $500, $250 per payment, $500 per day; 187 products, including Sony WH-CH720N ($128, 12 in stock) |
 
@@ -171,13 +171,17 @@ Result legend: **P** = passed in the run recorded in §6.
 
 | Suite | Tests | Passed | Failed | Evidence |
 |---|---|---|---|---|
-| Backend (pytest) | 184 | 184 | 0 | CI `backend` job on `d85288f` |
-| Frontend (Vitest) | 41 | 41 | 0 | CI `frontend` job on `d85288f`; production build passed |
-| E2E (Playwright) | 23 | 23 | 0 | CI `e2e` job on `d85288f`; also 3 consecutive local runs on Windows (106 s, 48 s, 45 s) and one Linux run (37.5 s) |
+| Backend (pytest) | 246 | 246 | 0 | [Linux CI `backend` job on `3ce569e`](https://github.com/The-Jaaa/Agent-Pay-Nexus/actions/runs/50990811260/job/157420713765) |
+| Frontend (Vitest) | 41 | 41 | 0 | Local Vitest run and production build |
+| E2E (Playwright) | 23 | 23 | 0 | Local Playwright run on Windows |
 | Accessibility (axe) | 44 scans | 44 | 0 | 0 serious and 0 critical findings |
 | Docker build | 1 | 1 | 0 | CI `docker` job on `d85288f` |
 
 All four CI jobs passed on the merge commit `d85288f` (21 December 2026).
+
+CI now also runs a `lint` job for Ruff, Prettier and ESLint.
+
+The local Windows backend run passed 243 tests and hit three audit-order assertions for events with identical timestamps. The backend result above comes from Linux CI.
 
 ## 7. Manual verification: live WSO2 (demo PC)
 

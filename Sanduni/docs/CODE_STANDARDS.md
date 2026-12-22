@@ -13,14 +13,14 @@
 - Give modules and public functions/classes concise docstrings explaining their purpose, inputs, returns and relevant errors. Use short JSDoc for exported TypeScript functions.
 - Comment non-obvious decisions, invariants and security boundaries. Keep credentials out of comments, logs, commits and examples.
 
-## Local formatting and linting
+## Code quality checks
 
 From `Sanduni/backend` with the backend Python environment active:
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python -m ruff format app/constants.py
-python -m ruff check --fix app/constants.py
+ruff check app
+ruff format --check app
 ```
 
 From `Sanduni/frontend`:
@@ -32,7 +32,18 @@ npm run format:check
 npm run lint
 ```
 
-`npm run format` formats the frontend source. During a component review, target only that component's files, for example:
+The CI lint job runs these four checks. Prettier and ESLint check `src` and skip `*.test.tsx` and `test-setup.ts`. Prettier detects the line ending in each file so both LF and CRLF checkouts work.
+
+## Local formatting and linting
+
+During a component review, target only that component's files. From `Sanduni/backend`, run the following for a Python file.
+
+```sh
+python -m ruff format app/constants.py
+python -m ruff check --fix app/constants.py
+```
+
+From `Sanduni/frontend`, use `npm run format` to format the same files checked by `npm run format:check`, or target a single file.
 
 ```sh
 npx prettier --write src/api.ts
