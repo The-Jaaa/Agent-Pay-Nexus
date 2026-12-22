@@ -1,5 +1,6 @@
 """Exercise Audit rules directly with a disposable SQLite database."""
 
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 import pytest
@@ -86,7 +87,7 @@ def test_list_events_filters_trace_transaction_component_and_outcome(db):
     assert audit_service.list_events(db, trace_id="trace_b", outcome="declined") == []
 
 
-def test_timeline_breaks_timestamp_ties_by_event_id(db):
+def test_timeline_returns_two_events_with_the_same_timestamp(db):
     """Keep a deterministic timeline when two events share a timestamp."""
     first = AuditEvent(
         id="evt_a", trace_id="trace_tie", component="audit", event_type="admin.reset", outcome="success"
@@ -109,6 +110,31 @@ def test_timeline_breaks_timestamp_ties_by_event_id(db):
         "evt_b",
         "evt_a",
     ]
+
+
+def test_timeline_uses_sqlite_insertion_order_when_timestamps_overlap(db):
+    """Keep insertion order when random IDs and clock readings disagree with it."""
+    fixed_time = datetime(2030, 1, 1, tzinfo=UTC)
+    trace_id = "trace_insertion_order"
+    event_ids = ["evt_q", "evt_z", "evt_a", "evt_m"]
+    for index, event_id in enumerate(event_ids):
+        db.add(
+            AuditEvent(
+                id=event_id,
+                trace_id=trace_id,
+                component="audit",
+                event_type="admin.reset",
+                outcome="success",
+                # A prior session can advance its last event beyond the next session's clock reading.
+                created_at=fixed_time + timedelta(microseconds=int(index == 0)),
+            )
+        )
+    db.flush()
+
+    events = audit_service.list_events(db, trace_id=trace_id)
+    assert [event["id"] for event in events] == event_ids[::-1]
+    assert audit_service.list_events(db, trace_id=trace_id, limit=2) == events[:2]
+    assert audit_service.list_events(db, trace_id=trace_id) == events
 
 
 @pytest.mark.parametrize(

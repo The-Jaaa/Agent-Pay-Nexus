@@ -1564,3 +1564,39 @@ Added a lint job using Python 3.12 and Ruff 0.17.8, plus Node 22 with the fronte
 
 **Notes for Other Agents:**\
 The three requested frontend files match formatter output from main. The shared backend package initializer had one trailing blank line removed. Audit source and other members' tests were preserved.
+
+### [2026-12-22 12:37 UTC+05:30] — Preserve SQLite audit event insertion order
+
+**User:** Sanduni Udeshika\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Bug\
+**Status:** Completed
+
+**Context:**\
+Correct the Windows audit-order failures recorded in the CR6 entry on 22 December 2026. The timestamp-and-ID order preserved by CR5 could misorder events from separate sessions when their timestamps overlapped.
+
+**Entry:**\
+The Audit service queries SQLite by descending row ID so results and limits follow newest-first insertion order. The regression inserts three events at the same timestamp with IDs out of insertion order and an earlier row with a slightly later timestamp. It also checks repeated reads and the result limit.
+
+**Files / Components Affected:**
+
+- `Sanduni/backend/app/services/audit_service.py`
+- `Sanduni/backend/tests/test_audit_service.py`
+- `Knowledge.md`
+
+**Decisions:**
+
+- Use SQLite's existing row IDs. Per-session timestamp offsets can also make a later insertion's timestamp smaller than an earlier insertion's.
+- Retain PostgreSQL's existing timestamp-and-ID order. Its historical ties have no durable insertion key.
+- Keep the schema, event writer and API response fields as they are.
+
+**Action Items / Next Steps:**
+
+- [x] Reproduce the new regression on the old query and verify 247 backend tests pass serially on Windows with the fix.
+- [x] Verify 41 frontend tests, 23 Playwright tests, Ruff, Prettier and ESLint locally.
+- [x] Compile the PostgreSQL query and verify its existing sort.
+- [ ] Merge after all five PR checks pass.
+
+**Notes for Other Agents:**\
+The SQLite query uses the table's built-in row ID, including for existing demo databases. No migration is required.
