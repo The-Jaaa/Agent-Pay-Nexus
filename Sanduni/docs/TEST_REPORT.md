@@ -217,8 +217,20 @@ WSO2 runs only on the 16 GB demo PC (Agent Manager in k3d), so these checks are 
 
 ## 10. Team acceptance testing (UAT)
 
-Each member runs the [UAT checklist](UAT_CHECKLIST.md) (22 steps) on their own Windows PC and records pass/fail and comments. Results are summarized here when received.
+Status: **planned, not yet run by members.**
+
+Every core user flow in the [UAT checklist](UAT_CHECKLIST.md) is already verified in two other ways:
+
+| User flow | Automated check (every CI run) | Manual check |
+|---|---|---|
+| Purchase and Wallet approval ("Order confirmed") | `e2e/tests/purchase.spec.ts` | Demo PC run (D1) |
+| Bank balance after purchase ($372.00) | `e2e/tests/purchase.spec.ts` | Demo PC run (D1) |
+| 10 audit events for the purchase | `e2e/tests/purchase.spec.ts`, `tests/test_audit_order.py` | Demo PC run (D1) |
+| Rejection shown as Rejected by the Merchant | `e2e/tests/reject.spec.ts`, `tests/test_wallet_rejection.py` | |
+| Scenarios B, C, D, G and reset ($500, stock 12) | `e2e/tests/scenarios.spec.ts` | Demo PC run (D1, reset) |
+
+These are system tests run by code or by the developer, not acceptance by end users, so they are not counted as UAT. Member results from the checklist will be added to the table below when completed.
 
 | Member | Date | Passed | Failed | Notes |
 |---|---|---|---|---|
-| Pending | | | | |
+| Not yet run | | | | |

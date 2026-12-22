@@ -1600,3 +1600,12 @@ The Audit service queries SQLite by descending row ID so results and limits foll
 
 **Notes for Other Agents:**\
 The SQLite query uses the table's built-in row ID, including for existing demo databases. No migration is required.
+
+### [2026-12-22 13:05 UTC+05:30] — Record the UAT status in the test report
+**User:** Hirun Jayalath | **Agent:** Claude Code | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
+
+**Update:**\
+Updated section 10 of `Sanduni/docs/TEST_REPORT.md`: member UAT is marked as planned and not yet run. Added a table mapping each core checklist flow (purchase, bank balance, 10 audit events, rejection, scenarios and reset) to the E2E and backend tests that already verify it and to the demo PC run (D1), and stated that these are system tests, not counted as UAT. Documentation only.
+
+**Next:**\
+Add member rows to section 10 when anyone completes the UAT checklist.
