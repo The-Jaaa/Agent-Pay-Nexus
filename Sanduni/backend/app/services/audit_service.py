@@ -6,7 +6,7 @@ import logging
 from collections.abc import Callable
 from http import HTTPStatus
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, literal_column, select
 from sqlalchemy.orm import Session
 
 from ..common import audit
@@ -120,13 +120,12 @@ def list_events(
         (AuditEvent.component, component),
         (AuditEvent.outcome, outcome),
     )
-    # IDs break timestamp ties across writer sessions so limited timelines stay deterministic.
-    statement = (
-        select(AuditEvent)
-        .where(*(column == value for column, value in filters if value is not None))
-        .order_by(AuditEvent.created_at.desc(), AuditEvent.id.desc())
-        .limit(limit)
-    )
+    statement = select(AuditEvent).where(*(column == value for column, value in filters if value is not None))
+    if db.get_bind(mapper=AuditEvent).dialect.name == "sqlite":
+        # SQLite row IDs track insertion order even when different sessions' timestamps overlap.
+        statement = statement.order_by(literal_column("audit_events.rowid").desc())
+    else:
+        statement = statement.order_by(AuditEvent.created_at.desc(), AuditEvent.id.desc())
     return [
         {
             "id": event.id,
@@ -138,7 +137,7 @@ def list_events(
             "details": json.loads(event.details_json),
             "created_at": timestamp(event.created_at),
         }
-        for event in db.scalars(statement)
+        for event in db.scalars(statement.limit(limit))
     ]
 
 
