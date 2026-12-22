@@ -1486,3 +1486,44 @@ Moved bank reads and current and legacy authorization rules into the Bank servic
 
 **Notes for Other Agents:**
 The Bank views contain no forms. Database models and other components' files were preserved. The direct tests cover first-failure ordering, expired and reused evidence, UTC rollover, single-debit replay, and key conflicts.
+
+
+### [2026-12-22 11:56 UTC+05:30] — CR5 Audit Console cleanup
+
+**User:** Sanduni Udeshika\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** Completed
+
+**Context:**
+Prepare the Audit Console for the IN2901 code review from main at `f00d9a2`.
+
+**Entry:**
+Moved event recording and filtering, trace timeline retrieval, component health, scenario setup, and reset into the Audit service. The router keeps request parsing, authorization, and HTTP error mapping. Demo data holds the shared seed values and the A–G presets. The console validates the token form, holds the credential in page memory, and displays missing request errors.
+
+**Files / Components Affected:**
+
+- `Sanduni/backend/app/routers/audit.py`
+- `Sanduni/backend/app/services/audit_service.py`
+- `Sanduni/backend/app/demo_data.py`
+- `Sanduni/backend/tests/test_audit_service.py`
+- `Sanduni/frontend/src/audit/`
+- `Knowledge.md`
+
+**Decisions:**
+
+- Reuse the shared Audit writer for redaction and session timestamp ordering. Event queries retain the timestamp and ID ordering that the trace view relies on.
+- Preserve the public routes, successful responses, existing error codes, database schema, event names, and existing UI copy. Unsupported event filters use the shared `invalid_input` error.
+- Keep the existing reset behavior. Reset-all clears prior demo rows, including earlier audit entries, then seeds scenario A and records the reset.
+
+**Action Items / Next Steps:**
+
+- [x] Baseline main passed 228 backend tests, 41 frontend tests, the production build, and 23 Playwright tests.
+- [x] Cleanup passed 246 backend tests serially, including 18 direct SQLite cases. All 41 frontend tests, the build, and all 23 Playwright tests passed.
+- [x] Scoped Ruff, Prettier, and ESLint passed. The existing frontend test file exactly matches Prettier output for main.
+- [x] Compared the Audit OpenAPI schema and registered routes with main. Only endpoint descriptions were added. Checked HTTP errors and verified token validation, visible request errors, and in-memory credentials in Chromium.
+- [ ] Wait for GitHub checks and merge the CR5 pull request if they pass.
+
+**Notes for Other Agents:**
+The existing health integration test supplies its probe and timeout through the router. The service receives these values explicitly. No shared helper or database model changes were required.
