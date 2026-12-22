@@ -1527,3 +1527,40 @@ Moved event recording and filtering, trace timeline retrieval, component health,
 
 **Notes for Other Agents:**
 The existing health integration test supplies its probe and timeout through the router. The service receives these values explicitly. No shared helper or database model changes were required.
+
+### [2026-12-22 12:26 UTC+05:30] — CR6 application lint and format checks in CI
+
+**User:** Hirun Jayalath\
+**Agent:** Codex\
+**Model:** GPT-6\
+**Type:** Implementation\
+**Status:** In Progress
+
+**Context:**\
+Enforce the shared code standards on application code during pull request and main branch CI runs.
+
+**Entry:**\
+Added a lint job using Python 3.12 and Ruff 0.17.8, plus Node 22 with the frontend and ESLint lockfiles. Prettier and ESLint check frontend source with the same test exclusions. The frontend documentation lists the commands, and the test report records 246 backend, 41 frontend and 23 E2E tests.
+
+**Files / Components Affected:**
+
+- `.github/workflows/ci.yml`
+- `Sanduni/backend/app/__init__.py`
+- Frontend lint and format configuration, npm scripts, `index.html`, `src/styles.css` and `src/shopper/Shopper.test.tsx`
+- `Sanduni/README.md`, `Sanduni/docs/CODE_STANDARDS.md`, `Sanduni/docs/TEST_REPORT.md` and `Knowledge.md`
+
+**Decisions:**
+
+- Retain the separate ESLint install and dependency versions.
+- Skip `*.test.tsx` and `test-setup.ts` in both frontend checks. Detect existing line endings so CRLF and LF checkouts pass.
+- Use the Linux backend check for the merge decision because the local Windows run hit three audit-order assertions for events with identical timestamps.
+
+**Action Items / Next Steps:**
+
+- [x] Verify Ruff, Prettier and ESLint locally after clean npm installs.
+- [x] Verify 41 frontend tests, the production build and 23 Playwright tests locally.
+- [x] Verify 246 backend tests passed in Linux CI on baseline `3ce569e`. Windows pytest passed 243 tests.
+- [ ] Merge `hirun/cr6-lint-ci` after all five PR checks pass.
+
+**Notes for Other Agents:**\
+The three requested frontend files match formatter output from main. The shared backend package initializer had one trailing blank line removed. Audit source and other members' tests were preserved.

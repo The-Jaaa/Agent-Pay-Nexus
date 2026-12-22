@@ -255,6 +255,27 @@ On Linux, use `E2E_API_PORT=18000 E2E_WEB_PORT=15173 npm test`. Set `E2E_PYTHON`
 
 GitHub Actions runs the backend and frontend tests, production frontend build, Playwright suite and Docker image builds on each pull request targeting `main` and each push to `main`. The E2E job publishes failure reports and traces for seven days.
 
+### Code quality checks
+
+From `Sanduni/backend` with the backend Python environment active:
+
+```sh
+python -m pip install -r requirements-dev.txt
+ruff check app
+ruff format --check app
+```
+
+From `Sanduni/frontend`:
+
+```sh
+npm ci
+npm ci --prefix linting
+npm run format:check
+npm run lint
+```
+
+CI runs the same checks in its `lint` job. Prettier and ESLint skip `*.test.tsx` and `test-setup.ts`.
+
 ## Current limits
 
 - Checkout JWT and mandate signatures use HMAC demo keys.
