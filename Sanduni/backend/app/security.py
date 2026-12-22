@@ -9,12 +9,11 @@ import os
 
 from pydantic import ValidationError
 
+from .config import required_secret
 from .contracts import CheckoutClaims, SignedEnvelope
 
-MERCHANT_SIGNING_SECRET = os.getenv("MERCHANT_SIGNING_SECRET", "demo-merchant-secret-change-me")
-TRUSTED_SURFACE_SIGNING_SECRET = os.getenv(
-    "TRUSTED_SURFACE_SIGNING_SECRET", "demo-trusted-surface-secret-change-me"
-)
+MERCHANT_SIGNING_SECRET = required_secret("MERCHANT_SIGNING_SECRET")
+TRUSTED_SURFACE_SIGNING_SECRET = required_secret("TRUSTED_SURFACE_SIGNING_SECRET")
 TRUSTED_SURFACE_KEY_ID = os.getenv("TRUSTED_SURFACE_KEY_ID", "trusted-surface-demo-key")
 MERCHANT_KEY_ID = os.getenv("MERCHANT_KEY_ID", "merchant-demo-key")
 SIGNER_ROLE = "TrustedSurface(UserAuthorized)"

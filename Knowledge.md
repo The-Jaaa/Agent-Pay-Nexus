@@ -1609,3 +1609,35 @@ Updated section 10 of `Sanduni/docs/TEST_REPORT.md`: member UAT is marked as pla
 
 **Next:**\
 Add member rows to section 10 when anyone completes the UAT checklist.
+
+### [2026-12-22 15:31 UTC+05:30] — Require real secrets and separate services from routers
+
+**User:** Hirun Jayalath\
+**Agent:** Claude Code\
+**Model:** Unknown / not exposed\
+**Type:** Refactor\
+**Status:** Completed
+
+**Context:**\
+Two code-formatting gaps remained before the code review: fallback secrets in the source, and services importing helpers from routers.
+
+**Entry:**\
+The API reads `ADMIN_TOKEN`, `MERCHANT_SIGNING_SECRET` and `TRUSTED_SURFACE_SIGNING_SECRET` without fallbacks and does not start when one is missing or blank. The Shopping and Wallet services call the Merchant, Bank and Wallet services directly. Component errors share the `ServiceError` base, so services no longer handle HTTP exceptions. Unused router adapters were removed. Routes, responses and database tables are the same.
+
+**Files / Components Affected:**
+
+- `Sanduni/backend/app/config.py`, `errors.py`, `main.py`, `security.py`, `transport.py`
+- `Sanduni/backend/app/routers/` and `Sanduni/backend/app/services/`
+- `Sanduni/backend/tests/`
+- `Sanduni/README.md`, `Sanduni/docs/AGENTIC_GOVERNANCE.md`
+- `Knowledge.md`
+
+**Decisions:**
+
+- Keep the older cart, checkout and payment routes because stored demo records and the backend and E2E tests use them.
+- Import the Wallet service inside `select_offer` because Wallet and Shopping call each other.
+
+**Action Items / Next Steps:**
+
+- [x] Verify 258 backend tests, 23 Playwright tests and Ruff on Linux.
+- [ ] Merge after the PR checks pass.

@@ -20,6 +20,7 @@ from ..demo_data import (
     clear_all_component_data,
     seed,
 )
+from ..errors import ServiceError
 from ..models import Account, AuditEvent, Product
 from ..observability import EVENTS, MODULE_PROBES, OUTCOMES, component_status
 
@@ -37,15 +38,8 @@ MILLISECONDS_PER_SECOND = 1000
 logger = logging.getLogger(__name__)
 
 
-class AuditError(Exception):
+class AuditError(ServiceError):
     """Carry a status, stable error code, and public detail to the HTTP boundary."""
-
-    def __init__(self, status_code: int, code: str, detail: str):
-        """Initialize the status, code, and detail for a rejected operation."""
-        super().__init__(detail)
-        self.status_code = status_code
-        self.code = code
-        self.detail = detail
 
 
 def record_event(

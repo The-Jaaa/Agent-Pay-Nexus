@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import agent_identity, agent_telemetry
+from .config import required_secret
 from .database import SessionLocal, initialize_database
 from .demo_data import seed
 from .routers import audit, bank, merchant, shopping, wallet
@@ -15,7 +16,8 @@ from .transport import install_transport
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Initialize and seed the database, configure telemetry, and stop telemetry on shutdown."""
+    """Check the admin token, prepare the database, and run telemetry until shutdown."""
+    required_secret("ADMIN_TOKEN")
     agent_identity.warn_if_incomplete()
     initialize_database()
     with SessionLocal() as db:

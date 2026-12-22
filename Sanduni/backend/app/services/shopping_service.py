@@ -5,7 +5,6 @@ import re
 from decimal import ROUND_DOWN, Decimal, InvalidOperation
 from http import HTTPStatus
 
-from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -22,8 +21,8 @@ from ..constants import (
 )
 from ..contracts import CartSelection, CheckoutVerification, ReviewCreation, money, timestamp
 from ..database import SessionLocal
+from ..errors import ServiceError
 from ..models import SessionProgress, ShoppingRequest, ShoppingSession
-from ..routers.merchant import catalogue, create_snapshot, snapshot_payload, update_cart, verification
 from ..schemas import SessionCreate
 from ..shopping_gemini import (
     GEMINI_PROVIDER,
@@ -31,7 +30,7 @@ from ..shopping_gemini import (
     configured_gemini_keys,
     gemini_interpret,
 )
-from ..transport import error_payload
+from .merchant_service import catalogue, create_snapshot, snapshot_payload, update_cart, verification
 
 SHOPPING_COMPONENT = "shopping-agent"
 DEFAULT_QUANTITY = 1
@@ -202,26 +201,19 @@ REJECTION_REASONS = {
 }
 
 
-class ShoppingError(Exception):
+class ShoppingError(ServiceError):
     """A Shopping rule rejected an operation with a public code and message."""
 
-    def __init__(self, status_code: int, code: str, detail: str) -> None:
-        super().__init__(detail)
-        self.status_code = status_code
-        self.code = code
-        self.detail = detail
-
     @classmethod
-    def from_component(cls, exc: HTTPException) -> "ShoppingError":
+    def from_component(cls, exc: ServiceError) -> "ShoppingError":
         """Keep the code and message from a called Merchant or Wallet helper."""
-        payload = error_payload(exc)
-        return cls(exc.status_code, payload["code"], payload["detail"])
+        return cls(exc.status_code, exc.code, exc.detail)
 
 
 class CheckoutAttemptError(Exception):
     """Carry a Merchant rejection outside the rolled-back checkout savepoint."""
 
-    def __init__(self, cause: HTTPException, product_id: str, cart_id: str | None) -> None:
+    def __init__(self, cause: ServiceError, product_id: str, cart_id: str | None) -> None:
         super().__init__("Merchant checkout attempt failed")
         self.cause = cause
         self.product_id = product_id
@@ -571,7 +563,8 @@ def select_offer(db: Session, session: ShoppingSession, product_id: str, quantit
 
     Raise ShoppingError if the request cannot advance or CheckoutAttemptError if Merchant creation fails.
     The caller owns the surrounding transaction."""
-    from ..routers.wallet import create_review, needs_fresh_review
+    # Wallet also imports this module, so import it here to avoid a circular import.
+    from .wallet_service import create_review, needs_fresh_review
 
     if session.status == SessionStatus.CLARIFICATION_REQUIRED:
         raise ShoppingError(
@@ -588,9 +581,16 @@ def select_offer(db: Session, session: ShoppingSession, product_id: str, quantit
     try:
         with db.begin_nested():
             selection = CartSelection(product_id=product_id, quantity=quantity)
-            cart = update_cart(db, session.id, selection, session.trace_id, Decimal(understood["max_price"]))
+            cart = update_cart(
+                db,
+                session.id,
+                selection.product_id,
+                selection.quantity,
+                session.trace_id,
+                Decimal(understood["max_price"]),
+            )
             snapshot, _created = create_snapshot(db, cart["cart_id"], session.trace_id, fresh=fresh)
-    except HTTPException as exc:
+    except ServiceError as exc:
         raise CheckoutAttemptError(exc, product_id, cart["cart_id"] if cart is not None else None) from exc
     terms = snapshot_payload(snapshot)
     evidence = {
@@ -599,21 +599,25 @@ def select_offer(db: Session, session: ShoppingSession, product_id: str, quantit
         "currency": terms["currency"],
     }
     try:
+        review = ReviewCreation(
+            checkout_id=snapshot.id,
+            checkout_jwt=snapshot.checkout_jwt,
+            session_id=session.id,
+            mandate_content={
+                "checkout": {**evidence, "total": terms["total"]},
+                "payment": {**evidence, "merchant_id": snapshot.merchant_id, "amount": terms["total"]},
+            },
+        )
         create_review(
             db,
-            ReviewCreation(
-                checkout_id=snapshot.id,
-                checkout_jwt=snapshot.checkout_jwt,
-                session_id=session.id,
-                mandate_content={
-                    "checkout": {**evidence, "total": terms["total"]},
-                    "payment": {**evidence, "merchant_id": snapshot.merchant_id, "amount": terms["total"]},
-                },
-            ),
+            review.checkout_id,
+            review.checkout_jwt,
+            review.session_id,
+            review.mandate_content.model_dump(),
             session.trace_id,
             cart["cart_id"],
         )
-    except HTTPException as exc:
+    except ServiceError as exc:
         raise ShoppingError.from_component(exc) from exc
     record_handoff(db, session, snapshot.id)
     return {
@@ -635,15 +639,11 @@ def handle_mandates(
             return {"accepted": False, "result": MANDATE_REJECTED, "reason": "checkout_not_current"}
         if decision == ReviewStatus.APPROVED:
             try:
+                evidence = CheckoutVerification(checkout_id=checkout_id, checkout_mandate=checkout_mandate)
                 response = verification(
-                    db,
-                    CheckoutVerification(
-                        checkout_id=checkout_id,
-                        checkout_mandate=checkout_mandate,
-                    ),
-                    session.trace_id,
+                    db, evidence.checkout_id, evidence.checkout_mandate.model_dump(), session.trace_id
                 )
-            except HTTPException as exc:
+            except ServiceError as exc:
                 raise ShoppingError.from_component(exc) from exc
         else:
             response = {"result": decision}
