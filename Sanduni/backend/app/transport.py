@@ -12,6 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import agent_identity
 from .common import uid
+from .errors import ServiceError
 
 CALLER_TOKENS = {
     "shopping-agent": "SHOPPING_SERVICE_TOKEN",
@@ -25,6 +26,11 @@ CALLER_TOKENS = {
 def error_body(code: str, detail: str) -> dict[str, str]:
     """Build the existing two-field JSON body for a handled API error."""
     return {"detail": detail, "code": code}
+
+
+def error_response(exc: ServiceError) -> JSONResponse:
+    """Return a service error as a response, so the caller's transaction can still commit."""
+    return JSONResponse(error_body(exc.code, exc.detail), status_code=exc.status_code)
 
 
 def fail(status: int, code: str, detail: str):
@@ -143,9 +149,7 @@ def service_access(*allowed: str):
 
 def admin_access(request: Request):
     """Require the configured demo administrator credential or raise HTTP 403."""
-    if not token_matches(
-        request.headers.get("X-Admin-Token"), os.getenv("ADMIN_TOKEN", "agentpay-demo-admin")
-    ):
+    if not token_matches(request.headers.get("X-Admin-Token"), os.getenv("ADMIN_TOKEN")):
         fail(403, "forbidden", "Authorized demo administrator required")
 
 

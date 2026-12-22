@@ -4,7 +4,6 @@ from collections.abc import Callable
 from http import HTTPStatus
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from ..contracts import PaymentResult, ReviewCreation
@@ -12,8 +11,7 @@ from ..database import get_db, write_db
 from ..models import ShoppingSession, WalletReview, now_utc
 from ..schemas import ApprovalDecision, RejectionDecision
 from ..services import wallet_service as wallet
-from ..services.wallet_service import needs_fresh_review as needs_fresh_review
-from ..transport import bind_trace, error_body, service_access, trace_id
+from ..transport import bind_trace, error_body, error_response, service_access, trace_id
 
 router = APIRouter()
 READ_DB = Depends(get_db)
@@ -21,7 +19,7 @@ WRITE_DB = Depends(write_db)
 
 
 def _http_error(exc: wallet.WalletError) -> HTTPException:
-    return HTTPException(exc.status_code, detail=error_body(exc.code, exc.detail), headers=exc.headers)
+    return HTTPException(exc.status_code, detail=error_body(exc.code, exc.detail))
 
 
 def _call_service[Result](operation: Callable[..., Result], *args, **kwargs) -> Result:
@@ -40,20 +38,6 @@ def _bind_review(
     if review is not None:
         bind_trace(request, review.trace_id)
     return review, shopping_session
-
-
-def create_review(db: Session, body: ReviewCreation, trace: str, cart_id: str) -> tuple[WalletReview, bool]:
-    """Create a review for existing Shopping callers or raise their usual HTTP error."""
-    return _call_service(
-        wallet.create_review,
-        db,
-        body.checkout_id,
-        body.checkout_jwt,
-        body.session_id,
-        body.mandate_content.model_dump(),
-        trace,
-        cart_id,
-    )
 
 
 @router.get("/api/wallet/reviews")
@@ -97,7 +81,7 @@ def approve_checkout(id: str, body: ApprovalDecision, request: Request, db: Sess
     except wallet.WalletError as exc:
         if exc.code in {wallet.CHECKOUT_EXPIRED, wallet.CHECKOUT_TERMS_CHANGED}:
             # Return the conflict so the write session commits the recorded expiry or rejection.
-            return JSONResponse(error_body(exc.code, exc.detail), status_code=exc.status_code)
+            return error_response(exc)
         raise _http_error(exc) from exc
 
 

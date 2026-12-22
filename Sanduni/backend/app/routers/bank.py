@@ -1,4 +1,4 @@
-"""Expose Mock Bank HTTP endpoints and compatibility helpers for existing callers."""
+"""Expose Mock Bank HTTP endpoints."""
 
 import logging
 from collections.abc import Callable
@@ -10,13 +10,8 @@ from sqlalchemy.orm import Session
 
 from ..contracts import BankRequest
 from ..database import get_db, write_db
-from ..models import Account
 from ..schemas import PaymentAuthorization
 from ..services import bank_service as bank
-from ..services.bank_service import daily_spent as daily_spent
-from ..services.bank_service import payment_result as payment_result
-from ..services.bank_service import payment_view as payment_view
-from ..services.bank_service import record_payment as record_payment
 from ..transport import error_body, error_payload, fail, permitted_caller, trace_id
 
 logger = logging.getLogger(__name__)
@@ -51,11 +46,6 @@ def authorize_legacy(body: PaymentAuthorization, db: Session):
     return _call_service(
         bank.authorize_legacy, db, body.payment_mandate_id, body.account_id, body.idempotency_key
     )
-
-
-def payment_reason(db: Session, body: BankRequest, account: Account) -> tuple[str, str | None]:
-    """Evaluate a validated request for an account and return its outcome and reason."""
-    return _call_service(bank.payment_reason, db, body.payment_mandate.model_dump(), account)
 
 
 @router.get("/api/bank/accounts")

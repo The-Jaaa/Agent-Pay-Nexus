@@ -36,9 +36,12 @@ Use Python 3.12 or 3.13 and a Node.js version supported by the frontend lockfile
 cd backend
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-$env:ADMIN_TOKEN = "<your local demo admin token>"
-.venv\Scripts\python -m uvicorn app.main:app --reload
+.venv\Scripts\python ..\scripts\generate-env.py
+$env:CORS_ORIGINS = "http://localhost:5173"
+.venv\Scripts\python -m uvicorn app.main:app --reload --env-file ..\.env
 ```
+
+`generate-env.py` writes random secrets to the private `Sanduni\.env` file. Skip that command if the file already exists. The API does not start unless `ADMIN_TOKEN`, `MERCHANT_SIGNING_SECRET` and `TRUSTED_SURFACE_SIGNING_SECRET` are set.
 
 In a second terminal:
 
@@ -48,7 +51,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173` and start with **Shopper**. Use the token you configured in the backend to open **Audit Console** and run protected demo controls. Scenario G demonstrates the daily limit. The API exposes OpenAPI documentation at `http://localhost:8000/docs`.
+Open `http://localhost:5173` and start with **Shopper**. Use the `ADMIN_TOKEN` value from `.env` to open **Audit Console** and run protected demo controls. Scenario G demonstrates the daily limit. The API exposes OpenAPI documentation at `http://localhost:8000/docs`.
 
 ### Demo catalogue
 
@@ -169,7 +172,7 @@ See [WSO2 integration](docs/AGENTIC_GOVERNANCE.md#6-wso2-integration) for the im
 
 ### Module calls and compatibility
 
-- The five routers share typed service functions inside the app. A Wallet approval uses a single database transaction across the Agent, Merchant, Bank and audit operations.
+- Routers handle HTTP. Each component's rules live in its service, and services call each other directly inside the app. A Wallet approval uses a single database transaction across the Agent, Merchant, Bank and audit operations.
 - For direct HTTP calls to module-only endpoints, set the corresponding server-side service token and send `X-AgentPay-Caller`, `X-Service-Token` and `X-Trace-Id`. Caller values are `shopping-agent`, `merchant`, `secure-wallet`, `mock-bank` and `audit`. When AgentID is required, Shopping Agent HTTP calls use `Authorization: Bearer <access-token>` and `X-Trace-Id`. The frontend never needs service tokens.
 - UI reads and writes carry `X-Trace-Id`. Wallet reviews include their workflow trace so the UI can propagate it on approval or rejection. Responses echo the trace header, and errors use `{detail, code}`.
 - The frontend uses the approved routes. Legacy cart, checkout and order routes remain available for previously created demo records. The authorization API only accepts calls authenticated as Secure Wallet, including authenticated legacy requests. New purchases use signed mandate envelopes and decimal-string money.

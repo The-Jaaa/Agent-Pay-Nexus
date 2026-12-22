@@ -13,17 +13,14 @@ from ..agent_telemetry import agent_span, tool_span
 from ..common import uid
 from ..contracts import CartSelection, WalletDecision
 from ..database import get_db, write_db
-from ..models import ShoppingRequest, ShoppingSession
+from ..models import ShoppingSession
 from ..schemas import SessionCreate
+from ..services import merchant_service as merchant
 from ..services import shopping_service as shopping
 from ..services.shopping_service import audit_session_failure as audit_session_failure
-from ..services.shopping_service import include_explicit_keywords as include_explicit_keywords
 from ..services.shopping_service import payment_outcome as payment_outcome
-from ..services.shopping_service import progress as progress
 from ..services.shopping_service import rejection_message as rejection_message
-from ..services.shopping_service import validated_gemini_terms as validated_gemini_terms
-from ..transport import bind_trace, error_payload, fail, service_access, trace_id
-from .merchant import failed_cart_attempt, failed_checkout_attempt
+from ..transport import bind_trace, error_payload, error_response, fail, service_access, trace_id
 
 router = APIRouter()
 READ_DB = Depends(get_db)
@@ -51,21 +48,6 @@ def understand(body: SessionCreate) -> dict:
 def get_session(db: Session, session_id: str, lock: bool = False) -> ShoppingSession:
     """Load a session for Merchant and Wallet callers or raise the existing 404."""
     return _call_service(shopping.get_session, db, session_id, lock=lock)
-
-
-def session_request(db: Session, session: ShoppingSession) -> ShoppingRequest:
-    """Return a session's saved request or raise its existing 404."""
-    return _call_service(shopping.session_request, db, session)
-
-
-def understood_request(settings: dict, row: ShoppingRequest, session: ShoppingSession) -> dict:
-    """Read search terms from the stored request, including legacy session settings."""
-    return _call_service(shopping.understood_request, settings, row, session)
-
-
-def record_handoff(db: Session, session: ShoppingSession, checkout_id: str) -> None:
-    """Record the checkout handoff for Wallet callers or map a missing request to 404."""
-    _call_service(shopping.record_handoff, db, session, checkout_id)
 
 
 def handle_mandates(db: Session, session: ShoppingSession, body: WalletDecision) -> dict:
@@ -162,9 +144,12 @@ def select_offer(id: str, body: CartSelection, request: Request, db: Session = W
             return _call_service(shopping.select_offer, db, session, body.product_id, body.quantity)
         except shopping.CheckoutAttemptError as exc:
             # Returning the Merchant response commits the rejection audit after savepoint rollback.
+            code = exc.cause.code
             if exc.cart_id is None:
-                return failed_cart_attempt(db, exc.cause, session.trace_id, exc.product_id)
-            return failed_checkout_attempt(db, exc.cause, session.trace_id, exc.cart_id)
+                merchant.audit_cart_failure(db, code, session.trace_id, exc.product_id)
+            else:
+                merchant.audit_checkout_failure(db, code, session.trace_id, exc.cart_id)
+            return error_response(exc.cause)
 
 
 @router.post("/api/shopping/sessions/{id}/mandates", dependencies=[service_access("secure-wallet")])

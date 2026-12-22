@@ -20,6 +20,7 @@ from ..constants import (
     SessionStatus,
 )
 from ..contracts import PaymentResult, SignedCheckout, money, timestamp, utc
+from ..errors import ServiceError
 from ..models import (
     ApprovalRequest,
     Cart,
@@ -75,15 +76,8 @@ CART_ALREADY_ORDERED = "cart_already_ordered"
 EVENTS[MERCHANT_COMPONENT].add(CHECKOUT_WITHDRAWN_EVENT)
 
 
-class MerchantError(Exception):
+class MerchantError(ServiceError):
     """Carry a Merchant rule's public code, message, and response status."""
-
-    def __init__(self, status_code: int, code: str, detail: str) -> None:
-        """Initialize the error from its status, code, and public detail."""
-        super().__init__(detail)
-        self.status_code = status_code
-        self.code = code
-        self.detail = detail
 
 
 def list_products(db: Session, query: str, max_price: Decimal | None) -> list[dict]:

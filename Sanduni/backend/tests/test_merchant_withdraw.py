@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from app.database import SessionLocal
 from app.main import app
 from app.models import CheckoutSnapshot, Product, now_utc
-from app.routers.merchant import withdraw_checkout
+from app.services.merchant_service import withdraw_checkout
 
 
 ADMIN = {"X-Admin-Token": "test-admin"}

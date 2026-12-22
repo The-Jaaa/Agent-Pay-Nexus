@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from ..common import as_float, audit, mandate_view, trace_for_checkout, uid
 from ..constants import DEFAULT_CURRENCY, AccountStatus, AuthorizationStatus, MandateType
 from ..contracts import SignedPayment, money, timestamp
+from ..errors import ServiceError
 from ..models import (
     Account,
     BankAuthorization,
@@ -51,15 +52,8 @@ DAILY_LIMIT_EXCEEDED = "daily_limit_exceeded"
 INSUFFICIENT_FUNDS = "insufficient_funds"
 
 
-class BankError(Exception):
+class BankError(ServiceError):
     """Carry an expected Bank failure code, detail, and response status to the router."""
-
-    def __init__(self, status_code: int, code: str, detail: str):
-        """Store the status, stable code, and display text for this failure."""
-        super().__init__(detail)
-        self.status_code = status_code
-        self.code = code
-        self.detail = detail
 
 
 def list_accounts(db: Session):
@@ -256,11 +250,6 @@ def _signed_payment(evidence: dict) -> SignedPayment:
         raise BankError(
             HTTPStatus.UNPROCESSABLE_ENTITY, "invalid_input", "Request does not match the API contract"
         ) from error
-
-
-def payment_reason(db: Session, evidence: dict, account: Account) -> tuple[str, str | None]:
-    """Return the first failed check for payment evidence, or raise on malformed input."""
-    return _payment_reason(db, _signed_payment(evidence), account)
 
 
 def _payment_reason(db: Session, mandate: SignedPayment, account: Account) -> tuple[str, str | None]:

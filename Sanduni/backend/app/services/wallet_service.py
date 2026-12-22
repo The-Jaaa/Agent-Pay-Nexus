@@ -8,7 +8,6 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from http import HTTPStatus
 
-from fastapi import HTTPException
 from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -16,6 +15,7 @@ from sqlalchemy.orm import Session
 from ..common import audit, checkout_view, mandate_view, trace_for_checkout, uid
 from ..constants import AuthorizationStatus, CheckoutStatus, MandateType, ReviewStatus, SessionStatus
 from ..contracts import BankRequest, CheckoutClaims, PaymentResult, money, timestamp
+from ..errors import ServiceError
 from ..models import (
     ApprovalRequest,
     Cart,
@@ -30,8 +30,6 @@ from ..models import (
     WalletReview,
     now_utc,
 )
-from ..routers.bank import authorize
-from ..routers.merchant import locked_snapshot, review_terms_current, settle_payment, withdraw_checkout
 from ..security import (
     SIGNER_ROLE,
     TRUSTED_SURFACE_KEY_ID,
@@ -41,8 +39,9 @@ from ..security import (
     sign,
     signed_mandate,
 )
-from ..transport import error_payload
 from . import shopping_service as shopping
+from .bank_service import authorize
+from .merchant_service import locked_snapshot, review_terms_current, settle_payment, withdraw_checkout
 
 logger = logging.getLogger(__name__)
 WALLET_COMPONENT = "secure-wallet"
@@ -55,28 +54,17 @@ CHECKOUT_EXPIRED = "checkout_expired"
 CHECKOUT_TERMS_CHANGED = "checkout_terms_changed"
 
 
-class WalletError(Exception):
+class WalletError(ServiceError):
     """Carry an existing Wallet error code, message and status to the caller."""
-
-    def __init__(self, status_code: int, code: str, detail: str, *, headers: dict[str, str] | None = None):
-        super().__init__(detail)
-        self.status_code = status_code
-        self.code = code
-        self.detail = detail
-        self.headers = headers
 
 
 @contextmanager
 def _component_errors():
-    # Other components still expose some of their service helpers through HTTP exceptions.
+    """Raise another component's rejection as a WalletError with the same code and message."""
     try:
         yield
-    except HTTPException as exc:
-        payload = error_payload(exc)
-        logger.debug("Wallet component request failed (%s).", payload["code"])
-        raise WalletError(exc.status_code, payload["code"], payload["detail"], headers=exc.headers) from exc
-    except shopping.ShoppingError as exc:
-        logger.debug("Wallet Shopping request failed (%s).", exc.code)
+    except ServiceError as exc:
+        logger.debug("Wallet component request failed (%s).", exc.code)
         raise WalletError(exc.status_code, exc.code, exc.detail) from exc
 
 
@@ -509,7 +497,7 @@ def forward_result(
         )
 
     with _component_errors():
-        forwarded = settle_payment(db, result, review.trace_id)
+        forwarded = settle_payment(db, result.model_dump(), review.trace_id)
     review.payment_result = evidence
     review.merchant_result = forwarded
     shopping.payment_outcome(db, shopping_session, forwarded)
@@ -641,11 +629,14 @@ def approve_review(
     review.mandate_verification = decision["result"]
     if decision["accepted"]:
         with _component_errors():
+            request = BankRequest(
+                payment_mandate=payment, account_id=account_id, idempotency_key=f"authorize-{review.id}"
+            )
             result = authorize(
                 db,
-                BankRequest(
-                    payment_mandate=payment, account_id=account_id, idempotency_key=f"authorize-{review.id}"
-                ),
+                request.account_id,
+                request.payment_mandate.model_dump(),
+                request.idempotency_key,
                 review.trace_id,
             )
         forward_result(db, review, shopping_session, result)

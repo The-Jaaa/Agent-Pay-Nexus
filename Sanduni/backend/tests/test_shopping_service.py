@@ -7,7 +7,6 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from app.constants import DEFAULT_CURRENCY, MandateType, ReviewStatus, SessionStatus
-from app.contracts import CheckoutVerification
 from app.demo_data import seed
 from app.models import Base
 from app.services import shopping_service as shopping
@@ -126,10 +125,10 @@ def test_approved_mandate_advances_to_payment(db, monkeypatch):
         },
     }
 
-    def accept(database, body: CheckoutVerification, trace):
+    def accept(database, verified_checkout, mandate, trace):
         assert database is db
-        assert body.checkout_id == checkout_id
-        assert body.checkout_mandate.id == evidence["id"]
+        assert verified_checkout == checkout_id
+        assert mandate["id"] == evidence["id"]
         assert trace == session.trace_id
         return {"result": "accepted"}
 
