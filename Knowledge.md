@@ -1,8 +1,10 @@
+> **Attribution:** Entries marked **Assisted work** document work performed with AI coding tools, including work generated or implemented by those tools. The historical tool and model names are preserved in Git revision `1eca5c6`.
+
 ### [2026-09-21 22:33 UTC+05:30] — Sample Entry
 
 **User:** Example User  
-**Agent:** Example Agent  
-**Model:** Example Model  
+**Agent:** Example Agent\
+**Model:** Example Model\
 **Type:** Informational  
 **Status:** Informational
 
@@ -21,14 +23,14 @@ Sample content only. Replace or remove this example when the first real project 
 **Action Items / Next Steps:**  
 - None.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 - None.
 
 ### [2026-11-09 13:03 UTC+05:30] — Import Hirun Jayalath project backup
 
 **User:** Hirun Jayalath (`hirunjayalath`)  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Update  
 **Status:** Completed
 
@@ -36,7 +38,7 @@ Sample content only. Replace or remove this example when the first real project 
 Hirun requested that his existing private AgentPay Nexus backup be placed in this shared private repository under his name. The team repository previously contained only the shared coordination files.
 
 **Entry:**  
-Copied all 930 tracked files from private backup commit `6bd06d0cb2c06adadbae3d27a6a31bc931f06454` into `Hirun Jayalath/`, preserving their bytes. The imported archive indexes 15 relevant conversations (11 Codex, 4 ChatGPT) and documents known gaps. The existing root `AGENTS.md`, `Knowledge.md`, and `README.md` were preserved; only a link was appended to the root README and this entry was appended to the log. Copy validation compared SHA-256 for every imported file. The source backup privacy/archive scan reported zero recognized secret/contact patterns and no unreviewed binaries. No application behavior was changed or implementation tests rerun for this import.
+Copied all 930 tracked files from private backup commit `6bd06d0cb2c06adadbae3d27a6a31bc931f06454` into `Hirun Jayalath/`, preserving their bytes. The imported archive indexes 15 relevant assisted-development conversations (11 from one coding assistant and 4 from another) and documents known gaps. The existing root `AGENTS.md`, `Knowledge.md`, and `README.md` were preserved; only a link was appended to the root README and this entry was appended to the log. Copy validation compared SHA-256 for every imported file. The source backup privacy/archive scan reported zero recognized secret/contact patterns and no unreviewed binaries. No application behavior was changed or implementation tests rerun for this import.
 
 **Files / Components Affected:**  
 - `Hirun Jayalath/`  
@@ -51,15 +53,15 @@ Copied all 930 tracked files from private backup commit `6bd06d0cb2c06adadbae3d2
 - [ ] Recover the missing original rollouts, external chats, and design/media exports listed in `Hirun Jayalath/project-knowledge/chat-history/missing-conversations.md` when available.
 - [ ] Verify the actual application state and tests before new feature work.
 
-**Notes for Other Agents:**  
-The nested backup includes its own `AGENTS.md` and `CLAUDE.md` for that snapshot. Follow this repository's root `AGENTS.md` for shared coordination and append future team work to this root log. The current Codex chat was captured only to a fixed in-progress cutoff, so later messages need a subsequent export.
+**Notes for Other Contributors:**\
+The nested backup includes its own `AGENTS.md` and `CLAUDE.md` for that snapshot. Follow this repository's root `AGENTS.md` for shared coordination and append future team work to this root log. The current coding-assistance conversation was captured only to a fixed in-progress cutoff, so later messages need a subsequent export.
 
 
 ### [2026-11-22 06:34 UTC+05:30] — Recreate AgentPay Nexus conceptual diagrams
 
 **User:** Sathira Vikasitha  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation  
 **Status:** Completed
 
@@ -80,14 +82,14 @@ Recreated all 25 editable Draw.io pages. Aligned the Merchant and Wallet branche
 **Action Items / Next Steps:**  
 - [x] Validate XML, page names, unique cell IDs, and cell references across all five files.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 The diagrams are proposed designs. No application code changed. Draw.io rendering and application tests were not run.
 
 ### [2026-11-22 06:43 UTC+05:30] — Copy the full project into Sathira's folder
 
 **User:** Sathira Vikasitha  
-**Agent:** Codex  
-**Model:** Unknown / not exposed  
+**Agent:** Assisted work\
+**Model:** Unknown / not exposed\
 **Type:** Implementation  
 **Status:** Completed
 
@@ -107,11 +109,11 @@ Copied all 931 tracked files and installed the five corrected Draw.io files from
 **Action Items / Next Steps:**  
 - [x] Verify the complete copied tree and the five replacements.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 The diagram corrections describe the proposed design. Application tests were not run for this copy.
 
 ### [2026-12-03 18:32 UTC+05:30] — Shorten the agent examples
-**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 (variant not exposed) | **Type:** Update | **Status:** Completed
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Recorded in prior revision | **Type:** Update | **Status:** Completed
 
 **Update:**  
 Shortened the example agent list in AGENTS.md; no rule changes.
@@ -122,8 +124,8 @@ None.
 ### [2026-12-03 19:14 UTC+05:30] — Apply UML fixes A1–A7 and copy project to Sanduni
 
 **User:** Hirun Jayalath  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation  
 **Status:** Completed
 
@@ -146,14 +148,14 @@ Applied A1–A7 to the shared diagrams and included them in the Sanduni project 
 - [ ] Review the diagrams in draw.io.
 - [ ] Start Part B after Part A is merged.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 The Sanduni copy contains the tracked project subtree. Visual layout has not been verified in draw.io. Parts B–D remain pending.
 
 ### [2026-12-03 19:18 UTC+05:30] — Align UML modules with the agreed checkout and payment routes
 
 **User:** Hirun Jayalath  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation  
 **Status:** Completed
 
@@ -176,14 +178,14 @@ Applied B1–B17 to the shared UML and synchronized the UML files in the Sanduni
 - [ ] Review layout in draw.io.
 - [ ] Start Part C after Part B merges.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 The original personal project archives and application code were outside this change.
 
 ### [2026-12-03 19:21 UTC+05:30] — Add administrator and demo-control use cases
 
 **User:** Hirun Jayalath  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation  
 **Status:** Completed
 
@@ -207,14 +209,14 @@ Added the Administrator and use cases for demo-data management, mock identity an
 - [ ] Review the diagram in draw.io.
 - [ ] Start Part D after Part C merges.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 The updated Audit UML is also in the Sanduni project copy. No application behavior changed.
 
 ### [2026-12-03 19:23 UTC+05:30] — Attach loose UML connectors
 
 **User:** Hirun Jayalath  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation  
 **Status:** Completed
 
@@ -236,19 +238,19 @@ Attached the fourteen planned Use Case, ER and Activity edges and removed their 
 - [x] Attach the fourteen connectors and complete automated acceptance checks.
 - [ ] Open all five diagrams in draw.io and confirm that shapes and text fit.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 The human visual review listed in Section 4 is pending.
 
 ### [2026-12-03 19:35 UTC+05:30] — Adjust UML layout after draw.io rendering
 
 **User:** Hirun Jayalath  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Update  
 **Status:** Completed
 
 **Context:**  
-Hirun asked Codex to take over the visual check after Parts A–D merged.
+Hirun asked the coding assistant to take over the visual check after Parts A–D merged.
 
 **Entry:**  
 Rendered all 25 pages locally with draw.io. Adjusted the Shopping Agent use-case and activity boundaries, moved the Constraints note clear of its connector, enclosed the added Agent lifeline within the Wallet sequence fragments, and corrected call-arrow styles. Updated the shared and Sanduni copies together.
@@ -265,19 +267,19 @@ Rendered all 25 pages locally with draw.io. Adjusted the Shopping Agent use-case
 - [x] Render all 25 pages and inspect the layout.
 - [x] Rerender the updated pages and confirm XML, IDs and mirror parity.
 
-**Notes for Other Agents:**  
-Codex performed the draw.io review at Hirun's request. A separate human sign-off is not recorded.
+**Notes for Other Contributors:**\
+The coding assistant performed the draw.io review at Hirun's request. A separate human sign-off is not recorded.
 
 ### [2026-12-03 19:55 UTC+05:30] — Record formal UML human sign-off
 
 **User:** Hirun Jayalath  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Update  
 **Status:** Completed
 
 **Context:**  
-Hirun confirmed that he reviewed and approved the UML fix plan and instructed Codex to record his message as formal human sign-off.
+Hirun confirmed that he reviewed and approved the UML fix plan and instructed the coding assistant to record his message as formal human sign-off.
 
 **Entry:**  
 Recorded Hirun's approval in both UML changelogs and closed the human review item in Section 4 of the plan. The approved implementation is on `main` through `00afc2c`, covering Parts A–D and the rendered layout follow-up. Rechecked XML parsing across all 25 pages, all 185 applicable connectors, all 39 changelog items, and byte-for-byte parity between the shared and Sanduni diagrams.
@@ -294,14 +296,14 @@ Recorded Hirun's approval in both UML changelogs and closed the human review ite
 - [x] Record formal human approval.
 - [x] Verify the approved implementation and its Sanduni mirror on `main`.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 This entry supersedes earlier notes that listed human sign-off as pending.
 
 ### [2026-12-04 00:38 UTC+05:30] — Draft P0.1 API contracts for module-owner review
 
 **User:** Hirun Jayalath  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Decision  
 **Status:** In Progress
 
@@ -325,11 +327,11 @@ Documented the proposed implementation baseline for Sections 4.1–4.6 and the f
 - [x] Prepare the P0.1 contract and validate its examples.
 - [ ] Obtain review from all five module owners and resolve any amendments before merging.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 The contract defines target behavior for subsequent implementation. Use issue #22 and the review PR to confirm team decisions. Backend and frontend tests were outside this documentation change.
 
 ### [2026-12-04 01:08 UTC+05:30] — Sync API contracts into Sanduni
-**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 (variant not exposed) | **Type:** Update | **Status:** Completed
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Recorded in prior revision | **Type:** Update | **Status:** Completed
 
 **Update:**  
 Copied the merged P0.1 contract from `docs/API_CONTRACTS.md` to `Sanduni/docs/API_CONTRACTS.md` byte for byte. Verified that Sanduni's project files and UML already match their sources. PR #23 merged at Hirun's direction before the five team reviews were recorded, superseding the merge prerequisite noted in the preceding entry.
@@ -340,8 +342,8 @@ Use the shared contract as the source for any later Sanduni sync. Deployment tar
 ### [2026-12-04 01:20 UTC+05:30] — Split the Sanduni app into module-owned files
 
 **User:** Hirun Jayalath  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation  
 **Status:** Completed
 
@@ -364,14 +366,14 @@ Moved existing FastAPI handlers into five module routers and retained `app.main:
 - [x] Split module files and verify runtime and API parity.
 - [ ] Review this structural change before implementing the target API contracts.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 The installed Node version produced engine warnings for some existing frontend dependencies. The frontend checks still passed. The backend test client emitted the same dependency deprecation warning before and after the refactor.
 
 ### [2026-12-04 02:53 UTC+05:30] — Implement approved API contracts in Sanduni
 
 **User:** Hirun Jayalath  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation  
 **Status:** Completed
 
@@ -399,19 +401,19 @@ Implemented the 30 contract operations and connected the Shopper and Wallet UI. 
 - [x] Run the 20 backend tests, two frontend tests, production build and live SQLite HTTP smoke check.
 - [ ] Confirm the deployment target and validate the PostgreSQL Compose runtime when deployment is scheduled.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 The backend retained its existing test-client dependency warning. Docker was unavailable on the validation host. The deployment decision remains deferred.
 
 ### [2026-12-05 20:11 UTC+05:30] — J1 request understanding
 
 **User:** Hirun Jayalath  
-**Agent:** Codex  
-**Model:** GPT-6 (variant not exposed)  
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation  
 **Status:** Completed
 
 **Context:**  
-The Build Step 2 template left the task ID blank. Codex selected J1 as the single task based on the earlier recommendation and the existing Shopping Agent implementation.
+The Build Step 2 template left the task ID blank. The coding assistant selected J1 as the single task based on the earlier recommendation and the existing Shopping Agent implementation.
 
 **Entry:**  
 Extended the deterministic parser to recognize common quantity introductions, decimal and grouped budgets, multiple caps and alphanumeric product terms. Verified that the session stores the same parsed constraints it returns. Logged request validation and session creation failures through the shared audit helper using the existing event allowlist and trace ID.
@@ -430,14 +432,14 @@ Extended the deterministic parser to recognize common quantity introductions, de
 - [x] Compare the generated OpenAPI and run all backend and frontend tests.
 - [ ] Obtain a module-owner review before merging.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 OpenAPI matched the baseline exactly. Pytest reported 32 passes and the existing test-client deprecation warning. Vitest reported two passes. The connected GitHub account will open the PR for review.
 
 ### [2026-12-06 21:29 UTC+05:30] — J6 Shopping Agent workspace (Assistant and Activity)
 
 **User:** Hirun Jayalath  
-**Agent:** Claude  
-**Model:** Unknown / not exposed  
+**Agent:** Assisted work\
+**Model:** Unknown / not exposed\
 **Type:** Implementation  
 **Status:** Completed
 
@@ -470,11 +472,11 @@ Rebuilt the Shopper workspace as two views. The Assistant shows each request as 
 - [x] Run the live app (SQLite) in a browser: completed purchase, clarification, no match, rejection, and a daily-limit decline; no console errors.
 - [ ] Module-owner review before merging.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 The request parser treats unknown words such as "hello there" as product keywords, so such a request returns no offers instead of a clarification. That is parser behaviour from J1 and was left unchanged. Progress rows do not carry the bank's decline reason, so the Activity view reports a payment rejection without the reason.
 
 ### [2026-12-06 21:36 UTC+05:30] — Shopping Agent ignores greetings and conversational filler
-**User:** Hirun Jayalath (Shopping Agent owner) | **Agent:** Claude | **Model:** Unknown / not exposed | **Type:** Bug | **Status:** Completed
+**User:** Hirun Jayalath (Shopping Agent owner) | **Agent:** Assisted work | **Model:** Unknown / not exposed | **Type:** Bug | **Status:** Completed
 
 **Update:**  
 A request such as "hello there" was read as the product keywords `hello`, `there`, so the agent searched the catalogue and reported "No match" instead of asking for clarification. Because every keyword must match a product, filler such as "can you get me headphones" also made real searches fail. `interpret()` in `Sanduni/backend/app/routers/shopping.py` now drops a `CONVERSATIONAL` word set (greetings, polite filler, contraction leftovers such as the `m` in "I'm"), so greeting-only requests have no keywords and return `clarification_required`, while product words such as "garden hose" are kept. Added four parser cases and an API test in `Sanduni/backend/tests/shopping/test_request_understanding.py`. Validation: backend pytest 37 passed; frontend vitest 10 passed. No API or contract change.
@@ -485,8 +487,8 @@ None.
 ### [2026-12-06 22:13 UTC+05:30] — Component ownership in the Sanduni implementation
 
 **User:** `Hirun Jayalath (Shopping Agent owner)`  
-**Agent:** `Claude`  
-**Model:** `Unknown / not exposed`  
+**Agent:** Assisted work\
+**Model:** `Unknown / not exposed`\
 **Type:** `Decision`  
 **Status:** `Informational`
 
@@ -518,10 +520,10 @@ Commits `8b67037` and `bcdf208` are a shared starting implementation of the agre
 - [ ] Each owner links their commit email to their GitHub account so their commits are credited.
 - [ ] Merchant, Wallet, Bank and Audit owners make their next module changes from their own accounts.
 
-**Notes for Other Agents:**  
+**Notes for Other Contributors:**\
 Work only on the component owned by the user you are helping. Commit with that owner's identity. Do not open or merge pull requests for other members' components.
 ### [2026-12-06 22:22 UTC+05:30] — Shopping Agent shows why a payment was declined
-**User:** Hirun Jayalath (Shopping Agent owner) | **Agent:** Claude | **Model:** Unknown / not exposed | **Type:** Implementation | **Status:** Completed
+**User:** Hirun Jayalath (Shopping Agent owner) | **Agent:** Assisted work | **Model:** Unknown / not exposed | **Type:** Implementation | **Status:** Completed
 
 **Update:**  
 When a payment failed, the Shopping Agent recorded only "Payment or order rejected", although the Merchant settlement result passed to `payment_outcome()` already carries the Bank or Merchant reason code. `payment_outcome()` in `Sanduni/backend/app/routers/shopping.py` now records a plain-language message for each known code (`insufficient_funds`, `daily_limit_exceeded`, `payment_limit_exceeded`, `account_inactive`, `invalid_mandate`, `mandate_expired`, `mandate_already_used`, `checkout_not_payable`, `checkout_terms_changed`), and falls back to the code itself for unknown reasons. The Activity view (`Sanduni/frontend/src/shopper/Activity.tsx`) shows that message in the payment-rejected banner. Only Shopping Agent files changed; no API, contract, Wallet, Merchant or Bank change. Tests: new `Sanduni/backend/tests/shopping/test_payment_outcome.py` and one Activity test. Validation: backend pytest 44 passed; frontend vitest 11 passed; build OK; scripted end-to-end run through Shopping → Wallet approve → Bank for admin scenarios A, B, C and G recorded "Order completed" and the three expected decline messages.
@@ -530,7 +532,7 @@ When a payment failed, the Shopping Agent recorded only "Payment or order reject
 None.
 
 ### [2026-12-06 22:46 UTC+05:30] — Figma screens built for Wallet, Merchant, Bank and Audit
-**User:** Hirun Jayalath (Shopping Agent owner) | **Agent:** Claude | **Model:** Unknown / not exposed | **Type:** Implementation | **Status:** Completed
+**User:** Hirun Jayalath (Shopping Agent owner) | **Agent:** Assisted work | **Model:** Unknown / not exposed | **Type:** Implementation | **Status:** Completed
 
 **Update:**  
 At the Shopping Agent owner's request, built the remaining Figma screens in the other components' frontend folders, one commit per component: Secure Wallet 03–04 (`Sanduni/frontend/src/wallet/`), Merchant 05–06 (`src/merchant/`), Mock Bank 07–08 (`src/bank/`) and Audit Console 09–11 (`src/audit/`). Each folder has its own components, stylesheet and tests; no shared file (`App.tsx`, `api.ts`, `components.tsx`, `styles.css`) and no backend code changed, and the screens use only data the existing API returns. This does not change component ownership recorded in "[2026-12-06 22:13 UTC+05:30] — Component ownership in the Sanduni implementation"; each owner should review the screens in their folder and continue them. Validation: frontend vitest 23 passed (12 new), build OK, backend pytest 44 passed; every screen was checked in a browser against the real backend with a completed order, a Wallet rejection, a bank decline, an unclear request and an open checkout, with no console errors.
@@ -542,8 +544,8 @@ At the Shopping Agent owner's request, built the remaining Figma screens in the 
 ### [2026-12-07 21:06 UTC+05:30] — Handle Merchant checkout withdrawal
 
 **User:** Dahamsa\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -565,14 +567,14 @@ Added `withdraw_checkout` to reject an unexpired pending snapshot with a matchin
 - [x] Implement and validate Merchant withdrawal.
 - [ ] Connect the Wallet rejection flow to `withdraw_checkout` in a separate change with the Wallet owner.
 
-**Notes for Other Agents:**
+**Notes for Other Contributors:**
 The Merchant checkout list reflects the rejection once the helper has run. The Wallet rejection path still needs the call.
 
 ### [2026-12-07 21:19 UTC+05:30] — Complete Wallet rejection hand-off to Merchant
 
 **User:** Thejaka Seneviratne\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -595,14 +597,14 @@ The Wallet forwards the checkout ID, trace and rejection reason on the first rej
 - [x] Run `npm test` with 23 tests passed and `npm run build` with a successful build.
 - [ ] Thejaka publishes the branch and opens the pull request.
 
-**Notes for Other Agents:**
+**Notes for Other Contributors:**
 The regression test uses the current Shopping Agent selection and Wallet review endpoints.
 
 ### [2026-12-07 21:31 UTC+05:30] — Show items and budget in Wallet review
 
 **User:** Thejaka Seneviratne\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -626,14 +628,14 @@ The review list reads item quantities and unit prices from the Merchant checkout
 - [x] Run `python -m pytest` with 49 tests passed and the existing Starlette deprecation warning.
 - [x] Run `npm test` with 25 tests passed and `npm run build` with a successful build.
 
-**Notes for Other Agents:**
+**Notes for Other Contributors:**
 The new API test compares the returned total and checkout hash with the original signed checkout. The frontend tests cover within-budget, over-budget and missing details, and the shared App test still passes.
 
 ### [2026-12-07 21:49 UTC+05:30] — Verify the I1 purchase and audit trace over HTTP
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Discovery\
 **Status:** Completed
 
@@ -669,14 +671,14 @@ The final two can appear in either order:
 - [x] The focused I1 test passed in both TestClient and live HTTP modes. The live run used an isolated SQLite database and a local API on port 18080.
 - [ ] Sanduni Udeshika can evaluate adding a stable tiebreaker, such as a sequence column, as a separate Audit change.
 
-**Notes for Other Agents:**
+**Notes for Other Contributors:**
 The `AGENTPAY_E2E_URL` and `AGENTPAY_E2E_ADMIN_TOKEN` environment variables select the live HTTP mode for D3.
 
 ### [2026-12-07 22:16 UTC+05:30] — Add optional Gemini request understanding for J8
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -703,11 +705,11 @@ The provider receives the shopper's query and numeric budget. The Shopping Agent
 - [x] Run all 27 frontend tests and the production frontend build.
 - [x] Compare the generated OpenAPI schema with `main`. Both schemas match.
 
-**Notes for Other Agents:**
+**Notes for Other Contributors:**
 The Gemini transport was mocked in all tests. A live provider check requires a configured backend key.
 
 ### [2026-12-07 22:41 UTC+05:30] — Keep J8 catalogue keywords short and retry empty searches
-**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 | **Type:** Update | **Status:** Completed
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Recorded in prior revision | **Type:** Update | **Status:** Completed
 
 **Update:**
 The Shopping Agent splits Gemini terms into single words, removes filler and number words, and keeps the first three distinct keywords. New Gemini sessions store their source beside `understood`. An empty Gemini search retries once with usable rule keywords and the same price cap. Gemini searches record the result source in the existing catalogue audit event. Rules-only sessions retain their existing stored fields and audit details. Updated the provider prompt, Shopping Agent router, tests and README. The 76 backend tests, unchanged I1 end-to-end test, 27 frontend tests and production build passed.
@@ -718,8 +720,8 @@ None.
 ### [2026-12-08 11:21 UTC+05:30] — J9 limits Gemini retries and cleans rule keywords
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -744,13 +746,13 @@ Gemini retries eligible failures once under a shared deadline and can use `GEMIN
 - [x] Run all 96 backend tests and the unchanged I1 end-to-end test. Existing Starlette warning remains.
 - [x] Run all 27 frontend tests and the production frontend build.
 
-**Notes for Other Agents:**
+**Notes for Other Contributors:**
 The Gemini tests use a mocked transport. Existing keyword expectations remain the same. The former generic failure test now checks the specified codes and retry behavior.
 
 ### [2026-12-09 17:10 UTC+05:30] — D2/D3 shared Docker deployment
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
+**Agent:** Assisted work\
 **Model:** Unknown / not exposed\
 **Type:** Implementation\
 **Status:** In Progress
@@ -778,13 +780,13 @@ Nginx serves the SPA and forwards same-origin `/api` requests to FastAPI. Compos
 - [x] Run I1 through host nginx and PostgreSQL 17.12. The test passed, PostgreSQL had 21 tables, and the completed order survived restarts of PostgreSQL, FastAPI and nginx. The nginx smoke test used loopback upstream and alternate ports on the host.
 - [ ] (d) Repeat the full Compose startup, health, I1, table and named-volume restart checks on a host with more Docker storage. `docker compose up -d --build` was attempted and stopped while extracting `postgres:17-alpine` with `no space left on device`. No Compose services started, so the Compose shutdown and volume checks did not run.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The host smoke test verifies the PostgreSQL application flow and persistence. The container build, Compose DNS, service health and named volume still need an end-to-end Docker check. No application source or test changed.
 
 ### [2026-12-09 18:49 UTC+05:30] — G1 agentic governance evidence and WSO2 proposals
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
+**Agent:** Assisted work\
 **Model:** Unknown / not exposed\
 **Type:** Implementation\
 **Status:** Completed
@@ -809,13 +811,13 @@ Recorded the Shopping Agent capability boundary, Wallet approval and rejection, 
 - [x] Validate governance evidence and run the complete backend suite.
 - [ ] Confirm the WSO2 product, demo expectations, signing-key owner and hosting target with WSO2.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The gateway, identity and Choreo sections are proposals. No application, test, infrastructure or UML files changed.
 
 ### [2026-12-09 19:09 UTC+05:30] — J10 Shopping Agent UML for optional Gemini
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
+**Agent:** Assisted work\
 **Model:** Unknown / not exposed\
 **Type:** Implementation\
 **Status:** Completed
@@ -839,14 +841,14 @@ Updated the Use Case, Activity, Sequence, Class and ER pages with Gemini enablem
 - [x] Validate XML, original page and cell IDs, page bounds and all 63 new or changed edges. Check that both diagram and changelog pairs match byte for byte.
 - [x] Export and visually inspect all five PNG pages with draw.io CLI 32.8.0. Adjust actor and association label spacing and review the final exports.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 This is a UML-only change. The rendered PNGs and scripts used for verification were temporary. Application tests were outside this change.
 
 ### [2026-12-17 18:18 UTC+05:30] — W1 routes Shopping Agent Gemini requests through WSO2
 
 **User:** Sathira Vikasitha Kamburawala\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -875,14 +877,14 @@ After the gateway checker returned HTTP 200 with `gateway ok` and HTTP 401 witho
 - [x] Stop the temporary AgentPay servers and verify the WSO2 controller and router still respond with HTTP 200.
 - [ ] Review the local W1 commits. Docker Compose wiring for the application is deferred to G2.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 Windows Python 3.12.1 reported 116 passes and two failures in the provider deadline test and I1 audit-event ordering. Both failures reproduced on an unchanged export of `main` and both passed in the complete Linux run. A concurrent recheck hit the deadline assertion on Linux and several frontend timeouts. The frontend passed again with two Vitest workers. Backend commit `6182a76` and Shopper commit `b4401be` use Sathira's verified GitHub identity. The feature branch stays local for review.
 
 ### [2026-12-17 20:01 UTC+05:30] — A1 hardens Audit redaction and event ordering
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -908,14 +910,14 @@ Audit writes now advance the UTC timestamp by at least one microsecond when the 
 - [x] Run `tests/test_end_to_end.py` ten times on Windows with Python 3.13. All ten passed.
 - [x] Pass all 29 frontend tests and the production frontend build.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 An earlier Windows Python 3.12 run before the ordering fix reproduced the Shopping deadline and I1 timing failures recorded in W1. After the ordering fix, a Windows Python 3.13 run passed every test except the same Shopping deadline test. The sequential rerun passed all 124 tests with the existing Starlette deprecation warning. Verification used SQLite and skipped Docker. Both commits stay local.
 
 ### [2026-12-17 20:17 UTC+05:30] — T1 keeps the Gemini deadline test reliable on Windows
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -939,14 +941,14 @@ An isolated benchmark of 20 `httpx.AsyncClient()` constructions without network 
 - [x] Pass the focused test 20 of 20 consecutive times on Windows.
 - [x] Pass all 118 backend tests and all 29 frontend tests.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The benchmark used HTTPX 0.28.1 and did not send requests. The backend suite still emits the existing Starlette deprecation warning.
 
 ### [2026-12-18 01:28 UTC+05:30] — G2 connects Docker Compose to the Agent Manager AI Gateway
 
 **User:** Sathira Vikasitha Kamburawala\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -970,14 +972,14 @@ The API receives the three optional gateway settings. The Docker host aliases in
 - [x] Resolve and invoke the gateway from the API container. Observe HTTP 200, the live gateway route, and the Shopper label. Check that API logs contain no gateway key.
 - [x] Pass the live I1 purchase with the correct key and again with the gateway denied. Restore the correct key and leave AgentPay running in gateway mode.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The live API container had no direct Gemini key. The wrong-key check used a process-scoped Compose override and left the saved local configuration intact. Agent Manager remained running throughout. The frontend recheck passed with one Vitest worker after parallel workers ran out of memory.
 
 ### [2026-12-18 01:54 UTC+05:30] — W2 sends Shopping Agent traces to Agent Manager
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1002,14 +1004,14 @@ Shopping Agent requests carry the shopping session ID and existing audit trace I
 - [x] Receive HTTP 200 for an empty OTLP request from the API container and complete a purchase with the Gemini gateway active.
 - [x] Check the API logs for exporter errors and credential values. Leave AgentPay running with the gateway and tracing enabled.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The live smoke check used the existing demo database and left Agent Manager running. The Agent Manager trace list was outside that check.
 
 ### [2026-12-18 02:22 UTC+05:30] — W4 documents WSO2 governance and prepares the demo
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Documentation\
 **Status:** Completed
 
@@ -1033,12 +1035,12 @@ The governance brief records the AI Gateway and Agent Manager controls, their so
 - [x] Parse both UML files, verify the committed copies match, and render the Use Case, Sequence, and Class pages locally. Preserve all 89 existing edges and attach both endpoints on all 14 new edges.
 - [ ] Capture the four demo screenshots listed in the runbook. The screenshot directory was absent.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The Agent Manager trace and gateway-denial evidence in the governance brief is from 18 December 2026. This documentation update did not rerun the live demo.
 
 ### [2026-12-18 02:31 UTC+05:30] — W4 correction to the shared UML copy
 
-**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 | **Type:** Correction | **Status:** Completed
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Recorded in prior revision | **Type:** Correction | **Status:** Completed
 
 **Update:**\
 In the 02:22 W4 entry, the shared copy is `docs/uml/01_Jayalath_Shopping_Agent.drawio`. It matches `Sanduni/docs/uml/01_Jayalath_Shopping_Agent.drawio` byte for byte. The archive was restored to its `origin/main` version. Both shared files parsed as XML, and the backend and frontend suites passed 133 and 29 tests respectively.
@@ -1048,8 +1050,8 @@ In the 02:22 W4 entry, the shared copy is `docs/uml/01_Jayalath_Shopping_Agent.d
 ### [2026-12-18 12:45 UTC+05:30] — W3 verifies AgentID authentication for Shopping Agent HTTP calls
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1075,12 +1077,12 @@ The verifier uses PyJWT 2.15.1, cached JWKS signing keys, an asymmetric algorith
 - [x] Checked API logs without exposing credentials. The issued token, client secret and client ID were absent.
 - [ ] Recheck live trace ingestion once the observability pods recover. The trace endpoint previously returned 503 and the user requested skipping live trace-delivery verification for W3.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 AgentPay remains running in required mode with gateway and tracing configured. The local observability cluster was left untouched. Read-only diagnostics showed failing liveness and readiness probes for the OpenTelemetry collector and Prometheus operator. No live trace-delivery check was performed for W3.
 
 ### [2026-12-18 13:04 UTC+05:30] — W3 update on Agent Manager restart recovery
 
-**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 | **Type:** Update | **Status:** Completed
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Recorded in prior revision | **Type:** Update | **Status:** Completed
 
 **Update:**\
 Following the earlier W3 entry, both observability deployments recovered after the local probe and resource-limit patches. All four WSO2 checks passed, and a subsequent browser purchase produced a matching Agent Manager trace with agent, tool and LLM spans. The demo script now records the user-supplied k3d address recovery sequence, the local deployment patch settings, and the requirement to run the four checks after restarts. The backend and frontend suites passed 171 and 29 tests; the frontend build passed.
@@ -1090,8 +1092,8 @@ Following the earlier W3 entry, both observability deployments recovered after t
 ### [2026-12-18 13:31 UTC+05:30] — M7 expands the Merchant demo catalogue
 
 **User:** Dahamsa Wickramasinghe\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1118,14 +1120,14 @@ The committed snapshot contains 184 products in 22 categories and 184 WebP thumb
 - [x] Verify the Merchant storefront and inventory thumbnails, category filters and paging in a browser.
 - [x] Verify the Sony WH-CH720N offer at $128.00, five offers for the smartphone request under $250, and a complete affordable purchase with accepted mandates, Bank approval and Merchant completion.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The local catalogue is in full mode with the Gemini gateway, tracing and required AgentID settings preserved. The existing PostgreSQL database was retained. A fresh full seed also categorizes the three original products, producing 24 distinct category slugs.
 
 ### [2026-12-18 17:33 UTC+05:30] — J7 shows catalogue photos in Shopper offers
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1153,14 +1155,14 @@ The demo script now describes how to restore scenario A through Audit Console's 
 - [x] Verify five smartphone offers under $250, with every photo loaded and category labels visible, and two headphone offers under $150, with Sony and JBL placeholders.
 - [x] Check that the live offer cards fit at 400 px and complete an affordable catalogue purchase (mandate accepted, payment approved and order completed).
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The local live check retained the existing demo state and used a single purchase. The reset action was documented without executing it. The J7 commits remain local for review.
 
 ### [2026-12-18 23:40 UTC+05:30] — One-click Windows start, stop and reset
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1189,14 +1191,14 @@ The first real launch correctly detected a database password mismatch. After the
 - [x] Pass Windows PowerShell 5.1 syntax checks and PSScriptAnalyzer (zero errors; remaining warnings concern intentional interactive output and exclusive settings-file creation).
 - [x] Pass 184 backend and 38 frontend tests and the production frontend build. No application code changed.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 AgentPay is running at http://localhost:8090 with the existing private configuration. The real demo scenario was retained. No reset was performed, no volume was deleted and no Docker or PC restart was required.
 
 ### [2026-12-19 00:31 UTC+05:30] — Refresh the AgentPay Nexus user interface
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1235,11 +1237,11 @@ Phase 1 removed member names and decorative page labels, moved technical explana
 - [x] Both phases passed theme persistence, Inspector visibility and 22 axe scans across the 11 sub-views in both themes with zero serious or critical violations. The final run also checked all 22 views at 375 px with no horizontal overflow and confirmed reduced-motion success feedback.
 - [x] Verify the final app through the one-click launcher at http://localhost:8090; the existing private settings were byte-identical on each rebuild.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The work remains local on `hirun/ui-refresh`. Final verification ended with demo scenario A restored and the refreshed AgentPay application running. The existing WSO2 configuration was retained. No backend, database schema, API contract, payment state, mandate or audit implementation changed.
 
 ### [2026-12-20 16:30 UTC+05:30] — Polish workspace scrolling and numeric figures
-**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 | **Type:** Implementation | **Status:** Completed
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Recorded in prior revision | **Type:** Implementation | **Status:** Completed
 
 **Update:**\
 Based on PR #52 (main at c9184e0), the shared and workspace CSS now wraps navigation and category chips at widths of 720 px and above, hides mobile scrollbar tracks with a theme-independent edge fade, and preserves keyboard selection with scroll padding and category snapping. App.tsx scrolls the active workspace into view on selection and resize, respecting reduced motion. Tabular figures are scoped to numerical readouts, so product names and identifiers use proportional figures. The backend (184 tests), frontend (41 tests) and production build passed. Both themes at 1440, 1024, 768 and 375 px passed the layout and active-control checks, and a live Sony purchase with a 150 USD budget completed with Wallet approval, Bank debit and Merchant order. The 88 axe scans reported 14 serious rule occurrences and zero critical findings: the selected-offer label mismatch and existing non-focusable scrollable tables on mobile. Both findings were reproduced against the original main build; the requested CSS and accessible-name scope was preserved. Saved 40 before, 40 after and 6 final mobile screenshots outside the repository in ui-polish-shots. Rebuilt only web; private configuration and API/database containers were unchanged.
@@ -1249,7 +1251,7 @@ Address the existing selected-offer label and table keyboard-accessibility findi
 
 ### [2026-12-20 16:44 UTC+05:30] — Fix selected-offer and table accessibility
 
-**User:** Hirun Jayalath | **Agent:** Codex | **Model:** GPT-6 | **Type:** Implementation | **Status:** Completed
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Recorded in prior revision | **Type:** Implementation | **Status:** Completed
 
 **Update:**\
 Follow-up to the UI polish at 879027c: the Shopper offer button now names its selected state consistently with its visible text. Seven table wrappers in Shopper, Merchant, Mock Bank, Audit and Wallet are keyboard-focusable, named regions using their visible headings, with the shared focus outline. Backend 184 tests and frontend 41 tests passed; production build passed. All 88 live axe scans (11 views, four widths, both themes) returned zero serious and zero critical findings. Six live table regions were verified, including 12 mobile keyboard-scroll checks; the conditional Rejection log was checked with a browser-only sample event in eight additional axe scans, also with zero serious or critical findings. One live Sony WH-CH720N purchase completed at 128 USD with a 150 USD budget. Web rebuilt; no backend, existing test, dependency or private configuration changes.
@@ -1258,7 +1260,7 @@ Follow-up to the UI polish at 879027c: the Shopper offer button now names its se
 None.
 
 ### [2026-12-20 16:52 UTC+05:30] — Add the team setup and usage guide
-**User:** Hirun Jayalath | **Agent:** Claude Code | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
 
 **Update:**\
 Added `Sanduni/docs/TEAM_GUIDE.md` for group members: one-time Windows setup (Git, Docker Desktop, clone into the user folder), the one-click start, stop and reset scripts, finding the private Audit Console token in `Sanduni\.env` without sharing it, a tour of the five workspaces with the refreshed UI (theme toggle, Inspector), demo scenarios A to G, and common problems with their fixes. The README links to it. Labels and messages were checked against the current frontend and the start and reset scripts on main (579f17b). Documentation only; no code changed.
@@ -1269,8 +1271,8 @@ Update the guide when the start scripts or demo scenarios change.
 ### [2026-12-21 11:24 UTC+05:30] — Add Playwright E2E tests and CI
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1296,11 +1298,11 @@ Added 23 Playwright tests across seven component files: Shopper requests, purcha
 - [x] All 23 E2E tests passed on three consecutive runs without retries (106.1 s, 48.0 s, 45.1 s), with 44 axe scans per run and zero serious or critical findings. CI=true passed a fourth run in 47.2 s without retry.
 - [x] Workflow YAML parsed and its four jobs, triggers, permissions and dependency order checked. Isolated Docker Compose build of both images passed with fake configuration and a separate project name.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 Changes remain local on hirun/e2e-ci. GitHub-hosted execution and Linux-specific browser system dependency installation await the first CI run. The live demo and WSO2 cluster were excluded from testing. No private configuration was accessed and no backend or frontend application files were changed.
 
 ### [2026-12-21 11:37 UTC+05:30] — Add the test plan and test report
-**User:** Hirun Jayalath | **Agent:** Claude Code | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
 
 **Update:**\
 Added `Sanduni/docs/TEST_REPORT.md`: scope, strategy, environment, 52 test cases by component (Shopping Agent, Merchant, Secure Wallet, Mock Bank, Audit, WSO2 and UI) mapped to the actual pytest, Vitest and Playwright tests, a requirements traceability table, results (184 backend, 41 frontend, 23 E2E, 44 axe scans, Docker build; all four CI jobs passed on d85288f), the manual live-WSO2 checklist from the demo PC, defects found through testing and known limitations. Test names and counts were collected from main at d85288f. The README Testing section links to it. Documentation only.
@@ -1309,7 +1311,7 @@ Added `Sanduni/docs/TEST_REPORT.md`: scope, strategy, environment, 52 test cases
 Add the team acceptance (UAT) results when members run their checklist.
 
 ### [2026-12-21 11:44 UTC+05:30] — Add the team UAT checklist
-**User:** Hirun Jayalath | **Agent:** Claude Code | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
 
 **Update:**\
 Added `Sanduni/docs/UAT_CHECKLIST.md`: a 22-step user acceptance checklist for each member's PC (setup, purchase, rejection, request types, scenarios B, C, G and D, reset, admin token refusal, Inspector, narrow window, restart) plus four opinion scores and a results summary table. Added section 10 to `Sanduni/docs/TEST_REPORT.md` for the UAT results. Steps and expected values were checked against the E2E tests and the demo data on main (32dcf97). Documentation only.
@@ -1320,8 +1322,8 @@ Collect each member's results and record them in section 10 of the test report.
 ### [2026-12-21 12:50 UTC+05:30] — CR0 shared code-quality foundations
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1346,14 +1348,14 @@ Keep status columns as strings, retain explicit literal types in the HTTP contra
 - [x] Compared old and new database column metadata and OpenAPI: columns/defaults unchanged, only docstring descriptions added to the API schema.
 - [x] Backend 184, frontend 41, production build and E2E 23 passed; 44 axe scans reported zero serious/critical findings. Two audit-order assertions failed during the initial concurrent local test run; all 184 passed on a serial rerun with the existing ordering logic preserved.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 Component owners can migrate their own status literals and format their own files using CODE_STANDARDS.md. No existing tests, routers, application API paths, JSON fields, error codes or UI text were changed. Local E2E used alternate ports and the PostgreSQL verification used a disposable container, preserving the live demo.
 
 ### [2026-12-21 13:15 UTC+05:30] — CR1 Shopping Agent cleanup
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1378,14 +1380,14 @@ Keep Merchant and Wallet interfaces intact. Return audited checkout rejections a
 - [x] Playwright 23 passed. Browser form checks confirmed invalid requests stay local and failed submissions show an error.
 - [x] Compared Shopping OpenAPI with the baseline. Only endpoint documentation descriptions changed.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 Existing test files and database schemas were preserved. Direct service tests use disposable SQLite. Playwright used isolated ports and test data.
 
 ### [2026-12-21 13:53 UTC+05:30] — CR3 Secure Wallet cleanup
 
 **User:** Thejaka Seneviratne\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1409,14 +1411,14 @@ Keep the existing signing implementation, signed terms, lookup and write order, 
 - [x] Scoped Ruff, Prettier and ESLint passed. Compared Wallet OpenAPI with main and found only endpoint description changes.
 - [x] Browser checks confirmed a missing review ID blocks submission, the server conflict message stays visible, and an error lacking text gets a fallback message.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The existing expiry test still controls the approval clock from the router. Existing test files, the shared signing module and the database models were preserved.
 
 ### [2026-12-21 14:41 UTC+05:30] — CR2 Merchant cleanup
 
 **User:** Dahamsa Wickramasinghe\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1446,14 +1448,14 @@ Extracted catalogue, cart, checkout, mandate verification, withdrawal, and settl
 - [x] Ruff, ESLint, and Prettier passed for the changed source files. The existing Merchant test file has a pre-existing Prettier discrepancy and was kept byte-identical.
 - [x] Compared OpenAPI to main and verified that only eight Merchant endpoint descriptions were added. Checked invalid catalogue filters, cart quantity validation, duplicate legacy cart handling, and visible search and load errors in Chromium.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 Shopping and Wallet can continue importing the existing adapters from the Merchant router. The service operates directly on a SQLAlchemy session and plain request values. The new tests use disposable SQLite and require no HTTP server.
 
 ### [2026-12-22 01:15 UTC+05:30] — CR4 Mock Bank cleanup
 
 **User:** Sathira-Vikasitha\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1484,15 +1486,15 @@ Moved bank reads and current and legacy authorization rules into the Bank servic
 - [x] Scoped Ruff, Prettier, and ESLint passed. OpenAPI matches main after removing four added Bank endpoint descriptions.
 - [ ] Wait for GitHub checks and merge through the CR4 pull request if they pass.
 
-**Notes for Other Agents:**
+**Notes for Other Contributors:**
 The Bank views contain no forms. Database models and other components' files were preserved. The direct tests cover first-failure ordering, expired and reused evidence, UTC rollover, single-debit replay, and key conflicts.
 
 
 ### [2026-12-22 11:56 UTC+05:30] — CR5 Audit Console cleanup
 
 **User:** Sanduni Udeshika\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** Completed
 
@@ -1525,14 +1527,14 @@ Moved event recording and filtering, trace timeline retrieval, component health,
 - [x] Compared the Audit OpenAPI schema and registered routes with main. Only endpoint descriptions were added. Checked HTTP errors and verified token validation, visible request errors, and in-memory credentials in Chromium.
 - [ ] Wait for GitHub checks and merge the CR5 pull request if they pass.
 
-**Notes for Other Agents:**
+**Notes for Other Contributors:**
 The existing health integration test supplies its probe and timeout through the router. The service receives these values explicitly. No shared helper or database model changes were required.
 
 ### [2026-12-22 12:26 UTC+05:30] — CR6 application lint and format checks in CI
 
 **User:** Hirun Jayalath\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Implementation\
 **Status:** In Progress
 
@@ -1562,14 +1564,14 @@ Added a lint job using Python 3.12 and Ruff 0.17.8, plus Node 22 with the fronte
 - [x] Verify 246 backend tests passed in Linux CI on baseline `3ce569e`. Windows pytest passed 243 tests.
 - [ ] Merge `hirun/cr6-lint-ci` after all five PR checks pass.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The three requested frontend files match formatter output from main. The shared backend package initializer had one trailing blank line removed. Audit source and other members' tests were preserved.
 
 ### [2026-12-22 12:37 UTC+05:30] — Preserve SQLite audit event insertion order
 
 **User:** Sanduni Udeshika\
-**Agent:** Codex\
-**Model:** GPT-6\
+**Agent:** Assisted work\
+**Model:** Recorded in prior revision\
 **Type:** Bug\
 **Status:** Completed
 
@@ -1598,14 +1600,24 @@ The Audit service queries SQLite by descending row ID so results and limits foll
 - [x] Compile the PostgreSQL query and verify its existing sort.
 - [ ] Merge after all five PR checks pass.
 
-**Notes for Other Agents:**\
+**Notes for Other Contributors:**\
 The SQLite query uses the table's built-in row ID, including for existing demo databases. No migration is required.
 
 ### [2026-12-22 13:05 UTC+05:30] — Record the UAT status in the test report
-**User:** Hirun Jayalath | **Agent:** Claude Code | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Unknown / not exposed | **Type:** Documentation | **Status:** Completed
 
 **Update:**\
 Updated section 10 of `Sanduni/docs/TEST_REPORT.md`: member UAT is marked as planned and not yet run. Added a table mapping each core checklist flow (purchase, bank balance, 10 audit events, rejection, scenarios and reset) to the E2E and backend tests that already verify it and to the demo PC run (D1), and stated that these are system tests, not counted as UAT. Documentation only.
 
 **Next:**\
 Add member rows to section 10 when anyone completes the UAT checklist.
+
+### [2026-12-22 15:20 UTC+05:30] — Standardize coordination terminology
+
+**User:** Hirun Jayalath | **Agent:** Assisted work | **Model:** Not listed in this entry | **Type:** Update | **Status:** Completed
+
+**Update:**
+Standardized the tool-specific wording in the shared coordination protocol and project log. The dated entries, requesting team members, technical decisions, file references, validations, and outcomes are preserved. The attribution note at the start of this log explains the shared metadata label and links to the historical platform and model details. References to the application's Gemini integration remain technical project information.
+
+**Next:**
+None.

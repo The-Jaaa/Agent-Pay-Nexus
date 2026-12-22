@@ -1,14 +1,14 @@
-# Shared AI-Agent Coordination Protocol
+# Shared Project Coordination Protocol
 
 > Before starting substantial work, read [Knowledge.md](Knowledge.md). After completing substantial work, append a new dated entry to it. Preserve historical entries; record corrections as new entries that reference the originals.
 
-This repository is shared by humans, multiple ChatGPT accounts, Gemini, Codex, and other AI agents. Record enough context for another contributor to continue without access to private conversations.
+This repository is shared by team members and contributors following the attribution convention in Knowledge.md. Record enough context for another contributor to continue without access to private conversations.
 
 ## Documentation roles
 
 - [README.md](README.md) is the human-facing project overview and the place for setup, usage, and project documentation.
 - [AGENTS.md](AGENTS.md) contains the current shared coordination protocol.
-- [Knowledge.md](Knowledge.md) is the chronological shared log of decisions, discoveries, changes, and handoffs. It contains entries only; the coordination protocol and templates live in this file.
+- [Knowledge.md](Knowledge.md) is the chronological shared log of decisions, discoveries, changes, and handoffs. It contains the attribution note and chronological entries. The coordination protocol and templates live in this file.
 
 ## Working and logging rules
 
@@ -31,8 +31,8 @@ Use the actual entry time converted to Asia/Colombo, not a copied example timest
 Every entry, including short entries and handoffs, must identify:
 
 - **User:** the requesting human's known account, name, or role. Use a stable identifier to distinguish the participating accounts; write `Unknown` if not supplied.
-- **Agent:** the actual platform or agent, such as ChatGPT, Gemini, or Codex.
-- **Model:** the model name when known; otherwise write `Unknown / not exposed`. Do not infer a model from another agent's entry.
+- **Agent:** the contributor role. Use Human contributor for human-only work and Assisted work for the entries described in the attribution note in Knowledge.md. Record assistance accurately.
+- **Model:** retain model details in version history where available. Use `Recorded in prior revision` for historical entries with existing model details, `Not listed in this entry` when a current entry uses generic attribution, or `Unknown / not exposed` when the information is unavailable.
 - **Type:** `Decision | Update | Discovery | Implementation | Bug | Handoff | Question | Plan | Correction`.
 - **Status:** `Completed | In Progress | Blocked | Pending | Informational`, reflecting the actual state.
 
@@ -44,13 +44,13 @@ Copy and fill in this template. Use `None` or `N/A` where appropriate instead of
 ### [YYYY-MM-DD HH:MM UTC+05:30] — Short Entry Title
 
 **User:** `<person/account/role>`  
-**Agent:** `<ChatGPT / Gemini / Codex / other>`  
-**Model:** `<model name if known>`  
+**Agent:** `<Human contributor / Assisted work / other>`\
+**Model:** `<recorded model details or Unknown / not exposed>`\
 **Type:** `<Decision | Update | Discovery | Implementation | Bug | Handoff | Question | Plan | Correction>`  
 **Status:** `<Completed | In Progress | Blocked | Pending | Informational>`
 
 **Context:**  
-Briefly explain why this work was performed and any background another agent needs.
+Briefly explain why this work was performed and any background another contributor needs.
 
 **Entry:**  
 Describe what was discovered, decided, changed, discussed, or implemented.
@@ -61,7 +61,7 @@ Describe what was discovered, decided, changed, discussed, or implemented.
 - `N/A` if none
 
 **Decisions:**  
-- Record any decisions that future agents should follow.
+- Record any decisions that future contributors should follow.
 - Write `None` if no decision was made.
 
 **Action Items / Next Steps:**  
@@ -69,11 +69,11 @@ Describe what was discovered, decided, changed, discussed, or implemented.
 - [ ] Another pending task
 - [x] Completed task
 
-**Notes for Other Agents:**  
-Anything another AI agent should know before continuing this work.
+**Notes for Other Contributors:**\
+Anything another contributor should know before continuing this work.
 ```
 
-Include validation results and any unverified claims under **Entry** or **Notes for Other Agents**. Use repository-relative file paths and known commit, issue, or pull request references when useful.
+Include validation results and any unverified claims under **Entry** or **Notes for Other Contributors**. Use repository-relative file paths and known commit, issue, or pull request references when useful.
 
 ## Short-form entry format
 
@@ -81,7 +81,7 @@ Use this for minor updates that do not need the full template. Include affected 
 
 ```markdown
 ### [YYYY-MM-DD HH:MM UTC+05:30] — Title
-**User:** Name | **Agent:** Platform | **Model:** Model | **Type:** Type | **Status:** Status
+**User:** Name | **Agent:** Contributor role | **Model:** Model | **Type:** Type | **Status:** Status
 
 **Update:**  
 Concise description.
@@ -90,12 +90,12 @@ Concise description.
 Concise next action, or `None`.
 ```
 
-## Agent handoff convention
+## Contributor handoff convention
 
 Use the full entry format with **Type: Handoff**, retain all required metadata, and add the following fields. Set the status according to the remaining work; do not mark an unfinished task completed.
 
 ```markdown
-**HANDOFF TO:** <agent/person or "next available agent">
+**HANDOFF TO:** <contributor or "next available contributor">
 
 **Current State:**
 What is complete, what remains, and what validation has actually run.
@@ -111,7 +111,7 @@ Approved requirements, architecture decisions, constraints, and behavior to pres
 - Write None if there are no outstanding questions.
 ```
 
-The receiving agent reads the referenced material, verifies the current state, and records subsequent progress in a new entry. Never assume private chat context or another agent's uncommitted changes are available.
+The receiving contributor reads the referenced material, verifies the current state, and records subsequent progress in a new entry. Never assume private chat context or another contributor's uncommitted changes are available.
 
 ## Conflict resolution
 
